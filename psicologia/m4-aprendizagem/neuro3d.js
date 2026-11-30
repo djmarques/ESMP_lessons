@@ -11,7 +11,8 @@
      potencial  the action potential: sodium channels, potassium channels, and the voltage plotted beside the stage
      hebb       mini-game: a student learns a new way to school; groups of neurons that fire together wire together
      cortex     the brain cut across: the cortex is the outer ribbon, thinner from 3 to 20 years (Piccolo and colleagues, 2016)
-     medir      how brain activity is measured: EEG, fMRI, and a sound followed through thousands of neurons
+     medir      how brain activity is measured: EEG and fMRI
+     som        a sound followed through thousands of neurons, driven by a small spiking model; its spikes are plotted beside the stage
      sirene     habituation: play the alarm and watch thousands of neurons answer, the amygdala less each time
      lesma      Kandel's sea slug (Aplysia) at three scales: the animal, the circuit of the reflex, the synapse
      pavlov     degrau 2 · ring the bell, give the food: the dog learns to salivate at the bell
@@ -444,42 +445,128 @@
     for (const k of ['tronco', 'talamo', 'amigdala', 'hipocampo']) { head.mats[k].opacity = deep; head.mats[k].depthWrite = false; }
   }
 
-  /* ---------- 9. Hearing: a sound travels from the ear to the auditory cortex (shared by «medir» and «sirene») ---------- */
+  /* ---------- 9. Hearing: a sound travels from the ear to the auditory cortex (shared by «som» and «sirene») ---------- */
   /**
-   * The stations of the pathway, on both sides: [group of the cloud, centre (mm), radius (mm), start (s), duration (s), gain, role].
-   * Places are approximate centres in the space of the model; times are in slow motion (the real journey takes hundredths of a second).
+   * The model behind the hearing scenes: a feed-forward chain of leaky integrate-and-fire neurons, N per station.
+   *
+   *   membrane:  dV/dt = −V / tau   (V in millivolts above rest; every input spike adds w, after a delay)
+   *   spike:     when V reaches TH (15 mV above rest, that is from −70 to −55 mV), then V = 0 and a pause (`ref`)
+   *
+   * The auditory nerve is not integrated: its fibres fire at random (Poisson) at a rate that jumps when the sound
+   * arrives and then adapts. Each neuron of a later station listens to k random neurons of the station before it.
+   * Delays and weights were tuned so that the first spikes fall where they are measured in people: nerve about 2 ms,
+   * brainstem 3 to 6 ms (the waves of the auditory brainstem response), thalamus about 8 ms, primary auditory cortex
+   * about 13 ms, the areas around it later. Times in milliseconds; the sound reaches the ear at t = 0.
+   * sp = spontaneous firing (spikes per second). This is a teaching model, not a model of the real circuits.
+   */
+  const HEAR = { N: 160, DT: 0.1, T0: -4, T1: 36, SOUND: 10, TH: 15, RATE: 6, LEAD: 3,           // RATE: ms of brain time shown per second of screen time
+    pops: [
+      { key: 'nervo', src: -1, sp: 25 },
+      { key: 'tronco1', src: 0, tau: 2, ref: 1.2, delay: 1.15, k: 10, w: 4.2, sp: 6 },             // cochlear nucleus
+      { key: 'tronco2', src: 1, tau: 2, ref: 1.2, delay: 1.3, k: 10, w: 4.2, sp: 6 },             // on the way up (superior olive, lateral lemniscus)
+      { key: 'tronco3', src: 2, tau: 3, ref: 1.6, delay: 1.5, k: 10, w: 4.0, sp: 6 },             // inferior colliculus
+      { key: 'talamo', src: 3, tau: 4, ref: 2.5, delay: 2.6, k: 10, w: 3.6, sp: 5 },              // medial geniculate body
+      { key: 'cortex', src: 4, tau: 8, ref: 5, delay: 4.9, k: 12, w: 2.4, sp: 3 },                // primary auditory cortex
+      { key: 'cinto', src: 5, tau: 10, ref: 8, delay: 5.5, k: 12, w: 3.4, sp: 3 },                // the auditory areas around it
+      { key: 'amigdala', src: 4, tau: 8, ref: 5, delay: 6.0, k: 12, w: 2.0, sp: 3 },              // the alarm, reached from the thalamus
+    ] };
+  /**
+   * Run the model once. gain = { station: 0…1 }: the chance that a spike arriving at that station releases
+   * transmitter (1 if absent); lowering it is how the scenes show habituation. Returns, for each station,
+   * { key, times: spike times of each neuron, lat: median time of the first spike after the sound (or null) }.
+   */
+  function simulate(gain, seed) {
+    const { N, DT, T0, T1, SOUND, TH, pops } = HEAR, steps = Math.round((T1 - T0) / DT), rnd = lcg(seed || 1), out = [];
+    pops.forEach(P => {
+      const spk = new Uint8Array(N * steps), times = Array.from({ length: N }, () => []), g = gain && gain[P.key] !== undefined ? gain[P.key] : 1;
+      if (P.src < 0) {
+        for (let n = 0; n < N; n++) { let quiet = 0;
+          for (let s = 0; s < steps; s++) {
+            const t = T0 + s * DT, on = t >= 1 && t < 1 + SOUND, rate = P.sp + (on ? 520 * Math.exp(-(t - 1) / 3) + 140 : 0);            // 1 ms: the way through the ear
+            if (quiet > 0) { quiet -= DT; continue; }
+            if (rnd() < rate * DT / 1000) { spk[n * steps + s] = 1; times[n].push(t); quiet = 0.8; }
+          } }
+      } else {
+        const pre = out[P.src].spk, d = Math.round(P.delay / DT), decay = Math.exp(-DT / P.tau), conn = new Uint16Array(N * P.k);
+        for (let i = 0; i < conn.length; i++) conn[i] = Math.min(N - 1, rnd() * N | 0);
+        for (let n = 0; n < N; n++) { let v = 0, quiet = 0;
+          for (let s = 0; s < steps; s++) {
+            v *= decay;
+            if (s >= d) for (let q = 0; q < P.k; q++) if (pre[conn[n * P.k + q] * steps + s - d] && (g >= 1 || rnd() < g)) v += P.w;
+            if (quiet > 0) { quiet -= DT; v = 0; continue; }
+            if (v >= TH || rnd() < P.sp * DT / 1000) { spk[n * steps + s] = 1; times[n].push(T0 + s * DT); v = 0; quiet = P.ref; }
+          } }
+      }
+      const first = times.map(a => a.find(t => t > 0.5)).filter(t => t !== undefined && t < 30).sort((x, y) => x - y);
+      out.push({ key: P.key, spk, times, lat: first.length > N * 0.3 ? first[first.length >> 1] : null });
+    });
+    return out;
+  }
+  /** One arc of a sound wave, as a texture for sprites (drawn once). */
+  let arcTex = null;
+  function arcTexture() {
+    if (arcTex) return arcTex;
+    const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d');
+    g.strokeStyle = '#fff'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.arc(-52, 64, 96, -0.6, 0.6); g.stroke();
+    return (arcTex = new T.CanvasTexture(c));
+  }
+  /**
+   * The hearing pathway on a head: the cloud of neurons, the stations on both sides, the fibres between them and the
+   * sound waves at the ears. fire() runs the model; update() plays its spikes in slow motion: every spike of a model
+   * neuron lights the points of the cloud that belong to it.
    */
   function makeHearing(head) {
-    const cloud = brainCloud(head, DEEP), stations = [], fibres = [];
+    const cloud = brainCloud(head, DEEP), N = HEAR.N, own = HEAR.pops.map(() => Array.from({ length: N }, () => [])), rnd = lcg(5), fibres = [], waves = [];
+    const index = key => HEAR.pops.findIndex(P => P.key === key);
     for (const s of [-1, 1]) {
       const amy = centre(s < 0 ? 'amigdala_e' : 'amigdala_d');
-      for (const [g, c, r, t0, dur, gain, role] of [
-        ['tronco', [9 * s, -40, -40], 8, 0.45, 0.5, 0.9, 'via'],       // cochlear nucleus: where the nerve enters the brainstem
-        ['tronco', [7 * s, -37, -26], 6.5, 0.75, 0.5, 0.8, 'via'],     // on the way up
-        ['tronco', [6 * s, -34, -11], 6.5, 1.05, 0.5, 0.9, 'via'],     // inferior colliculus, at the top of the brainstem
-        ['talamo', [16 * s, -27, -5], 7, 1.5, 0.6, 1, 'via'],          // medial geniculate body, at the back of the thalamus
-        ['cortex', [46 * s, -20, 8], 11, 2.35, 0.9, 1, 'cortex'],      // primary auditory cortex (Heschl's gyrus)
-        ['cortex', [54 * s, -24, 5], 25, 2.75, 1.0, 0.3, 'cortex'],    // the auditory areas around it, later and weaker
-        ['amigdala', amy, 14, 2.0, 0.9, 1, 'alarme'],                  // the alarm, reached from the thalamus
-      ]) stations.push({ set: cloud.near(g, c, r), t0, dur, gain, role });
+      // [station of the model, group of the cloud, centre (mm), radius (mm), share of the points that follow the model]
+      for (const [key, g, c, r, share] of [
+        ['tronco1', 'tronco', [9 * s, -40, -40], 8, 1],        // where the nerve enters the brainstem
+        ['tronco2', 'tronco', [7 * s, -37, -26], 6.5, 1],
+        ['tronco3', 'tronco', [6 * s, -34, -11], 6.5, 1],      // top of the brainstem
+        ['talamo', 'talamo', [16 * s, -27, -5], 7, 1],         // back of the thalamus
+        ['cortex', 'cortex', [46 * s, -20, 8], 11, 1],         // Heschl's gyrus
+        ['cinto', 'cortex', [54 * s, -24, 5], 25, 0.4],
+        ['amigdala', 'amigdala', amy, 14, 1],
+      ]) { const set = cloud.near(g, c, r), mine = own[index(key)]; for (let i = 0; i < set.idx.length; i++) if (rnd() < set.w[i] * share) mine[Math.min(N - 1, rnd() * N | 0)].push(set.idx[i]); }
       const nerve = makeBundle(head.group, s < 0 ? 'CNVIII_L' : 'CNVIII_R', 0x8FC4E8, 0.36);           // real nerve: inner ear → brainstem
       const rad = makePath(head.group, [16 * s, -27, -5], [44 * s, -20, 8], 46, 9, 0x8FC4E8, 4);         // thalamus → auditory cortex (simplified path)
-      fibres.push({ f: nerve, t0: 0, dur: 0.5 }, { f: rad, t0: 1.85, dur: 0.6 });
+      fibres.push({ f: nerve, from: 1, to: 12.5, every: 2.2 }, { f: rad, from: 8.5, to: 20, every: 3 });
+      for (let k = 0; k < 3; k++) {                                                                      // three arcs of sound outside each ear
+        const sp = new T.Sprite(new T.SpriteMaterial({ map: arcTexture(), color: 0xFFE28A, transparent: true, opacity: 0, depthTest: false }));
+        sp.position.set((84 + k * 10) * s, -20, -36); sp.scale.set(9 + k * 3, 18 + k * 6, 1); sp.renderOrder = 8; head.group.add(sp); waves.push({ sp, k, s });
+      }
     }
-    const H = { cloud, t: 99, via: 1, cortex: 1, alarme: 1, base: 0.03, show: 1 };
-    /** A sound arrives. via / cortex / alarme = how strongly each part of the pathway answers (0…1). */
-    H.fire = (via, cortex, alarme) => { H.t = 0; H.via = via; H.cortex = cortex; H.alarme = alarme; };
+    const H = { cloud, t: 99, bio: 99, base: 0.02, show: 1, arcs: true, sim: null, act: new Float32Array(HEAR.pops.length), runs: 0 };
+    let ev = null, at = 0;
+    const ear = new T.Vector3(), mid = new T.Vector3();
+    /** A sound arrives. via is kept for the old callers; cortex and alarme (0…1) say how strongly those parts answer. */
+    H.fire = (via, cortex, alarme) => {
+      const sim = H.sim = simulate({ cortex: cortex === undefined ? 1 : cortex, amigdala: alarme === undefined ? 1 : alarme }, 11 + (H.runs++) * 7);
+      ev = []; sim.forEach((P, p) => P.times.forEach((list, n) => list.forEach(t => ev.push([t, p, n])))); ev.sort((x, y) => x[0] - y[0]);
+      at = 0; H.t = 0;
+    };
     H.update = (dt, stage, extra) => {
-      H.t += dt; cloud.rest(H.base);
-      for (const st of stations) cloud.drive(st.set, st.gain * H[st.role] * burst((H.t - st.t0) / st.dur));
-      for (const fb of fibres) { fb.f.u.base.value = 0.16 * H.show; fb.f.u.pulso.value = (H.t - fb.t0) / fb.dur; fb.f.u.forca.value = H.t < fb.t0 + fb.dur * 1.3 ? H.show : 0; }
+      H.t += dt; const bio = H.bio = H.t * HEAR.RATE - HEAR.LEAD, gl = cloud.glow; cloud.rest(H.base);
+      for (let p = 0; p < H.act.length; p++) H.act[p] *= Math.exp(-dt * 5);
+      if (ev) { while (at < ev.length && ev[at][0] <= bio) { const e = ev[at++], pts = own[e[1]][e[2]]; for (let i = 0; i < pts.length; i++) gl[pts[i]] = 1; if (e[0] > 0) H.act[e[1]] += 1 / N; } if (at >= ev.length) ev = null; }
+      for (const fb of fibres) { const on = bio > fb.from && bio < fb.to; fb.f.u.base.value = 0.16 * H.show; fb.f.u.pulso.value = on ? ((bio - fb.from) / fb.every) % 1 : -1; fb.f.u.forca.value = on ? H.show : 0; }
+      // the sound waves: three arcs outside each ear, lit from the outside in
+      if (waves.length) { head.group.updateWorldMatrix(true, false); mid.set(0, -20, -36).applyMatrix4(head.group.matrixWorld).project(stage.camera); }
+      for (const wv of waves) {
+        const on = bio > -HEAR.LEAD && bio < HEAR.SOUND, k = ((bio + HEAR.LEAD) / HEAR.LEAD * 3 + wv.k) % 3;      // a wave runs from the outer arc to the inner one, again and again while the sound lasts
+        wv.sp.material.opacity = H.arcs && on ? H.show * (0.25 + 0.7 * clamp(1 - Math.abs(k - 1) * 1.1)) : 0;
+        ear.copy(wv.sp.position).applyMatrix4(head.group.matrixWorld).project(stage.camera);
+        wv.sp.material.rotation = Math.atan2(ear.y - mid.y, (ear.x - mid.x) * stage.camera.aspect) + Math.PI;     // the arcs open towards the head
+      }
       if (extra) extra();
       cloud.mat.uniforms.alpha.value = H.show; cloud.step(dt, stage);
     };
     return H;
   }
 
-  /* ---------- 10. medir: EEG, fMRI and a sound followed through thousands of neurons ---------- */
+  /* ---------- 10. medir: EEG and fMRI; som: a sound followed through thousands of neurons, with the spikes of the model plotted beside ---------- */
   SCENES.medir = box => {
     if (!D) return box.classList.add('sem-3d');
     const head = buildHead(), eeg = box.querySelector('canvas.eeg'), real = (name, hint) => head.anchor(onMesh(name, hint));
@@ -498,7 +585,7 @@
     }
     const H = makeHearing(head), cortexAll = { idx: Int32Array.from({ length: H.cloud.groups.cortex.n }, (_, i) => i), w: new Float32Array(H.cloud.groups.cortex.n).fill(1) };
     const blobs = [{ c: [58, -22, 8], r: 30, a: 0, cor: rgb(0xFF7A30) }, { c: [-58, -22, 8], r: 30, a: 0, cor: rgb(0xFF7A30) }];
-    let cycle = 9, eegT = 0, painted = '';
+    let eegT = 0, painted = '';
     const stage = makeStage(box, (step, dt, time, since) => {
       cam(step, dt, time);
       fade(head.mats.osso, step === 0 ? 0.3 : 0, dt, head.osso);
@@ -508,7 +595,6 @@
       H.show = toward(H.show, step === 1 ? 0 : 1, dt, 5);
       // EEG: the cortex fires in slow waves, all together; the trace on the right is the sum that the electrodes pick up
       const wave = 0.5 + 0.5 * Math.sin(time * 2 * Math.PI * 0.9);
-      if (step >= 2) { cycle += dt; if (cycle > 5) { cycle = 0; H.fire(1, 1, 0); som.passo(); } } else H.t = 99;
       H.update(dt, stage, step === 0 ? () => H.cloud.drive(cortexAll, 0.14 * wave * wave) : null);
       if (step === 1) {
         // fMRI: the coloured map appears seconds after the sound (it measures blood, not electricity)
@@ -523,14 +609,63 @@
     });
     if (!stage) return;
     stage.scene.add(head.group);
-    const cam = director(stage.camera, shotsMm([[[0, -15, 20], [330, 230, 150]], [[0, -15, 10], [380, 60, 90]], [[14, -22, 6], [250, 296, 92]], [[14, -22, 6], [250, 296, 92]]]));
+    const cam = director(stage.camera, shotsMm([[[0, -15, 20], [330, 230, 150]], [[0, -15, 10], [380, 60, 90]], [[0, -20, 2], [0, 320, 40]]]));
     const topDot = dots.children.reduce((m, e) => (e.position.z > m.position.z ? e : m), dots.children[0]);
     stage.label('<b>elétrodos</b>somam a eletricidade de milhões de neurónios', head.anchor([84, -104, 66]), s => s === 0, '', topDot ? head.anchor(topDot.position.toArray()) : undefined);
     stage.label('<b>córtex auditivo</b>mais sangue com oxigénio', head.anchor([66, -22, 30]), s => s === 1, '', real('rh', [60, -22, 8]));
-    stage.label('<b>1 · nervo auditivo</b>vem do ouvido', head.anchor([84, -54, -34]), s => s >= 2, '', head.anchor([20, -33, -41]));
-    stage.label('<b>2 · tronco cerebral</b>', head.anchor([-44, 20, -44]), s => s >= 2, '', real('tronco', [-4, -34, -30]));
-    stage.label('<b>3 · tálamo</b>', head.anchor([-6, -40, 40]), s => s >= 2, '', real('talamo_d', [16, -27, -5]));
-    stage.label('<b>4 · córtex auditivo</b>', head.anchor([80, -34, 40]), s => s >= 2, '', real('rh', [48, -20, 8]));
+  };
+
+  SCENES.som = box => {
+    if (!D) return box.classList.add('sem-3d');
+    const slide = box.closest('.slide'), plot = slide.querySelector('canvas.raster'), clock = slide.querySelector('.relogio');
+    const head = buildHead(), real = (name, hint) => head.anchor(onMesh(name, hint)); ghost(head, 0.07, 0.2);
+    const H = makeHearing(head); H.base = 0.012;
+    let idle = 7.5, told = '';
+    const play = loud => { H.fire(1, 1, 0); idle = 0; if (loud) som.bip(); };
+    slide.querySelector('[data-act="som"]').addEventListener('click', () => play(true));
+    /* --- the plot beside the stage: one row per model neuron, one tick per spike, drawn as the time goes by --- */
+    const BANDS = [['córtex auditivo', [5]], ['tálamo', [4]], ['tronco cerebral', [3, 2, 1]], ['nervo auditivo', [0]]], TA = -2, TB = 32;
+    function draw(bio) {
+      if (!plot) return;
+      const cw = plot.clientWidth, ch = plot.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1); if (cw < 40 || ch < 40) return;
+      if (plot.width !== Math.round(cw * dpr) || plot.height !== Math.round(ch * dpr)) { plot.width = Math.round(cw * dpr); plot.height = Math.round(ch * dpr); }
+      const g = plot.getContext('2d'), f = clamp(cw / 23, 13, 21), font = (k, bold) => `${bold ? 'bold ' : ''}${Math.round(f * k)}px Carlito, Calibri, sans-serif`;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch); g.textBaseline = 'middle'; g.font = font(1, true);
+      const L = Math.ceil(g.measureText('tronco cerebral').width) + 14, R = cw - 8, top = f * 1.5, gap = 5, bottom = ch - f * 3.1, bh = (bottom - top - gap * 3) / 4;
+      const rows = clamp(Math.floor(bh / 3.2), 5, 16), X = t => L + (t - TA) / (TB - TA) * (R - L), now = Math.min(bio, TB);
+      g.fillStyle = 'rgba(224, 115, 26, .18)'; g.fillRect(X(0), 0, X(HEAR.SOUND) - X(0), bottom);                                      // while the sound lasts
+      g.fillStyle = '#A44A16'; g.textAlign = 'left'; g.fillText('som', X(0) + 5, f * 0.7);
+      BANDS.forEach(([name, pops], b) => {
+        const y0 = top + b * (bh + gap), rh = bh / rows;
+        g.fillStyle = 'rgba(30, 42, 51, .07)'; g.fillRect(L, y0, R - L, bh);
+        g.fillStyle = '#1E2A33'; g.font = font(1, true); g.textAlign = 'right'; g.fillText(name, L - 10, y0 + bh / 2);
+        if (!H.sim) return;
+        for (let r = 0; r < rows; r++) { const list = H.sim[pops[Math.floor(r * pops.length / rows)]].times[r]; for (const t of list) if (t <= now && t >= TA) g.fillRect(X(t) - 1, y0 + r * rh + 0.3, 2.2, Math.max(1.6, rh - 0.6)); }
+        const lat = H.sim[pops[pops.length - 1]].lat;                                                                                 // when this station starts to answer
+        if (lat !== null && now > lat + 0.6) { g.fillStyle = '#A44A16'; g.font = font(0.95, true); g.textAlign = 'left'; g.fillRect(X(lat) - 1.5, y0, 3, bh); g.fillText('≈ ' + Math.round(lat), X(Math.max(lat, HEAR.SOUND)) + 16 + (lat > HEAR.SOUND ? 0 : 0), y0 + bh / 2); }
+      });
+      g.fillStyle = '#1E2A33'; g.fillRect(L, bottom + 3, R - L, 2); g.font = font(0.95, true); g.textAlign = 'center';
+      for (const t of [0, 10, 20, 30]) { g.fillRect(X(t) - 1, bottom + 3, 2, 7); g.fillText(String(t), X(t), bottom + 5 + f * 0.9); }
+      g.font = font(0.9); g.fillText('milésimos de segundo depois do som', (L + R) / 2, ch - f * 0.65);
+      if (H.sim && bio > TA && bio < TB) { g.fillStyle = '#E0731A'; g.fillRect(X(bio) - 1, 0, 2.5, bottom + 3); }                         // «now»
+    }
+    const tags = [];
+    const stage = makeStage(box, (step, dt, time) => {
+      cam(0, dt, time); idle += dt; if (idle > 9.5) play(false);
+      H.update(dt, stage); draw(H.bio);
+      const txt = String(Math.round(clamp(H.bio, 0, 32))); if (clock && txt !== told) clock.textContent = told = txt;
+      const a = H.act, level = [a[0], Math.max(a[1], a[2], a[3]), a[4], a[5]]; tags.forEach((el, i) => el.classList.toggle('vivo', level[i] > 0.12));
+    });
+    if (!stage) return;
+    stage.scene.add(head.group);
+    // seen from the front, as in the textbook drawings of the pathway: the person's left ear is on the right of the picture
+    const cam = director(stage.camera, shotsMm([[[0, -20, 2], [0, 284, 34]]]), 1.4);
+    stage.label('som', head.anchor([-92, -20, -12]), () => H.bio > -HEAR.LEAD && H.bio < HEAR.SOUND, 'peq');
+    tags.push(stage.label('<b>1 · nervo auditivo</b>', head.anchor([-72, 0, -64]), () => true, '', head.anchor([-22, -33, -41])));
+    tags.push(stage.label('<b>2 · tronco cerebral</b>', head.anchor([68, 0, -64]), () => true, '', real('tronco', [6, -36, -24])));
+    tags.push(stage.label('<b>3 · tálamo</b>', head.anchor([-78, 0, 58]), () => true, '', real('talamo_e', [-16, -27, -5])));
+    tags.push(stage.label('<b>4 · córtex auditivo</b>', head.anchor([78, 0, 58]), () => true, '', real('rh', [48, -20, 8])));
+    draw(99);
   };
 
   /* ---------- 11. sirene: habituation, seen in thousands of neurons ---------- */
@@ -553,7 +688,7 @@
     slide.querySelector('[data-act="repor"]').addEventListener('click', () => { n.sirene = n.apito = 0; if (bars) bars.innerHTML = ''; say('Carrega em «Tocar o alarme».'); });
     if (!D) return box.classList.add('sem-3d');
     const head = buildHead(), real = (name, hint) => head.anchor(onMesh(name, hint)); ghost(head, 0.1, 0.22);
-    H = makeHearing(head);
+    H = makeHearing(head); H.arcs = false;                       // from this side the ears are at the edge of the picture
     const stage = makeStage(box, (step, dt, time) => { cam(0, dt, time); H.update(dt, stage); });
     if (!stage) return;
     stage.scene.add(head.group);
@@ -1198,6 +1333,7 @@
   /** Small HTML helpers of the interactive scenes. */
   const sayIn = slide => { const out = slide.querySelector('.ctl3d output'); return s => { if (out) out.innerHTML = s; }; };
   som.sino = () => { tone(1320, 0, 0.5, 'sine', 0.2); tone(1760, 0.05, 0.45, 'sine', 0.1); };
+  som.bip = () => tone(880, 0, 0.16, 'sine', 0.22);
   som.estrondo = () => { tone(110, 0, 0.3, 'sawtooth', 0.16, 60); tone(190, 0, 0.18, 'square', 0.08); };
   som.comida = () => { tone(1500, 0, 0.08, 'sine', 0.22); tone(2100, 0.07, 0.14, 'sine', 0.18); };
   som.choque = () => tone(95, 0, 0.35, 'sawtooth', 0.09);

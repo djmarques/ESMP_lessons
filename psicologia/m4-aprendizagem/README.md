@@ -75,7 +75,7 @@ As versões anteriores a esta segunda parte estão em `archive/`, com o sufixo `
 
 ## «Por dentro do cérebro» e Degrau 1: terceira ronda (28 de novembro de 2026)
 
-O bloco «Por dentro do cérebro» passou de seis para dez slides, e os dois slides 3D do Degrau 1 foram refeitos.
+O bloco «Por dentro do cérebro» passou de seis para dez slides (onze com `s-n-som`, descrito na secção seguinte), e os dois slides 3D do Degrau 1 foram refeitos.
 
 | Slide | O que mudou |
 | --- | --- |
@@ -85,7 +85,7 @@ O bloco «Por dentro do cérebro» passou de seis para dez slides, e os dois sli
 | `s-n-potencial` (novo) | O potencial de ação: canais de sódio e de potássio na membrana, com o gráfico da voltagem ao lado |
 | `s-n-rede` | Jogo «disparam juntos, ligam-se»: um aluno aprende o caminho para a escola (substitui o jogo «treina a rede») |
 | `s-n-cortex` | O cérebro aparece cortado: o córtex é a faixa laranja de fora e afina com o cursor da idade |
-| `s-n-medir` | O som é seguido em cerca de 60 mil pontos de luz («neurónios»), do nervo auditivo ao córtex auditivo |
+| `s-n-medir` | Eletroencefalograma e ressonância funcional sobre uma nuvem de cerca de 60 mil pontos de luz («neurónios»); o som passou para `s-n-som` (secção seguinte) |
 | `s-n-jogo` (novo) | Jogo de escolha múltipla (8 perguntas) sobre o bloco, com o botão «Jogar» |
 | `s-hab-sim` | O alarme: os mesmos pontos de luz, a amígdala a responder menos, e um gráfico grande ao lado |
 | `s-hab-kandel` | A lesma-do-mar em três escalas (animal, circuito, sinapse), com um gráfico grande ao lado |
@@ -99,10 +99,22 @@ O bloco «Por dentro do cérebro» passou de seis para dez slides, e os dois sli
 **O que é real e o que é modelo, nesta ronda:**
 
 - Real: a forma do cérebro e das estruturas profundas (FreeSurfer fsaverage), o corte do córtex, e os feixes de `neuro-feixes.js`: fascículo longitudinal inferior, cíngulo (parte para-hipocampal), fascículo uncinado, fórnix, fascículo fronto-occipital inferior, fascículo longitudinal superior e nervo auditivo. Vêm do atlas de tratografia HCP1065 (Fang-Cheng Yeh, *Nature Communications*, 2022), com licença CC BY-SA 4.0: a quem reutilizar pede-se a mesma licença e a referência.
-- Modelo: os pontos de luz (cada um representa muitos neurónios; os disparos são gerados ao acaso com uma frequência que a cena define, não são um registo), o troço entre o tálamo e o córtex auditivo (desenhado à mão, porque a «radiação acústica» do atlas não acaba no córtex auditivo), os neurónios piramidais, a sinapse, a membrana, a rede do caminho e a lesma. No corte do córtex, a diferença de espessura entre idades está ampliada 5 vezes; os milímetros mostrados são os reais.
+- Modelo: os pontos de luz (cada um representa muitos neurónios; os disparos são gerados ao acaso com uma frequência que a cena define, ou, no som e no alarme, pelo modelo descrito na secção seguinte; não são um registo), o troço entre o tálamo e o córtex auditivo (desenhado à mão, porque a «radiação acústica» do atlas não acaba no córtex auditivo), os neurónios piramidais, a sinapse, a membrana, a rede do caminho e a lesma. No corte do córtex, a diferença de espessura entre idades está ampliada 5 vezes; os milímetros mostrados são os reais.
 - A lesma é um modelo 3D feito por código (forma, pele com manchas, fundo do mar), não uma fotografia nem um modelo digitalizado do animal.
 
 As versões anteriores estão em `archive/`, com o sufixo `_2026-11-28`.
+
+## O som seguido por um modelo de neurónios (28 de novembro de 2026, segunda parte)
+
+O percurso do som saiu de `s-n-medir` (que ficou só com o eletroencefalograma e a ressonância funcional) e passou a ter um slide próprio, `s-n-som`, antes do jogo `s-n-jogo`. O cérebro vê-se de frente, e ao lado há um gráfico de disparos (cada linha é um neurónio, cada traço é um disparo).
+
+**O modelo** está na secção 9 de `neuro3d.js` (`HEAR` e `simulate`): uma cadeia de neurónios do tipo «integra e dispara com fuga». A voltagem de cada neurónio decai para o repouso (dV/dt = −V/tau), cada disparo que chega soma-lhe alguns milivolts depois de um atraso, e o neurónio dispara ao chegar ao limiar (15 milivolts acima do repouso). As fibras do nervo auditivo disparam ao acaso, com uma frequência que salta quando o som chega. São 160 neurónios por estação (nervo, três estações no tronco cerebral, tálamo, córtex auditivo primário, áreas auditivas à volta, amígdala); o modelo corre de cada vez que o som toca (cerca de 12 milésimos de segundo de cálculo). Os atrasos e os pesos foram afinados para que as primeiras respostas caiam onde se medem em pessoas: cerca de 2 milésimos de segundo no nervo, 3 a 6 no tronco cerebral, 8 no tálamo e 13 no córtex (Parkkonen, Fujiki e Mäkelä, *Human Brain Mapping*, 2009). Para mudar um tempo, altera-se o `delay` da estação em `HEAR.pops`.
+
+O slide do alarme (`s-hab-sim`) usa o mesmo modelo: a habituação é a probabilidade de uma sinapse da amígdala libertar neurotransmissor, que desce a cada repetição.
+
+É um modelo para a aula, não um modelo dos circuitos reais: não tem inibição, nem ligações de retorno, nem diferenças entre frequências do som.
+
+As versões anteriores a esta mudança estão em `archive/`, com o sufixo `_2026-11-28b`.
 
 ## Texto de apoio
 

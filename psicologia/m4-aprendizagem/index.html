@@ -319,16 +319,35 @@
 
 <section class="slide n3d" id="s-n-medir" data-lesson="Por dentro do cérebro" data-title="Como se mede a atividade do cérebro">
 <p class="kicker">Por dentro do cérebro · 3D</p><h2>Como se mede a atividade do cérebro?</h2>
-<div class="palco3d" data-cena="medir" role="img" aria-label="Um crânio com elétrodos, depois um cérebro com o córtex auditivo a acender, depois um cérebro transparente com milhares de neurónios a disparar: a atividade sobe do nervo auditivo ao tronco cerebral, ao tálamo e ao córtex auditivo">
+<div class="palco3d" data-cena="medir" role="img" aria-label="Um crânio com elétrodos e o traçado de um eletroencefalograma; depois um cérebro com o córtex auditivo a acender; por fim um cérebro transparente, visto de frente, com milhares de neurónios">
   <canvas class="eeg" width="280" height="130" aria-hidden="true"></canvas>
   <div class="leg3d">
     <p><time>Eletroencefalograma</time>Elétrodos no couro cabeludo captam a eletricidade de milhões de neurónios. Vê-se ao milésimo de segundo <b>quando</b> o cérebro reage, mas mal se sabe <b>onde</b>.</p>
     <p data-step="1"><time>Ressonância magnética funcional</time>Mede onde chega mais sangue com oxigénio: as zonas mais ativas. Vê-se <b>onde</b>, ao milímetro, mas com alguns segundos de atraso.</p>
-    <p data-step="2"><time>Seguir um som</time>Cada ponto de luz representa muitos neurónios a disparar. Um som entra pelo ouvido, e a atividade sobe até ao <b>tálamo</b> e, por fim, ao <b>córtex auditivo</b>, dos dois lados. Na realidade, demora centésimos de segundo.</p>
-    <p data-step="3"><time>Para lá da caixa negra</time>Com estas técnicas, a Psicologia deixou de estar limitada ao comportamento que se vê: pode perguntar o que muda no cérebro quando aprendemos. É o que vamos fazer em cada degrau.</p>
+    <p data-step="2"><time>Juntar as peças</time>Com estas técnicas, e com elétrodos colocados no cérebro de doentes durante cirurgias, mediu-se o caminho que um som faz e o tempo de cada etapa. Vamos segui-lo.</p>
   </div>
 </div>
-<p class="source">Anatomia real (FreeSurfer fsaverage; BodyParts3D); nervo auditivo do atlas HCP1065 (Yeh, 2022). O padrão de disparos é uma simulação ilustrativa, não um registo; entre o tálamo e o córtex, o percurso está simplificado.</p>
+<p class="source">Anatomia real (FreeSurfer fsaverage; BodyParts3D). Os pontos de luz representam grupos de neurónios; os disparos são uma simulação, não um registo.</p>
+</section>
+
+<section class="slide n3d" id="s-n-som" data-lesson="Por dentro do cérebro" data-title="Seguir um som no cérebro">
+<p class="kicker">Por dentro do cérebro · 3D · ler um gráfico</p><h2>O que acontece quando ouves um som?</h2>
+<div class="hab-split som-split">
+  <div class="palco3d" data-cena="som" data-dy="0" role="img" aria-label="Um cérebro real visto de frente, transparente, com milhares de pontos de luz: o som chega aos dois ouvidos e a atividade sobe pelo nervo auditivo, pelo tronco cerebral e pelo tálamo até ao córtex auditivo, dos dois lados">
+  </div>
+  <div class="grafico-grande">
+    <h3>Neurónios a disparar<small>cada traço é um disparo de um neurónio</small></h3>
+    <canvas class="raster" role="img" aria-label="Gráfico com quatro faixas, de baixo para cima: nervo auditivo, tronco cerebral, tálamo e córtex auditivo. Cada traço é um disparo; os disparos começam cerca de 2 milésimos de segundo depois do som no nervo, entre 3 e 6 no tronco cerebral, cerca de 8 no tálamo e cerca de 13 no córtex auditivo"></canvas>
+  </div>
+</div>
+<div class="ctl3d"><button class="btn orange" data-act="som">Tocar um som</button><output><b class="relogio">0</b> milésimos de segundo depois do som <small>câmara lenta, cerca de 170 vezes mais devagar · repete-se sozinho, em silêncio</small></output></div>
+<div class="leg3d fora">
+  <p><time>Seguir um som</time>Cada ponto de luz é um grupo de neurónios a disparar. O som chega aos ouvidos, e a atividade sobe, estação a estação, até ao córtex auditivo, dos dois lados do cérebro.</p>
+  <p data-step="1"><time>Ler o gráfico</time>De baixo para cima, as quatro estações; da esquerda para a direita, o tempo. Cada linha é um neurónio e cada traço é um disparo. Quanto tempo demora o som a chegar ao córtex?</p>
+  <p data-step="2"><time>As estações</time>O nervo auditivo traz os impulsos do ouvido. O tronco cerebral compara os dois ouvidos: é assim que sabes de onde vem o som. O <b>tálamo</b> reencaminha, e o <b>córtex auditivo</b> analisa o que se ouve.</p>
+  <p data-step="3"><time>Para lá da caixa negra</time>Com estas técnicas, a Psicologia deixou de estar limitada ao comportamento que se vê: pode perguntar o que muda no cérebro quando aprendemos. É o que vamos fazer em cada degrau.</p>
+</div>
+<p class="source">Anatomia real (FreeSurfer fsaverage); nervo auditivo do atlas HCP1065 (Yeh, 2022). Os disparos vêm de um modelo matemático simples de neurónios («integra e dispara»), afinado para os tempos medidos em pessoas: resposta auditiva do tronco cerebral nos primeiros 10 milésimos de segundo, primeiras respostas do córtex por volta dos 13 (Parkkonen e colegas, 2009). É uma simulação, não um registo.</p>
 </section>
 
 <section class="slide " id="s-n-jogo" data-lesson="Por dentro do cérebro" data-title="Jogo: por dentro do cérebro">
