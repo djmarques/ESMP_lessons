@@ -23,6 +23,9 @@
       .sort             drag-and-drop classification: chips are dragged into columns
       .rad              slide with a simulation drawn by chernobyl.js (extra lesson after lesson 4):
                         <div class="palco rad-palco" data-sim="…"> names it; controls carry data-ctl
+      .dg               slide with an interactive diagram drawn by aula5.js (lesson 5):
+                        <div class="dg-palco" data-dg="…"> names it; the texts are at the top of each diagram in aula5.js
+  - A <section class="lesson extra"> is extra content: its slides and its sidebar group are marked as such.
 -->
 <html lang="pt-PT">
 <head>
@@ -37,6 +40,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="fundadores.css">
 <link rel="stylesheet" href="chernobyl.css">
+<link rel="stylesheet" href="aula5.css">
 </head>
 <body>
 
@@ -1396,29 +1400,28 @@
 </article>
 </section>
 
-<!-- ======================= AULA 5 ======================= -->
-<section class="lesson" data-title="Aula 5 · Quadro institucional">
+<!-- ======================= AULA 5 (junta as antigas aulas 5, 6 e 7) ======================= -->
+<section class="lesson" data-title="Aula 5 · Instituições, cidadania e desafios" data-partes="Abertura|1 · Quem decide?|2 · O que ganho?|3 · O que pode correr mal?|Resumo">
 
-
-<!-- Lesson 5 continues the film of lesson 4 on the same 3D board: the camera glides south of the map to a square
-     where the institutions rise (europa3d.js). -->
-<article class="slide cine abertura" id="aula-5" data-src="e3d-5" data-nav="Abertura da aula 5" data-cap="Abertura">
+<!-- Lesson 5 joins the old lessons 5, 6 and 7 in one. It opens on the 3D board of lesson 4 (europa3d.js) and
+     goes on with interactive diagrams (aula5.js). What was left out is in the "Extra" groups at the end. -->
+<article class="slide cine abertura" id="aula-5" data-src="a5-abertura" data-parte="0" data-nav="Abertura da aula 5" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 5</p>
-    <h2 class="display">Quadro institucional da União Europeia</h2>
-    <p class="lead">Quem manda na União? Voltamos ao tabuleiro da última aula, agora com 27 países.</p>
+    <h2 class="display">Instituições, cidadania e desafios</h2>
+    <p class="lead">Uma aula, três perguntas. Voltamos ao tabuleiro da última aula, agora com 27 países.</p>
     <ol class="indice">
-      <li style="--i:0"><a href="#quatro-vozes"><b>Quatro instituições</b><span>quatro vozes</span></a></li>
-      <li style="--i:1"><a href="#nasce-uma-lei"><b>Como nasce uma lei</b><span>o carregador comum</span></a></li>
-      <li style="--i:2"><a href="#tribunais-banco"><b>Os tribunais e o banco</b><span>e os outros órgãos</span></a></li>
+      <li style="--i:0"><a href="#quatro-vozes"><b>Quem decide?</b><span>quatro vozes, duas chaves</span></a></li>
+      <li style="--i:1"><a href="#a5-cidadao"><b>O que ganho com isso?</b><span>cidadania, direitos e deveres</span></a></li>
+      <li style="--i:2"><a href="#a5-dentro-fora"><b>O que pode correr mal?</b><span>ameaças e desafios</span></a></li>
     </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="quatro-vozes" data-src="e3d-5a 66" data-nav="Animação: Quatro vozes" data-cap="Quatro vozes">
+<article class="slide cine tabuleiro eu3d" id="quatro-vozes" data-src="e3d-5a 66" data-parte="1" data-nav="Animação: Quatro vozes" data-cap="Quatro vozes">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
+    <div><p class="kicker">1 · Quem decide?</p>
     <h2>Quatro instituições, quatro vozes</h2></div>
     <div class="stack legendas">
       <p><time>Quem manda na União?</time>Os poderes de cada instituição estão definidos nos tratados, nos quais se baseia toda a ação da União.</p>
@@ -1431,10 +1434,10 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="nasce-uma-lei" data-src="e3d-5b 66" data-nav="Animação: Como nasce uma lei" data-cap="Como nasce uma lei">
+<article class="slide cine tabuleiro eu3d" id="nasce-uma-lei" data-src="e3d-5b 66" data-parte="1" data-nav="Animação: Como nasce uma lei" data-cap="Como nasce uma lei">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
+    <div><p class="kicker">1 · Quem decide?</p>
     <h2>Como nasce uma lei europeia?</h2></div>
     <div class="stack legendas">
       <p><time>1 · A Comissão propõe</time>Prepara a proposta de lei. Só ela pode propor. Exemplo: um carregador comum para telemóveis, o USB-C.</p>
@@ -1446,10 +1449,221 @@
   </div>
 </article>
 
+<article class="slide cine dg" id="a5-chaves" data-src="a5-chaves" data-parte="1" data-nav="Diagrama: duas chaves para cada lei" data-cap="Duas chaves">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">1 · Quem decide?</p>
+    <h2>O teu voto chega a Bruxelas por dois caminhos</h2></div>
+    <div class="dg-palco" data-dg="chaves"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide game-slide" id="a5-jogo-1" data-src="jogo" data-nav="Jogo rápido: quem decide?">
+  <p class="kicker">Jogo · 4 perguntas · 20 segundos cada</p>
+  <h2>Jogo rápido: quem decide?</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 4</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>4 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">Quem pode propor uma lei europeia?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">o Parlamento Europeu</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">a Comissão Europeia</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">o Conselho Europeu</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Só a Comissão propõe.</p></div><div class="gq" data-answer="c" hidden><p class="stem">Nas eleições europeias, escolhes diretamente…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">os comissários</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">os ministros do Conselho da UE</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">os deputados do Parlamento Europeu</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> O Parlamento é a voz dos cidadãos.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Uma lei europeia precisa de duas chaves. Quais?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">Parlamento Europeu e Conselho da UE</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">Comissão e Tribunal de Justiça</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">Conselho Europeu e Banco Central</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> A voz dos cidadãos e a voz dos governos.</p></div><div class="gq" data-answer="b" hidden><p class="stem">O Parlamento aprova, mas o Conselho da UE rejeita. O que acontece?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a lei passa na mesma</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">não há lei: negoceiam até haver um texto comum</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">decide a Comissão</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Sem as duas chaves, o cadeado não abre.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide cine dg" id="a5-cidadao" data-src="a5-cidadao" data-parte="2" data-nav="Diagrama: quem é cidadão europeu?" data-cap="Quem é cidadão?">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
+    <h2>Quem é cidadão europeu? Uma só pergunta decide</h2></div>
+    <div class="dg-palco" data-dg="cidadao"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="a5-viagem" data-src="a5-viagem" data-parte="2" data-nav="Diagrama: a Inês muda-se para Munique" data-cap="Cinco direitos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
+    <h2>A Inês muda-se para Munique: o que pode fazer?</h2></div>
+    <div class="dg-palco" data-dg="viagem"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="a5-carta" data-src="a5-carta" data-parte="2" data-nav="Diagrama: a Carta dos Direitos Fundamentais" data-cap="A Carta">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
+    <h2>A Carta dos Direitos Fundamentais: seis colunas</h2></div>
+    <div class="dg-palco" data-dg="carta"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="a5-espelho" data-src="a5-espelho" data-parte="2" data-nav="Diagrama: o meu direito é o teu dever" data-cap="Direito e dever">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
+    <h2>A cada direito corresponde um dever</h2></div>
+    <div class="dg-palco" data-dg="espelho"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="a5-iniciativa" data-src="a5-iniciativa" data-parte="2" data-nav="Simulação: um milhão de assinaturas" data-cap="Iniciativa">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
+    <h2>Iniciativa de Cidadania Europeia: duas condições ao mesmo tempo</h2></div>
+    <div class="dg-palco" data-dg="iniciativa"></div>
+    <div class="dg-rodape"><label><b>Assinaturas</b><input type="range" min="0" max="1500" step="50" value="0" aria-label="Assinaturas, em milhares"><span>até 1,5 milhões</span></label><label><b>Países com o mínimo</b><input type="range" min="0" max="27" step="1" value="0" aria-label="Países que atingiram o mínimo de assinaturas"><span>até 27</span></label></div>
+  </div>
+</article>
+
+<article class="slide game-slide" id="a5-jogo-2" data-src="jogo" data-nav="Jogo rápido: cidadania europeia">
+  <p class="kicker">Jogo · 4 perguntas · 20 segundos cada</p>
+  <h2>Jogo rápido: cidadania europeia</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 4</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>4 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">A Camila é brasileira e vive no Porto há dez anos. É cidadã da União?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">sim, porque vive cá</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">não: precisa da nacionalidade de um Estado-Membro</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">sim, ao fim de cinco anos</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Conta a nacionalidade, não a morada.</p></div><div class="gq" data-answer="c" hidden><p class="stem">A Inês, portuguesa, vive em Munique. Em que eleições pode votar lá?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">em todas</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">em nenhuma</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">nas municipais e nas europeias</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> As eleições nacionais ficam para os nacionais.</p></div><div class="gq" data-answer="a" hidden><p class="stem">«Tens direito à vida privada.» Qual é o dever correspondente?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">não atentar contra a privacidade dos outros</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">pagar impostos</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">votar em todas as eleições</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> O direito de um é o dever do outro: reciprocidade.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Uma iniciativa tem 1,2 milhões de assinaturas, quase todas de 3 países. É válida?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">sim: passou o milhão</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">não: falta o mínimo em pelo menos 7 países</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">só se o Parlamento concordar</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> São duas condições ao mesmo tempo: muita gente e de muitos países.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide cine dg" id="a5-dentro-fora" data-src="a5-dentro-fora" data-parte="3" data-nav="Diagrama: de dentro ou de fora?" data-cap="Dentro ou fora?">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
+    <h2>Ameaças à União: de dentro ou de fora?</h2></div>
+    <div class="dg-palco" data-dg="dentrofora"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="a5-domino" data-src="a5-domino" data-parte="3" data-nav="Diagrama: o efeito dominó" data-cap="Dominó">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
+    <h2>Uma guerra à porta: o efeito dominó</h2></div>
+    <div class="dg-palco" data-dg="domino"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="a5-globalizacao" data-src="a5-globalizacao" data-parte="3" data-nav="Simulação: a globalização" data-cap="Globalização">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
+    <h2>Globalização: o mesmo cursor, dois efeitos</h2></div>
+    <div class="dg-palco" data-dg="globalizacao"></div>
+    <div class="dg-rodape"><label><b>Abertura ao comércio mundial</b><span>fechada</span><input type="range" min="0" max="100" step="1" value="10" aria-label="Abertura ao comércio mundial"><span>aberta</span></label><button type="button" aria-pressed="false">Fundo de Ajustamento</button><span class="dg-nota">Modelo simplificado: mostra o sentido dos efeitos, não valores reais.</span></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="a5-clima" data-src="a5-clima" data-parte="3" data-nav="Mapa: o clima muda de forma diferente" data-cap="Clima">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
+    <h2>O clima não muda da mesma maneira em toda a Europa</h2></div>
+    <div class="dg-palco" data-dg="clima"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine abertura" id="a5-resumo" data-src="a5-resumo" data-parte="4" data-nav="Resumo: três perguntas, três respostas" data-cap="Resumo">
+  <div class="cine-corpo">
+    <p class="kicker">Para levar desta aula</p>
+    <h2>Três perguntas, três respostas</h2>
+    <div class="a5-resumo">
+      <div class="card" data-step="1"><span class="n">1</span><p class="h3">Quem decide?</p><p>A Comissão <b>propõe</b>. A lei só passa com <b>duas chaves</b>: a dos cidadãos (Parlamento Europeu) e a dos governos (Conselho da UE).</p></div>
+      <div class="card" data-step="2"><span class="n">2</span><p class="h3">O que ganho com isso?</p><p>Nacionalidade de um dos 27 = <b>cidadania da União</b>. Onde quer que estejas na União, <b>tratam-te como os de lá</b>. E o teu direito é o <b>dever</b> de alguém.</p></div>
+      <div class="card" data-step="3"><span class="n">3</span><p class="h3">O que pode correr mal?</p><p>Ameaças <b>de dentro</b> e <b>de fora</b>. As de fora entram cá dentro, como um <b>dominó</b>. Cada uma pede uma resposta comum.</p></div>
+    </div>
+    <p class="a5-volta" data-step="4">E quem dá essa resposta? As instituições: voltamos à pergunta 1.</p>
+  </div>
+</article>
+
+<article class="slide game-slide" id="a5-jogo-final" data-src="jogo" data-nav="Jogo final: instituições, cidadania e desafios">
+  <p class="kicker">Jogo · 8 perguntas · 20 segundos cada</p>
+  <h2>Jogo final: instituições, cidadania e desafios</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 8</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>8 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">O envelhecimento da população é uma ameaça…</p><div class="gopts n2"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">externa</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">interna</span><kbd>2</kbd></button></div><p class="gfb"><b class="gverdict"></b> Nasce dentro da própria União.</p></div><div class="gq" data-answer="a" hidden><p class="stem">A guerra na Ucrânia é uma ameaça…</p><div class="gopts n2"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">externa</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">interna</span><kbd>2</kbd></button></div><p class="gfb"><b class="gverdict"></b> Vem de fora, mas entra cá dentro.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Porque é que uma guerra fora da União fez subir a prestação da casa?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">porque a União entrou na guerra</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">energia e alimentos mais caros, inflação, juros mais altos</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">porque o euro acabou</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> É o efeito dominó.</p></div><div class="gq" data-answer="c" hidden><p class="stem">O que é a deslocalização?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">pessoas que mudam de casa</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">um tipo de migração</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">empresas que mudam a produção para outros países</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Um dos riscos da globalização.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Mais abertura ao comércio mundial traz…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">só vantagens</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">vantagens e riscos ao mesmo tempo</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">só riscos</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Preços mais baixos e mais mercados, mas risco de desemprego em algumas indústrias.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Para que serve o Fundo Europeu de Ajustamento à Globalização?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">para apoiar quem perdeu o emprego</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">para baixar os preços</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">para pagar a mudança das fábricas</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Paga formação e apoio para voltar ao trabalho.</p></div><div class="gq" data-answer="c" hidden><p class="stem">Com as alterações climáticas, a região mediterrânica (Portugal incluído) terá…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">mais neve</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">mais chuva todo o ano</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">mais calor extremo, secas e incêndios</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> As regiões secas ficam mais secas.</p></div><div class="gq" data-answer="b" hidden><p class="stem">A Comissão propõe uma lei sobre o clima. Quem tem de a aprovar?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">o Banco Central Europeu</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">o Parlamento Europeu e o Conselho da UE</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">só o Conselho Europeu</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> As duas chaves: voltámos à primeira pergunta da aula.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="a5-revisao" data-nav="Revisão da aula 5">
+  <p class="kicker">Revisão · Aula 5 · para estudar em casa</p>
+  <h2>Instituições, cidadania e desafios: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>Só a Comissão Europeia pode propor leis europeias.</p><p class="why">Verdadeiro: o Parlamento e o Conselho da UE debatem, alteram e votam.</p></div>
+    <div class="q" data-answer="F"><p>O Parlamento Europeu pode aprovar sozinho uma lei europeia.</p><p class="why">Falso: na maior parte das leis são precisas duas chaves, a do Parlamento (cidadãos) e a do Conselho da UE (governos).</p></div>
+    <div class="q" data-answer="F"><p>Quem vive há muitos anos num país da União torna-se automaticamente cidadão europeu.</p><p class="why">Falso: é preciso ter a nacionalidade de um Estado-Membro, e quem a dá é cada país.</p></div>
+    <div class="q" data-answer="F"><p>A cidadania europeia substitui a cidadania portuguesa.</p><p class="why">Falso: junta-se à cidadania nacional e não a substitui.</p></div>
+    <div class="q" data-answer="V"><p>Uma portuguesa a viver na Alemanha pode votar nas eleições municipais alemãs, mas não nas eleições para o parlamento alemão.</p><p class="why">Verdadeiro: vota nas municipais e nas europeias; as eleições nacionais ficam para os nacionais.</p></div>
+    <div class="q"><p>O que é preciso para uma Iniciativa de Cidadania Europeia ser válida?</p>
+      <div class="opts"><button>100 mil assinaturas de um país</button><button data-ok>1 milhão de assinaturas, com um mínimo em pelo menos 7 países</button><button>10 milhões, de todos os países</button></div>
+      <p class="why">Sete países são um quarto dos 27. Depois, a Comissão tem de responder.</p></div>
+    <div class="q" data-answer="V"><p>A guerra na Ucrânia é uma ameaça externa que criou problemas dentro da União.</p><p class="why">Verdadeiro: energia e alimentos mais caros, inflação e juros mais altos.</p></div>
+    <div class="q" data-answer="F"><p>As alterações climáticas atingem todas as regiões da Europa da mesma maneira.</p><p class="why">Falso: a norte, mais chuva e cheias; a sul, mais calor, secas e incêndios.</p></div>
+  </div>
+</article>
+
+</section>
+
+<!-- ======================= FECHO ======================= -->
+<section class="lesson" data-title="Fecho">
+
+
+<article class="slide" id="levar" data-src="82">
+  <p class="kicker">Para levar destas aulas</p>
+  <h2>Quatro ideias</h2>
+  <ol class="dates ideas">
+    <li data-step="1">A União nasceu de uma pergunta: como impedir outra guerra?</li>
+    <li data-step="2">Começou pela economia, o carvão e o aço, e cresceu aos passos: mais países e mais coisas em comum.</li>
+    <li data-step="3">Desde 1993 somos também cidadãos europeus, e isso nota-se no dia a dia.</li>
+    <li data-step="4">Não é um Estado nem uma simples aliança: é uma associação de Estados que partilham soberania.</li>
+  </ol>
+  <p class="take" data-step="5">Para ir mais longe: os conteúdos extra, a seguir (as instituições por dentro, cidadania, ameaças e desafios, Estado e nação).</p>
+</article>
+
+<article class="slide" id="fontes" data-src="83">
+  <p class="kicker">Fontes</p>
+  <h2>Onde confirmar</h2>
+  <ul class="sources">
+    <li>Parlamento Europeu, Fichas temáticas sobre a União Europeia: os primeiros tratados; Nice; Lisboa; o alargamento da União.</li>
+    <li>Parlamento Europeu, «O Parlamento e os tratados»: Ato Único Europeu, Maastricht, Amesterdão.</li>
+    <li>União Europeia, «Declaração Schuman, maio de 1950» e «História da UE» (european-union.europa.eu).</li>
+    <li>Banco Central Europeu, comunicado de 1 de janeiro de 2026 sobre a entrada da Bulgária no euro.</li>
+    <li>Comissão Europeia: espaço Schengen; carregador comum; DiscoverEU; Erasmus+.</li>
+    <li>Mapa 3D das aulas 4 e 5 e mapa do clima da aula 5: fronteiras de Natural Earth (domínio público), naturalearthdata.com.</li>
+    <li>Portal A sua Europa (europa.eu/youreurope): direitos dos passageiros aéreos, eCall, Cartão Europeu de Seguro de Doença, compras.</li>
+    <li>Representação da Comissão Europeia em Portugal: Plano de Recuperação e Resiliência (novembro de 2025).</li>
+    <li>Decreto-Lei n.º 84/2021 (garantia de bens). Tribunal de Justiça, processo C-415/93 (Bosman).</li>
+    <li>Constituição da República Portuguesa, art. 6.º (parlamento.pt).</li>
+    <li>Manual refletE! (Areal Editores), Área de Integração, tema-problema 5.2 «Cidadania europeia»: quadro institucional, cidadania, direitos e deveres, ameaças e desafios.</li>
+    <li>Eurocid, Centro de Informação Europeia Jacques Delors: direitos dos cidadãos, desafios da União, critérios de Copenhaga.</li>
+    <li>Conselho Europeu (consilium.europa.eu); Iniciativa de Cidadania Europeia (citizens-initiative.europa.eu); Agência Europeia do Ambiente; Eurostat (área da União).</li>
+    <li>Aula 5, cidadania: Tratado sobre o Funcionamento da União Europeia, arts. 18.º e 20.º a 24.º; Diretiva 2004/38/CE (residência até três meses só com cartão de cidadão ou passaporte); Carta dos Direitos Fundamentais da União Europeia, arts. 2.º, 3.º, 7.º, 8.º, 21.º, 31.º, 39.º, 48.º e 51.º.</li>
+    <li>Aula 5, Iniciativa de Cidadania Europeia: Regulamento (UE) 2019/788, arts. 3.º, 5.º, 8.º e 15.º; Regulamento Delegado (UE) 2024/1082 (mínimo por país: 15 120 em Portugal); Fórum da Iniciativa de Cidadania Europeia, dados de fevereiro de 2026 (14 iniciativas bem-sucedidas).</li>
+    <li>Aula 5, o efeito dominó: Eurostat, comunicado de 17 de novembro de 2022 (inflação de 10,6% na zona euro em outubro de 2022); Banco Central Europeu, decisão de 21 de julho de 2022 (primeira subida das taxas de juro em 11 anos).</li>
+    <li>Aula 5, globalização e clima: Regulamento (CE) n.º 1927/2006, que criou o Fundo Europeu de Ajustamento à Globalização; Agência Europeia do Ambiente, «Climate change, impacts and vulnerability in Europe 2016» (mapa das regiões).</li>
+    <li>Aula extra, o acidente: World Nuclear Association, «Chernobyl Accident 1986», «Sequence of Events» e «RBMK Reactors»; Agência para a Energia Nuclear da OCDE, «Chernobyl: the site and accident sequence».</li>
+    <li>Aula extra, a radiação e a saúde: Agência de Proteção Ambiental dos Estados Unidos (EPA), «Radiation Basics»; NASA, «Tour of the Electromagnetic Spectrum»; UNSCEAR, relatório de 2008, anexo D; Organização Mundial da Saúde, «Chernobyl: the true scale of the accident» (2005) e «Radiation: the Chernobyl accident».</li>
+    <li>Aula extra, o fim da União Soviética: Encyclopaedia Britannica, «Collapse of the Soviet Union» e «Why did the Soviet Union collapse?»; M. Gorbachev, «Turning Point at Chernobyl» (Project Syndicate, 2006); S. Plokhy, <i>Chernobyl: History of a Tragedy</i> (2018); UNESCO, Memória do Mundo, «The Baltic Way».</li>
+    <li>Aula extra, a União Europeia: Ato de Adesão de 2003, protocolo sobre a central de Ignalina; Comissão Europeia, relatórios do alargamento de 4 de novembro de 2026; Decisão 87/600/Euratom do Conselho.</li>
+    <li>Mapas da aula extra: fronteiras atuais, de Natural Earth (domínio público); a Crimeia está desenhada como parte da Ucrânia.</li>
+    <li>Mapa base: «Blank map of Europe cropped», Wikimedia Commons, CC BY-SA 3.0.</li>
+    <li>Fotografias históricas (Wikimedia Commons): Nagasáqui, 1945 (C. Levy, Arquivos Nacionais dos EUA, domínio público); estrela amarela (D. Ullrich, CC BY-SA 3.0); Noite de Cristal, 10 de novembro de 1938 (autor desconhecido, domínio público); Magdeburgo, 1938 (Bundesarchiv, Bild 146-1970-083-42, CC BY-SA 3.0 DE); portão de Birkenau, 1945 (S. Mucha, domínio público); câmara de gás de Auschwitz I, 1945 (autor desconhecido, domínio público).</li>
+  </ul>
+</article>
+</section>
+
+<!-- ======================= CONTEÚDO EXTRA =======================
+     What did not fit in lesson 5, and the old lesson 8. A <section class="lesson extra"> is marked as extra
+     in the sidebar and on every slide (aula5.css, section 4). Nothing here is needed for lesson 5. -->
+<section class="lesson extra" data-title="Quadro institucional">
+
 <article class="slide cine tabuleiro eu3d" id="tribunais-banco" data-src="e3d-5c 67" data-nav="Animação: Os tribunais e o banco" data-cap="Os tribunais e o banco">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
+    <div><p class="kicker">Animação</p>
     <h2>Os tribunais, o banco e os outros órgãos</h2></div>
     <div class="stack legendas">
       <p><time>Tribunal de Contas Europeu · Luxemburgo</time>Desde 1977, 27 membros. Controla a execução do orçamento e verifica, com auditorias, se os fundos são bem usados. Não julga: avisa o organismo antifraude (OLAF).</p>
@@ -1535,11 +1749,11 @@
 
 </section>
 
-<!-- ======================= AULA 6 ======================= -->
-<section class="lesson" data-title="Aula 6 · Cidadania europeia">
+<section class="lesson extra" data-title="Cidadania europeia">
 
-<article class="slide divider" id="aula-6" data-nav="Abertura da aula 6">
-  <p class="kicker">Aula 6</p>
+
+<article class="slide divider" id="aula-6" data-nav="Abertura: cidadania europeia">
+  <p class="kicker">Antiga aula 6</p>
   <h2 class="display">Da Europa dos cidadãos à cidadania europeia</h2>
   <p class="lead">O que é ser cidadão europeu · direitos · a Carta dos Direitos Fundamentais · deveres · cidadania ativa</p>
 </article>
@@ -1667,8 +1881,8 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide" id="quiz-cidadania" data-nav="Revisão da aula 6">
-  <p class="kicker">Revisão · Aula 6 · para estudar em casa</p>
+<article class="slide" id="quiz-cidadania" data-nav="Revisão: cidadania europeia">
+  <p class="kicker">Revisão · antiga aula 6 · para estudar em casa</p>
   <h2>Cidadão europeu, verdadeiro ou falso?</h2>
   <div class="quiz">
     <div class="q" data-answer="F"><p>A cidadania europeia substitui a cidadania portuguesa.</p><p class="why">Falso: é complementar da cidadania nacional e não a substitui.</p></div>
@@ -1683,11 +1897,11 @@
 </article>
 </section>
 
-<!-- ======================= AULA 7 ======================= -->
-<section class="lesson" data-title="Aula 7 · Ameaças e desafios">
+<section class="lesson extra" data-title="Ameaças e desafios">
 
-<article class="slide divider" id="aula-7" data-src="58" data-nav="Abertura da aula 7">
-  <p class="kicker">Aula 7</p>
+
+<article class="slide divider" id="aula-7" data-src="58" data-nav="Abertura: ameaças e desafios">
+  <p class="kicker">Antiga aula 7</p>
   <h2 class="display">Ameaças e desafios à União Europeia</h2>
   <p class="lead">Ameaças internas e externas · os grandes desafios · a globalização · os desafios ambientais · role-playing</p>
 </article>
@@ -1822,8 +2036,8 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide" id="quiz-ameacas" data-nav="Revisão da aula 7">
-  <p class="kicker">Revisão · Aula 7 · para estudar em casa</p>
+<article class="slide" id="quiz-ameacas" data-nav="Revisão: ameaças e desafios">
+  <p class="kicker">Revisão · antiga aula 7 · para estudar em casa</p>
   <h2>Ameaças e desafios</h2>
   <div class="quiz">
     <div class="q"><p>Que parte das exportações mundiais vem da União?</p>
@@ -1841,11 +2055,11 @@
 </article>
 </section>
 
-<!-- ======================= AULA 8 ======================= -->
-<section class="lesson" data-title="Aula 8 · Estado, nação e federalismo">
+<section class="lesson extra" data-title="Estado, nação e federalismo">
 
-<article class="slide divider" id="aula-8" data-src="70" data-nav="Abertura da aula 8">
-  <p class="kicker">Aula 8</p>
+
+<article class="slide divider" id="aula-8" data-src="70" data-nav="Abertura: Estado, nação e federalismo">
+  <p class="kicker">Antiga aula 8</p>
   <h2 class="display">Estado, nação e federalismo</h2>
   <p class="lead">O que é um Estado · o que é uma nação · a crise do Estado-nação · tipos de federalismo · que tipo de coisa é a União?</p>
 </article>
@@ -2026,8 +2240,8 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide" id="quiz-estado" data-nav="Revisão da aula 8">
-  <p class="kicker">Revisão · Aula 8 · para estudar em casa</p>
+<article class="slide" id="quiz-estado" data-nav="Revisão: Estado, nação e federalismo">
+  <p class="kicker">Revisão · antiga aula 8 · para estudar em casa</p>
   <h2>Estado, nação e federalismo</h2>
   <div class="quiz">
     <div class="q" data-answer="V"><p>Para Max Weber, o Estado reclama o monopólio do uso legítimo da força física.</p><p class="why">Verdadeiro: só o Estado pode usar a força (polícia, tribunais, exército), e de acordo com as leis.</p></div>
@@ -2046,49 +2260,6 @@
       <div class="opts"><button>Um Estado federal</button><button data-ok>Uma associação de Estados</button><button>Uma simples aliança</button></div>
       <p class="why">«Staatenverbund»: nem Estado federal, nem simples aliança.</p></div>
   </div>
-</article>
-</section>
-
-<!-- ======================= FECHO ======================= -->
-<section class="lesson" data-title="Fecho">
-
-<article class="slide" id="levar" data-src="82">
-  <p class="kicker">Para levar destas aulas</p>
-  <h2>Quatro ideias</h2>
-  <ol class="dates ideas">
-    <li data-step="1">A União nasceu de uma pergunta: como impedir outra guerra?</li>
-    <li data-step="2">Começou pela economia, o carvão e o aço, e cresceu aos passos: mais países e mais coisas em comum.</li>
-    <li data-step="3">Desde 1993 somos também cidadãos europeus, e isso nota-se no dia a dia.</li>
-    <li data-step="4">Não é um Estado nem uma simples aliança: é uma associação de Estados que partilham soberania.</li>
-  </ol>
-  <p class="take" data-step="5">Próxima semana: quem manda na União? Parlamento, Comissão e Conselho.</p>
-</article>
-
-<article class="slide" id="fontes" data-src="83">
-  <p class="kicker">Fontes</p>
-  <h2>Onde confirmar</h2>
-  <ul class="sources">
-    <li>Parlamento Europeu, Fichas temáticas sobre a União Europeia: os primeiros tratados; Nice; Lisboa; o alargamento da União.</li>
-    <li>Parlamento Europeu, «O Parlamento e os tratados»: Ato Único Europeu, Maastricht, Amesterdão.</li>
-    <li>União Europeia, «Declaração Schuman, maio de 1950» e «História da UE» (european-union.europa.eu).</li>
-    <li>Banco Central Europeu, comunicado de 1 de janeiro de 2026 sobre a entrada da Bulgária no euro.</li>
-    <li>Comissão Europeia: espaço Schengen; carregador comum; DiscoverEU; Erasmus+.</li>
-    <li>Mapa 3D das aulas 4 e 5: fronteiras de Natural Earth (domínio público), naturalearthdata.com.</li>
-    <li>Portal A sua Europa (europa.eu/youreurope): direitos dos passageiros aéreos, eCall, Cartão Europeu de Seguro de Doença, compras.</li>
-    <li>Representação da Comissão Europeia em Portugal: Plano de Recuperação e Resiliência (novembro de 2025).</li>
-    <li>Decreto-Lei n.º 84/2021 (garantia de bens). Tribunal de Justiça, processo C-415/93 (Bosman).</li>
-    <li>Constituição da República Portuguesa, art. 6.º (parlamento.pt).</li>
-    <li>Manual refletE! (Areal Editores), Área de Integração, tema-problema 5.2 «Cidadania europeia»: quadro institucional, cidadania, direitos e deveres, ameaças e desafios.</li>
-    <li>Eurocid, Centro de Informação Europeia Jacques Delors: direitos dos cidadãos, desafios da União, critérios de Copenhaga.</li>
-    <li>Conselho Europeu (consilium.europa.eu); Iniciativa de Cidadania Europeia (citizens-initiative.europa.eu); Agência Europeia do Ambiente; Eurostat (área da União).</li>
-    <li>Aula extra, o acidente: World Nuclear Association, «Chernobyl Accident 1986», «Sequence of Events» e «RBMK Reactors»; Agência para a Energia Nuclear da OCDE, «Chernobyl: the site and accident sequence».</li>
-    <li>Aula extra, a radiação e a saúde: Agência de Proteção Ambiental dos Estados Unidos (EPA), «Radiation Basics»; NASA, «Tour of the Electromagnetic Spectrum»; UNSCEAR, relatório de 2008, anexo D; Organização Mundial da Saúde, «Chernobyl: the true scale of the accident» (2005) e «Radiation: the Chernobyl accident».</li>
-    <li>Aula extra, o fim da União Soviética: Encyclopaedia Britannica, «Collapse of the Soviet Union» e «Why did the Soviet Union collapse?»; M. Gorbachev, «Turning Point at Chernobyl» (Project Syndicate, 2006); S. Plokhy, <i>Chernobyl: History of a Tragedy</i> (2018); UNESCO, Memória do Mundo, «The Baltic Way».</li>
-    <li>Aula extra, a União Europeia: Ato de Adesão de 2003, protocolo sobre a central de Ignalina; Comissão Europeia, relatórios do alargamento de 4 de novembro de 2026; Decisão 87/600/Euratom do Conselho.</li>
-    <li>Mapas da aula extra: fronteiras atuais, de Natural Earth (domínio público); a Crimeia está desenhada como parte da Ucrânia.</li>
-    <li>Mapa base: «Blank map of Europe cropped», Wikimedia Commons, CC BY-SA 3.0.</li>
-    <li>Fotografias históricas (Wikimedia Commons): Nagasáqui, 1945 (C. Levy, Arquivos Nacionais dos EUA, domínio público); estrela amarela (D. Ullrich, CC BY-SA 3.0); Noite de Cristal, 10 de novembro de 1938 (autor desconhecido, domínio público); Magdeburgo, 1938 (Bundesarchiv, Bild 146-1970-083-42, CC BY-SA 3.0 DE); portão de Birkenau, 1945 (S. Mucha, domínio público); câmara de gás de Auschwitz I, 1945 (autor desconhecido, domínio público).</li>
-  </ul>
 </article>
 </section>
 
@@ -2114,6 +2285,8 @@
 <script src="tabuleiro.js"></script>
 <script src="europa-mapa.js"></script>
 <script src="europa3d.js"></script>
+<!-- aula 5: diagramas interativos (ver README, «Lesson 5») -->
+<script src="aula5.js"></script>
 <!-- aula extra «Chernobyl e o fim da URSS»: contornos dos países e simulações (ver README) -->
 <script src="chernobyl-mapa.js"></script>
 <script src="chernobyl.js"></script>

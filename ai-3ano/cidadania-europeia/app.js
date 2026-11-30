@@ -32,7 +32,7 @@ function slideLabel(slide) {
   return slide.dataset.nav || slide.querySelector("h2").textContent.trim();
 }
 
-/** Build the sidebar: one group per <section class="lesson">, one link per slide. */
+/** Build the sidebar: one group per <section class="lesson">, one link per slide. Extra content is marked. */
 function buildNav() {
   const toc = document.getElementById("toc");
   for (const lesson of document.querySelectorAll(".lesson")) {
@@ -40,6 +40,12 @@ function buildNav() {
     group.className = "toc-group";
     group.textContent = lesson.dataset.title;
     const list = document.createElement("ol");
+    // Extra content (<section class="lesson extra">) is set apart in the sidebar; the first extra group gets a line above it.
+    if (lesson.classList.contains("extra")) {
+      group.classList.add("extra");
+      list.classList.add("extra");
+      if (!lesson.previousElementSibling?.classList.contains("extra")) group.classList.add("primeiro");
+    }
     for (const slide of lesson.querySelectorAll(".slide")) {
       const item = document.createElement("li");
       item.innerHTML = `<a href="#${slide.id}"></a>`;

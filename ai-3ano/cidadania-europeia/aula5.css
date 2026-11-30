@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Aula 5 · «Instituições, cidadania e desafios»: the interactive diagrams of the
+   combined lesson (old lessons 5, 6 and 7), and the mark of the extra content.
+   Loaded after style.css, fundadores.css and chernobyl.css; uses their tokens and
+   the film screen of fundadores.css (class "cine": dark screen, chapter bar).
+
+   A diagram slide is  class="slide cine dg".  Inside it:
+     <div class="dg-topo">      kicker and title
+     <div class="dg-palco" data-dg="NAME">   aula5.js draws the SVG diagram NAME here
+     <div class="dg-rodape">    optional controls (sliders, buttons)
+
+     1. Layout of a diagram slide
+     2. The SVG diagrams: type, colours, shared pieces (buttons, cards, chips)
+     3. Controls under a diagram (sliders, switches)
+     4. Extra content: the badge on every extra slide and the sidebar groups
+     5. Phones
+   ========================================================================== */
+
+/* ---------- 1. Layout: title on top, the diagram fills the rest ---------- */
+.slide.cine.dg.current { grid-template-columns: 1fr; }
+.dg .cine-corpo { justify-content: flex-start; gap: .35rem; padding: 3.3rem 2.2rem .8rem; }
+.dg .marca-ano { display: none; }
+.dg h2 { font-size: 1.65rem; }
+.dg-topo { margin-right: 4.6rem; }                               /* clear of the teacher's tools on the right */
+.dg-palco { position: relative; flex: 1 1 0; min-height: 15rem; margin-right: 3.4rem; }
+.dg-palco svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dg-rodape { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; min-height: 3.5rem; margin-right: 17rem; color: var(--sand); }   /* clear of the navigation pill */
+.dg-rodape:empty { min-height: 3.2rem; }
+/* The chapter bar lists the whole lesson: let it scroll sideways instead of pushing the play button out. */
+/* The chapter bar of this lesson shows its parts and, for the part on screen, one dot per slide (aula5.js). */
+.lesson[data-partes] .capitulos { overflow-x: auto; scrollbar-width: none; }
+.lesson[data-partes] .capitulos::-webkit-scrollbar { display: none; }
+.capitulos a.pt { flex: none; width: .75rem; height: .75rem; padding: 0; border-radius: 50%; }
+.capitulos a.pt.visto { background: var(--apricot); }
+.capitulos a.pt[aria-current] { background: var(--tinta); border-color: var(--tinta); box-shadow: 0 0 0 3px rgba(246, 243, 236, .25); }
+.dg-marca { display: none; }                                     /* invisible elements that only count the builds */
+
+/* ---------- 2. The SVG diagrams ---------- */
+.dg svg { --tinta: #F6F3EC; --areia: #DDD5C6; --alperce: #F0A673; --laranja: #C2601F; --ceu: #7FB0D0; --azul: #2F6E9E;
+  --certo: #8CC084; --errado: #E8826B; --fundo: #12191F; --placa: #1D2831; --linha: rgba(246, 243, 236, .28);
+  font-family: var(--sans); fill: var(--tinta); user-select: none; -webkit-user-select: none; }
+.dg svg text { dominant-baseline: middle; }
+.dg svg .serif { font-family: var(--serif); }
+/* Sizes in the units of the 1200 × 700 drawing: about two thirds of that in screen pixels on a projector. */
+.dg svg .t1 { font-size: 21px; }
+.dg svg .t2 { font-size: 25px; }
+.dg svg .t3 { font-size: 30px; }
+.dg svg .t4 { font-size: 38px; }
+.dg svg .t5 { font-size: 54px; }
+.dg svg .b { font-weight: 700; }
+.dg svg .i { font-style: italic; }
+.dg svg .meio { text-anchor: middle; }
+.dg svg .fim { text-anchor: end; }
+.dg svg .f-tinta { fill: var(--tinta); }
+.dg svg .f-areia { fill: var(--areia); }
+.dg svg .f-alperce { fill: var(--alperce); }
+.dg svg .f-ceu { fill: var(--ceu); }
+.dg svg .f-certo { fill: var(--certo); }
+.dg svg .f-errado { fill: var(--errado); }
+.dg svg .f-fundo { fill: var(--fundo); }
+.dg svg .rotulo { font-size: 17px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; fill: var(--alperce); }
+
+/* Everything that appears and disappears does it the same way. */
+.dg svg .some { opacity: 0 !important; pointer-events: none !important; }
+.dg svg [data-v] { transition: opacity .55s var(--ease); }
+.dg svg .move { transition: transform .8s var(--ease), opacity .55s var(--ease); }
+
+/* Shared pieces */
+.dg svg .placa { fill: var(--placa); stroke: var(--linha); stroke-width: 1.5; }
+.dg svg .placa.ceu { fill: rgba(72, 140, 190, .22); stroke: var(--ceu); }
+.dg svg .placa.alperce { fill: rgba(194, 96, 31, .28); stroke: var(--alperce); }
+.dg svg .placa.certo { fill: rgba(140, 192, 132, .16); stroke: var(--certo); }
+.dg svg .placa.errado { fill: rgba(232, 130, 107, .14); stroke: var(--errado); }
+.dg svg .traco { fill: none; stroke: var(--linha); stroke-width: 3; stroke-linecap: round; }
+.dg svg .traco.ceu { stroke: var(--ceu); }
+.dg svg .traco.alperce { stroke: var(--alperce); }
+.dg svg .traco.fino { stroke-width: 2; }
+.dg svg .traco.ponteado { stroke-dasharray: 2 10; }
+/* A line that draws itself when it appears (pathLength="1" on the path). */
+.dg svg .desenha { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease), opacity .3s; }
+.dg svg .desenha.some { stroke-dashoffset: 1; }
+
+/* Buttons drawn inside a diagram. */
+.dg svg .btn { cursor: pointer; outline: none; }
+.dg svg .btn rect { fill: rgba(246, 243, 236, .08); stroke: var(--tinta); stroke-width: 2; transition: fill .2s, stroke .2s; }
+.dg svg .btn text { font-size: 25px; font-weight: 700; text-anchor: middle; }
+.dg svg .btn:hover rect, .dg svg .btn:focus-visible rect { fill: rgba(246, 243, 236, .22); }
+.dg svg .btn.ceu rect { stroke: var(--ceu); } .dg svg .btn.alperce rect { stroke: var(--alperce); }
+.dg svg .btn.certa rect { fill: rgba(140, 192, 132, .3); stroke: var(--certo); }
+.dg svg .btn.errada rect { fill: rgba(232, 130, 107, .22); stroke: var(--errado); }
+.dg svg .btn.errada text { text-decoration: line-through; }
+.dg svg .btn.gasta { pointer-events: none; }
+.dg svg .btn.gasta:not(.certa):not(.errada) { opacity: .35; }
+.dg svg .btn.ligado rect { fill: var(--alperce); stroke: var(--alperce); }
+.dg svg .btn.ligado text { fill: var(--fundo); }
+.dg svg .abana { animation: dg-abana .45s; }
+@keyframes dg-abana { 20% { transform: translateX(-9px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+.dg svg .pulsa { animation: dg-pulsa 1.1s var(--ease); }
+@keyframes dg-pulsa { 0% { filter: brightness(1.9); } 100% { filter: none; } }
+
+/* Pawns: the people of the lesson, as in the 3D board. */
+.dg svg .peao .corpo { fill: var(--cor, var(--areia)); }
+.dg svg .peao .sombra { fill: rgba(0, 0, 0, .35); }
+
+/* --- chaves: the two routes of a vote and the lock with two keys --- */
+.dg svg .cadeado .arco { fill: none; stroke: var(--areia); stroke-width: 14; stroke-linecap: round; transition: transform .7s var(--ease); transform-box: fill-box; transform-origin: 100% 100%; }
+.dg svg .cadeado.aberto .arco { transform: rotate(38deg) translateY(-6px); }
+.dg svg .cadeado .caixa { fill: #2A3640; stroke: var(--areia); stroke-width: 3; }
+.dg svg .cadeado .furo { fill: var(--fundo); stroke-width: 3; transition: fill .4s, stroke .4s; }
+.dg svg .cadeado .furo.sim { fill: var(--certo); }
+.dg svg .cadeado .furo.nao { fill: var(--errado); }
+.dg svg .selo { transition: opacity .5s, transform .6s var(--ease); transform-box: fill-box; transform-origin: 50% 50%; }
+.dg svg .selo.some { transform: scale(.6); }
+.dg svg .voto { cursor: pointer; outline: none; }
+.dg svg .voto:hover .placa, .dg svg .voto:focus-visible .placa { stroke-width: 3.5; }
+
+/* --- cidadao: the one question that decides --- */
+.dg svg .losango { fill: #24303A; stroke: var(--alperce); stroke-width: 3; }
+.dg svg .risca { stroke: var(--errado); stroke-width: 4; stroke-linecap: round; }
+.dg svg .apagado { opacity: .32; transition: opacity .5s; }
+
+/* --- viagem: the line with five stops --- */
+.dg svg .paragem circle { fill: var(--fundo); stroke: var(--linha); stroke-width: 4; transition: fill .4s, stroke .4s; }
+.dg svg .paragem.ativa circle { stroke: var(--alperce); fill: #3A2A1E; }
+.dg svg .paragem.feita circle { stroke: var(--certo); fill: rgba(140, 192, 132, .3); }
+.dg svg .paragem.feita.excecao circle { stroke: var(--errado); fill: rgba(232, 130, 107, .25); }
+.dg svg .paragem { cursor: pointer; }
+
+/* --- carta: the house with six columns --- */
+.dg svg .coluna { cursor: pointer; outline: none; }
+.dg svg .coluna .fuste { fill: #24303A; stroke: var(--linha); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.dg svg .coluna:hover .fuste, .dg svg .coluna:focus-visible .fuste { stroke: var(--tinta); fill: #2E3C48; }
+.dg svg .coluna.certa .fuste { stroke: var(--certo); fill: rgba(140, 192, 132, .2); }
+.dg svg .telhado { fill: #2A3640; stroke: var(--areia); stroke-width: 3; stroke-linejoin: round; }
+.dg svg .ficha rect { fill: var(--alperce); }
+.dg svg .ficha text { fill: var(--fundo); font-size: 19px; font-weight: 700; text-anchor: middle; }
+
+/* --- dominó --- */
+.dg svg .peca rect { fill: var(--alperce); stroke: var(--fundo); stroke-width: 2; }
+.dg svg .peca.fora rect { fill: var(--errado); }
+.dg svg .peca { cursor: pointer; transform-box: fill-box; transform-origin: 100% 100%; transition: transform .75s cubic-bezier(.5, 0, .9, .6); }
+.dg svg .peca.caida { transform: rotate(63deg); }
+.dg svg .peca circle { fill: var(--fundo); }
+
+/* --- mapa do clima --- */
+.dg svg .pais { fill: #34414C; stroke: var(--fundo); stroke-width: .8; }
+.dg svg .pais.ue { fill: #46586A; }
+.dg svg .pais.pt { fill: var(--alperce); }
+.dg svg .regiao { cursor: pointer; outline: none; }
+.dg svg .regiao .ponto { stroke: var(--fundo); stroke-width: 3; }
+.dg svg .regiao .halo { opacity: .0; transition: opacity .5s; }
+.dg svg .regiao.vista .halo { opacity: .45; }
+.dg svg .regiao.ativa .halo { opacity: .9; }
+.dg svg .regiao .ponto { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .3s var(--ease); }
+.dg svg .regiao.ativa .ponto { transform: scale(1.3); }
+.dg svg .regiao text { paint-order: stroke; stroke: var(--fundo); stroke-width: 6px; stroke-linejoin: round; }
+.dg svg .regiao:not(.vista):not(.ativa) { opacity: .55; }
+
+/* ---------- 3. Controls under a diagram ---------- */
+.dg-rodape label { display: flex; align-items: center; gap: .7rem; flex: 1 1 21rem; max-width: 40rem; font-size: 1rem; }
+.dg-rodape b { color: var(--tinta); white-space: nowrap; }
+.dg-rodape span { white-space: nowrap; font-size: .9rem; }
+.dg-rodape input[type=range] { flex: 1; min-width: 8rem; height: 2rem; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.dg-rodape input[type=range]::-webkit-slider-runnable-track { height: .5rem; border-radius: 99px; background: rgba(246, 243, 236, .25); }
+.dg-rodape input[type=range]::-moz-range-track { height: .5rem; border-radius: 99px; background: rgba(246, 243, 236, .25); }
+.dg-rodape input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; margin-top: -.6rem; border: 3px solid var(--tinta); border-radius: 50%; background: var(--orange); }
+.dg-rodape input[type=range]::-moz-range-thumb { width: 1.4rem; height: 1.4rem; border: 3px solid var(--tinta); border-radius: 50%; background: var(--orange); }
+.dg-rodape button { padding: .35rem 1.1rem; border: 2px solid var(--apricot); border-radius: 99px; background: none; color: var(--tinta); font-weight: 700; }
+.dg-rodape button[aria-pressed="true"] { background: var(--apricot); color: #12191F; }
+.dg-rodape button:hover { filter: brightness(1.15); }
+.dg-rodape .dg-nota { flex-basis: 100%; font-size: .8rem; color: var(--grey); white-space: normal; }
+.dg-rodape[data-oculto] > * { visibility: hidden; }
+
+/* ---------- 4. Extra content ----------
+   A <section class="lesson extra"> holds material that is not part of the lessons as taught:
+   every slide in it carries the badge «Conteúdo extra» before its kicker, and its group in the
+   sidebar is set apart (app.js copies the class "extra" to the sidebar group). */
+.lesson.extra .kicker::before { content: "Conteúdo extra"; display: inline-block; margin-right: .7em; padding: .12em .7em; border-radius: 99px; background: var(--navy); color: var(--paper); letter-spacing: .1em; }
+.lesson.extra .divider .kicker::before, .lesson.extra .cine .kicker::before { background: var(--paper); color: var(--navy); }
+.toc-group.extra { display: flex; align-items: baseline; gap: .45rem; margin-top: 1.3rem; font-weight: 400; font-style: italic; color: var(--slate); }
+.toc-group.extra::before { content: "extra"; flex: none; padding: .05rem .45rem; border-radius: 99px; background: var(--sand); font: 700 .62rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+#toc ol.extra a { color: var(--grey); }
+#toc ol.extra a[aria-current] { color: var(--paper); }
+/* The first extra group is announced by a line across the sidebar. */
+.toc-group.extra.primeiro { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--sand); }
+
+/* The summary slide of lesson 5 (three questions, three answers). */
+.a5-resumo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-right: 4.6rem; }
+.a5-resumo .card { display: grid; align-content: start; gap: .35rem; padding: 1rem 1.1rem 1.1rem; border-top: 4px solid var(--apricot); }
+.a5-resumo .n { font: 700 2.2rem/1 var(--serif); color: var(--apricot); }
+.a5-resumo .h3 { font-size: 1.3rem; margin: 0; }
+.a5-resumo p { font-size: 1.08rem; line-height: 1.35; }
+.a5-resumo b { color: var(--apricot); }
+.a5-volta { margin-right: 4.6rem; padding: .7rem 1.1rem; border: 1px dashed var(--apricot); border-radius: 6px; font: italic 1.2rem/1.35 var(--serif); color: var(--apricot); }
+
+/* ---------- 5. Phones: the drawing keeps a readable size and scrolls sideways ---------- */
+@media (max-width: 900px) {
+  .slide.cine.dg.current { grid-template-rows: 1fr; }
+  .dg .cine-corpo { box-sizing: border-box; min-height: 100%; padding: 3.9rem .8rem 6.5rem; }
+  .dg h2 { font-size: 1.25rem; }
+  .dg-topo { margin-right: 0; }
+  .dg-palco { margin-right: 0; overflow-x: auto; min-height: 21rem; }
+  .dg-palco svg { position: static; width: 40rem; height: 23.4rem; }
+  .dg-rodape { margin-right: 3.6rem; }
+  .dg-rodape label { flex-basis: 100%; }
+  .a5-resumo { grid-template-columns: 1fr; margin-right: 0; }
+  .a5-volta { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg svg .move, .dg svg .peca, .dg svg .desenha, .dg svg [data-v] { transition: none; }
+  .dg svg .abana, .dg svg .pulsa { animation: none; }
+}
