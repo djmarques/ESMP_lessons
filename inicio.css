@@ -9,7 +9,7 @@
 /* ---------- 1. Base ---------- */
 :root {
   --navy: #1E2A33; --orange: #A44A16; --accent: #F0A673; --cream: #F6F3EC;
-  --barra: #1B3550;      /* a barra de cima: o azul das aulas (#2A6390), mais escuro. Para outro tom, muda só esta linha */
+  --barra: #141D25;      /* a barra de cima: o azul do cabeçalho, um pouco mais escuro. Para outro tom, muda só esta linha */
   --fundo: #FAF8F4; --text: #414C56; --muted: #68727B; --line: #E2DDD2;
   --blue: #2A6390; --green: #556B3C;
   --head: Cambria, Caladea, Georgia, serif; --body: Calibri, Carlito, "Segoe UI", sans-serif;
