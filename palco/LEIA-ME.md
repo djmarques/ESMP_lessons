@@ -37,14 +37,16 @@ Os riscos ficam guardados no slide onde foram feitos, até serem apagados: volta
 Acompanha:
 
 - a aula aberta, o slide, o passo, o deslocamento da página, os riscos e o tamanho do palco;
-- no modo «Mexer», os toques dentro do slide: abrir e fechar um bloco, virar um cartão, escolher uma opção num questionário, carregar num botão do slide, mexer num cursor, escolher numa lista, escrever numa caixa de texto.
+- no modo «Mexer», os toques dentro do slide: abrir e fechar um bloco, virar um cartão, escolher uma opção num questionário, carregar num botão do slide, mexer num cursor, escolher numa lista, escrever numa caixa de texto;
+- as **janelas que se abrem por cima do slide** no aparelho do professor: código QR («Jogar», «Responder no telemóvel»), respostas da turma, pergunta rápida (`P`), menu «Ao vivo» (`J`), grafo de vocabulário (`G`) e o código QR das pesquisas. A janela corre só no aparelho do professor; os outros ecrãs mostram uma cópia do que lá está, que se atualiza sozinha e desaparece quando a janela é fechada. Assim não é preciso ir ao computador da sala para mostrar o código QR ou as respostas, e continua a haver um só registo na folha.
 
 Não acompanha, de propósito:
 
-- **Jogos** (`.game`) e tudo o que abre uma **janela por cima do slide**: código QR, «Respostas da turma», «Ao vivo», pergunta rápida. Cada aparelho abriria a sua sala e as suas respostas. Continuam a ser lançados no computador da sala.
-- **Arrastar**: rodar uma cena 3D, arrastar peças para colunas. Só passam cliques e valores.
-- **As ferramentas D, Q e G das aulas** (desenhar, quadro, grafo): são de cada aparelho. Para desenhar para todos usa-se a caneta do palco.
-- Quem abre a página a meio recebe o slide e os riscos, mas não os blocos que já tinham sido abertos.
+- **Jogos ao vivo e classificação** (as janelas «Ao vivo» com a sala, os nomes de quem entrou, os cinco primeiros, o pódio). Mostram nomes de alunos, e tudo o que passa pelo palco fica, enquanto está à vista, num ramo da base de dados que qualquer pessoa na internet pode ler. Por isso continuam a ser lançados no computador da sala. Quando abres uma destas janelas no telemóvel, aparece um aviso a lembrar.
+- **Jogos dentro do slide** (`.game`, modo «Só neste ecrã») e **arrastar**: rodar uma cena 3D, arrastar peças para colunas. Só passam cliques e valores.
+- **As ferramentas D e Q das aulas** (desenhar, quadro): são de cada aparelho. Para desenhar para todos usa-se a caneta do palco.
+- Quem abre a página a meio recebe o slide, os riscos e a janela aberta, mas não os blocos que já tinham sido abertos dentro do slide.
+- A música dos jogos toca no aparelho onde a janela corre.
 
 Um toque repetido no projetor pode não fazer som se ninguém tiver tocado nessa página antes: os navegadores só deixam uma página fazer som depois de um toque verdadeiro.
 
@@ -84,5 +86,5 @@ A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem
 | Ficheiro | O que faz |
 | --- | --- |
 | `index.html`, `palco.css` | A moldura, o comando e o menu |
-| `palco.js` | Lê e muda o slide da aula, publica e segue o estado, desenha e sincroniza os riscos, repete os toques dentro do slide |
+| `palco.js` | Lê e muda o slide da aula, publica e segue o estado, desenha e sincroniza os riscos, repete os toques dentro do slide, espelha as janelas |
 | `config.js` | Ligação ao projeto Firebase «esmp-lessons» e tamanhos do palco |

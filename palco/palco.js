@@ -18,6 +18,10 @@
      live/toques/<toque>    { d aparelho, f, s, a: 'c' clique | 'v' valor, c caminho, v }
                             o que o professor faz dentro do slide (abrir um bloco,
                             virar um cartão, mexer num cursor); apaga-se segundos depois
+     live/janela/e          { d aparelho, f, h } o HTML das janelas abertas no aparelho do
+                            professor (código QR, respostas da turma, pergunta rápida, grafo),
+                            para os outros ecrãs mostrarem uma cópia que não se mexe
+     live/janela/i/<hash>   as imagens dessas janelas (o código QR), guardadas uma vez
 
    A aula corre dentro de um <iframe> e NÃO sabe que está no palco: lê-se o
    slide e o passo pelas classes (.slide.current, ge1…geN, [data-step].on) e
@@ -29,7 +33,7 @@
 
    Secções: 1. utilitários · 2. ligação (Firebase ou ensaio) · 3. palco e
    aula · 4. seguir e publicar o estado · 5. riscos · 6. toques dentro do
-   slide · 7. comando · 8. arranque
+   slide · 7. janelas espelhadas · 8. comando · 9. arranque
    ===================================================================== */
 (function () {
   'use strict';
@@ -93,6 +97,11 @@
         D.onChildAdded(R('toques'), s => { const v = s.val(); if (v && Date.now() + dif - (Number(v.t) || 0) < 6000) fn(v); });      // os antigos não se repetem
       },
       limpaToques: () => D.remove(R('toques')),
+      // janelas: se o aparelho do professor perder a ligação, a cópia sai dos outros ecrãs
+      setJanela(v) { if (!v) return D.remove(R('janela')); D.onDisconnect(R('janela')).remove().catch(() => {}); return D.set(R('janela/e'), v); },
+      aoJanela: fn => D.onValue(R('janela/e'), s => fn(s.val()), () => fn(null)),
+      setImagem: (h, url) => D.set(R('janela/i/' + h), url),
+      imagem: h => D.get(R('janela/i/' + h)).then(s => s.val()),
       // as regras só deixam escrever em «live» à conta do professor: experimenta-se e vê-se
       podeEscrever: () => D.set(R('prof'), { visto: D.serverTimestamp() }).then(() => true, () => false),
       aoLigado: f => D.onValue(D.ref(db, '.info/connected'), s => f(!!s.val()))
@@ -103,8 +112,8 @@
       ?ensaio&papel=comando faz de professor; ?ensaio só segue. Nada fica guardado. */
   function ligarEnsaio() {
     const canal = new BroadcastChannel('palco-ensaio');
-    const loja = { estado: null, riscos: {} };
-    let fEstado = null, fToque = null, ouv = null;       // ouv = { ch, h } do slide à vista
+    const loja = { estado: null, riscos: {}, janela: null, imgs: {} };
+    let fEstado = null, fToque = null, fJanela = null, ouv = null;       // ouv = { ch, h } do slide à vista
     const comandante = PAR.get('papel') === 'comando';
     let n = 0;
     function faz(o) {
@@ -115,8 +124,10 @@
       else if (o.t === 'limpa') { const ks = Object.keys(loja.riscos[o.ch] || {}); delete loja.riscos[o.ch]; if (ouv && ouv.ch === o.ch) ks.forEach(k => ouv.h.tirado(k)); }
       else if (o.t === 'limpaTudo') { const ks = ouv ? Object.keys(loja.riscos[ouv.ch] || {}) : []; loja.riscos = {}; if (ouv) ks.forEach(k => ouv.h.tirado(k)); }
       else if (o.t === 'toque') { if (fToque) fToque(o.v); }
+      else if (o.t === 'janela') { loja.janela = o.v; if (!o.v) loja.imgs = {}; if (fJanela) fJanela(o.v); }
+      else if (o.t === 'imagem') { loja.imgs[o.h] = o.url; }
       else if (o.t === 'ola') { canal.postMessage({ t: 'tudo', loja: loja }); }
-      else if (o.t === 'tudo' && !loja.estado && o.loja.estado) { loja.riscos = o.loja.riscos; faz({ t: 'estado', v: o.loja.estado }); }
+      else if (o.t === 'tudo' && !loja.estado && o.loja.estado) { loja.riscos = o.loja.riscos; loja.imgs = o.loja.imgs || {}; faz({ t: 'estado', v: o.loja.estado }); if (o.loja.janela) faz({ t: 'janela', v: o.loja.janela }); }
     }
     const manda = o => { if (!comandante) return Promise.reject(new Error('sem permissão')); faz(o); canal.postMessage(o); return Promise.resolve(); };
     canal.onmessage = e => faz(e.data);
@@ -133,6 +144,10 @@
       toque: v => manda({ t: 'toque', v: v }),
       aoToque(fn) { fToque = fn; },
       limpaToques: () => Promise.resolve(),
+      setJanela: v => manda({ t: 'janela', v: v }),
+      aoJanela(fn) { fJanela = fn; if (loja.janela) fn(loja.janela); },
+      setImagem: (h, url) => manda({ t: 'imagem', h: h, url: url }),
+      imagem: h => Promise.resolve(loja.imgs[h] || null),
       aoUtilizador: f => f(comandante ? { nome: 'ensaio (sem conta)' } : null),
       entrar: () => Promise.reject(new Error('ensaio')),
       sair: () => Promise.resolve(),
@@ -225,6 +240,10 @@
     }, true);
     doc.addEventListener('click', aoClicar, true);
     doc.addEventListener('input', aoEscrever, true);
+    new win.MutationObserver(agendarEspelho).observe(doc.body, { childList: true, subtree: true, attributes: true, characterData: true });
+    doc.addEventListener('input', agendarEspelho, true); doc.addEventListener('change', agendarEspelho, true);
+    if (ultimoEspelho && comando && T) T.setJanela(null).catch(() => {});      // a aula recarregou: as janelas que eu tinha aberto já não existem
+    ultimoEspelho = ''; pintarEspelho();
     atual = ler(); seguirChave(); pintar(); pintarModo();
     if (!atual) {                                         // página inicial ou outra: nada a seguir
       if (comando && f === '') aviso('Toca numa aula para a abrir em todos os ecrãs.', false, 6000);
@@ -411,7 +430,7 @@
      abrem outra página. Essas continuam a ser de cada aparelho. */
   const MEU = Math.random().toString(36).slice(2, 10);       // este aparelho (para não repetir os meus próprios toques)
   const FORA = '.game, [data-esmp-jogo], a[target="_blank"], a[href]:not([href^="#"])';
-  const janelas = () => doc.querySelectorAll('.esmp-ov, .phone-modal:not([hidden])').length;
+  const janelas = () => Array.prototype.filter.call(doc.body.children, e => e.matches('.esmp-ov, .phone-modal:not([hidden])')).length;
 
   /** Caminho de um elemento desde o slide, ou null se não estiver dentro dele. */
   function caminhoDe(slide, el) {
@@ -471,7 +490,130 @@
     }
   }
 
-  /* ---------- 7. Comando ----------------------------------------------- */
+  /* ---------- 7. Janelas espelhadas ------------------------------------ */
+  /* As janelas que as aulas abrem por cima do slide (código QR, respostas da
+     turma, pergunta rápida, grafo de vocabulário) correm só no aparelho do
+     professor. Os outros ecrãs recebem uma cópia do que lá está desenhado, que
+     não se mexe nem faz pedidos: assim há uma só sala e um só registo na folha.
+     NÃO se espelham, de propósito:
+       · .esmp-vivo (jogos ao vivo e classificação): mostram nomes de alunos, e o
+         ramo «live» pode ser lido por qualquer pessoa na internet;
+       · .esmp-quadro (D e Q): para desenhar para todos há a caneta do palco. */
+  const ESPELHAR = '.esmp-sessao, .esmp-rapida, .esmp-grafo, .phone-modal:not([hidden])';
+  const NAO_PASSA = 'script, iframe, object, embed, link, meta, base, style, audio, video';
+  let ultimoEspelho = '', tEspelho = null, avisouVivo = false;
+  const enviadas = new Set();           // imagens que já mandei
+  let espelho = null;                   // janela recebida de outro aparelho
+  const imagens = new Map(), pedidas = new Map();
+
+  /** Tira de um pedaço de página tudo o que pudesse correr código. */
+  function limpar(raiz) {
+    raiz.querySelectorAll(NAO_PASSA).forEach(e => e.remove());
+    raiz.querySelectorAll('*').forEach(e => {
+      Array.from(e.attributes).forEach(a => {
+        if (/^on/i.test(a.name) || (/^(href|src|action|formaction|xlink:href)$/i.test(a.name) && /^\s*(javascript|vbscript):/i.test(a.value))) e.removeAttribute(a.name);
+      });
+    });
+  }
+  function resumo(txt) {                 // FNV-1a: um nome curto para cada imagem
+    let h = 2166136261;
+    for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36) + txt.length.toString(36);
+  }
+
+  /** Cópia em texto das janelas abertas, com o que não está no HTML: telas, valores escritos, caixas assinaladas. */
+  function copiarJanelas(ovs) {
+    const imgs = {};
+    const guarda = url => { const h = resumo(url); imgs[h] = url; return 'palco-img:' + h; };
+    const html = ovs.map(ov => {
+      const c = ov.cloneNode(true);
+      const to = ov.querySelectorAll('canvas'), tc = c.querySelectorAll('canvas');
+      to.forEach((t, i) => {
+        const im = doc.createElement('img'); let url = '';
+        try { if (t.width * t.height <= 1500000) url = t.toDataURL('image/png'); } catch (e) { /* tela com imagens de fora */ }
+        if (url) im.setAttribute('src', url);
+        im.className = t.className; im.style.cssText = t.style.cssText;
+        if (!im.style.width) im.style.width = t.clientWidth + 'px'; if (!im.style.height) im.style.height = t.clientHeight + 'px';
+        if (getComputedStyle(t).display === 'none') im.style.display = 'none';
+        tc[i].replaceWith(im);
+      });
+      const co = ov.querySelectorAll('input, textarea, select'), cc = c.querySelectorAll('input, textarea, select');
+      co.forEach((o, i) => {
+        const x = cc[i];
+        if (o.type === 'password') { x.removeAttribute('value'); return; }           // nunca a chave do professor
+        if (o.type === 'checkbox' || o.type === 'radio') { if (o.checked) x.setAttribute('checked', ''); else x.removeAttribute('checked'); }
+        else if (o.tagName === 'TEXTAREA') x.textContent = o.value;
+        else if (o.tagName === 'SELECT') Array.from(x.options).forEach((op, k) => { if (k === o.selectedIndex) op.setAttribute('selected', ''); else op.removeAttribute('selected'); });
+        else x.setAttribute('value', o.value);
+      });
+      limpar(c);
+      c.querySelectorAll('img').forEach(im => { const u = im.getAttribute('src') || ''; if (u.indexOf('data:') === 0) im.setAttribute('src', guarda(u)); });
+      return c.outerHTML;
+    }).join('');
+    return { html: html, imgs: imgs };
+  }
+
+  function agendarEspelho() { if (tEspelho || !comando || !T) return; tEspelho = setTimeout(() => { tEspelho = null; publicarEspelho(); }, 300); }
+
+  /** Professor: manda a cópia das janelas abertas neste aparelho, se mudou. */
+  function publicarEspelho() {
+    if (!comando || !T || !pronto || !doc || !doc.body) return;
+    const filhos = Array.from(doc.body.children);
+    const vivo = filhos.some(e => e.matches('.esmp-vivo'));
+    if (vivo && !avisouVivo) aviso('Os jogos ao vivo e a classificação não passam para os outros ecrãs, porque mostram nomes de alunos. Lança-os no computador da sala.', false, 9000);
+    avisouVivo = vivo;
+    const ovs = pastaValida(f) ? filhos.filter(e => e.matches(ESPELHAR)) : [];
+    if (!ovs.length) {
+      if (ultimoEspelho) { ultimoEspelho = ''; enviadas.clear(); T.setJanela(null).catch(() => {}); }
+      return;
+    }
+    const r = copiarJanelas(ovs);
+    if (r.html === ultimoEspelho) return;
+    if (r.html.length > 300000) return;                       // janela grande de mais para mandar: fica só neste aparelho
+    ultimoEspelho = r.html;
+    Object.keys(r.imgs).forEach(h => { if (!enviadas.has(h)) { enviadas.add(h); T.setImagem(h, r.imgs[h]).catch(() => {}); } });
+    T.setJanela({ d: MEU, f: f, h: r.html, n: Date.now() }).catch(falhou);
+  }
+
+  /** Quem segue: guarda a janela recebida e desenha-a por cima da aula. */
+  function recebeJanela(v) {
+    espelho = (v && v.d !== MEU && typeof v.h === 'string' && v.h.length <= 300000 && pastaValida(v.f)) ? v : null;
+    pintarEspelho();
+  }
+  function pintarEspelho() {
+    if (!doc || !pronto || !doc.body) return;
+    let cx = doc.getElementById('palco-espelho');
+    if (!espelho || espelho.f !== f) { if (cx) cx.remove(); return; }
+    if (!cx) {
+      cx = doc.createElement('div'); cx.id = 'palco-espelho'; cx.setAttribute('aria-hidden', 'true');
+      cx.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none';
+      doc.body.appendChild(cx);
+      if (!doc.getElementById('palco-espelho-css')) {       // a cópia é refeita a cada mudança: sem animações, para não piscar
+        const st = doc.createElement('style'); st.id = 'palco-espelho-css';
+        st.textContent = '#palco-espelho *{animation:none!important;transition:none!important}';
+        doc.head.appendChild(st);
+      }
+    }
+    const t = doc.createElement('template'); t.innerHTML = espelho.h; limpar(t.content);
+    t.content.querySelectorAll('img').forEach(im => {
+      const u = im.getAttribute('src') || '';
+      if (u.indexOf('palco-img:') !== 0) return;
+      const h = u.slice(10), url = imagens.get(h);
+      if (url) im.setAttribute('src', url); else { im.removeAttribute('src'); pedirImagem(h, 0); }
+    });
+    cx.replaceChildren(t.content);
+  }
+  function pedirImagem(h, vez) {
+    if (!T || !/^[a-z0-9]{2,24}$/.test(h) || (vez === 0 && pedidas.has(h))) return;
+    pedidas.set(h, true);
+    T.imagem(h).then(url => {
+      if (typeof url === 'string' && /^data:image\/(png|jpeg|gif|webp|svg\+xml)[;,]/.test(url)) { imagens.set(h, url); pintarEspelho(); }
+      else if (vez < 6) setTimeout(() => pedirImagem(h, vez + 1), 400);                // a imagem ainda vem a caminho
+      else pedidas.delete(h);
+    }).catch(() => pedidas.delete(h));
+  }
+
+  /* ---------- 8. Comando ----------------------------------------------- */
   const elCores = $('#cores'), elFormato = $('#formato');
   CORES.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.cor = c; b.style.setProperty('--c', c); b.setAttribute('aria-label', 'Cor'); elCores.appendChild(b); });
   FORMATOS.forEach((x, i) => { const o = document.createElement('option'); o.value = i; o.textContent = x.nome + ' (' + x.w + ' × ' + x.h + ')'; elFormato.appendChild(o); });
@@ -544,7 +686,7 @@
   });
   window.addEventListener('resize', medir);
 
-  /* ---------- 8. Arranque ---------------------------------------------- */
+  /* ---------- 9. Arranque ---------------------------------------------- */
   const F0 = pastaValida(PAR.get('f')) ? PAR.get('f') : null;      // palco/?f=ai-2ano/o-trabalho
   const S0 = idValido(location.hash.slice(1)) ? location.hash.slice(1) : null;
   let arrancou = false, sabeConta = false, sabeEstado = false;
@@ -565,7 +707,7 @@
   (ENSAIO ? ligarEnsaio() : ligarFirebase()).then(t => {
     T = t;
     let jaLigou = false;
-    T.aoLigado(l => { if (l) { if (jaLigou) aviso('Ligação recuperada.'); jaLigou = true; } else if (jaLigou) aviso('Sem ligação: os riscos e as mudanças de slide não estão a chegar.', true, 0); });
+    T.aoLigado(l => { if (l) { if (jaLigou) { aviso('Ligação recuperada.'); ultimoEspelho = ''; agendarEspelho(); } jaLigou = true; } else if (jaLigou) aviso('Sem ligação: os riscos e as mudanças de slide não estão a chegar.', true, 0); });
     T.aoUtilizador(u => {
       const fim = pode => {
         if (u && !pode) { aviso('Esta conta não pode comandar o palco. Só a conta do professor desenha.', true, 7000); quem = null; comando = false; T.sair(); }
@@ -578,6 +720,7 @@
     });
     T.aoEstado(e => { sabeEstado = true; if (e) recebe(e); arrancar(); });
     T.aoToque(v => recebeToque(v, 0));
+    T.aoJanela(recebeJanela);
     setTimeout(() => { sabeConta = sabeEstado = true; arrancar(); }, 5000);              // não fica à espera para sempre
   }).catch(() => {
     aviso('Sem ligação ao serviço de sincronização. A aula funciona, mas sem desenho ao vivo.', true, 0);
