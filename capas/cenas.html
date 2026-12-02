@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capas das aulas (ilustrações 3D)</title>
+<style>
+/* Página de trabalho do professor: mostra as cenas de cenas.js e deixa guardar cada uma como imagem. */
+body { margin: 0; padding: 28px; font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-size: 18px; color: #414C56; background: #FAF8F4; }
+h1 { font-family: Cambria, Caladea, Georgia, serif; color: #1E2A33; margin: 0 0 6px; }
+p { margin: 0 0 22px; max-width: 70ch; }
+#lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+figure { margin: 0; background: #fff; border: 1px solid #E2DDD2; border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; background: #F1EEE7; }
+figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; }
+figcaption a { color: #A44A16; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Capas das aulas</h1>
+<p>Cada imagem é desenhada agora mesmo a partir da cena com o mesmo nome em <code>cenas.js</code>. Para mudar uma capa: altera a cena, recarrega esta página, carrega em «Guardar imagem» e põe o ficheiro nesta pasta, por cima do antigo.</p>
+<div id="lista"></div>
+
+<script src="../ai-2ano/o-trabalho/assets/vendor/three.min.js"></script>
+<script src="cenas.js"></script>
+<script>
+// One figure per scene: the picture and a link that saves it with the right file name.
+CAPAS.nomes.forEach(nome => {
+  const url = CAPAS.imagem(nome), tipo = url.slice(11, url.indexOf(';'));      // "webp", or "png" where the browser cannot write WebP
+  const fig = document.createElement('figure');
+  fig.innerHTML = '<img alt="" width="800" height="450"><figcaption><span></span><a>Guardar imagem</a></figcaption>';
+  fig.querySelector('img').src = url;
+  fig.querySelector('span').textContent = nome + '.' + tipo;
+  const a = fig.querySelector('a'); a.href = url; a.download = nome + '.' + tipo;
+  document.getElementById('lista').append(fig);
+});
+</script>
+</body>
+</html>

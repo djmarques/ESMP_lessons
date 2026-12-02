@@ -15,7 +15,8 @@
    Estrutura de sempre: cabeçalho, filtro por público e, por baixo, uma
    secção por disciplina com um cartão por tema. Aspeto sóbrio, no género
    das plataformas de cursos: fundo claro, cartões brancos de contorno
-   fino, separadores para o filtro, um ícone e uma cor por disciplina.
+   fino, separadores para o filtro, um ícone e uma cor por disciplina e,
+   em cada cartão, uma pequena ilustração 3D do tema (pasta capas/).
    Tudo é construído a partir do catalogo.js pelo script do fim: para
    acrescentar um tema, uma pergunta, um ícone ou mudar uma cor, edita-se
    só esse ficheiro.
@@ -67,7 +68,10 @@ main { padding: 44px 0 72px; }
 .disc .nivel { margin: 0; align-self: start; font-size: 16px; color: var(--muted); }
 
 .temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.tema { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 18px; text-decoration: none; color: inherit; transition: border-color .15s ease, box-shadow .15s ease; }
+.tema { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; transition: border-color .15s ease, box-shadow .15s ease; }
+/* a ilustração do tema (uma cena 3D guardada como imagem, ver capas/), sobre um fundo com um toque da cor da disciplina */
+.tema .capa { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-bottom: 1px solid var(--line); background: var(--cream); background: color-mix(in srgb, var(--cor) 9%, #fff); }
+.tema .texto { flex: 1; display: flex; flex-direction: column; padding: 18px 22px 18px; }
 .tema .un { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--cor); }
 .tema h3 { font-family: var(--head); color: var(--navy); font-size: 22px; line-height: 1.2; margin: 0; }
 .tema .q { margin: 6px 0 0; font-family: var(--head); font-style: italic; font-size: 18px; line-height: 1.25; color: var(--cor); }
@@ -102,7 +106,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 20px 0 24
 /* ---------- Dentro do palco ao vivo (palco/): esta página serve de menu das aulas ----------
    Aí o professor só precisa de escolher depressa: o mesmo desenho, mais apertado, só com os títulos,
    e com as disciplinas pequenas lado a lado para caber tudo sem rolar. */
-.emoldurado .topo, .emoldurado footer, .emoldurado .q, .emoldurado .desc, .emoldurado .un, .emoldurado a.tema .go span { display: none; }
+.emoldurado .topo, .emoldurado footer, .emoldurado .capa, .emoldurado .q, .emoldurado .desc, .emoldurado .un, .emoldurado a.tema .go span { display: none; }
 .emoldurado .filters button { padding: 11px 2px 8px; }
 .emoldurado main { padding: 18px 0 24px; }
 .emoldurado #lista { display: flex; flex-wrap: wrap; gap: 20px 28px; }
@@ -113,7 +117,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 20px 0 24
 .emoldurado .disc h2 { font-size: 22px; }
 .emoldurado .disc .nivel { font-size: 14.5px; }
 .emoldurado .temas { gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.emoldurado .tema { flex-direction: row; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; min-height: 78px; }
+.emoldurado .tema .texto { flex-direction: row; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; min-height: 78px; }
 .emoldurado .tema h3 { font-size: 20px; flex: 1; }
 .emoldurado .tema .go { margin: 0; padding: 0; font-size: 14.5px; }
 .emoldurado .tema .go svg { width: 22px; height: 22px; }
@@ -180,13 +184,16 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 20px 0 24
     d.temas.forEach(t => {
       const card = el(t.pasta ? 'a' : 'div', 'tema' + (t.pasta ? '' : ' soon'));
       if (t.pasta) card.href = t.pasta + 'index.html';   // explicit file: also works when opened locally
-      if (t.unidade) card.append(el('p', 'un', t.unidade));
-      card.append(el('h3', null, t.titulo));
+      // a ilustração (campo opcional `imagem` do catálogo); é decorativa, por isso o texto alternativo fica vazio
+      if (t.imagem) { const img = el('img', 'capa'); img.src = t.imagem; img.alt = ''; img.width = 800; img.height = 450; img.loading = 'lazy'; card.append(img); }
+      const texto = el('div', 'texto'); card.append(texto);
+      if (t.unidade) texto.append(el('p', 'un', t.unidade));
+      texto.append(el('h3', null, t.titulo));
       // uma pergunta da aula, em itálico (campo opcional `perguntas` do catálogo; mostra-se a primeira)
-      if (t.pasta && t.perguntas && t.perguntas.length) card.append(el('p', 'q', t.perguntas[0]));
-      if (t.descricao) card.append(el('p', 'desc', t.descricao));
+      if (t.pasta && t.perguntas && t.perguntas.length) texto.append(el('p', 'q', t.perguntas[0]));
+      if (t.descricao) texto.append(el('p', 'desc', t.descricao));
       const go = el('div', 'go'); go.append(el('span', null, t.pasta ? 'Abrir a aula' : 'Em preparação')); if (t.pasta) go.insertAdjacentHTML('beforeend', SETA);
-      card.append(go); grid.append(card);
+      texto.append(go); grid.append(card);
     });
     sec.append(grid); lista.append(sec);
   });
