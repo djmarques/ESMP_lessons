@@ -87,7 +87,7 @@ A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem
 
 A página inicial do site mostra a cada turma em que aula vai. Para isso lê duas notas que o palco deixa na base de dados, ambas públicas e sem nada de pessoal (só a pasta da aula e o nome do slide):
 
-- `live/estado`: o que o palco está a mostrar agora. É por aqui que aparece o aviso «Aula a decorrer agora». Apaga-se em «Terminar a aula e sair da conta».
+- `live/estado`: o que o palco está a mostrar agora. É por aqui que o botão «Aula ao vivo» se acende e diz que aula está a ser dada. Apaga-se em «Terminar a aula e sair da conta».
 - `live/ultimo/<pasta>`: o último slide mostrado de cada aula. Fica guardado depois de a aula acabar e é por aqui que a página inicial marca «É aqui que vamos». Só o aparelho do professor escreve esta nota, uma vez por slide.
 
 Para corrigir à mão a aula em que uma turma vai, usa o campo `hoje` do tema no `catalogo.js`.

@@ -4,6 +4,7 @@
    1. Todas as disciplinas   uma secção por disciplina, um cartão por tema
    2. Código da sala         leva o aluno ao jogo que o professor abriu
    3. Onde vamos             o que o palco está a mostrar, ou mostrou por último
+                             (acende o botão «Aula ao vivo» enquanto há aula)
    4. A turma                o aluno escolhe-a uma vez; fica guardada no aparelho
                              (as turmas de cada disciplina estão no catalogo.js)
    5. A página da turma      tema atual, percurso do ano, aulas, conceitos
@@ -99,7 +100,23 @@
   const aDecorrer = e => (e && typeof e.f === 'string' && typeof e.s === 'string' && Date.now() - e.n < 20 * 60 * 1000 ? e : null);
   const chaveDe = pasta => pasta.replace(/\/$/, '').replace(/\//g, '~');   // 'ai-2ano/o-trabalho/' → 'ai-2ano~o-trabalho'
   const palco = Promise.all([pede('estado'), pede('ultimo')]).then(([e, u]) => ({ estado: aDecorrer(e), ultimo: u && typeof u === 'object' ? u : {} }));
-  const avisoVivo = e => { $('vivo').hidden = !e; };
+  /* The "Aula ao vivo" button: while a lesson is going on it lights up and says which one (the theme, and the lesson
+     once the theme's page has been read). */
+  const botaoVivo = document.querySelector('.palco'), lidos = {};
+  function avisoVivo(e) {
+    botaoVivo.classList.toggle('agora', !!e);
+    $('vivo-rotulo').textContent = e ? 'Aula ao vivo agora:' : 'Aula ao vivo'; $('vivo-qual').textContent = '';
+    if (!e) return;
+    const pasta = e.f + '/', entrada = pasta + 'index.html';
+    let tema = null; CAT.forEach(d => d.temas.forEach(t => { if (t.pasta === pasta) tema = t; }));
+    if (!tema) return;
+    $('vivo-qual').textContent = tema.titulo;
+    lidos[pasta] = lidos[pasta] || fetch(entrada).then(r => (r.ok ? r.text() : '')).then(html => (html ? lerTema(html) : null)).catch(() => null);
+    lidos[pasta].then(t => {
+      const i = t ? t.daAula.get(e.s) : undefined;
+      if (i >= 0 && botaoVivo.classList.contains('agora')) $('vivo-qual').textContent = tema.titulo + ', ' + t.aulas[i].nome;
+    });
+  }
   palco.then(p => avisoVivo(p.estado));
   setInterval(() => pede('estado').then(e => avisoVivo(aDecorrer(e))), 60000);
 
@@ -222,6 +239,9 @@
         if (i >= 0) conta(i, s);
       });
     }
+    // keep only the lessons that can be opened (with slides that have a name), and point every slide at its place in that list
+    const validas = aulas.filter(a => a.n && a.id);
+    daAula.forEach((i, id) => daAula.set(id, validas.indexOf(aulas[i])));
 
     const conceitos = [], vistos = new Set();                   // concepts: the names in <span class="term">, each with the slide that defines it
     doc.querySelectorAll('.term').forEach(x => {
@@ -240,7 +260,7 @@
       const cab = slide && (slide.dataset.title || (slide.querySelector('h2, h3') || {}).textContent || '');
       perguntas.push({ sobre: (cab || '').trim(), texto: stem.textContent.trim(), ops: ops, certa: q.dataset.answer, porque: why ? why.textContent.trim() : '', aula: slide && daAula.has(slide.id) ? daAula.get(slide.id) : -1 });
     });
-    return { aulas: aulas.filter(a => a.n && a.id), daAula: daAula, conceitos: conceitos, perguntas: perguntas };
+    return { aulas: validas, daAula: daAula, conceitos: conceitos, perguntas: perguntas };
   }
 
   /** The concepts card: every concept leads to the slide that explains it; the box filters the list. */

@@ -34,8 +34,9 @@
       <input id="codigo" name="codigo" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Código">
       <button type="submit">Entrar</button>
     </form>
-    <!-- Palco ao vivo (pasta palco/): a aula numa moldura que o professor comanda e risca a partir do telemóvel -->
-    <a class="palco" href="palco/index.html" title="Palco ao vivo: projetar e comandar a aula a partir do telemóvel">Professor</a>
+    <!-- Palco ao vivo (pasta palco/): quem entra acompanha a aula; o professor entra com a conta dele para a comandar.
+         Enquanto há aula, o botão acende-se e diz qual é (o inicio.js trata disso). -->
+    <a class="palco" href="palco/index.html" title="Acompanhar no teu ecrã a aula que o professor está a dar"><span class="ponto"></span><span id="vivo-rotulo">Aula ao vivo</span><b id="vivo-qual"></b></a>
   </div>
 </header>
 
@@ -43,8 +44,6 @@
   <div class="wrap">
     <div class="linha">
       <label class="turma">A tua turma <select id="turma"><option value="">Ainda não escolhi</option></select></label>
-      <!-- só aparece enquanto o professor está a dar aula com o palco -->
-      <a class="vivo" id="vivo" href="palco/index.html" hidden><span>Aula a decorrer agora. <b>Acompanhar no telemóvel</b></span></a>
     </div>
     <p class="antes" id="antes" hidden>O tema em que estamos</p>
     <h1 id="titulo">Aulas</h1>

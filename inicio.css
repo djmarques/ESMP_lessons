@@ -34,7 +34,21 @@ button, input, select { font: inherit; }
 .sala label { font-size: 15px; color: var(--muted); }
 .sala input { width: 104px; min-height: 40px; padding: 6px 10px; border: 1px solid #A8A193; border-radius: 8px; color: var(--navy); text-transform: uppercase; letter-spacing: .08em; }
 .sala button { min-height: 40px; padding: 6px 16px; border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; }
-.palco { font-size: 15px; color: var(--muted); }
+.palco { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; min-height: 40px; padding: 6px 14px 6px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; color: var(--muted); text-decoration: none; }
+.palco:hover { border-color: var(--navy); color: var(--navy); }
+.palco .ponto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #B9B2A5; }
+.palco span { white-space: nowrap; }
+.palco b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent); }
+.palco b:empty { display: none; }
+/* enquanto há aula a decorrer: o botão acende-se e diz que aula é */
+.palco.agora, .palco.agora:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.palco.agora .ponto { background: var(--accent); }
+/* em ecrãs largos, o botão aceso fica na mesma linha, a seguir ao nome do site, e encolhe (com reticências) se a aula tiver um nome comprido */
+@media (min-width: 701px) {
+  .barra:has(.palco.agora) .escola { display: none; }
+  .palco.agora { order: 1; flex: 1 1 0; max-width: max-content; margin-right: auto; }
+  .barra:has(.palco.agora) .sala { order: 2; }
+}
 
 /* ---------- 3. Cabeçalho escuro: a turma e o tema em que ela está ---------- */
 .topo { background: var(--navy); color: var(--cream); padding: 20px 0 44px; }
@@ -42,9 +56,6 @@ button, input, select { font: inherit; }
 .linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
 .turma { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; max-width: 100%; font-size: 16px; }
 .turma select { min-height: 44px; min-width: 0; max-width: 100%; text-overflow: ellipsis; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(246, 243, 236, .4); background: var(--navy); color: #fff; font-weight: 700; }
-.vivo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border-radius: 8px; background: #2B3A46; color: var(--cream); text-decoration: none; font-size: 16px; }
-.vivo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.vivo b { color: var(--accent); }
 .antes { margin-top: 38px; font-size: 17px; opacity: .8; }
 .topo h1 { margin-top: 6px; font-family: var(--head); font-size: clamp(42px, 6vw, 66px); line-height: 1.04; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
 .pergunta { margin-top: 10px; font-family: var(--head); font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--accent); }
