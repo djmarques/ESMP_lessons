@@ -7,22 +7,22 @@
      descricao  uma frase curta
      pasta      caminho da pasta do site do tema, a partir da raiz do
                 repositório, terminado em "/". Sem pasta = "em preparação".
-     perguntas  (opcional) perguntas da aula. A ficha do tema, na página
-                inicial, mostra uma delas em letras grandes (uma ao acaso em
-                cada visita). As que aqui estão são títulos de slides do
-                próprio tema. Sem perguntas, a ficha mostra o título.
+     perguntas  (opcional) perguntas da aula. O cartão do tema mostra a
+                primeira, em itálico, por baixo do título. As que aqui estão
+                são títulos de slides do próprio tema.
    Para acrescentar uma disciplina: copia um bloco { ... } inteiro.
-     cor        (opcional, na disciplina) cor das fichas, por exemplo
-                cor: '#6E3550'. Sem isto, a página dá uma cor a cada
-                disciplina pela ordem em que aparecem: laranja, azul, verde,
-                ameixa, petróleo, ocre. Escolhe cores escuras: as letras da
-                frente da ficha são claras.
+     icone      desenho ao lado do nome da disciplina: 'rede', 'cabeca',
+                'conversa', 'pessoas' ou 'livro' (os desenhos estão no
+                script do index.html). Sem isto, fica o livro.
+     cor        cor da disciplina. Em uso: laranja '#A44A16', azul '#2A6390',
+                verde '#556B3C', ameixa '#6E3550'. De reserva, no mesmo
+                tom: petróleo '#1F6468' e ocre '#8A6418'. Sem isto, laranja.
    Kept as a .js file (not JSON) so the page works from a local file and
    on GitHub Pages without fetch().
    ===================================================================== */
 window.CATALOGO = [
   {
-    disciplina: 'Área de Integração',
+    disciplina: 'Área de Integração', icone: 'rede', cor: '#A44A16',
     nivel: '3.º ano · 12.º · Ensino profissional',
     publico: 'profissional',
     temas: [
@@ -31,7 +31,7 @@ window.CATALOGO = [
     ],
   },
   {
-    disciplina: 'Área de Integração',
+    disciplina: 'Área de Integração', icone: 'rede', cor: '#A44A16',
     nivel: '2.º ano · 11.º · Ensino profissional',
     publico: 'profissional',
     temas: [
@@ -39,7 +39,7 @@ window.CATALOGO = [
     ],
   },
   {
-    disciplina: 'Psicologia',
+    disciplina: 'Psicologia', icone: 'cabeca', cor: '#2A6390',
     nivel: 'Ensino profissional',
     publico: 'profissional',
     temas: [
@@ -47,7 +47,7 @@ window.CATALOGO = [
     ],
   },
   {
-    disciplina: 'Cultura, Língua e Comunicação',
+    disciplina: 'Cultura, Língua e Comunicação', icone: 'conversa', cor: '#556B3C',
     nivel: 'Formação de adultos',
     publico: 'adultos',
     temas: [
@@ -56,7 +56,7 @@ window.CATALOGO = [
     ],
   },
   {
-    disciplina: 'Cidadania e Profissionalidade',
+    disciplina: 'Cidadania e Profissionalidade', icone: 'pessoas', cor: '#6E3550',
     nivel: 'Formação de adultos',
     publico: 'adultos',
     temas: [
