@@ -2,6 +2,25 @@
    muda o jogo no index.html e volta a gerar). As perguntas escritas estão no
    gerador; para as mudar à mão, edita a lista "escrita" de cada atividade. */
 window.ATIVIDADES = {
+ "tema": {
+  "disciplina": "CP 4",
+  "titulo": "Avaliação final: o meu tema",
+  "passos": [
+   {
+    "tipo": "escrita",
+    "titulo": "Um tema, quatro DR",
+    "intro": "Responde cada pessoa, mesmo que trabalhe em grupo.",
+    "perguntas": [
+     "Trabalhas individualmente ou em grupo? Se for em grupo, escreve os nomes.",
+     "Qual é o tema? Em grupo, qual é a tua pergunta dentro do tema?",
+     "DR1 · O que acho justo? Como trato o outro?",
+     "DR2 · Que regras temos no trabalho?",
+     "DR3 · O que decide o país? A quem recorro?",
+     "DR4 · O que combinam os países entre si?"
+    ]
+   }
+  ]
+ },
  "nome": {
   "disciplina": "CP 4",
   "titulo": "O nome e o reconhecimento",

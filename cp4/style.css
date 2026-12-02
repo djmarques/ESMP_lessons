@@ -749,3 +749,35 @@ svg [data-step] { transform: none; }
 .oficina-fim .telbox .phone-qr canvas, .oficina-fim .telbox .phone-qr img { width: 124px !important; height: 124px !important; }
 .oficina .source { margin-top: 8px; }
 @media (max-width: 860px) { .oficina-cartoes { grid-template-columns: 1fr; } .oficina-fim { grid-template-columns: 1fr; } }
+
+/* ---- Avaliação final: um tema, quatro DR (2026-12-02) ---- */
+.af-cadeia { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; }
+.af-cadeia .card { display: flex; flex-direction: column; gap: 8px; }
+.af-cadeia .arr { align-self: center; font-size: 32px; font-weight: 700; color: var(--orange); }
+.af-q { font-family: var(--head); font-weight: 700; font-size: 21px; line-height: 1.22; color: var(--navy); margin: 0; }
+.card.dark .af-q { color: var(--white); }
+.card.green .af-q { color: var(--green); }
+.af-volta { margin-top: 16px; border: 2px dashed var(--orange); border-radius: 12px; padding: 12px 18px; font-size: 21px; color: var(--navy); }
+.af-volta b { color: var(--orange); }
+.af-temas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.af-temas button { font: inherit; font-family: var(--head); font-size: 20px; padding: 9px 18px; border-radius: 999px; border: 2px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer; }
+.af-temas button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.af-fio .af-q { min-height: 4.9em; }
+.af-grelha { display: grid; grid-template-columns: minmax(0, 1.9fr) repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.af-grelha b { text-align: center; font-size: 14px; letter-spacing: .08em; color: var(--navy); }
+.af-grelha span { font-family: var(--head); font-size: 18px; color: var(--navy); line-height: 1.15; }
+.af-grelha i { font-style: normal; font-weight: 700; text-align: center; border-radius: 8px; padding: 4px 2px; background: var(--orange); color: var(--white); font-size: 15px; }
+.af-grelha i.v { background: transparent; border: 1px dashed var(--line); color: transparent; }
+.af-veredicto { font-family: var(--head); font-weight: 700; font-size: 20px; margin: 8px 0 0; }
+#af-regras h2, #af-logica h2 { margin-bottom: 20px; }
+#af-regras .card { padding-top: 14px; padding-bottom: 14px; }
+.af-veredicto.nao { color: var(--orange); }
+.af-veredicto.sim { color: var(--green); }
+.af-crit { display: grid; gap: 10px; }
+.af-crit .row { align-items: center; }
+.af-crit p { margin: 0; font-size: 21px; }
+@media (max-width: 900px) {
+  .af-cadeia { grid-template-columns: 1fr; }
+  .af-cadeia .arr { justify-self: center; transform: rotate(90deg); }
+  .af-fio .af-q { min-height: 0; }
+}

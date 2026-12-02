@@ -174,3 +174,14 @@ Por causa das licenças CC BY-SA, o ficheiro `cerebro3d-dados.js` fica também s
 `#s-cerebro-3d` é interativo: arrasta para rodar, roda do rato para aproximar, clica numa parte. Os textos de cada parte estão em `INFO`, em `cerebro3d.js`.
 
 O ficheiro de anatomia tem cerca de 3,7 MB: a primeira abertura do site demora um pouco mais. Se o navegador não tiver 3D (WebGL), aparece uma mensagem e as legendas continuam a contar a história.
+
+
+## Avaliação final: um tema, quatro DR (2 de dezembro de 2026)
+
+Secção «Projeto · Avaliação final», antes das oficinas: cinco slides com id `af-…` (abertura, lógica dos quatro DR, exemplos de temas, regras, critérios).
+
+- Regra nova: trabalho individual ou em grupo de até quatro pessoas; em grupo, cada pessoa percorre os quatro DR com a sua pergunta dentro do tema comum. Cerca de 5 minutos por pessoa. Substitui «um PowerPoint por grupo, 15 minutos»; as frases antigas com essa regra foram atualizadas, a grelha do slide «O trabalho de grupo: quatro DR» foi mantida.
+- Exemplos de temas: lista `.af-dados` do slide `af-fio` no index.html; um `<li data-tema="…">` por tema, com quatro `<span>`, um por DR. O seletor está em `../comum/avaliacao-final.js`.
+- Atividade no telemóvel: `tema` em atividades.js (cada pessoa envia o tema e uma linha por DR).
+- Estilos: bloco «Avaliação final» no fim de style.css (classes `af-…`). Notas do formador: chaves `af-…` no fim de notes.js.
+- Versões anteriores: archive, sufixo 2026-12-02.

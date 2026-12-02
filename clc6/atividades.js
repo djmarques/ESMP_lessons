@@ -1,5 +1,24 @@
 /* atividades.js — atividades de CLC 6 para responder no telemóvel (página ../respostas/). Ver respostas/LEIA-ME.md. */
 window.ATIVIDADES = {
+ "tema": {
+  "disciplina": "CLC 6",
+  "titulo": "Avaliação final: o meu tema",
+  "passos": [
+   {
+    "tipo": "escrita",
+    "titulo": "Um tema, quatro DR",
+    "intro": "Responde cada pessoa, mesmo que trabalhe em grupo.",
+    "perguntas": [
+     "Trabalhas individualmente ou em grupo? Se for em grupo, escreve os nomes.",
+     "Qual é o tema? Em grupo, qual é a tua pergunta dentro do tema?",
+     "DR1 · Como é que isto toca a minha casa e a minha vida?",
+     "DR2 · O que muda no bairro e no trabalho?",
+     "DR3 · Que leis, planos e serviços tratam disto?",
+     "DR4 · De onde vem isto, e acontece noutros países?"
+    ]
+   }
+  ]
+ },
  "grupo": {
   "disciplina": "CLC 6",
   "titulo": "Projeto: o nosso grupo",
