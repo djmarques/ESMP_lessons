@@ -88,7 +88,7 @@ window.CATALOGO = [
     // quem está a fazer a CLC 6 nas aulas passa à CLC 3 no 2.º semestre; quem já tinha a CLC 6 feita está na CLC 3
     turmas: [
       { id: 'clc-6', nome: 'Cultura, Língua e Comunicação: CLC 6 (nas aulas)', temas: ['clc6/', 'clc3/'] },
-      { id: 'clc-3', nome: 'Cultura, Língua e Comunicação: CLC 3 (trabalho autónomo)', temas: ['clc3/'] },
+      { id: 'clc-3', nome: 'Cultura, Língua e Comunicação: trabalho autónomo', temas: ['clc3/'] },
     ],
     nivel: 'Formação de adultos',
     publico: 'adultos',
@@ -102,7 +102,7 @@ window.CATALOGO = [
     // quem está a fazer a CP 4 nas aulas passa à CP 8 no 2.º semestre; quem já tinha a CP 4 feita está nas CP 2 e 8
     turmas: [
       { id: 'cp-4', nome: 'Cidadania e Profissionalidade: CP 4 (nas aulas)', temas: ['cp4/', 'cp8/'] },
-      { id: 'cp-2-8', nome: 'Cidadania e Profissionalidade: CP 2 e CP 8 (trabalho autónomo)', temas: ['cp2/', 'cp8/'] },
+      { id: 'cp-2-8', nome: 'Cidadania e Profissionalidade: trabalho autónomo', temas: ['cp2/', 'cp8/'] },
     ],
     nivel: 'Formação de adultos',
     publico: 'adultos',
