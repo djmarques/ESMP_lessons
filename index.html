@@ -27,6 +27,10 @@ body { margin: 0; font-family: var(--body); color: var(--text); background: #fff
 .kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 h1 { font-family: var(--head); color: #fff; font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 0 0 14px; }
 .hero p.lead { font-size: 20px; max-width: 640px; margin: 0; }
+.palco { display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 24px; padding: 11px 22px; border-radius: 14px; background: var(--accent); color: var(--navy); font-weight: 700; font-size: 18px; text-decoration: none; }
+.palco small { font-weight: 400; font-size: 15px; }
+.palco:hover { background: #fff; }
+.palco[hidden] { display: none; }
 .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .filters button { font: inherit; font-size: 16px; cursor: pointer; border-radius: 999px; padding: 8px 18px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; }
 .filters button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); }
@@ -55,6 +59,8 @@ footer { border-top: 1px solid var(--line); padding: 20px 24px; font-size: 14px;
     <p class="kicker">Escola Secundária Marquês de Pombal · 2026/2027</p>
     <h1>Aulas</h1>
     <p class="lead">Materiais interativos para projetar na sala e rever em casa. Escolhe a disciplina e o tema.</p>
+    <!-- Palco ao vivo (pasta palco/): a aula numa moldura que o professor comanda e risca a partir do telemóvel -->
+    <a class="palco" href="palco/index.html">Palco ao vivo → <small>na sala: projetar e comandar a partir do telemóvel</small></a>
     <div class="filters" role="group" aria-label="Filtrar por público">
       <button aria-pressed="true" data-f="todos">Todas</button>
       <button aria-pressed="false" data-f="profissional">Ensino profissional</button>
@@ -71,6 +77,8 @@ footer { border-top: 1px solid var(--line); padding: 20px 24px; font-size: 14px;
    Themes without a folder are shown as "em preparação" and are not links. */
 (function () {
   const lista = document.getElementById('lista');
+  // dentro do próprio palco (que mostra esta página para escolher a aula) o botão do palco não faz sentido
+  if (window.self !== window.top) { const p = document.querySelector('.palco'); if (p) p.hidden = true; }
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
   window.CATALOGO.forEach(d => {
