@@ -27,7 +27,7 @@ Por omissão, **o dedo toca no slide**: carrega em botões, abre blocos, vira ca
 | Desenhar | Liga e desliga a caneta. Enquanto está ligada, o dedo desenha, e aparecem ao lado as cores, a espessura, «apagar o último risco» e «apagar os riscos deste slide». Desligada, o dedo volta a tocar no slide |
 | Zoom | Mostra ou esconde a régua de zoom (−, +, Ajustar) |
 | Aulas | Escolher outra aula |
-| Mais | Zoom também nos outros ecrãs, tamanho do palco, comando do jogo ao vivo, apagar os riscos de todos os slides, ecrã inteiro, terminar a aula e sair da conta |
+| Mais | Zoom também nos outros ecrãs, tamanho do palco, apagar os riscos de todos os slides, ecrã inteiro, terminar a aula e sair da conta |
 
 ### Zoom
 
@@ -49,34 +49,14 @@ Acompanha:
 - os toques dentro do slide (com «Desenhar» desligado): abrir e fechar um bloco, virar um cartão, escolher uma opção num questionário, carregar num botão do slide, mexer num cursor, escolher numa lista, escrever numa caixa de texto;
 - as **janelas que se abrem por cima do slide** no aparelho do professor: código QR («Jogar», «Responder no telemóvel»), respostas da turma, pergunta rápida (`P`), menu «Ao vivo» (`J`), grafo de vocabulário (`G`) e o código QR das pesquisas. A janela corre só no aparelho do professor; os outros ecrãs mostram uma cópia do que lá está, que se atualiza sozinha e desaparece quando a janela é fechada. Assim não é preciso ir ao computador da sala para mostrar o código QR ou as respostas, e continua a haver um só registo na folha.
 
-### Jogos ao vivo a partir do telemóvel
-
-Os jogos ao vivo (questionário ao vivo, «Sê o pássaro», «A fábrica de sapatos») correm no **ecrã da sala**, como sempre: é lá que estão a sala, o código QR, os nomes de quem entra, a música e as animações. O telemóvel do professor serve de comando.
-
-1. No telemóvel, carrega onde carregarias no computador: «Jogar ao vivo» na janela de um jogo, um botão «Jogar com a turma toda» num slide, ou uma opção do menu «Ao vivo» (`J`).
-2. O jogo abre no ecrã da sala e as ferramentas do telemóvel dão lugar ao **comando do jogo**.
-3. Olha para o projetor e usa as teclas:
-
-| Tecla | O que faz no ecrã da sala |
-| --- | --- |
-| Avançar | Carrega no botão laranja que lá estiver: «Começar», «Revelar a resposta», «Pergunta seguinte», «Ver o pódio», «Jogar» |
-| 1, 2, 3 | Escolhem as opções que estiverem à vista, da esquerda para a direita (tronco limpo ou com fuligem; artesãos, linha de montagem ou metade de cada) |
-| Fechar o jogo | Fecha a sala. Pede um segundo toque, porque acaba o jogo para todos |
-| Ferramentas | Volta às teclas normais sem fechar o jogo. Para regressar: **Mais** → «Comando do jogo ao vivo» |
-
-O telemóvel não mostra o jogo: nenhum nome de aluno passa pela base de dados do palco. É por isso que se olha para o projetor.
-
-**Qual é o ecrã da sala?** Qualquer aparelho com rato (um computador) que tenha o palco aberto. Telemóveis e tablets só acompanham. O ecrã de espera diz qual dos dois é cada aparelho. Para forçar: `palco/?sala` (por exemplo num quadro interativo) ou `palco/?aluno` (um aluno a acompanhar num portátil; sem isto, o portátil dele também abriria o jogo).
-
-Para o som funcionar no ecrã da sala, clica uma vez nessa página no início da aula (ou carrega em `F` para o ecrã inteiro): os navegadores só deixam uma página fazer som depois de um toque verdadeiro.
-
 Não acompanha, de propósito:
 
-- **Classificação com nomes** (🏆): abre só no aparelho onde carregas, com a tua chave. Para a mostrar à turma, abre-a no computador da sala.
-- **Tirar um aluno da sala de espera** (carregar num nome): só no computador da sala.
+- **Jogos ao vivo e classificação** (as janelas «Ao vivo» com a sala, os nomes de quem entrou, os cinco primeiros, o pódio). Mostram nomes de alunos, e tudo o que passa pelo palco fica, enquanto está à vista, num ramo da base de dados que qualquer pessoa na internet pode ler. Por isso **lançam-se no computador da sala**, como sempre. Se abrires uma destas janelas no telemóvel, ela fica só no telemóvel e aparece um aviso a lembrar.
 - **Jogos dentro do slide** (`.game`, modo «Só neste ecrã») e **arrastar**: rodar uma cena 3D, arrastar peças para colunas. Só passam cliques e valores.
 - **As ferramentas D e Q das aulas** (desenhar, quadro): são de cada aparelho. Para desenhar para todos usa-se «Desenhar» do palco.
 - Quem abre a página a meio recebe o slide, os riscos e a janela aberta, mas não os blocos que já tinham sido abertos dentro do slide.
+
+Chegou a existir (2 de dezembro de 2026) uma maneira de lançar os jogos ao vivo a partir do telemóvel, com o jogo a correr no computador da sala e o telemóvel a servir de comando. Foi retirada no mesmo dia: num teste real, o telemóvel de quem entrava na sala ficava preso em «A entrar…», e a causa não foi encontrada.
 
 Um toque repetido no projetor pode não fazer som se ninguém tiver tocado nessa página antes: os navegadores só deixam uma página fazer som depois de um toque verdadeiro.
 
@@ -101,7 +81,7 @@ Com o site servido no computador (na pasta do repositório: `python3 -m http.ser
     http://localhost:8000/palco/?ensaio&papel=comando&f=ai-2ano/o-trabalho
     http://localhost:8000/palco/?ensaio
 
-A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem fica guardado. Num computador, a janela do professor também é «ecrã da sala» (tem rato), por isso os jogos abrem nela; para ensaiar o comando do jogo, acrescenta `&aluno` ao endereço do professor.
+A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem fica guardado.
 
 ## Limites conhecidos
 
@@ -116,5 +96,5 @@ A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem
 | Ficheiro | O que faz |
 | --- | --- |
 | `index.html`, `palco.css` | A moldura, o comando e o menu |
-| `palco.js` | Lê e muda o slide da aula, publica e segue o estado, desenha e sincroniza os riscos, repete os toques dentro do slide, espelha as janelas, trata do zoom e lança e comanda os jogos ao vivo no ecrã da sala |
+| `palco.js` | Lê e muda o slide da aula, publica e segue o estado, desenha e sincroniza os riscos, repete os toques dentro do slide, espelha as janelas e trata do zoom |
 | `config.js` | Ligação ao projeto Firebase «esmp-lessons» e tamanhos do palco |

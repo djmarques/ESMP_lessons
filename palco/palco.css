@@ -3,7 +3,7 @@
    Ideia do desenho: um comando de apresentações, não uma barra de ferramentas.
    Com o telemóvel deitado, o polegar esquerdo muda de slide (duas teclas
    grandes) e o direito tem quatro teclas com nome. O resto só aparece quando
-   o seu modo está ligado: a caneta («Desenhar») ou o comando de um jogo.
+   o seu modo está ligado: a caneta («Desenhar») ou a régua de zoom.
    A única coisa a cores é a tecla «seguinte» e o que estiver ligado.
    Cores do site das aulas: azul-marinho, laranja queimado, creme. */
 :root {
@@ -59,12 +59,12 @@ body.caneta #tinta { pointer-events: auto; cursor: crosshair; }
 #lupa output { min-width: 54px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
 
 /* ---------- teclas ---------- */
-#passos, #barra, #tinteiro, #jogo { position: fixed; z-index: 10; background: var(--navy); display: grid; gap: 8px; padding: 8px; }
-#passos[hidden], #barra[hidden], #tinteiro[hidden], #jogo[hidden] { display: none; }
-#passos button, #barra button, #tinteiro button, #jogo button, #menu button, #entrar {
+#passos, #barra, #tinteiro { position: fixed; z-index: 10; background: var(--navy); display: grid; gap: 8px; padding: 8px; }
+#passos[hidden], #barra[hidden], #tinteiro[hidden] { display: none; }
+#passos button, #barra button, #tinteiro button, #menu button, #entrar {
   background: var(--tecla); border: 1px solid var(--linha); border-radius: 12px; min-height: 44px; padding: 0 8px; font-weight: 700;
 }
-#passos button:active, #barra button:active, #tinteiro button:active, #jogo button:active, #menu button:active { background: var(--tecla-toque); }
+#passos button:active, #barra button:active, #tinteiro button:active, #menu button:active { background: var(--tecla-toque); }
 
 /* mudar de slide: as duas teclas maiores; «seguinte» é a única a cores */
 #passos button { display: grid; place-items: center; min-height: 0; border-radius: 16px; }
@@ -93,20 +93,6 @@ body.deitado #tinteiro { top: 0; bottom: 0; right: var(--barra); width: var(--ti
 body.deitado #cores { grid-template-columns: 1fr 1fr; }
 body.em-pe #tinteiro { left: 0; right: 0; bottom: var(--barra); height: var(--tinteiro); grid-template-columns: 1fr repeat(3, 44px); align-content: center; border-top: 1px solid var(--linha); }
 body.em-pe #cores { grid-template-columns: repeat(6, minmax(0, 40px)); }
-
-/* comando do jogo ao vivo: toma o lugar das ferramentas */
-#jogo { align-content: stretch; }
-#jogo p { margin: 0; font-size: 13px; line-height: 1.25; opacity: .85; }
-#jogo .principal { background: var(--laranja); border-color: var(--laranja); color: #fff; font-size: 20px; min-height: 76px; }
-#jogo .principal:active { background: var(--laranja-toque); }
-#jogo .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-#jogo .opcoes button { font-size: 18px; padding: 0; }
-#jogo .discreto { background: transparent; font-weight: 400; }
-#jogo button.armado { background: #7A1F1F; border-color: #B23A3A; color: #fff; }
-body.deitado #jogo { top: 0; right: 0; bottom: 0; width: var(--barra); grid-template-rows: auto 1fr auto auto auto; padding-right: max(8px, env(safe-area-inset-right)); }
-body.em-pe #jogo { left: 0; right: 0; bottom: 0; height: var(--barra); grid-template-columns: 1fr 1fr; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
-body.em-pe #jogo p, body.em-pe #jogo .principal { grid-column: 1 / -1; }
-body.em-pe #jogo .principal { min-height: 56px; }
 
 /* ---------- menu «Mais» ---------- */
 #menu { position: fixed; inset: 0; z-index: 20; background: rgba(14, 20, 25, .7); display: grid; place-items: center; padding: 16px; }
