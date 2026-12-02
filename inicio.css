@@ -9,11 +9,13 @@
 /* ---------- 1. Base ---------- */
 :root {
   --navy: #1E2A33; --orange: #A44A16; --accent: #F0A673; --cream: #F6F3EC;
+  --barra: #1B3550;      /* a barra de cima: o azul das aulas (#2A6390), mais escuro. Para outro tom, muda só esta linha */
   --fundo: #FAF8F4; --text: #414C56; --muted: #68727B; --line: #E2DDD2;
   --blue: #2A6390; --green: #556B3C;
   --head: Cambria, Caladea, Georgia, serif; --body: Calibri, Carlito, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }      /* quem salta para uma secção não fica com o título tapado pela barra */
 body { margin: 0; font-family: var(--body); color: var(--text); background: var(--fundo); font-size: 18px; line-height: 1.45; }
 h1, h2, h3, p, ol { margin: 0; }
 ol { padding: 0; list-style: none; }
@@ -25,24 +27,27 @@ svg.ic .tom { fill: currentColor; stroke: none; opacity: .22; }      /* segundo 
 button, input, select { font: inherit; }
 
 /* ---------- 2. Barra de cima: nome do site, código da sala, entrada do professor ---------- */
-.barra { background: #fff; border-bottom: 1px solid var(--line); }
-.barra .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-top: 10px; padding-bottom: 10px; }
-.marca { font-family: var(--head); font-size: 27px; font-weight: 700; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-.marca img { width: 30px; height: 30px; }
-.escola { font-size: 15px; color: var(--muted); margin-right: auto; }
+/* Fica sempre à vista, colada ao cimo, e o resto da página passa-lhe por baixo. A cor está em --barra, no cimo deste ficheiro. */
+.barra { position: sticky; top: 0; z-index: 30; background: var(--barra); color: var(--cream); border-bottom: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 4px 14px rgba(8, 14, 20, .22); }
+.barra :focus-visible { outline-color: var(--accent); }
+.barra .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-top: 9px; padding-bottom: 9px; }
+.marca { font-family: var(--head); font-size: 27px; font-weight: 700; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.marca img { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
+.escola { font-size: 15px; color: rgba(246, 243, 236, .74); margin-right: auto; }
 .sala { display: flex; align-items: center; gap: 8px; }
-.sala label { font-size: 15px; color: var(--muted); }
-.sala input { width: 104px; min-height: 40px; padding: 6px 10px; border: 1px solid #A8A193; border-radius: 8px; color: var(--navy); text-transform: uppercase; letter-spacing: .08em; }
-.sala button { min-height: 40px; padding: 6px 16px; border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; }
-.palco { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; min-height: 40px; padding: 6px 14px 6px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; color: var(--muted); text-decoration: none; }
-.palco:hover { border-color: var(--navy); color: var(--navy); }
-.palco .ponto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #B9B2A5; }
+.sala label { font-size: 15px; color: rgba(246, 243, 236, .74); }
+.sala input { width: 104px; min-height: 40px; padding: 6px 10px; border: 1px solid rgba(246, 243, 236, .42); border-radius: 8px; background: rgba(255, 255, 255, .07); color: #fff; text-transform: uppercase; letter-spacing: .08em; }
+.sala input::placeholder { color: rgba(246, 243, 236, .62); }
+.sala button { min-height: 40px; padding: 6px 16px; border-radius: 8px; border: 1px solid var(--cream); background: var(--cream); color: var(--navy); font-weight: 700; cursor: pointer; }
+.sala button:hover { background: #fff; }
+.palco { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; min-height: 40px; padding: 6px 14px 6px 11px; border: 1px solid rgba(246, 243, 236, .32); border-radius: 8px; font-size: 16px; color: var(--cream); text-decoration: none; }
+.palco:hover { border-color: var(--cream); background: rgba(255, 255, 255, .08); }
+.palco svg { flex: none; width: 21px; height: 21px; }
 .palco span { white-space: nowrap; }
-.palco b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent); }
+.palco b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .palco b:empty { display: none; }
 /* enquanto há aula a decorrer: o botão acende-se e diz que aula é */
-.palco.agora, .palco.agora:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
-.palco.agora .ponto { background: var(--accent); }
+.palco.agora, .palco.agora:hover { background: var(--accent); border-color: var(--accent); color: var(--navy); }
 /* em ecrãs largos, o botão aceso fica na mesma linha, a seguir ao nome do site, e encolhe (com reticências) se a aula tiver um nome comprido */
 @media (min-width: 701px) {
   .barra:has(.palco.agora) .escola { display: none; }
@@ -162,9 +167,16 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 20px 0 24
 /* ---------- 6. Ecrãs estreitos ---------- */
 @media (max-width: 700px) {
   .wrap { padding: 0 18px; }
-  .escola { flex-basis: 100%; order: 3; margin: 0; }
-  .sala { margin-left: auto; }
-  .sala label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* fica só para leitores de ecrã; a caixa diz «Código» */
+  /* a barra não pode roubar ecrã: uma linha só. O nome da escola passa para o rodapé e o botão «Aula ao vivo»
+     fica só com o ícone; quando há aula, ganha uma segunda linha e diz qual é */
+  .barra .wrap { gap: 8px; padding-top: 7px; padding-bottom: 7px; }
+  .escola { display: none; }
+  .marca { margin-right: auto; font-size: 25px; }
+  .sala input { width: 92px; }
+  .sala button { padding: 6px 13px; }
+  .sala label, .palco:not(.agora) #vivo-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* ficam só para leitores de ecrã */
+  .palco:not(.agora) { width: 40px; padding: 0; justify-content: center; }
+  .palco.agora { order: 3; flex-basis: 100%; }
   .topo { padding: 16px 0 32px; }
   .antes { margin-top: 26px; }
   .lead { font-size: 19px; }
