@@ -15,6 +15,9 @@
      live/riscos/<slide>/<risco>   { c cor, e espessura, p: { 0: 'x,y;x,y', 1: … } }
                             coordenadas em décimos de milésimo da largura do
                             palco, medidas no conteúdo (contam com o deslocamento)
+     live/toques/<toque>    { d aparelho, f, s, a: 'c' clique | 'v' valor, c caminho, v }
+                            o que o professor faz dentro do slide (abrir um bloco,
+                            virar um cartão, mexer num cursor); apaga-se segundos depois
 
    A aula corre dentro de um <iframe> e NÃO sabe que está no palco: lê-se o
    slide e o passo pelas classes (.slide.current, ge1…geN, [data-step].on) e
@@ -25,7 +28,8 @@
    palco/?ensaio noutra, no mesmo navegador (ver LEIA-ME.md).
 
    Secções: 1. utilitários · 2. ligação (Firebase ou ensaio) · 3. palco e
-   aula · 4. seguir e publicar o estado · 5. riscos · 6. comando · 7. arranque
+   aula · 4. seguir e publicar o estado · 5. riscos · 6. toques dentro do
+   slide · 7. comando · 8. arranque
    ===================================================================== */
 (function () {
   'use strict';
@@ -38,7 +42,7 @@
   const U = 10000;                                // unidades por largura de palco
   const $ = s => document.querySelector(s);
   const moldura = $('#moldura'), palco = $('#palco'), quadro = $('#aula'), cv = $('#tinta'), ctx = cv.getContext('2d');
-  const elEspera = $('#espera'), barra = $('#barra'), menu = $('#menu'), btEntrar = $('#entrar'), elAviso = $('#aviso');
+  const elEspera = $('#espera'), barra = $('#barra'), passos = $('#passos'), menu = $('#menu'), btEntrar = $('#entrar'), elAviso = $('#aviso');
   const FORMATOS = (CFG.formatos && CFG.formatos.length) ? CFG.formatos : [{ nome: 'Normal · 16:9', w: 1280, h: 720 }];
   const CORES = ['#E0732B', '#D64541', '#3C8DC9', '#6FA13F', '#1E2A33', '#FFFFFF'];
   const ESPESSURAS = [30, 55, 110];               // ≈ 4, 7 e 14 píxeis num palco de 1280
@@ -82,6 +86,13 @@
       aoUtilizador: f => AU.onAuthStateChanged(auth, u => f(u ? { nome: u.email || u.displayName || 'conta Google' } : null)),
       entrar: () => AU.signInWithPopup(auth, new AU.GoogleAuthProvider()),
       sair: () => AU.signOut(auth),
+      // toques: cada um é um registo novo, que quem segue recebe uma vez; apaga-se passados uns segundos
+      toque(v) { const r = D.push(R('toques')); setTimeout(() => D.remove(r).catch(() => {}), 5000); return D.set(r, Object.assign({ t: D.serverTimestamp() }, v)); },
+      aoToque(fn) {
+        let dif = 0; D.onValue(D.ref(db, '.info/serverTimeOffset'), s => { dif = s.val() || 0; });
+        D.onChildAdded(R('toques'), s => { const v = s.val(); if (v && Date.now() + dif - (Number(v.t) || 0) < 6000) fn(v); });      // os antigos não se repetem
+      },
+      limpaToques: () => D.remove(R('toques')),
       // as regras só deixam escrever em «live» à conta do professor: experimenta-se e vê-se
       podeEscrever: () => D.set(R('prof'), { visto: D.serverTimestamp() }).then(() => true, () => false),
       aoLigado: f => D.onValue(D.ref(db, '.info/connected'), s => f(!!s.val()))
@@ -93,7 +104,7 @@
   function ligarEnsaio() {
     const canal = new BroadcastChannel('palco-ensaio');
     const loja = { estado: null, riscos: {} };
-    let fEstado = null, ouv = null;                      // ouv = { ch, h } do slide à vista
+    let fEstado = null, fToque = null, ouv = null;       // ouv = { ch, h } do slide à vista
     const comandante = PAR.get('papel') === 'comando';
     let n = 0;
     function faz(o) {
@@ -103,6 +114,7 @@
       else if (o.t === 'apaga') { if (loja.riscos[o.ch]) delete loja.riscos[o.ch][o.k]; if (ouv && ouv.ch === o.ch) ouv.h.tirado(o.k); }
       else if (o.t === 'limpa') { const ks = Object.keys(loja.riscos[o.ch] || {}); delete loja.riscos[o.ch]; if (ouv && ouv.ch === o.ch) ks.forEach(k => ouv.h.tirado(k)); }
       else if (o.t === 'limpaTudo') { const ks = ouv ? Object.keys(loja.riscos[ouv.ch] || {}) : []; loja.riscos = {}; if (ouv) ks.forEach(k => ouv.h.tirado(k)); }
+      else if (o.t === 'toque') { if (fToque) fToque(o.v); }
       else if (o.t === 'ola') { canal.postMessage({ t: 'tudo', loja: loja }); }
       else if (o.t === 'tudo' && !loja.estado && o.loja.estado) { loja.riscos = o.loja.riscos; faz({ t: 'estado', v: o.loja.estado }); }
     }
@@ -118,6 +130,9 @@
       apaga: (ch, k) => manda({ t: 'apaga', ch: ch, k: k }),
       limpa: ch => manda({ t: 'limpa', ch: ch }),
       limpaTudo: () => manda({ t: 'limpaTudo' }),
+      toque: v => manda({ t: 'toque', v: v }),
+      aoToque(fn) { fToque = fn; },
+      limpaToques: () => Promise.resolve(),
       aoUtilizador: f => f(comandante ? { nome: 'ensaio (sem conta)' } : null),
       entrar: () => Promise.reject(new Error('ensaio')),
       sair: () => Promise.resolve(),
@@ -143,10 +158,12 @@
     document.body.classList.toggle('deitado', deitado);
     document.body.classList.toggle('em-pe', !deitado);
     document.body.classList.toggle('com-barra', comando);
-    document.body.classList.toggle('caneta', comando && modo === 'caneta');
-    const B = comando ? (deitado ? 112 : 214) : 0;
+    pintarModo();
+    // B: faixa das ferramentas · P: faixa dos botões anterior e seguinte (à esquerda se deitado, por cima das ferramentas se de pé)
+    const B = comando ? (deitado ? 118 : 112) : 0, P = comando ? (deitado ? 92 : 88) : 0;
     document.documentElement.style.setProperty('--barra', B + 'px');
-    const lw = innerWidth - (deitado ? B : 0), lh = innerHeight - (deitado ? 0 : B);
+    document.documentElement.style.setProperty('--passos', P + 'px');
+    const lw = innerWidth - (deitado ? B + P : 0), lh = innerHeight - (deitado ? 0 : B + P);
     const s = Math.min(lw / palcoW, lh / palcoH);
     palco.style.width = palcoW + 'px'; palco.style.height = palcoH + 'px';
     palco.style.transform = 'translate(' + ((lw - palcoW * s) / 2) + 'px,' + ((lh - palcoH * s) / 2) + 'px) scale(' + s + ')';
@@ -155,10 +172,13 @@
     pintar();
   }
 
+  /** A caneta só apanha os toques quando há um slide à vista: na página inicial o dedo tem de chegar aos cartões das aulas. */
+  function pintarModo() { document.body.classList.toggle('caneta', comando && modo === 'caneta' && !!atual); }
+
   /** Abre uma aula no palco ('' abre a página inicial, para escolher). */
   function abrirAula(pasta, slide) {
     if (pasta && !pastaValida(pasta)) return;
-    aCarregar = pasta; pronto = false; doc = win = null; atual = null; seguirChave();
+    aCarregar = pasta; pronto = false; doc = win = null; atual = null; seguirChave(); pintarModo();
     espera(null);
     quadro.src = RAIZ + (pasta ? pasta + '/' : '') + 'index.html' + (slide && idValido(slide) ? '#' + slide : '');
   }
@@ -203,8 +223,13 @@
     win.addEventListener('keydown', e => {
       if ((e.key === 'f' || e.key === 'F') && !e.altKey && !e.ctrlKey && !e.metaKey && !(e.target.closest && e.target.closest('input, textarea, select'))) { e.preventDefault(); e.stopImmediatePropagation(); ecraInteiro(); }
     }, true);
-    atual = ler(); seguirChave(); pintar();
-    if (!atual) return;                                   // página inicial ou outra: nada a seguir
+    doc.addEventListener('click', aoClicar, true);
+    doc.addEventListener('input', aoEscrever, true);
+    atual = ler(); seguirChave(); pintar(); pintarModo();
+    if (!atual) {                                         // página inicial ou outra: nada a seguir
+      if (comando && f === '') aviso('Toca numa aula para a abrir em todos os ecrãs.', false, 6000);
+      return;
+    }
     if (conhecido && conhecido.f === f) aplicar(conhecido);
     else if (comando) publicar(true);
   });
@@ -375,14 +400,85 @@
   }
   cv.addEventListener('pointerup', fimRisco); cv.addEventListener('pointercancel', fimRisco);
 
-  /* ---------- 6. Comando ----------------------------------------------- */
+  /* ---------- 6. Toques dentro do slide -------------------------------- */
+  /* No modo «Mexer», o que o professor faz dentro do slide repete-se nos outros
+     ecrãs: cliques (abrir um bloco, virar um cartão, escolher uma opção) e valores
+     (cursores, listas, caixas de texto). Cada elemento é indicado pelo caminho
+     desde o slide («2.0.3» = 3.º filho, 1.º filho, 4.º filho), que é igual em
+     todos os aparelhos porque a página é a mesma.
+     Ficam de fora, de propósito: os jogos (.game), as janelas que se abrem por
+     cima do slide (código QR, respostas da turma, ao vivo) e as ligações que
+     abrem outra página. Essas continuam a ser de cada aparelho. */
+  const MEU = Math.random().toString(36).slice(2, 10);       // este aparelho (para não repetir os meus próprios toques)
+  const FORA = '.game, [data-esmp-jogo], a[target="_blank"], a[href]:not([href^="#"])';
+  const janelas = () => doc.querySelectorAll('.esmp-ov, .phone-modal:not([hidden])').length;
+
+  /** Caminho de um elemento desde o slide, ou null se não estiver dentro dele. */
+  function caminhoDe(slide, el) {
+    const c = [];
+    for (let x = el; x !== slide; x = x.parentElement) {
+      if (!x || !x.parentElement) return null;
+      c.unshift(Array.prototype.indexOf.call(x.parentElement.children, x));
+    }
+    return c.join('.');
+  }
+  function elementoEm(slide, c) {
+    let x = slide;
+    if (c !== '') for (const i of c.split('.')) { x = x.children[Number(i)]; if (!x) return null; }
+    return x;
+  }
+  /** O slide à vista e o alvo, se o toque for dos que se repetem nos outros ecrãs. */
+  function alvoDe(e) {
+    if (!comando || !T || !e.isTrusted || !pastaValida(f)) return null;            // isTrusted: só o que o professor fez com o dedo, não as repetições
+    const sl = doc.querySelector('.slide.current'), el = e.target;
+    if (!sl || !sl.id || !el || !el.closest || !sl.contains(el) || el.closest(FORA)) return null;
+    const c = caminhoDe(sl, el);
+    return c === null ? null : { s: sl.id, c: c, el: el };
+  }
+  function aoClicar(e) {
+    const a = alvoDe(e); if (!a) return;
+    const antes = janelas();
+    setTimeout(() => {                                       // depois de a aula tratar o clique
+      if (!doc || janelas() > antes) return;                 // abriu uma janela por cima do slide: é só deste aparelho
+      T.toque({ d: MEU, f: f, s: a.s, a: 'c', c: a.c }).catch(() => {});
+    }, 0);
+  }
+  const valores = new Map(); let tValores = null;
+  function aoEscrever(e) {
+    const a = alvoDe(e); if (!a) return;
+    if (!a.el.matches('input, select, textarea') || /^(checkbox|radio|file|password)$/.test(a.el.type)) return;   // caixas de assinalar seguem pelo clique
+    valores.set(a.s + '|' + a.c, { d: MEU, f: f, s: a.s, a: 'v', c: a.c, v: String(a.el.value).slice(0, 2000) });
+    if (!tValores) tValores = setTimeout(() => {             // um cursor a ser arrastado manda, no máximo, um valor a cada 70 ms
+      tValores = null; valores.forEach(v => T.toque(v).catch(() => {})); valores.clear();
+    }, 70);
+  }
+
+  /** Chegou um toque do professor: repete-o na aula deste aparelho. */
+  function recebeToque(v, tentativa) {
+    if (!v || v.d === MEU || !pronto || !doc || v.f !== f || !idValido(v.s) || typeof v.c !== 'string' || !/^(\d+(\.\d+){0,60})?$/.test(v.c)) return;
+    if (aplicando || !atual || atual.s !== v.s) {            // ainda a chegar a esse slide: espera um instante
+      if ((tentativa || 0) < 8) setTimeout(() => recebeToque(v, (tentativa || 0) + 1), 120);
+      return;
+    }
+    const sl = doc.getElementById(v.s), el = sl && elementoEm(sl, v.c);
+    if (!el || el.closest(FORA)) return;
+    if (v.a === 'c') {
+      if (typeof el.click === 'function') el.click();
+      else el.dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true, view: win }));
+    } else if (v.a === 'v' && el.matches('input, select, textarea') && !/^(checkbox|radio|file|password)$/.test(el.type)) {
+      el.value = String(v.v == null ? '' : v.v).slice(0, 2000);
+      el.dispatchEvent(new win.Event('input', { bubbles: true })); el.dispatchEvent(new win.Event('change', { bubbles: true }));
+    }
+  }
+
+  /* ---------- 7. Comando ----------------------------------------------- */
   const elCores = $('#cores'), elFormato = $('#formato');
   CORES.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.cor = c; b.style.setProperty('--c', c); b.setAttribute('aria-label', 'Cor'); elCores.appendChild(b); });
   FORMATOS.forEach((x, i) => { const o = document.createElement('option'); o.value = i; o.textContent = x.nome + ' (' + x.w + ' × ' + x.h + ')'; elFormato.appendChild(o); });
 
   function pintarFormato() { elFormato.value = String(FORMATOS.findIndex(x => x.w === palcoW && x.h === palcoH)); }
   function pintarBarra() {
-    barra.hidden = !comando; btEntrar.hidden = comando || !T || ENSAIO;
+    barra.hidden = passos.hidden = !comando; btEntrar.hidden = comando || !T || ENSAIO;
     barra.querySelector('[data-a=caneta]').classList.toggle('on', modo === 'caneta');
     barra.querySelector('[data-a=mexer]').classList.toggle('on', modo === 'mexer');
     elCores.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.cor === cor));
@@ -396,14 +492,18 @@
     const b = e.target.closest('button'); if (!b) return;
     const a = b.dataset.a;
     if (b.dataset.cor) { cor = b.dataset.cor; modo = 'caneta'; }
-    else if (a === 'anterior') tecla('ArrowLeft');
-    else if (a === 'seguinte') tecla('ArrowRight');
     else if (a === 'caneta' || a === 'mexer') modo = a;
+    else if (a === 'aulas') abrirAula('');
     else if (a === 'esp') esp = ESPESSURAS[(ESPESSURAS.indexOf(esp) + 1) % ESPESSURAS.length];
     else if (a === 'desfazer') { const ks = Array.from(riscos.keys()); if (ks.length && chave) T.apaga(chave, ks[ks.length - 1]).catch(falhou); }
     else if (a === 'limpar') { if (chave) T.limpa(chave).catch(falhou); }
     else if (a === 'menu') { armado = false; menu.querySelector('[data-a=limpar-tudo]').textContent = 'Apagar os riscos de todos os slides'; menu.hidden = false; }
     pintarBarra();
+  });
+
+  passos.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tecla(b.dataset.a === 'anterior' ? 'ArrowLeft' : 'ArrowRight');
   });
 
   let armado = false;
@@ -415,7 +515,6 @@
       if (!armado) { armado = true; b.textContent = 'Carrega outra vez para apagar tudo'; return; }   // dois toques, para não acontecer por engano
       T.limpaTudo().catch(falhou);
     }
-    else if (a === 'aulas') abrirAula('');
     else if (a === 'inteiro') ecraInteiro();
     else if (a === 'sair') T.sair();
     menu.hidden = true;
@@ -445,7 +544,7 @@
   });
   window.addEventListener('resize', medir);
 
-  /* ---------- 7. Arranque ---------------------------------------------- */
+  /* ---------- 8. Arranque ---------------------------------------------- */
   const F0 = pastaValida(PAR.get('f')) ? PAR.get('f') : null;      // palco/?f=ai-2ano/o-trabalho
   const S0 = idValido(location.hash.slice(1)) ? location.hash.slice(1) : null;
   let arrancou = false, sabeConta = false, sabeEstado = false;
@@ -478,6 +577,7 @@
       if (u) T.podeEscrever().then(fim); else fim(false);
     });
     T.aoEstado(e => { sabeEstado = true; if (e) recebe(e); arrancar(); });
+    T.aoToque(v => recebeToque(v, 0));
     setTimeout(() => { sabeConta = sabeEstado = true; arrancar(); }, 5000);              // não fica à espera para sempre
   }).catch(() => {
     aviso('Sem ligação ao serviço de sincronização. A aula funciona, mas sem desenho ao vivo.', true, 0);

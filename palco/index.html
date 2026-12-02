@@ -21,9 +21,11 @@
 </main>
 
 <!-- Comando do professor: só aparece depois de entrar com a conta Google do professor -->
-<nav id="barra" hidden aria-label="Comando do professor">
+<nav id="passos" hidden aria-label="Mudar de slide">
   <button type="button" data-a="anterior" title="Anterior" aria-label="Anterior">◀</button>
   <button type="button" data-a="seguinte" title="Seguinte" aria-label="Seguinte">▶</button>
+</nav>
+<nav id="barra" hidden aria-label="Comando do professor">
   <button type="button" data-a="caneta" title="Caneta: desenhar por cima do slide" aria-label="Caneta">✏️</button>
   <button type="button" data-a="mexer" title="Mexer: tocar no slide (botões, deslizar, cartões)" aria-label="Mexer no slide">✋</button>
   <span id="cores"></span>
@@ -31,6 +33,7 @@
   <button type="button" data-a="desfazer" title="Apagar o último risco" aria-label="Apagar o último risco">↶</button>
   <button type="button" data-a="limpar" title="Apagar os riscos deste slide" aria-label="Apagar os riscos deste slide">🗑</button>
   <button type="button" data-a="menu" title="Mais opções" aria-label="Mais opções">⋯</button>
+  <button type="button" data-a="aulas" class="texto" title="Escolher a aula: abre a página inicial dentro do palco">Aulas</button>
 </nav>
 
 <div id="menu" hidden>
@@ -38,7 +41,6 @@
     <h2>Palco ao vivo</h2>
     <p id="quem"></p>
     <label>Tamanho do palco <select id="formato"></select></label>
-    <button type="button" data-a="aulas">Escolher outra aula</button>
     <button type="button" data-a="limpar-tudo">Apagar os riscos de todos os slides</button>
     <button type="button" data-a="inteiro">Ecrã inteiro</button>
     <button type="button" data-a="sair">Sair da conta</button>

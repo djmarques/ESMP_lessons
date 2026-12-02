@@ -11,29 +11,42 @@ Nenhum ficheiro das aulas foi alterado: a aula corre dentro do palco tal como es
 | Computador da sala (projetor) | `https://djmarques.github.io/ESMP_lessons/palco/` | Não. Fica «À espera do professor…» e depois acompanha. |
 | Telemóvel ou tablet do professor | `https://djmarques.github.io/ESMP_lessons/palco/?f=ai-2ano/o-trabalho` (a pasta da aula) | Sim: botão «Professor», no canto superior direito. |
 
-Sem `?f=…`, o telemóvel do professor abre a página inicial dentro do palco, para escolher a aula. No projetor, a tecla `F` põe em ecrã inteiro.
+Serve para todas as aulas do site, incluindo as que vierem a ser criadas: o palco não tem lista própria. O botão **Aulas** abre a página inicial do site dentro do palco, que lê o `catalogo.js`; um tema novo no catálogo aparece logo aí. Toca-se na aula e ela abre em todos os ecrãs. Sem `?f=…` no endereço, o telemóvel do professor retoma a última aula aberta; da primeira vez, começa nessa página.
 
-O telemóvel funciona melhor deitado.
+No projetor, a tecla `F` põe em ecrã inteiro. O telemóvel funciona melhor deitado.
 
 ### O comando (só aparece ao professor)
 
+Com o telemóvel deitado, os dois botões grandes de mudar de slide ficam à esquerda e as ferramentas à direita. De pé, fica tudo em baixo.
+
 | Botão | O que faz |
 | --- | --- |
-| ◀ ▶ | Passo ou slide anterior e seguinte |
+| ◀ ▶ (grandes) | Passo ou slide anterior e seguinte |
 | ✏️ Caneta | O dedo desenha por cima do slide |
-| ✋ Mexer | O dedo toca no slide: deslizar, botões, cartões |
+| ✋ Mexer | O dedo toca no slide, e o que fizeres repete-se nos outros ecrãs (ver abaixo) |
 | Cores, traço | Cor e espessura do risco |
 | ↶ | Apaga o último risco deste slide |
 | 🗑 | Apaga os riscos deste slide |
-| ⋯ | Tamanho do palco, escolher outra aula, apagar os riscos de todos os slides, ecrã inteiro, sair da conta |
+| ⋯ | Tamanho do palco, apagar os riscos de todos os slides, ecrã inteiro, sair da conta |
+| Aulas | Escolher outra aula |
 
 Os riscos ficam guardados no slide onde foram feitos, até serem apagados: voltam a aparecer quando se regressa a esse slide, mesmo noutro dia.
 
 ## O que acompanha e o que não acompanha
 
-Acompanha: a aula aberta, o slide, o passo, o deslocamento da página, os riscos e o tamanho do palco.
+Acompanha:
 
-Não acompanha: o que se faz dentro de um slide no modo «Mexer» (virar um cartão, mexer num cursor, rodar uma cena 3D, responder a um questionário). Isso acontece só no aparelho em que se toca. Os jogos e os códigos QR continuam a funcionar no projetor, a partir do computador da sala.
+- a aula aberta, o slide, o passo, o deslocamento da página, os riscos e o tamanho do palco;
+- no modo «Mexer», os toques dentro do slide: abrir e fechar um bloco, virar um cartão, escolher uma opção num questionário, carregar num botão do slide, mexer num cursor, escolher numa lista, escrever numa caixa de texto.
+
+Não acompanha, de propósito:
+
+- **Jogos** (`.game`) e tudo o que abre uma **janela por cima do slide**: código QR, «Respostas da turma», «Ao vivo», pergunta rápida. Cada aparelho abriria a sua sala e as suas respostas. Continuam a ser lançados no computador da sala.
+- **Arrastar**: rodar uma cena 3D, arrastar peças para colunas. Só passam cliques e valores.
+- **As ferramentas D, Q e G das aulas** (desenhar, quadro, grafo): são de cada aparelho. Para desenhar para todos usa-se a caneta do palco.
+- Quem abre a página a meio recebe o slide e os riscos, mas não os blocos que já tinham sido abertos.
+
+Um toque repetido no projetor pode não fazer som se ninguém tiver tocado nessa página antes: os navegadores só deixam uma página fazer som depois de um toque verdadeiro.
 
 Se alguém mudar de slide no computador da sala sem ter entrado com a conta, o telemóvel não fica a saber. O projetor volta ao slide do professor assim que este muda de slide ou começa um risco.
 
@@ -64,12 +77,12 @@ A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem
 - **Quebras de linha:** se um navegador partir uma linha de texto noutro sítio, os riscos junto a esse texto ficam um pouco desviados.
 - **Passos que mexem no slide:** um risco fica onde foi feito. Se o passo seguinte deslocar o conteúdo, o risco não o acompanha.
 - **Cenas 3D** podem ficar ligeiramente menos nítidas quando o palco é esticado num ecrã grande.
-- **Plano gratuito do Firebase:** 100 aparelhos ligados ao mesmo tempo.
+- **Plano gratuito do Firebase:** não há limite de tempo de utilização. Os limites são 100 aparelhos ligados ao mesmo tempo, 1 GB guardado e 10 GB descarregados por mês. Só os riscos, os toques e as mudanças de slide passam pelo Firebase (as aulas vêm do GitHub), por isso o uso normal fica muito abaixo.
 
 ## Ficheiros
 
 | Ficheiro | O que faz |
 | --- | --- |
 | `index.html`, `palco.css` | A moldura, o comando e o menu |
-| `palco.js` | Lê e muda o slide da aula, publica e segue o estado, desenha e sincroniza os riscos |
+| `palco.js` | Lê e muda o slide da aula, publica e segue o estado, desenha e sincroniza os riscos, repete os toques dentro do slide |
 | `config.js` | Ligação ao projeto Firebase «esmp-lessons» e tamanhos do palco |
