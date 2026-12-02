@@ -11,13 +11,16 @@
    O que viaja pelo Firebase (ramo «live»):
      live/estado            { f, s, p, r, w, h, n }
                             f pasta da aula · s id do slide · p passo ·
-                            r deslocamento («a,b,c») · w×h tamanho do palco
+                            r deslocamento («a,b,c») · w×h tamanho do palco ·
+                            z zoom partilhado («zoom,x,y»), só se o professor o ligar
      live/riscos/<slide>/<risco>   { c cor, e espessura, p: { 0: 'x,y;x,y', 1: … } }
                             coordenadas em décimos de milésimo da largura do
                             palco, medidas no conteúdo (contam com o deslocamento)
      live/toques/<toque>    { d aparelho, f, s, a: 'c' clique | 'v' valor, c caminho, v }
                             o que o professor faz dentro do slide (abrir um bloco,
                             virar um cartão, mexer num cursor); apaga-se segundos depois
+                            a: 'j' lança um jogo ao vivo no ecrã da sala · a: 'r' tecla do
+                            comando desse jogo (avançar, opção, fechar)
      live/janela/e          { d aparelho, f, h } o HTML das janelas abertas no aparelho do
                             professor (código QR, respostas da turma, pergunta rápida, grafo),
                             para os outros ecrãs mostrarem uma cópia que não se mexe
@@ -47,6 +50,10 @@
   const $ = s => document.querySelector(s);
   const moldura = $('#moldura'), palco = $('#palco'), quadro = $('#aula'), cv = $('#tinta'), ctx = cv.getContext('2d');
   const elEspera = $('#espera'), barra = $('#barra'), passos = $('#passos'), menu = $('#menu'), btEntrar = $('#entrar'), elAviso = $('#aviso');
+  const tinteiro = $('#tinteiro'), jogoEl = $('#jogo'), lupa = $('#lupa');
+  // Ecrã da sala: é onde correm os jogos ao vivo que o professor lança do telemóvel. Por omissão, qualquer
+  // aparelho com rato (computador); telemóveis e tablets só acompanham. palco/?sala força, palco/?aluno impede.
+  const ecraSala = PAR.has('sala') || (!PAR.has('aluno') && !matchMedia('(pointer: coarse)').matches);
   const FORMATOS = (CFG.formatos && CFG.formatos.length) ? CFG.formatos : [{ nome: 'Normal · 16:9', w: 1280, h: 720 }];
   const CORES = ['#E0732B', '#D64541', '#3C8DC9', '#6FA13F', '#1E2A33', '#FFFFFF'];
   const ESPESSURAS = [30, 55, 110];               // ≈ 4, 7 e 14 píxeis num palco de 1280
@@ -64,7 +71,13 @@
     elAviso.textContent = texto; elAviso.classList.toggle('erro', !!erro); elAviso.hidden = false;
     if (ms !== 0) tAviso = setTimeout(() => { elAviso.hidden = true; }, ms || 4500);
   }
-  function espera(texto) { elEspera.hidden = !texto; palco.hidden = !!texto; if (texto) elEspera.textContent = texto; }
+  function espera(texto) {
+    elEspera.hidden = !texto; palco.hidden = !!texto;
+    if (!texto) return;
+    $('#espera-texto').textContent = texto;
+    $('#espera-nota').textContent = (comando || texto.indexOf('À espera') !== 0) ? ''
+      : ecraSala ? 'Este é um ecrã da sala: os jogos ao vivo que o professor lançar abrem aqui.' : 'Este aparelho acompanha o que o professor mostrar.';
+  }
 
   /* ---------- 2. Ligação ---------------------------------------------- */
   /** Firebase: a mesma interface que ligarEnsaio(), para o resto do código não saber qual é. */
@@ -167,27 +180,111 @@
   let win = null, doc = null, pronto = false;
   let atual = null;                     // { s, p, r:[a,b,c] } lido da aula
   let conhecido = null;                 // último estado visto na base de dados (ou publicado por mim)
-  let modo = matchMedia('(pointer: coarse)').matches ? 'caneta' : 'mexer';
+  let modo = 'mexer';                   // 'mexer': o dedo toca no slide (por omissão) · 'caneta': o dedo desenha
+  let zoom = 1, zx = 0, zy = 0;         // zoom deste aparelho e ponto do palco que fica ao centro
+  let zoomTodos = false;                // o professor quer o seu zoom também nos outros ecrãs
+  let zoomRemoto = false;               // o zoom que tenho veio do professor
+  let lupaAberta = false, jogoAberto = false;
+  const area = { w: 1, h: 1, s0: 1 };   // espaço livre para o palco e escala que o faz caber inteiro
+  const NIVEIS = [1, 1.25, 1.5, 2, 2.5, 3, 4];
 
-  /** Põe o palco no tamanho certo para este ecrã e acerta a tela dos riscos. */
+  /** Reparte o ecrã entre o palco e o comando, e assenta o palco no espaço que sobra. */
   function medir() {
     const deitado = innerWidth >= innerHeight;
     document.body.classList.toggle('deitado', deitado);
     document.body.classList.toggle('em-pe', !deitado);
     document.body.classList.toggle('com-barra', comando);
     pintarModo();
-    // B: faixa das ferramentas · P: faixa dos botões anterior e seguinte (à esquerda se deitado, por cima das ferramentas se de pé)
-    const B = comando ? (deitado ? 118 : 112) : 0, P = comando ? (deitado ? 92 : 88) : 0;
-    document.documentElement.style.setProperty('--barra', B + 'px');
-    document.documentElement.style.setProperty('--passos', P + 'px');
-    const lw = innerWidth - (deitado ? B + P : 0), lh = innerHeight - (deitado ? 0 : B + P);
-    const s = Math.min(lw / palcoW, lh / palcoH);
+    // B: ferramentas (ou comando do jogo) · P: anterior e seguinte · C: caneta, só enquanto se desenha
+    const B = comando ? (jogoAberto ? (deitado ? 150 : 200) : (deitado ? 100 : 78)) : 0;
+    const P = comando ? (deitado ? 92 : 84) : 0;
+    const C = comando && modo === 'caneta' && !jogoAberto ? (deitado ? 96 : 60) : 0;
+    const raiz = document.documentElement.style;
+    raiz.setProperty('--barra', B + 'px'); raiz.setProperty('--passos', P + 'px'); raiz.setProperty('--tinteiro', C + 'px');
+    area.w = innerWidth - (deitado ? B + P + C : 0); area.h = innerHeight - (deitado ? 0 : B + P + C);
+    area.s0 = Math.min(area.w / palcoW, area.h / palcoH);
     palco.style.width = palcoW + 'px'; palco.style.height = palcoH + 'px';
-    palco.style.transform = 'translate(' + ((lw - palcoW * s) / 2) + 'px,' + ((lh - palcoH * s) / 2) + 'px) scale(' + s + ')';
-    const q = Math.max(1, Math.min(3, (window.devicePixelRatio || 1) * s));
-    cv.width = Math.round(palcoW * q); cv.height = Math.round(palcoH * q);
-    pintar();
+    assentar(true);
   }
+
+  /** Aplica o zoom e a posição ao palco. nitidez: refaz também a tela dos riscos (só no fim de um gesto, que é caro). */
+  function assentar(nitidez) {
+    zoom = Math.max(1, Math.min(4, zoom));
+    if (zoom === 1) { zx = palcoW / 2; zy = palcoH / 2; }
+    const e = area.s0 * zoom, W = palcoW * e, H = palcoH * e;
+    let tx = area.w / 2 - zx * e, ty = area.h / 2 - zy * e;
+    tx = W <= area.w ? (area.w - W) / 2 : Math.min(0, Math.max(area.w - W, tx));      // nunca mostra para lá das margens do palco
+    ty = H <= area.h ? (area.h - H) / 2 : Math.min(0, Math.max(area.h - H, ty));
+    zx = (area.w / 2 - tx) / e; zy = (area.h / 2 - ty) / e;
+    palco.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + e + ')';
+    if (nitidez) {
+      const q = Math.max(1, Math.min(3, (window.devicePixelRatio || 1) * e, Math.sqrt(6e6 / (palcoW * palcoH))));
+      const w = Math.round(palcoW * q), h = Math.round(palcoH * q);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      pintar();
+    }
+    pintarLupa();
+  }
+
+  /** Muda o zoom mantendo no sítio o ponto (cx, cy) desta página; sem ponto, o centro do palco à vista. */
+  function zoomEm(novo, cx, cy) {
+    const r = moldura.getBoundingClientRect(), m = palco.getBoundingClientRect(), e1 = area.s0 * zoom;
+    if (cx == null) { cx = r.left + area.w / 2; cy = r.top + area.h / 2; }
+    const px = (cx - m.left) / e1, py = (cy - m.top) / e1;                    // ponto do palco debaixo de (cx, cy)
+    zoom = Math.max(1, Math.min(4, novo));
+    const e = area.s0 * zoom;
+    zx = (area.w / 2 - (cx - r.left - px * e)) / e; zy = (area.h / 2 - (cy - r.top - py * e)) / e;
+    assentar(true); zoomMeu();
+  }
+  /** O zoom passou a ser o que eu escolhi: se o professor o partilha, publica-o. */
+  function zoomMeu() { zoomRemoto = false; pintarLupa(); if (comando && zoomTodos) publicar(false); }
+
+  function pintarLupa() {
+    const pct = Math.round(zoom * 100) + '%';
+    $('#nivel').textContent = pct;
+    $('#nivel-tecla').textContent = zoom > 1.001 ? pct : '';
+    lupa.hidden = !((comando && lupaAberta) || (zoom > 1.001 && !zoomRemoto));       // quem aproximou tem sempre como voltar
+  }
+
+  /* Dois dedos no palco: aproximar, afastar e mover. Um dedo continua a tocar no slide (ou a desenhar). */
+  let belisco = null, engolir = false;
+  function ligarBelisco(alvo, dentro) {
+    // dentro da aula as posições vêm no referencial da aula: passam-se para o desta página
+    const pt = t => { if (!dentro) return { x: t.clientX, y: t.clientY }; const m = palco.getBoundingClientRect(), k = m.width / palcoW; return { x: m.left + t.clientX * k, y: m.top + t.clientY * k }; };
+    const o = { capture: true, passive: false };
+    alvo.addEventListener('touchstart', e => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault(); e.stopPropagation(); abortarRisco();
+      const a = pt(e.touches[0]), b = pt(e.touches[1]), m = palco.getBoundingClientRect(), r = moldura.getBoundingClientRect(), e1 = area.s0 * zoom;
+      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      belisco = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: zoom, px: (cx - m.left) / e1, py: (cy - m.top) / e1, ox: r.left, oy: r.top };
+      engolir = true;
+    }, o);
+    alvo.addEventListener('touchmove', e => {
+      if (!engolir) return;
+      e.preventDefault(); e.stopPropagation();
+      if (!belisco || e.touches.length < 2) return;
+      const a = pt(e.touches[0]), b = pt(e.touches[1]);
+      zoom = Math.max(1, Math.min(4, belisco.zoom * (Math.hypot(a.x - b.x, a.y - b.y) || 1) / belisco.d));
+      const e2 = area.s0 * zoom;                                            // o ponto que estava debaixo dos dedos continua debaixo deles
+      zx = (area.w / 2 - ((a.x + b.x) / 2 - belisco.ox - belisco.px * e2)) / e2; zy = (area.h / 2 - ((a.y + b.y) / 2 - belisco.oy - belisco.py * e2)) / e2;
+      zoomRemoto = false; assentar(false);
+    }, o);
+    const fim = e => {
+      if (!engolir) return;
+      e.preventDefault(); e.stopPropagation();                               // a aula não vê o fim do gesto (senão mudava de slide)
+      if (belisco && e.touches.length < 2) { belisco = null; if (zoom < 1.06) zoom = 1; assentar(true); zoomMeu(); }
+      if (e.touches.length === 0) engolir = false;
+    };
+    alvo.addEventListener('touchend', fim, o); alvo.addEventListener('touchcancel', fim, o);
+    // computador: Ctrl + roda do rato, ou o gesto de aproximar do painel tátil
+    alvo.addEventListener('wheel', e => {
+      if (!e.ctrlKey) return;
+      e.preventDefault(); e.stopPropagation();
+      const c = pt(e); zoomEm(zoom * Math.exp(-e.deltaY / 240), c.x, c.y);
+    }, o);
+  }
+  ligarBelisco(moldura, false);
 
   /** A caneta só apanha os toques quando há um slide à vista: na página inicial o dedo tem de chegar aos cartões das aulas. */
   function pintarModo() { document.body.classList.toggle('caneta', comando && modo === 'caneta' && !!atual); }
@@ -237,6 +334,8 @@
     aCarregar = null; pronto = true; atual = null;
     new win.MutationObserver(agendar).observe(doc.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
     doc.addEventListener('scroll', agendar, true);
+    ligarBelisco(doc, true);
+    if (ecraSala) win.alert = m => aviso(String(m), false, 7000);          // um aviso da aula não pode prender o ecrã da sala à espera de um clique
     // F dentro da aula: o ecrã inteiro tem de ser o desta página, não o da moldura
     win.addEventListener('keydown', e => {
       if ((e.key === 'f' || e.key === 'F') && !e.altKey && !e.ctrlKey && !e.metaKey && !(e.target.closest && e.target.closest('input, textarea, select'))) { e.preventDefault(); e.stopImmediatePropagation(); ecraInteiro(); }
@@ -276,13 +375,16 @@
   function publicar(forcar) {
     if (!T || !comando || aSair || !pronto || !atual || !pastaValida(f)) return;
     const r = atual.r.join(',');
-    const igual = conhecido && conhecido.f === f && conhecido.s === atual.s && conhecido.p === atual.p && conhecido.r.join(',') === r && conhecido.w === palcoW && conhecido.h === palcoH;
+    const z = zoomTodos && zoom > 1.001 ? [zoom.toFixed(2), Math.round(zx), Math.round(zy)].join(',') : '';
+    const igual = conhecido && conhecido.f === f && conhecido.s === atual.s && conhecido.p === atual.p && conhecido.r.join(',') === r && conhecido.w === palcoW && conhecido.h === palcoH && (conhecido.z || '') === z;
     if (igual && !forcar) return;
     const agora = Date.now();
     if (!forcar && agora - ultimaPub < 90) { clearTimeout(tPub); tPub = setTimeout(() => publicar(false), 90); return; }   // deslizar não enche a ligação
     ultimaPub = agora;
-    conhecido = { f: f, s: atual.s, p: atual.p, r: atual.r.slice(), w: palcoW, h: palcoH };
-    T.setEstado({ f: f, s: atual.s, p: atual.p, r: r, w: palcoW, h: palcoH, n: agora }).catch(falhou);
+    conhecido = { f: f, s: atual.s, p: atual.p, r: atual.r.slice(), w: palcoW, h: palcoH, z: z };
+    const est = { f: f, s: atual.s, p: atual.p, r: r, w: palcoW, h: palcoH, n: agora };
+    if (z) est.z = z;
+    T.setEstado(est).catch(falhou);
   }
 
   function falhou() { aviso('Não foi possível enviar. Verifica a ligação e se entraste com a conta do professor.', true); }
@@ -291,7 +393,10 @@
   function valida(e) {
     if (!e || !pastaValida(e.f) || !idValido(e.s)) return null;
     const r = String(e.r || '').split(',').slice(0, 3).map(v => inteiro(v, 0, 1e6, 0)); while (r.length < 3) r.push(0);
-    return { f: e.f, s: e.s, p: inteiro(e.p, 0, 500, 0), r: r, w: inteiro(e.w, 320, 3840, FORMATOS[0].w), h: inteiro(e.h, 240, 2160, FORMATOS[0].h) };
+    const w = inteiro(e.w, 320, 3840, FORMATOS[0].w), h = inteiro(e.h, 240, 2160, FORMATOS[0].h);
+    const zp = String(e.z || '').split(',').map(Number);
+    const zv = zp.length === 3 && zp.every(isFinite) && zp[0] > 1 ? [Math.min(4, zp[0]), Math.max(0, Math.min(w, zp[1])), Math.max(0, Math.min(h, zp[2]))] : null;
+    return { f: e.f, s: e.s, p: inteiro(e.p, 0, 500, 0), r: r, w: w, h: h, zv: zv, z: zv ? [zv[0].toFixed(2), Math.round(zv[1]), Math.round(zv[2])].join(',') : '' };
   }
 
   /** Esvazia o palco e mostra uma mensagem (ninguém está a dar aula). */
@@ -314,6 +419,10 @@
     conhecido = e;
     if (!arrancou) return;
     if (e.w !== palcoW || e.h !== palcoH) { palcoW = e.w; palcoH = e.h; pintarFormato(); medir(); }
+    if (!comando) {                                         // zoom que o professor quis mostrar a todos
+      if (e.zv) { zoom = e.zv[0]; zx = e.zv[1]; zy = e.zv[2]; zoomRemoto = true; assentar(true); }
+      else if (zoomRemoto) { zoomRemoto = false; zoom = 1; assentar(true); }
+    }
     if (aCarregar !== null) { if (aCarregar !== e.f) abrirAula(e.f, e.s); return; }       // ao carregar, aplica o conhecido
     if (e.f !== f) { abrirAula(e.f, e.s); return; }
     aplicar(e);
@@ -410,8 +519,14 @@
     const novos = meu.pts.slice(meu.env); meu.env = meu.pts.length;
     T.junta(meu.ch, meu.k, meu.i++, novos.map(p => p.join(',')).join(';')).catch(falhou);
   }
+  /** Um segundo dedo pousou: afinal era um gesto de zoom, não um risco. */
+  function abortarRisco() {
+    if (!meu) return;
+    clearInterval(meu.t); T.apaga(meu.ch, meu.k).catch(() => {});
+    meu = null; pintar();
+  }
   cv.addEventListener('pointerdown', e => {
-    if (!comando || modo !== 'caneta' || e.button || meu || !chave || !T) return;
+    if (!comando || modo !== 'caneta' || e.button || meu || engolir || !chave || !T) return;
     e.preventDefault();
     try { cv.setPointerCapture(e.pointerId); } catch (x) { /* sem captura */ }
     meu = { k: T.novaChave(chave), ch: chave, c: cor, e: esp, pts: [ponto(e)], env: 0, i: 0, dedo: e.pointerId, t: 0 };
@@ -446,7 +561,7 @@
      cima do slide (código QR, respostas da turma, ao vivo) e as ligações que
      abrem outra página. Essas continuam a ser de cada aparelho. */
   const MEU = Math.random().toString(36).slice(2, 10);       // este aparelho (para não repetir os meus próprios toques)
-  const FORA = '.game, [data-esmp-jogo], a[target="_blank"], a[href]:not([href^="#"])';
+  const FORA = '.game, [data-esmp-jogo], a[target="_blank"], a[href]:not([href^="#"])';      // [data-esmp-jogo] segue por lancarNaSala
   const janelas = () => Array.prototype.filter.call(doc.body.children, e => e.matches('.esmp-ov, .phone-modal:not([hidden])')).length;
 
   /** Caminho de um elemento desde o slide, ou null se não estiver dentro dele. */
@@ -471,13 +586,77 @@
     const c = caminhoDe(sl, el);
     return c === null ? null : { s: sl.id, c: c, el: el };
   }
+  let abridor = null;                   // botão do slide que abriu a janela de código QR que tenho aberta
   function aoClicar(e) {
-    const a = alvoDe(e); if (!a) return;
+    if (lancarNaSala(e)) return;
+    const a = alvoDe(e);
+    const sl = doc.querySelector('.slide.current'), el = e.target;
+    const cand = (comando && e.isTrusted && sl && sl.id && el && el.closest && sl.contains(el)) ? { s: sl.id, c: caminhoDe(sl, el) } : null;
+    if (!a && !cand) return;
     const antes = janelas();
     setTimeout(() => {                                       // depois de a aula tratar o clique
-      if (!doc || janelas() > antes) return;                 // abriu uma janela por cima do slide: é só deste aparelho
-      T.toque({ d: MEU, f: f, s: a.s, a: 'c', c: a.c }).catch(() => {});
+      if (!doc) return;
+      if (janelas() > antes) { if (cand && cand.c !== null) abridor = cand; return; }      // abriu uma janela por cima do slide: é só deste aparelho (vai em cópia)
+      if (a) T.toque({ d: MEU, f: f, s: a.s, a: 'c', c: a.c }).catch(() => {});
     }, 0);
+  }
+
+  /* Jogos ao vivo. A sala do jogo (com os nomes de quem entra, a música e as animações) corre no ECRÃ DA SALA,
+     como sempre correu. No telemóvel ou tablet do professor, carregar em «Jogar ao vivo», num botão de jogo do
+     slide ou numa opção do menu «Ao vivo» não abre a sala aqui: pede ao ecrã da sala que a abra, e este
+     aparelho passa a comando (avançar, opções, fechar). Nenhum nome de aluno passa pela base de dados. */
+  function lancarNaSala(e) {
+    if (!comando || !T || !e.isTrusted || ecraSala || !pastaValida(f)) return false;
+    const el = e.target; if (!el || !el.closest) return false;
+    const sl = doc.querySelector('.slide.current'); if (!sl || !sl.id) return false;
+    const noSlide = el.closest('[data-esmp-jogo]'), naJanela = el.closest('.esmp-sessao .es-vivo [data-v="quiz"]'), noMenu = el.closest('.ev-menu [data-j]');
+    if (!noSlide && !naJanela && !noMenu) return false;
+    e.preventDefault(); e.stopImmediatePropagation();          // a aula deste aparelho não chega a tratar o clique
+    let v = null;
+    if (noSlide) { const c = sl.contains(noSlide) ? caminhoDe(sl, noSlide) : null; if (c !== null) v = { t: 'slide', s: sl.id, c: c }; }
+    else if (naJanela) { if (abridor && abridor.s === sl.id) v = { t: 'sessao', s: sl.id, c: abridor.c }; }
+    else if (/^(quiz|mariposas|fabrica)$/.test(noMenu.dataset.j)) v = { t: 'menu', s: sl.id, j: noMenu.dataset.j };
+    if (!v) { aviso('Não consegui passar este jogo para o ecrã da sala. Lança-o no computador.', true, 7000); return true; }
+    const jan = el.closest('.esmp-ov'), x = jan && jan.querySelector('.es-x'); if (x) x.click();      // fecha a janela deste aparelho
+    T.toque(Object.assign({ d: MEU, f: f, a: 'j' }, v)).catch(falhou);
+    abrirComandoJogo();
+    return true;
+  }
+
+  const topo = sel => Array.prototype.filter.call(doc.body.children, x => x.matches(sel)).pop() || null;
+  const ateQue = (teste, ms) => new Promise(ok => { const t0 = Date.now(); (function ver() { let r = null; try { r = doc ? teste() : null; } catch (x) { r = null; } if (r || Date.now() - t0 > ms) ok(r || null); else setTimeout(ver, 120); })(); });
+  /** Clica como o professor clicaria: as perguntas «tens a certeza?» da aula ficam respondidas com sim (ele já confirmou no telemóvel). */
+  function clicarSim(el) { const c = win.confirm; win.confirm = () => true; try { el.click(); } finally { win.confirm = c; } }
+
+  /** Ecrã da sala: chegou uma ordem do professor para lançar ou comandar um jogo ao vivo. */
+  async function recebeComando(v) {
+    if (!ecraSala || v.d === MEU || !pronto || !doc || v.f !== f) return;
+    if (v.a === 'j') {
+      if (!idValido(v.s)) return;
+      await ateQue(() => !aplicando && atual && atual.s === v.s, 3000);
+      if (!doc || !atual || atual.s !== v.s) return;
+      const sl = doc.getElementById(v.s);
+      if (v.t === 'slide' || v.t === 'sessao') {
+        if (typeof v.c !== 'string' || !/^(\d+(\.\d+){0,60})?$/.test(v.c)) return;
+        const el = sl && elementoEm(sl, v.c); if (!el) return;
+        clicarSim(el);
+        if (v.t === 'sessao') {                                  // abriu a janela do código QR: agora «Jogar ao vivo»
+          const b = await ateQue(() => { const o = topo('.esmp-sessao'), x = o && o.querySelector('.es-vivo [data-v="quiz"]'); return x && !x.hidden ? x : null; }, 8000);
+          if (b) clicarSim(b);
+          else { const o = doc && topo('.esmp-sessao'), x = o && o.querySelector('.es-x'); if (x) x.click(); aviso('Esta atividade não tem jogo ao vivo.', true, 7000); }
+        }
+      } else if (v.t === 'menu' && /^(quiz|mariposas|fabrica)$/.test(v.j)) {
+        const d = doc.querySelector('.esmp-doca [data-f="j"]'); if (!d) return;
+        d.click();
+        const b = await ateQue(() => { const o = topo('.esmp-rapida'), x = o && o.querySelector('.ev-menu [data-j="' + v.j + '"]'); return x && !x.disabled ? x : null; }, 6000);
+        if (b) clicarSim(b);
+      }
+    } else if (v.a === 'r') {
+      const o = topo('.esmp-vivo'); if (!o) return;
+      if (v.b === 'ir') { const b = o.querySelector('.ev-corpo .ev-ir'); if (b) clicarSim(b); }
+      else if (v.b === 'modo') { const b = o.querySelectorAll('.ev-modos button')[inteiro(v.n, 0, 9, 0)]; if (b) clicarSim(b); }
+      else if (v.b === 'x') { const b = o.querySelector('.ev-x'); if (b) clicarSim(b); }
+    }
   }
   const valores = new Map(); let tValores = null;
   function aoEscrever(e) {
@@ -491,6 +670,7 @@
 
   /** Chegou um toque do professor: repete-o na aula deste aparelho. */
   function recebeToque(v, tentativa) {
+    if (v && (v.a === 'j' || v.a === 'r')) { recebeComando(v); return; }
     if (!v || v.d === MEU || !pronto || !doc || v.f !== f || !idValido(v.s) || typeof v.c !== 'string' || !/^(\d+(\.\d+){0,60})?$/.test(v.c)) return;
     if (aplicando || !atual || atual.s !== v.s) {            // ainda a chegar a esse slide: espera um instante
       if ((tentativa || 0) < 8) setTimeout(() => recebeToque(v, (tentativa || 0) + 1), 120);
@@ -514,7 +694,8 @@
      não se mexe nem faz pedidos: assim há uma só sala e um só registo na folha.
      NÃO se espelham, de propósito:
        · .esmp-vivo (jogos ao vivo e classificação): mostram nomes de alunos, e o
-         ramo «live» pode ser lido por qualquer pessoa na internet;
+         ramo «live» pode ser lido por qualquer pessoa na internet. Os jogos ao vivo
+         correm no ecrã da sala e são comandados daqui (secção 6);
        · .esmp-quadro (D e Q): para desenhar para todos há a caneta do palco. */
   const ESPELHAR = '.esmp-sessao, .esmp-rapida, .esmp-grafo, .phone-modal:not([hidden])';
   const NAO_PASSA = 'script, iframe, object, embed, link, meta, base, style, audio, video';
@@ -577,7 +758,7 @@
     if (!comando || !T || !pronto || !doc || !doc.body) return;
     const filhos = Array.from(doc.body.children);
     const vivo = filhos.some(e => e.matches('.esmp-vivo'));
-    if (vivo && !avisouVivo) aviso('Os jogos ao vivo e a classificação não passam para os outros ecrãs, porque mostram nomes de alunos. Lança-os no computador da sala.', false, 9000);
+    if (vivo && !avisouVivo && !ecraSala) aviso('Esta janela mostra nomes de alunos: fica só neste aparelho, não passa para os outros ecrãs.', false, 8000);
     avisouVivo = vivo;
     const ovs = pastaValida(f) ? filhos.filter(e => e.matches(ESPELHAR)) : [];
     if (!ovs.length) {
@@ -631,38 +812,78 @@
   }
 
   /* ---------- 8. Comando ----------------------------------------------- */
-  const elCores = $('#cores'), elFormato = $('#formato');
+  const elCores = $('#cores'), elFormato = $('#formato'), elZoomTodos = $('#zoom-todos');
   CORES.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.cor = c; b.style.setProperty('--c', c); b.setAttribute('aria-label', 'Cor'); elCores.appendChild(b); });
   FORMATOS.forEach((x, i) => { const o = document.createElement('option'); o.value = i; o.textContent = x.nome + ' (' + x.w + ' × ' + x.h + ')'; elFormato.appendChild(o); });
 
   function pintarFormato() { elFormato.value = String(FORMATOS.findIndex(x => x.w === palcoW && x.h === palcoH)); }
   function pintarBarra() {
-    barra.hidden = passos.hidden = !comando; btEntrar.hidden = comando || !T || ENSAIO;
-    barra.querySelector('[data-a=caneta]').classList.toggle('on', modo === 'caneta');
-    barra.querySelector('[data-a=mexer]').classList.toggle('on', modo === 'mexer');
-    elCores.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.cor === cor));
-    barra.querySelector('[data-a=esp] i').style.setProperty('--e', Math.max(2, Math.round(esp / 10)) + 'px');
+    const aDesenhar = modo === 'caneta';
+    passos.hidden = !comando; barra.hidden = !comando || jogoAberto; jogoEl.hidden = !comando || !jogoAberto;
+    tinteiro.hidden = !comando || !aDesenhar || jogoAberto;
+    btEntrar.hidden = comando || !T || ENSAIO;
+    const bc = barra.querySelector('[data-a=caneta]');
+    bc.setAttribute('aria-pressed', String(aDesenhar));
+    barra.querySelector('[data-a=zoom]').setAttribute('aria-pressed', String(lupaAberta));
+    elCores.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cor === cor)));
+    tinteiro.querySelector('[data-a=esp] i').style.setProperty('--e', Math.max(2, Math.round(esp / 10)) + 'px');
     $('#quem').textContent = quem ? 'Entraste como ' + quem.nome + '. O que fizeres aqui aparece em todos os ecrãs que tiverem esta página aberta.' : '';
     menu.querySelector('[data-a=inteiro]').hidden = !document.documentElement.requestFullscreen;
+    elZoomTodos.checked = zoomTodos;
     pintarFormato(); medir();
   }
 
   barra.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const a = b.dataset.a;
-    if (b.dataset.cor) { cor = b.dataset.cor; modo = 'caneta'; }
-    else if (a === 'caneta' || a === 'mexer') modo = a;
+    if (a === 'caneta') modo = modo === 'caneta' ? 'mexer' : 'caneta';          // «Desenhar» liga e desliga; desligado, o dedo toca no slide
+    else if (a === 'zoom') lupaAberta = !lupaAberta;
     else if (a === 'aulas') abrirAula('');
-    else if (a === 'esp') esp = ESPESSURAS[(ESPESSURAS.indexOf(esp) + 1) % ESPESSURAS.length];
-    else if (a === 'desfazer') { const ks = Array.from(riscos.keys()); if (ks.length && chave) T.apaga(chave, ks[ks.length - 1]).catch(falhou); }
-    else if (a === 'limpar') { if (chave) T.limpa(chave).catch(falhou); }
     else if (a === 'menu') { armado = false; menu.querySelector('[data-a=limpar-tudo]').textContent = 'Apagar os riscos de todos os slides'; menu.hidden = false; }
     pintarBarra();
   });
 
+  tinteiro.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const a = b.dataset.a;
+    if (b.dataset.cor) cor = b.dataset.cor;
+    else if (a === 'esp') esp = ESPESSURAS[(ESPESSURAS.indexOf(esp) + 1) % ESPESSURAS.length];
+    else if (a === 'desfazer') { const ks = Array.from(riscos.keys()); if (ks.length && chave) T.apaga(chave, ks[ks.length - 1]).catch(falhou); }
+    else if (a === 'limpar') { if (chave) T.limpa(chave).catch(falhou); }
+    pintarBarra();
+  });
+
+  lupa.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const z = b.dataset.z;
+    if (z === 'ajustar') zoomEm(1);
+    else if (z === 'mais') zoomEm(NIVEIS.find(n => n > zoom + 0.01) || 4);
+    else if (z === 'menos') zoomEm(NIVEIS.slice().reverse().find(n => n < zoom - 0.01) || 1);
+  });
+  ['pointerdown', 'touchstart'].forEach(t => lupa.addEventListener(t, e => e.stopPropagation()));      // carregar na régua não é desenhar nem aproximar
+
   passos.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     tecla(b.dataset.a === 'anterior' ? 'ArrowLeft' : 'ArrowRight');
+  });
+
+  /* comando de um jogo ao vivo que está a correr no ecrã da sala */
+  let tFechar = null;
+  function abrirComandoJogo() { jogoAberto = true; desarmarFechar(); pintarBarra(); aviso('Jogo lançado no ecrã da sala.', false, 3500); }
+  function desarmarFechar() { clearTimeout(tFechar); const b = jogoEl.querySelector('[data-j=x]'); b.classList.remove('armado'); b.textContent = 'Fechar o jogo'; }
+  jogoEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !T) return;
+    const j = b.dataset.j, manda = o => T.toque(Object.assign({ d: MEU, f: f, a: 'r' }, o)).catch(falhou);
+    if (j === 'ir') manda({ b: 'ir' });
+    else if (j === 'modo') manda({ b: 'modo', n: Number(b.dataset.n) });
+    else if (j === 'x') {
+      if (!b.classList.contains('armado')) {                 // dois toques: fechar acaba o jogo para todos
+        b.classList.add('armado'); b.textContent = 'Fechar mesmo?';
+        tFechar = setTimeout(desarmarFechar, 6000); return;
+      }
+      manda({ b: 'x' }); jogoAberto = false; desarmarFechar(); pintarBarra();
+    }
+    else if (j === 'voltar') { jogoAberto = false; desarmarFechar(); pintarBarra(); }
   });
 
   let armado = false;
@@ -674,10 +895,13 @@
       if (!armado) { armado = true; b.textContent = 'Carrega outra vez para apagar tudo'; return; }   // dois toques, para não acontecer por engano
       T.limpaTudo().catch(falhou);
     }
+    else if (a === 'comando-jogo') { jogoAberto = true; desarmarFechar(); pintarBarra(); }
     else if (a === 'inteiro') ecraInteiro();
     else if (a === 'sair') terminar();
     menu.hidden = true;
   });
+  elZoomTodos.addEventListener('change', () => { zoomTodos = elZoomTodos.checked; publicar(true); });
+
   /** «Terminar e sair»: apaga o estado partilhado (os outros ecrãs ficam à espera), sai da conta
       e deixa este aparelho no menu das aulas. Os riscos ficam guardados nos slides. */
   let aSair = false;
@@ -724,7 +948,11 @@
     if (arrancou || !sabeConta || !sabeEstado) return;
     arrancou = true;
     if (comando && F0 && (!conhecido || conhecido.f !== F0)) abrirAula(F0, S0);       // o professor escolheu uma aula pelo endereço
-    else if (conhecido) { palcoW = conhecido.w; palcoH = conhecido.h; abrirAula(conhecido.f, conhecido.s); }
+    else if (conhecido) {
+      palcoW = conhecido.w; palcoH = conhecido.h;
+      if (!comando && conhecido.zv) { zoom = conhecido.zv[0]; zx = conhecido.zv[1]; zy = conhecido.zv[2]; zoomRemoto = true; }
+      abrirAula(conhecido.f, conhecido.s);
+    }
     else if (F0) abrirAula(F0, S0);
     else if (comando) abrirAula('');
     else espera('À espera do professor…');

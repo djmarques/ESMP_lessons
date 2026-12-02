@@ -1,78 +1,134 @@
 /* palco/palco.css — moldura do palco ao vivo e comando do professor.
-   Cores das aulas: azul-marinho, laranja queimado, creme. */
+   ---------------------------------------------------------------------
+   Ideia do desenho: um comando de apresentações, não uma barra de ferramentas.
+   Com o telemóvel deitado, o polegar esquerdo muda de slide (duas teclas
+   grandes) e o direito tem quatro teclas com nome. O resto só aparece quando
+   o seu modo está ligado: a caneta («Desenhar») ou o comando de um jogo.
+   A única coisa a cores é a tecla «seguinte» e o que estiver ligado.
+   Cores do site das aulas: azul-marinho, laranja queimado, creme. */
 :root {
-  --navy: #1E2A33; --orange: #E0732B; --cream: #F6F3EC; --line: #3A4A57;
-  --barra: 0px;                      /* espaço das ferramentas (definido em palco.js) */
-  --passos: 0px;                     /* espaço dos botões anterior e seguinte */
-  --head: Cambria, Caladea, Georgia, serif;
-  --body: Calibri, Carlito, "Segoe UI", sans-serif;
+  --navy: #1E2A33;        /* fundo do comando e à volta do palco */
+  --tecla: #2B3A46;       /* teclas em repouso */
+  --tecla-toque: #36485A; /* tecla carregada */
+  --linha: #3B4B58;       /* contornos */
+  --creme: #F6F3EC;       /* letras e papel do palco */
+  --laranja: #A44A16;     /* seguinte, ligado */
+  --laranja-toque: #8A3C10;
+  --realce: #F0A673;      /* pormenores do que está ligado */
+  --barra: 0px; --passos: 0px; --tinteiro: 0px;      /* espaços do comando (definidos em palco.js) */
+  --letra: Carlito, Calibri, "Segoe UI", system-ui, sans-serif;
+  --titulo: Cambria, Caladea, Georgia, serif;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 body {
-  background: #11181D; color: var(--cream); font-family: var(--body); font-size: 16px;
-  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  background: var(--navy); color: var(--creme); font-family: var(--letra); font-size: 16px; line-height: 1.3;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
 }
+button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--realce); outline-offset: 2px; }
+svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg .cheio { fill: currentColor; stroke: none; }
+svg .tom { fill: currentColor; stroke: none; opacity: .26; }      /* ícones em dois tons: mancha clara por baixo do traço */
 
 /* ---------- moldura e palco ---------- */
-#moldura { position: fixed; inset: 0; overflow: hidden; }
-body.com-barra.deitado #moldura { left: var(--passos); right: var(--barra); }
-body.com-barra.em-pe #moldura { bottom: calc(var(--barra) + var(--passos)); }
-#palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--cream); box-shadow: 0 0 0 1px #000, 0 12px 40px rgba(0, 0, 0, .5); }
+#moldura { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+body.com-barra.deitado #moldura { left: var(--passos); right: calc(var(--barra) + var(--tinteiro)); }
+body.com-barra.em-pe #moldura { bottom: calc(var(--barra) + var(--passos) + var(--tinteiro)); }
+#palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--creme); box-shadow: 0 0 0 1px #0d1318, 0 10px 36px rgba(8, 13, 17, .55); }
 #palco[hidden] { display: none; }
-#aula { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--cream); }
+#aula { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--creme); }
 #tinta { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; }
 body.caneta #tinta { pointer-events: auto; cursor: crosshair; }
-#espera { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; padding: 24px; font-family: var(--head); font-size: 26px; color: var(--cream); }
+#espera { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; }
 #espera[hidden] { display: none; }
+#espera p { margin: 0; }
+#espera-texto { font-family: var(--titulo); font-size: clamp(24px, 4vw, 44px); }
+#espera-nota { font-size: clamp(14px, 1.6vw, 18px); max-width: 46ch; opacity: .7; }
 
-/* ---------- comando do professor ----------
-   Telemóvel deitado: anterior e seguinte à esquerda (polegar esquerdo), bem grandes;
-   ferramentas à direita (polegar direito). De pé: tudo em baixo, com os dois botões por cima. */
-#passos, #barra { position: fixed; z-index: 10; background: var(--navy); display: grid; gap: 6px; padding: 8px; }
-#passos[hidden], #barra[hidden] { display: none; }
-#barra { align-content: start; overflow: auto; }
-#passos button, #barra button, #menu button, #entrar {
-  font: inherit; font-weight: 700; color: var(--cream); background: #2B3A46; border: 1px solid var(--line);
-  border-radius: 10px; min-height: 48px; padding: 0 6px; cursor: pointer; touch-action: manipulation;
+/* régua de zoom: flutua em baixo, ao centro do palco, enquanto «Zoom» está ligado */
+#lupa {
+  position: absolute; z-index: 5; left: 50%; bottom: 10px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px;
+  background: rgba(30, 42, 51, .94); border: 1px solid var(--linha); box-shadow: 0 6px 22px rgba(8, 13, 17, .5);
 }
-#passos button:active, #barra button:active, #menu button:active { background: #3A4A57; }
-#passos button { font-size: 34px; border-radius: 14px; min-height: 0; }
-#passos [data-a=seguinte] { background: var(--orange); border-color: var(--orange); color: #fff; }
-#passos [data-a=seguinte]:active { background: #C9631F; }
-body.deitado #passos { top: 0; left: 0; bottom: 0; width: var(--passos); grid-template-rows: 2fr 3fr; padding-left: max(8px, env(safe-area-inset-left)); border-right: 1px solid var(--line); }
-body.em-pe #passos { left: 0; right: 0; bottom: var(--barra); height: var(--passos); grid-template-columns: 2fr 3fr; border-top: 1px solid var(--line); }
-body.deitado #barra { top: 0; right: 0; bottom: 0; width: var(--barra); grid-template-columns: 1fr 1fr; padding-right: max(8px, env(safe-area-inset-right)); border-left: 1px solid var(--line); }
-body.em-pe #barra { left: 0; right: 0; bottom: 0; height: var(--barra); grid-template-columns: repeat(7, 1fr); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
-#barra button { font-size: 20px; }
-#barra button.on { background: var(--orange); border-color: var(--orange); color: #fff; }
-#barra button.texto { font-size: 15px; }
-body.deitado #barra button.texto { grid-column: 1 / -1; }
-#cores { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-body.em-pe #cores { grid-template-columns: repeat(6, 1fr); order: 9; }      /* de pé: ferramentas numa linha, cores na de baixo */
-#cores button { min-height: 40px; background: var(--c); border: 2px solid var(--line); padding: 0; }
-#cores button.on { border-color: #fff; box-shadow: 0 0 0 2px var(--orange); }
-#barra [data-a=esp] { display: grid; place-items: center; }
-#barra [data-a=esp] i { display: block; width: 70%; height: var(--e, 5px); background: var(--cream); border-radius: 9px; }
+#lupa[hidden] { display: none; }
+#lupa button { background: transparent; border: 0; border-radius: 10px; min-width: 44px; min-height: 40px; font-size: 22px; font-weight: 700; line-height: 1; }
+#lupa button.texto { font-size: 15px; padding: 0 12px; border-left: 1px solid var(--linha); border-radius: 0 10px 10px 0; }
+#lupa button:active { background: var(--tecla-toque); }
+#lupa output { min-width: 54px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* ---------- teclas ---------- */
+#passos, #barra, #tinteiro, #jogo { position: fixed; z-index: 10; background: var(--navy); display: grid; gap: 8px; padding: 8px; }
+#passos[hidden], #barra[hidden], #tinteiro[hidden], #jogo[hidden] { display: none; }
+#passos button, #barra button, #tinteiro button, #jogo button, #menu button, #entrar {
+  background: var(--tecla); border: 1px solid var(--linha); border-radius: 12px; min-height: 44px; padding: 0 8px; font-weight: 700;
+}
+#passos button:active, #barra button:active, #tinteiro button:active, #jogo button:active, #menu button:active { background: var(--tecla-toque); }
+
+/* mudar de slide: as duas teclas maiores; «seguinte» é a única a cores */
+#passos button { display: grid; place-items: center; min-height: 0; border-radius: 16px; }
+#passos svg { width: 44px; height: 44px; stroke-width: 2.4; }
+#passos [data-a=seguinte] { background: var(--laranja); border-color: var(--laranja); color: #fff; }
+#passos [data-a=seguinte]:active { background: var(--laranja-toque); }
+body.deitado #passos { top: 0; left: 0; bottom: 0; width: var(--passos); grid-template-rows: 2fr 3fr; padding-left: max(8px, env(safe-area-inset-left)); }
+body.em-pe #passos { left: 0; right: 0; bottom: calc(var(--barra) + var(--tinteiro)); height: var(--passos); grid-template-columns: 2fr 3fr; }
+
+/* ferramentas: ícone por cima do nome */
+#barra button { display: grid; justify-items: center; align-content: center; gap: 4px; font-size: 15px; line-height: 1.1; min-height: 0; }
+#barra button b { font-weight: 700; color: var(--realce); }
+#barra button[aria-pressed=true] { background: var(--laranja); border-color: var(--laranja); color: #fff; }
+#barra button[aria-pressed=true] b { color: #fff; }
+body.deitado #barra { top: 0; right: 0; bottom: 0; width: var(--barra); grid-auto-rows: 1fr; padding-right: max(8px, env(safe-area-inset-right)); }
+body.em-pe #barra { left: 0; right: 0; bottom: 0; height: var(--barra); grid-template-columns: repeat(4, 1fr); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+
+/* a caneta: ao lado das ferramentas, só enquanto se desenha */
+#tinteiro { align-content: start; overflow: auto; }
+#cores { display: grid; gap: 8px; }
+#cores button { min-height: 0; aspect-ratio: 1; width: 100%; border-radius: 50%; background: var(--c); border: 2px solid var(--linha); padding: 0; }
+#cores button[aria-pressed=true] { border-color: #fff; box-shadow: 0 0 0 3px var(--laranja); }
+#tinteiro > button { display: grid; place-items: center; min-height: 40px; }
+#tinteiro [data-a=esp] i { display: block; width: 60%; height: var(--e, 5px); background: var(--creme); border-radius: 9px; }
+body.deitado #tinteiro { top: 0; bottom: 0; right: var(--barra); width: var(--tinteiro); border-left: 1px solid var(--linha); padding-right: 4px; }
+body.deitado #cores { grid-template-columns: 1fr 1fr; }
+body.em-pe #tinteiro { left: 0; right: 0; bottom: var(--barra); height: var(--tinteiro); grid-template-columns: 1fr repeat(3, 44px); align-content: center; border-top: 1px solid var(--linha); }
+body.em-pe #cores { grid-template-columns: repeat(6, minmax(0, 40px)); }
+
+/* comando do jogo ao vivo: toma o lugar das ferramentas */
+#jogo { align-content: stretch; }
+#jogo p { margin: 0; font-size: 13px; line-height: 1.25; opacity: .85; }
+#jogo .principal { background: var(--laranja); border-color: var(--laranja); color: #fff; font-size: 20px; min-height: 76px; }
+#jogo .principal:active { background: var(--laranja-toque); }
+#jogo .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#jogo .opcoes button { font-size: 18px; padding: 0; }
+#jogo .discreto { background: transparent; font-weight: 400; }
+#jogo button.armado { background: #7A1F1F; border-color: #B23A3A; color: #fff; }
+body.deitado #jogo { top: 0; right: 0; bottom: 0; width: var(--barra); grid-template-rows: auto 1fr auto auto auto; padding-right: max(8px, env(safe-area-inset-right)); }
+body.em-pe #jogo { left: 0; right: 0; bottom: 0; height: var(--barra); grid-template-columns: 1fr 1fr; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+body.em-pe #jogo p, body.em-pe #jogo .principal { grid-column: 1 / -1; }
+body.em-pe #jogo .principal { min-height: 56px; }
 
 /* ---------- menu «Mais» ---------- */
-#menu { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .6); display: grid; place-items: center; padding: 16px; }
+#menu { position: fixed; inset: 0; z-index: 20; background: rgba(14, 20, 25, .7); display: grid; place-items: center; padding: 16px; }
 #menu[hidden] { display: none; }
-#menu .caixa { background: var(--navy); border: 1px solid var(--line); border-radius: 14px; padding: 18px; width: min(380px, 100%); max-height: 100%; overflow: auto; display: grid; gap: 10px; }
-#menu h2 { font-family: var(--head); margin: 0; font-size: 22px; }
+#menu .caixa { background: var(--navy); border: 1px solid var(--linha); border-radius: 16px; padding: 18px; width: min(400px, 100%); max-height: 100%; overflow: auto; display: grid; gap: 10px; }
+#menu h2 { font-family: var(--titulo); margin: 0; font-size: 22px; }
 #menu p { margin: 0; font-size: 14px; opacity: .8; word-break: break-word; }
-#menu label { display: grid; gap: 4px; font-size: 14px; }
-#menu select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: #2B3A46; color: var(--cream); }
-#menu button.primario { background: var(--orange); border-color: var(--orange); color: #fff; }
+#menu label { display: grid; gap: 4px; font-size: 15px; }
+#menu label.linha { grid-template-columns: auto 1fr; align-items: center; gap: 10px; padding: 6px 0; }
+#menu input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--laranja); }
+#menu select { font: inherit; padding: 9px; border-radius: 10px; border: 1px solid var(--linha); background: var(--tecla); color: var(--creme); }
+#menu button.principal { background: var(--laranja); border-color: var(--laranja); color: #fff; }
+#menu button[hidden] { display: none; }
 
 /* ---------- botão «Professor» e avisos ---------- */
-#entrar { position: fixed; z-index: 9; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); min-height: 32px; padding: 0 10px; font-size: 13px; opacity: .35; }
-#entrar:hover, #entrar:focus { opacity: 1; }
+#entrar { position: fixed; z-index: 9; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); min-height: 34px; padding: 0 12px; font-size: 14px; opacity: .4; }
+#entrar:hover, #entrar:focus-visible { opacity: 1; }
 #entrar[hidden] { display: none; }
 #aviso {
   position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  margin: 0; max-width: min(92vw, 560px); background: var(--navy); color: var(--cream); border: 1px solid var(--line);
-  border-radius: 10px; padding: 10px 14px; font-size: 15px; text-align: center; box-shadow: 0 6px 24px rgba(0, 0, 0, .4);
+  margin: 0; max-width: min(92vw, 560px); background: var(--creme); color: var(--navy);
+  border-radius: 12px; padding: 10px 16px; font-size: 15px; text-align: center; box-shadow: 0 8px 28px rgba(8, 13, 17, .5);
 }
 #aviso[hidden] { display: none; }
-#aviso.erro { border-color: #D64541; }
+#aviso.erro { background: #F6D9D4; }
