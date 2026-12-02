@@ -211,3 +211,31 @@ Secção «Projeto · Avaliação final», antes das oficinas: cinco slides com 
 - Atividade no telemóvel: `tema` em atividades.js (cada pessoa envia o tema e uma linha por DR).
 - Estilos: bloco «Avaliação final» no fim de style.css (classes `af-…`). Notas do formador: chaves `af-…` no fim de notes.js.
 - Versões anteriores: archive, sufixo 2026-12-02.
+
+
+## Aula 5 · Do bairro ao mundo, e conteúdo extra (2 de dezembro de 2026)
+
+Só restava uma aula de conteúdos. As antigas aulas 5 a 24 passaram a conteúdo extra, para os formandos lerem ao preparar a apresentação final, e há uma aula única de 50 minutos com o essencial.
+
+- **Aula 5 · Do bairro ao mundo** (14 slides, a seguir à aula 4): abertura; onze cópias de slides das antigas aulas (id do original com o prefixo `u-`, por exemplo `u-a17-pdm`); jogo de oito perguntas (`u-jogo`, atividade `jogo-essencial`); «Onde ler mais» (`u-ler`, ligações para as aulas extra, por DR). Plano ao minuto na nota do formador de `u-abertura`.
+- As cópias são independentes dos originais: para mudar um texto nos dois sítios, mudar o original e a cópia.
+- **Conteúdo extra**: as antigas aulas 5 a 24, completas e com os mesmos ids, no fim da página; `data-lesson` passou de «Aula N · título» a «Extra · título». A etiqueta «Conteúdo extra» vem de uma regra no fim de style.css. Para devolver uma aula extra ao percurso: mudar o `data-lesson` dos seus slides e movê-los.
+- As oficinas e as apresentações perderam o número de aula (`data-lesson="Projeto · Oficina do DR1"`, …).
+- O quadro «Onde está cada DR?» (app.js) lista também as aulas extra.
+- Versões anteriores: archive, sufixo 2026-12-02b (app.js: 2026-12-02).
+
+## Aula 5 em 3D: mundo3d.js (2 de dezembro de 2026)
+
+Os onze slides de conteúdo da «Aula 5 · Do bairro ao mundo» passaram a cenas em 3D (classe `m3-slide`, uma cena por slide, indicada em `data-cena`). O jogo e «Onde ler mais» ficaram como estavam.
+
+| Ficheiro | O que tem |
+| --- | --- |
+| `mundo3d.js` | As onze cenas e o motor. Precisa de `assets/vendor/three.min.js` (three.js, versão 160, licença MIT), que já servia a aula 3. |
+| `style.css`, bloco «Aula 5 · Do bairro ao mundo: 3D scenes» | O palco (`.m3-palco`) e as etiquetas (`.m3-nome`, `.m3-def`, `.m3-faixa`, `.m3-num`). |
+| `notes.js`, chaves `u-…` | O que cada clique faz em cada cena, a pergunta a fazer à turma e o rigor. |
+
+- **Como é uma cena.** Uma tabela, não uma gravação: para cada peça, onde está a partir de cada passo (`S.p`); a câmara de cada passo (`S.cam`); as etiquetas e os passos em que aparecem (`S.nome`, `S.def`, `S.faixa`). Recuar um passo funciona sozinho. Os passos contam-se pelos `<i class="m3-marca" data-step="n">` do slide.
+- **Mudar um texto**: procurá-lo em `mundo3d.js`, na cena respetiva. Os conceitos aparecem dentro da imagem, ao lado daquilo que nomeiam.
+- **Sem 3D (WebGL)**: cada slide mostra o slide original em 2D, guardado no bloco `.m3-fallback`.
+- **Cenas**: materiais (mapa de Portugal e quatro casas) · reclamar (duas cartas) · quinze (o círculo dos 15 minutos) · urbano (aldeia e cidade) · pendular (automóveis e autocarro em vaivém) · pdm (tabuleiro do concelho) · piramide (as normas) · estado (seis formas de comunicar) · migrar (dois países e uma fronteira) · partir (repulsão, atração, obstáculos) · integrar (três plataformas).
+- Versões anteriores: archive, sufixo 2026-12-02c.

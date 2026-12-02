@@ -1,5 +1,96 @@
 /* atividades.js — atividades de CLC 6 para responder no telemóvel (página ../respostas/). Ver respostas/LEIA-ME.md. */
 window.ATIVIDADES = {
+ "jogo-essencial": {
+  "disciplina": "CLC 6",
+  "titulo": "Jogo: do bairro ao mundo",
+  "passos": [
+   {
+    "tipo": "jogo",
+    "perguntas": [
+     {
+      "p": "Que pedra domina as casas tradicionais do Norte e das Beiras interiores?",
+      "o": [
+       "granito",
+       "mármore",
+       "xisto"
+      ],
+      "c": 0,
+      "f": "Pedra dura, cinzenta."
+     },
+     {
+      "p": "Pedir à câmara licença para pôr um andaime na rua é…",
+      "o": [
+       "um requerimento",
+       "uma reclamação",
+       "uma crónica"
+      ],
+      "c": 0,
+      "f": "Pedido a uma entidade pública."
+     },
+     {
+      "p": "Qual destes é um critério para distinguir urbano de rural?",
+      "o": [
+       "a cor das casas",
+       "a densidade populacional",
+       "o clima"
+      ],
+      "c": 1,
+      "f": "Também as atividades e o modo de vida."
+     },
+     {
+      "p": "Ir todos os dias de casa para o trabalho e voltar é um movimento…",
+      "o": [
+       "pendular",
+       "migratório",
+       "sazonal"
+      ],
+      "c": 0,
+      "f": "Como um pêndulo: vai e volta."
+     },
+     {
+      "p": "Antes de ser aprovado, o PDM passa por…",
+      "o": [
+       "discussão pública",
+       "um referendo nacional",
+       "um sorteio"
+      ],
+      "c": 0,
+      "f": "Qualquer pessoa pode dar opinião."
+     },
+     {
+      "p": "Onde se publicam as leis em Portugal?",
+      "o": [
+       "no Diário da República",
+       "nos jornais desportivos",
+       "no site da câmara"
+      ],
+      "c": 0,
+      "f": "diariodarepublica.pt"
+     },
+     {
+      "p": "Quem sai do seu país para viver noutro é, para o país de onde sai, um…",
+      "o": [
+       "emigrante",
+       "imigrante",
+       "turista"
+      ],
+      "c": 0,
+      "f": "Para o país onde chega, é imigrante."
+     },
+     {
+      "p": "Integração como «processo de duas vias» quer dizer…",
+      "o": [
+       "só quem chega muda",
+       "quem chega e quem acolhe adaptam-se",
+       "ninguém muda"
+      ],
+      "c": 1,
+      "f": "Princípio europeu (2004)."
+     }
+    ]
+   }
+  ]
+ },
  "tema": {
   "disciplina": "CLC 6",
   "titulo": "Avaliação final: o meu tema",

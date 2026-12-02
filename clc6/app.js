@@ -78,7 +78,7 @@
     });
     const max = Math.max.apply(null, rows.map(r => Math.max.apply(null, r.n)));
     const html = '<div class="dm-head">' + [1, 2, 3, 4].map(k => '<b><u class="d' + k + '"></u>DR' + k + ' · ' + DR_NAMES[k].replace('contexto ', '') + '</b>').join('') + '</div>' +
-      rows.filter(r => /^Aula/.test(r.name)).map(r => '<a class="dm-row" href="#' + r.id + '"><span>' + r.name.replace(/^Aula (\d+) · /, '<i>$1</i> ') + '</span>' +
+      rows.filter(r => /^(Aula|Extra)/.test(r.name)).map(r => '<a class="dm-row" href="#' + r.id + '"><span>' + r.name.replace(/^Aula (\d+) · /, '<i>$1</i> ') + '</span>' +
         [1, 2, 3, 4].map(k => '<em>' + (r.n[k] ? '<u class="d' + k + '" style="--s:' + (10 + 18 * Math.sqrt(r.n[k] / max)).toFixed(1) + 'px" title="' + r.n[k] + ' slides"></u>' : '') + '</em>').join('') + '</a>').join('');
     boxes.forEach(b => { b.innerHTML = html; });
   }
