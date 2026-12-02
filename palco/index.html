@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Palco ao vivo · Aulas</title>
+<link rel="stylesheet" href="palco.css">
+</head>
+<body>
+
+<!-- O palco: a aula dentro de uma moldura de tamanho fixo, encolhida ou
+     esticada para caber em cada ecrã. Por ter o mesmo tamanho em todos os
+     aparelhos, um risco feito no telemóvel cai no mesmo sítio no projetor. -->
+<main id="moldura">
+  <div id="palco">
+    <iframe id="aula" title="Aula" allow="autoplay"></iframe>
+    <canvas id="tinta" aria-hidden="true"></canvas>
+  </div>
+  <p id="espera">A ligar…</p>
+</main>
+
+<!-- Comando do professor: só aparece depois de entrar com a conta Google do professor -->
+<nav id="barra" hidden aria-label="Comando do professor">
+  <button type="button" data-a="anterior" title="Anterior" aria-label="Anterior">◀</button>
+  <button type="button" data-a="seguinte" title="Seguinte" aria-label="Seguinte">▶</button>
+  <button type="button" data-a="caneta" title="Caneta: desenhar por cima do slide" aria-label="Caneta">✏️</button>
+  <button type="button" data-a="mexer" title="Mexer: tocar no slide (botões, deslizar, cartões)" aria-label="Mexer no slide">✋</button>
+  <span id="cores"></span>
+  <button type="button" data-a="esp" title="Espessura do traço" aria-label="Espessura do traço"><i></i></button>
+  <button type="button" data-a="desfazer" title="Apagar o último risco" aria-label="Apagar o último risco">↶</button>
+  <button type="button" data-a="limpar" title="Apagar os riscos deste slide" aria-label="Apagar os riscos deste slide">🗑</button>
+  <button type="button" data-a="menu" title="Mais opções" aria-label="Mais opções">⋯</button>
+</nav>
+
+<div id="menu" hidden>
+  <div class="caixa">
+    <h2>Palco ao vivo</h2>
+    <p id="quem"></p>
+    <label>Tamanho do palco <select id="formato"></select></label>
+    <button type="button" data-a="aulas">Escolher outra aula</button>
+    <button type="button" data-a="limpar-tudo">Apagar os riscos de todos os slides</button>
+    <button type="button" data-a="inteiro">Ecrã inteiro</button>
+    <button type="button" data-a="sair">Sair da conta</button>
+    <button type="button" data-a="fechar-menu" class="primario">Fechar</button>
+  </div>
+</div>
+
+<button type="button" id="entrar" hidden title="Entrar com a conta Google do professor para desenhar e mudar de slide">Professor</button>
+<p id="aviso" role="status" hidden></p>
+
+<script src="config.js"></script>
+<script src="palco.js"></script>
+</body>
+</html>

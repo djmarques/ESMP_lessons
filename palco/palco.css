@@ -1,0 +1,73 @@
+/* palco/palco.css — moldura do palco ao vivo e comando do professor.
+   Cores das aulas: azul-marinho, laranja queimado, creme. */
+:root {
+  --navy: #1E2A33; --orange: #E0732B; --cream: #F6F3EC; --line: #3A4A57;
+  --barra: 0px;                      /* espaço do comando (definido em palco.js) */
+  --head: Cambria, Caladea, Georgia, serif;
+  --body: Calibri, Carlito, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  background: #11181D; color: var(--cream); font-family: var(--body); font-size: 16px;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+
+/* ---------- moldura e palco ---------- */
+#moldura { position: fixed; inset: 0; overflow: hidden; }
+body.com-barra.deitado #moldura { right: var(--barra); }
+body.com-barra.em-pe #moldura { bottom: var(--barra); }
+#palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--cream); box-shadow: 0 0 0 1px #000, 0 12px 40px rgba(0, 0, 0, .5); }
+#palco[hidden] { display: none; }
+#aula { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--cream); }
+#tinta { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; }
+body.caneta #tinta { pointer-events: auto; cursor: crosshair; }
+#espera { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; padding: 24px; font-family: var(--head); font-size: 26px; color: var(--cream); }
+#espera[hidden] { display: none; }
+
+/* ---------- comando do professor ---------- */
+#barra {
+  position: fixed; z-index: 10; background: var(--navy); display: grid; gap: 6px; align-content: start;
+  padding: 8px; overflow: auto;
+}
+#barra[hidden] { display: none; }
+body.deitado #barra { top: 0; right: 0; bottom: 0; width: var(--barra); grid-template-columns: 1fr 1fr; padding-right: max(8px, env(safe-area-inset-right)); border-left: 1px solid var(--line); }
+body.em-pe #barra { left: 0; right: 0; bottom: 0; height: var(--barra); grid-template-columns: repeat(6, 1fr); padding-bottom: max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+#barra button, #menu button, #entrar {
+  font: inherit; font-weight: 700; color: var(--cream); background: #2B3A46; border: 1px solid var(--line);
+  border-radius: 10px; min-height: 42px; padding: 0 6px; cursor: pointer; touch-action: manipulation;
+}
+#barra button:active, #menu button:active { background: #3A4A57; }
+#barra button.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+#cores { grid-column: 1 / -1; }
+#barra button { font-size: 20px; }
+#barra [data-a=anterior], #barra [data-a=seguinte] { font-size: 24px; min-height: 52px; }
+body.em-pe #barra [data-a=anterior], body.em-pe #barra [data-a=seguinte] { grid-column: span 3; }
+#cores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+body.em-pe #cores { grid-template-columns: repeat(6, 1fr); }
+#cores button { min-height: 34px; background: var(--c); border: 2px solid var(--line); padding: 0; }
+#cores button.on { border-color: #fff; box-shadow: 0 0 0 2px var(--orange); }
+#barra [data-a=esp] { display: grid; place-items: center; }
+#barra [data-a=esp] i { display: block; width: 70%; height: var(--e, 5px); background: var(--cream); border-radius: 9px; }
+
+/* ---------- menu «Mais» ---------- */
+#menu { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .6); display: grid; place-items: center; padding: 16px; }
+#menu[hidden] { display: none; }
+#menu .caixa { background: var(--navy); border: 1px solid var(--line); border-radius: 14px; padding: 18px; width: min(380px, 100%); max-height: 100%; overflow: auto; display: grid; gap: 10px; }
+#menu h2 { font-family: var(--head); margin: 0; font-size: 22px; }
+#menu p { margin: 0; font-size: 14px; opacity: .8; word-break: break-word; }
+#menu label { display: grid; gap: 4px; font-size: 14px; }
+#menu select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: #2B3A46; color: var(--cream); }
+#menu button.primario { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+/* ---------- botão «Professor» e avisos ---------- */
+#entrar { position: fixed; z-index: 9; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); min-height: 32px; padding: 0 10px; font-size: 13px; opacity: .35; }
+#entrar:hover, #entrar:focus { opacity: 1; }
+#entrar[hidden] { display: none; }
+#aviso {
+  position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  margin: 0; max-width: min(92vw, 560px); background: var(--navy); color: var(--cream); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 14px; font-size: 15px; text-align: center; box-shadow: 0 6px 24px rgba(0, 0, 0, .4);
+}
+#aviso[hidden] { display: none; }
+#aviso.erro { border-color: #D64541; }
