@@ -7,7 +7,16 @@
      descricao  uma frase curta
      pasta      caminho da pasta do site do tema, a partir da raiz do
                 repositório, terminado em "/". Sem pasta = "em preparação".
+     perguntas  (opcional) perguntas da aula. A ficha do tema, na página
+                inicial, mostra uma delas em letras grandes (uma ao acaso em
+                cada visita). As que aqui estão são títulos de slides do
+                próprio tema. Sem perguntas, a ficha mostra o título.
    Para acrescentar uma disciplina: copia um bloco { ... } inteiro.
+     cor        (opcional, na disciplina) cor das fichas, por exemplo
+                cor: '#6E3550'. Sem isto, a página dá uma cor a cada
+                disciplina pela ordem em que aparecem: laranja, azul, verde,
+                ameixa, petróleo, ocre. Escolhe cores escuras: as letras da
+                frente da ficha são claras.
    Kept as a .js file (not JSON) so the page works from a local file and
    on GitHub Pages without fetch().
    ===================================================================== */
@@ -17,7 +26,7 @@ window.CATALOGO = [
     nivel: '3.º ano · 12.º · Ensino profissional',
     publico: 'profissional',
     temas: [
-      { titulo: 'Cidadania europeia', descricao: 'Tema-problema 5.2: a União Europeia e o que significa ser cidadão europeu.', pasta: 'ai-3ano/cidadania-europeia/' },
+      { titulo: 'Cidadania europeia', descricao: 'Tema-problema 5.2: a União Europeia e o que significa ser cidadão europeu.', pasta: 'ai-3ano/cidadania-europeia/', perguntas: ['O que significa ser cidadão europeu?', 'O que é a União Europeia?'] },
       { titulo: 'Cultura global ou globalização das culturas?', descricao: 'Tema-problema 7.1.' },
     ],
   },
@@ -26,7 +35,7 @@ window.CATALOGO = [
     nivel: '2.º ano · 11.º · Ensino profissional',
     publico: 'profissional',
     temas: [
-      { titulo: 'O trabalho', descricao: 'Tema-problema 6.1: o que é trabalhar, do ócio ao dever, direito do trabalho, teatro, história, Taylor e Ford, Marx, desemprego, currículo e entrevista.', pasta: 'ai-2ano/o-trabalho/' },
+      { titulo: 'O trabalho', descricao: 'Tema-problema 6.1: o que é trabalhar, do ócio ao dever, direito do trabalho, teatro, história, Taylor e Ford, Marx, desemprego, currículo e entrevista.', pasta: 'ai-2ano/o-trabalho/', perguntas: ['O que é trabalhar?', 'Porque trabalhamos?', 'Isto é trabalho?'] },
     ],
   },
   {
@@ -34,7 +43,7 @@ window.CATALOGO = [
     nivel: 'Ensino profissional',
     publico: 'profissional',
     temas: [
-      { titulo: 'Fatores e processos de aprendizagem', descricao: 'Módulo 4: o que é aprender, fatores, habituação, Pavlov, Skinner, Köhler, Tolman, Bandura, estilos de aprendizagem e insucesso escolar.', pasta: 'psicologia/m4-aprendizagem/' },
+      { titulo: 'Fatores e processos de aprendizagem', descricao: 'Módulo 4: o que é aprender, fatores, habituação, Pavlov, Skinner, Köhler, Tolman, Bandura, estilos de aprendizagem e insucesso escolar.', pasta: 'psicologia/m4-aprendizagem/', perguntas: ['O que é aprender?', 'O que te distrai?'] },
     ],
   },
   {
@@ -42,8 +51,8 @@ window.CATALOGO = [
     nivel: 'Formação de adultos',
     publico: 'adultos',
     temas: [
-      { unidade: 'CLC 6', titulo: 'Culturas de urbanismo e mobilidade', descricao: 'Programa · DR1 a casa · DR2 o bairro e o trabalho · DR3 as instituições · DR4 as mobilidades. Com Geografia A (renda locativa, movimentos pendulares, rede urbana, migrações) e simulações interativas.', pasta: 'clc6/' },
-      { unidade: 'CLC 3 · trabalho autónomo', titulo: 'Saúde: língua e comunicação', descricao: 'Portefólio em PowerPoint · DR1 qualidade de vida · DR2 segurança e saúde no trabalho · DR3 saúde pública · DR4 esperança de vida.', pasta: 'clc3/' },
+      { unidade: 'CLC 6', titulo: 'Culturas de urbanismo e mobilidade', descricao: 'Programa · DR1 a casa · DR2 o bairro e o trabalho · DR3 as instituições · DR4 as mobilidades. Com Geografia A (renda locativa, movimentos pendulares, rede urbana, migrações) e simulações interativas.', pasta: 'clc6/', perguntas: ['Casa ou lar?', 'O que faz uma casa boa?', 'Quem decide o preço de uma casa?'] },
+      { unidade: 'CLC 3 · trabalho autónomo', titulo: 'Saúde: língua e comunicação', descricao: 'Portefólio em PowerPoint · DR1 qualidade de vida · DR2 segurança e saúde no trabalho · DR3 saúde pública · DR4 esperança de vida.', pasta: 'clc3/', perguntas: ['O que é qualidade de vida?', 'Informar ou convencer?'] },
     ],
   },
   {
@@ -51,9 +60,9 @@ window.CATALOGO = [
     nivel: 'Formação de adultos',
     publico: 'adultos',
     temas: [
-      { unidade: 'CP 4', titulo: 'Processos identitários', descricao: 'DR1 identidade e alteridade (o nome, o navio de Teseu, Phineas Gage, como tratar o outro) · DR2 deontologia, organizações, códigos de conduta, motivação · DR3 políticas públicas de inclusão · DR4 identidade europeia e património comum · projeto de grupo.', pasta: 'cp4/' },
-      { unidade: 'CP 2 · trabalho autónomo', titulo: 'Processos sociais de mudança', descricao: 'Portefólio em PowerPoint · DR1 aprendizagem ao longo da vida · DR2 novos processos de trabalho · DR3 movimentos associativos · DR4 instâncias supranacionais.', pasta: 'cp2/' },
-      { unidade: 'CP 8 · trabalho autónomo', titulo: 'Construção de projetos pessoais e sociais', descricao: 'Portefólio em PowerPoint · DR1 gestão prospetiva da vida pessoal · DR2 revitalizar empresas e instituições · DR3 projetos coletivos · DR4 responsabilidades em fenómenos coletivos.', pasta: 'cp8/' },
+      { unidade: 'CP 4', titulo: 'Processos identitários', descricao: 'DR1 identidade e alteridade (o nome, o navio de Teseu, Phineas Gage, como tratar o outro) · DR2 deontologia, organizações, códigos de conduta, motivação · DR3 políticas públicas de inclusão · DR4 identidade europeia e património comum · projeto de grupo.', pasta: 'cp4/', perguntas: ['Igual ou o mesmo?', 'A quem damos nome próprio?'] },
+      { unidade: 'CP 2 · trabalho autónomo', titulo: 'Processos sociais de mudança', descricao: 'Portefólio em PowerPoint · DR1 aprendizagem ao longo da vida · DR2 novos processos de trabalho · DR3 movimentos associativos · DR4 instâncias supranacionais.', pasta: 'cp2/', perguntas: ['Existe uma cidadania planetária?'] },
+      { unidade: 'CP 8 · trabalho autónomo', titulo: 'Construção de projetos pessoais e sociais', descricao: 'Portefólio em PowerPoint · DR1 gestão prospetiva da vida pessoal · DR2 revitalizar empresas e instituições · DR3 projetos coletivos · DR4 responsabilidades em fenómenos coletivos.', pasta: 'cp8/', perguntas: ['Quantos papéis tens num dia?', 'O que eu faço conta?'] },
     ],
   },
 ];
