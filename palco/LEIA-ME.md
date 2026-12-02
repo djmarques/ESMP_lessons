@@ -27,10 +27,12 @@ Com o telemóvel deitado, os dois botões grandes de mudar de slide ficam à esq
 | Cores, traço | Cor e espessura do risco |
 | ↶ | Apaga o último risco deste slide |
 | 🗑 | Apaga os riscos deste slide |
-| ⋯ | Tamanho do palco, apagar os riscos de todos os slides, ecrã inteiro, sair da conta |
+| ⋯ | Tamanho do palco, apagar os riscos de todos os slides, ecrã inteiro, terminar a aula e sair da conta |
 | Aulas | Escolher outra aula |
 
 Os riscos ficam guardados no slide onde foram feitos, até serem apagados: voltam a aparecer quando se regressa a esse slide, mesmo noutro dia.
+
+**Terminar a aula e sair da conta** (em ⋯) acaba a sessão para todos: os outros ecrãs deixam a aula e ficam em «À espera do professor…», e o aparelho do professor volta ao menu das aulas, já sem comando. Quem abrir o palco depois disso também fica à espera, em vez de retomar a aula antiga. Fechar só a página, sem sair, deixa a aula como estava: da próxima vez o palco retoma-a.
 
 ## O que acompanha e o que não acompanha
 

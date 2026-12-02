@@ -76,6 +76,7 @@
     return {
       aoEstado: f => D.onValue(R('estado'), s => f(s.val()), () => f(null)),
       setEstado: v => D.set(R('estado'), v),
+      limpaEstado: () => D.remove(R('estado')),
       riscos(ch, h) {
         const r = R('riscos/' + ch);
         const a = D.onChildAdded(r, s => h.posto(s.key, s.val())), c = D.onChildChanged(r, s => h.posto(s.key, s.val())), t = D.onChildRemoved(r, s => h.tirado(s.key));
@@ -114,7 +115,7 @@
     const canal = new BroadcastChannel('palco-ensaio');
     const loja = { estado: null, riscos: {}, janela: null, imgs: {} };
     let fEstado = null, fToque = null, fJanela = null, ouv = null;       // ouv = { ch, h } do slide à vista
-    const comandante = PAR.get('papel') === 'comando';
+    let comandante = PAR.get('papel') === 'comando', fConta = null;
     let n = 0;
     function faz(o) {
       if (o.t === 'estado') { loja.estado = o.v; if (fEstado) fEstado(o.v); }
@@ -134,6 +135,7 @@
     return Promise.resolve({
       aoEstado(f) { fEstado = f; canal.postMessage({ t: 'ola' }); setTimeout(() => { if (!loja.estado) f(null); }, 250); },
       setEstado: v => manda({ t: 'estado', v: v }),
+      limpaEstado: () => manda({ t: 'estado', v: null }),
       riscos(ch, h) { ouv = { ch: ch, h: h }; Object.keys(loja.riscos[ch] || {}).forEach(k => h.posto(k, loja.riscos[ch][k])); return () => { if (ouv && ouv.ch === ch) ouv = null; }; },
       novaChave: () => Date.now().toString(36) + '-' + (n++).toString(36).padStart(4, '0'),
       setRisco: (ch, k, v) => manda({ t: 'risco', ch: ch, k: k, v: v }),
@@ -148,9 +150,9 @@
       aoJanela(fn) { fJanela = fn; if (loja.janela) fn(loja.janela); },
       setImagem: (h, url) => manda({ t: 'imagem', h: h, url: url }),
       imagem: h => Promise.resolve(loja.imgs[h] || null),
-      aoUtilizador: f => f(comandante ? { nome: 'ensaio (sem conta)' } : null),
+      aoUtilizador(f) { fConta = f; f(comandante ? { nome: 'ensaio (sem conta)' } : null); },
       entrar: () => Promise.reject(new Error('ensaio')),
-      sair: () => Promise.resolve(),
+      sair() { comandante = false; if (fConta) fConta(null); return Promise.resolve(); },
       podeEscrever: () => Promise.resolve(comandante),
       aoLigado: f => f(true)
     });
@@ -229,6 +231,7 @@
   /** A aula acabou de carregar dentro do palco: liga os observadores. */
   quadro.addEventListener('load', () => {
     try { win = quadro.contentWindow; doc = win.document; void doc.body.id; } catch (e) { win = doc = null; return; }
+    if (win.location.href === 'about:blank') { win = doc = null; return; }      // palco esvaziado (ecrã de espera)
     const cam = decodeURI(win.location.pathname), raiz = decodeURI(new URL(RAIZ).pathname);
     f = cam.indexOf(raiz) === 0 ? cam.slice(raiz.length).replace(/index\.html$/, '').replace(/\/+$/, '') : '';
     aCarregar = null; pronto = true; atual = null;
@@ -271,7 +274,7 @@
 
   /** Publica o estado desta aula. forcar = publica mesmo que seja igual (os outros voltam a acertar por mim). */
   function publicar(forcar) {
-    if (!T || !comando || !pronto || !atual || !pastaValida(f)) return;
+    if (!T || !comando || aSair || !pronto || !atual || !pastaValida(f)) return;
     const r = atual.r.join(',');
     const igual = conhecido && conhecido.f === f && conhecido.s === atual.s && conhecido.p === atual.p && conhecido.r.join(',') === r && conhecido.w === palcoW && conhecido.h === palcoH;
     if (igual && !forcar) return;
@@ -289,6 +292,20 @@
     if (!e || !pastaValida(e.f) || !idValido(e.s)) return null;
     const r = String(e.r || '').split(',').slice(0, 3).map(v => inteiro(v, 0, 1e6, 0)); while (r.length < 3) r.push(0);
     return { f: e.f, s: e.s, p: inteiro(e.p, 0, 500, 0), r: r, w: inteiro(e.w, 320, 3840, FORMATOS[0].w), h: inteiro(e.h, 240, 2160, FORMATOS[0].h) };
+  }
+
+  /** Esvazia o palco e mostra uma mensagem (ninguém está a dar aula). */
+  function esvaziar(texto) {
+    aCarregar = null; pronto = false; doc = win = null; f = null; atual = null; seguirChave(); pintarModo();
+    quadro.src = 'about:blank';
+    espera(texto);
+  }
+
+  /** O professor terminou a aula (saiu da conta): já não há estado para seguir. */
+  function semEstado() {
+    conhecido = null;
+    if (!arrancou || comando) return;                       // outro aparelho do professor continua com o que tem aberto
+    if (pastaValida(f) || pastaValida(aCarregar)) esvaziar('À espera do professor…');     // quem está no menu das aulas fica lá
   }
 
   /** Chegou um estado da base de dados (o meu próprio também passa por aqui). */
@@ -658,9 +675,20 @@
       T.limpaTudo().catch(falhou);
     }
     else if (a === 'inteiro') ecraInteiro();
-    else if (a === 'sair') T.sair();
+    else if (a === 'sair') terminar();
     menu.hidden = true;
   });
+  /** «Terminar e sair»: apaga o estado partilhado (os outros ecrãs ficam à espera), sai da conta
+      e deixa este aparelho no menu das aulas. Os riscos ficam guardados nos slides. */
+  let aSair = false;
+  function terminar() {
+    aSair = true;
+    const limpezas = comando ? [T.limpaEstado(), T.setJanela(null)] : [];
+    ultimoEspelho = '';
+    Promise.all(limpezas).catch(() => {}).then(() => T.sair()).catch(() => {});
+    setTimeout(() => { aSair = false; }, 8000);             // se a saída falhar, não fica preso
+  }
+
   elFormato.addEventListener('change', () => {
     const x = FORMATOS[Number(elFormato.value)]; if (!x) return;
     palcoW = x.w; palcoH = x.h; medir(); publicar(true);
@@ -713,12 +741,17 @@
         if (u && !pode) { aviso('Esta conta não pode comandar o palco. Só a conta do professor desenha.', true, 7000); quem = null; comando = false; T.sair(); }
         else { quem = u; comando = !!(u && pode); }
         sabeConta = true;
-        if (arrancou) { pintarBarra(); if (comando && !pronto && aCarregar === null) abrirAula(''); else if (comando && conhecido === null) publicar(true); }
+        if (arrancou) {
+          pintarBarra();
+          if (aSair && !comando) { aSair = false; abrirAula(''); }                // acabei de sair: volta ao menu das aulas
+          else if (comando && !pronto && aCarregar === null) abrirAula('');
+          else if (comando && conhecido === null) publicar(true);
+        }
         else arrancar();
       };
       if (u) T.podeEscrever().then(fim); else fim(false);
     });
-    T.aoEstado(e => { sabeEstado = true; if (e) recebe(e); arrancar(); });
+    T.aoEstado(e => { sabeEstado = true; if (e) recebe(e); else semEstado(); arrancar(); });
     T.aoToque(v => recebeToque(v, 0));
     T.aoJanela(recebeJanela);
     setTimeout(() => { sabeConta = sabeEstado = true; arrancar(); }, 5000);              // não fica à espera para sempre
