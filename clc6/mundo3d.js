@@ -452,6 +452,7 @@
     S.p('intrusa', fabrica(), '', [[0, { x: tx(2), y: 5, z: tz(1), s: 0, rz: 0 }], [3, { y: 1.5, s: 1, rz: 0.18 }], [4, { y: 5, s: 0 }]]);
     S.nome('✘ aqui não: é zona de habitação', 'intrusa', 1.5, 3, 3, 'sim');
     S.nome('o regulamento', 'livro', 0.7, 3, 3, 'forte');
+    S.faixa('Como se faz o plano, com as suas três peças: quatro etapas', 4, 4, 'titulo');
     // how it is made: four stations at the front, and the plan travelling along them
     const X4 = [-5.7, -1.9, 1.9, 5.7], Z4 = 5.4;
     const camaraM = edificioPublico(); camaraM.scale.setScalar(0.62);
@@ -466,10 +467,10 @@
     const paragem = X4.map(x => ({ x }));
     S.ciclo = (t, step) => step >= 4 ? { plano: paragem[Math.floor((t % 10000) / 2500)] } : null;
     ['1 · a câmara<br>elabora', '2 · discussão pública:<br>todos podem opinar', '3 · a assembleia<br>municipal aprova', '4 · o Diário da<br>República publica'].forEach((t, k) => S.nome(t, [X4[k], 1.95, Z4], 0, 4, 4, k === 1 ? 'sim' : 'forte'));
-    S.faixa('<b>Plano Diretor Municipal</b> = a estratégia de desenvolvimento do concelho e as regras de uso de todo o seu território', 0);
-    S.faixa('<b>Planta de ordenamento</b> · o mapa dos usos: habitação, indústria, espaços verdes, agrícola, equipamentos', 1);
-    S.faixa('<b>Planta de condicionantes</b> · o mapa das proibições: reservas agrícola e ecológica, património, linhas elétricas, estradas', 2);
-    S.faixa('<b>Regulamento</b> · o texto: artigos com o que se pode e não pode fazer em cada zona', 3);
+    S.faixa('<b>Plano Diretor Municipal</b> = a estratégia de desenvolvimento do concelho e as regras de uso de todo o seu território. Tem <b>três peças</b>: duas plantas e um regulamento.', 0);
+    S.faixa('Peça 1 de 3 · <b>Planta de ordenamento</b> · o mapa dos usos: habitação, indústria, espaços verdes, agrícola, equipamentos', 1);
+    S.faixa('Peça 2 de 3 · <b>Planta de condicionantes</b> · o mapa das proibições: reservas agrícola e ecológica, património, linhas elétricas, estradas', 2);
+    S.faixa('Peça 3 de 3 · <b>Regulamento</b> · o texto: artigos com o que se pode e não pode fazer em cada zona', 3);
     const cima = { from: [0, 14.5, 12.6], at: [0, 0, -2.7] };
     S.cam = [cima, cima, { from: [0, 13, 13.6], at: [0, 0.3, -2.6] }, { from: [-1.6, 12, 14.2], at: [-1.2, 0.6, -2.0] }, { from: [0, 8.5, 20], at: [0, 1.0, 3.0] }];
     return S;
