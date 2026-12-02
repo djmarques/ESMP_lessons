@@ -84,6 +84,7 @@
       aoEstado: f => D.onValue(R('estado'), s => f(s.val()), () => f(null)),
       setEstado: v => D.set(R('estado'), v),
       limpaEstado: () => D.remove(R('estado')),
+      setUltimo: (ch, v) => D.set(R('ultimo/' + ch), v),
       riscos(ch, h) {
         const r = R('riscos/' + ch);
         const a = D.onChildAdded(r, s => h.posto(s.key, s.val())), c = D.onChildChanged(r, s => h.posto(s.key, s.val())), t = D.onChildRemoved(r, s => h.tirado(s.key));
@@ -143,6 +144,7 @@
       aoEstado(f) { fEstado = f; canal.postMessage({ t: 'ola' }); setTimeout(() => { if (!loja.estado) f(null); }, 250); },
       setEstado: v => manda({ t: 'estado', v: v }),
       limpaEstado: () => manda({ t: 'estado', v: null }),
+      setUltimo: (ch, v) => manda({ t: 'ultimo', ch: ch, v: v }),
       riscos(ch, h) { ouv = { ch: ch, h: h }; Object.keys(loja.riscos[ch] || {}).forEach(k => h.posto(k, loja.riscos[ch][k])); return () => { if (ouv && ouv.ch === ch) ouv = null; }; },
       novaChave: () => Date.now().toString(36) + '-' + (n++).toString(36).padStart(4, '0'),
       setRisco: (ch, k, v) => manda({ t: 'risco', ch: ch, k: k, v: v }),
@@ -349,7 +351,7 @@
   });
 
   /* ---------- 4. Seguir e publicar o estado --------------------------- */
-  let aplicando = false, vez = 0, pend = false, ultimaPub = 0, tPub = null;
+  let aplicando = false, vez = 0, pend = false, ultimaPub = 0, tPub = null, lembrado = '';
 
   function agendar() { if (pend) return; pend = true; setTimeout(() => { pend = false; observar(); }, 30); }
 
@@ -378,6 +380,9 @@
     const est = { f: f, s: atual.s, p: atual.p, r: r, w: palcoW, h: palcoH, n: agora };
     if (z) est.z = z;
     T.setEstado(est).catch(falhou);
+    // Lembra o último slide mostrado de cada aula (live/ultimo/<pasta, com ~ em vez de />). Ao contrário do estado, isto
+    // fica guardado depois de a aula acabar: é por aqui que a página inicial sabe em que aula a turma vai.
+    if (f + '#' + atual.s !== lembrado) { lembrado = f + '#' + atual.s; T.setUltimo(f.replace(/\//g, '~'), { s: atual.s, n: agora }).catch(() => {}); }
   }
 
   function falhou() { aviso('Não foi possível enviar. Verifica a ligação e se entraste com a conta do professor.', true); }

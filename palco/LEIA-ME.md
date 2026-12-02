@@ -83,6 +83,15 @@ Com o site servido no computador (na pasta do repositório: `python3 -m http.ser
 
 A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem fica guardado.
 
+## O que a página inicial fica a saber
+
+A página inicial do site mostra a cada turma em que aula vai. Para isso lê duas notas que o palco deixa na base de dados, ambas públicas e sem nada de pessoal (só a pasta da aula e o nome do slide):
+
+- `live/estado`: o que o palco está a mostrar agora. É por aqui que aparece o aviso «Aula a decorrer agora». Apaga-se em «Terminar a aula e sair da conta».
+- `live/ultimo/<pasta>`: o último slide mostrado de cada aula. Fica guardado depois de a aula acabar e é por aqui que a página inicial marca «É aqui que vamos». Só o aparelho do professor escreve esta nota, uma vez por slide.
+
+Para corrigir à mão a aula em que uma turma vai, usa o campo `hoje` do tema no `catalogo.js`.
+
 ## Limites conhecidos
 
 - **Rede da escola:** o computador da sala precisa de chegar a `www.gstatic.com` e a `*.firebasedatabase.app`. Se a rede os bloquear, aparece «Sem ligação ao serviço de sincronização» e a aula funciona sem desenho ao vivo.

@@ -206,12 +206,103 @@
       g.add(at(plan, -2.0, 0, 0.9, 0.18));
       return g;
     } },
+
+    /* ----- Themes still to come (the home page shows them unpainted until they have a site) ----- */
+
+    /* Cultura global ou globalização das culturas?: people of every colour around the same globe */
+    'cultura-global': { rim: C.orange, build() {
+      const g = group(cyl(0.75, 0.14, C.navy, 0, 0.07, 0), cyl(0.1, 0.7, C.navy, 0, 0.45, 0, 12), ball(1.15, clay(C.blue, { roughness: 0.6 }), 0, 1.85, 0));
+      const ring = mesh(new T.TorusGeometry(1.32, 0.05, 10, 48), clay(C.gold), 0, 1.85, 0); ring.rotation.x = Math.PI / 2.25; g.add(ring);
+      [[C.orange, -2.5, 0.9], [C.green, -1.5, 1.6], [C.plum, 1.6, 1.6], [C.navy, 2.6, 0.8], [C.apricot, 2.4, -1.0], [C.gold, -2.4, -1.0]].forEach(([c, x, z]) => g.add(at(pawn(c, { size: 0.75 }), x, 0, z)));
+      return g;
+    } },
+
+    /* O ser humano e a Terra: a person, a tree and water */
+    'ser-humano-e-a-terra': { rim: C.orange, build() {
+      const tronco = cyl(0.2, 1.5, C.woodDark, -1.4, 0.75, -0.4, 14);
+      const copa = group(ball(1.0, C.green, -1.4, 2.1, -0.4), ball(0.75, C.green, -2.1, 1.75, -0.2), ball(0.7, C.green, -0.75, 1.8, -0.5));
+      return group(at(lie(solid(roundRect(3.0, 2.0, 0.9), 0.08, clay(C.water, { roughness: 0.4 }))), 1.6, 0.04, 0.9), tronco, copa,
+        mesh(new T.SphereGeometry(1.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), clay(0x8FA36B), 2.4, 0, -1.3), at(pawn(C.orange, { dot: true, size: 0.95 }), 0.2, 0, 0.3, 0.3));
+    } },
+
+    /* As organizações do trabalho: who is above whom */
+    'organizacoes-do-trabalho': { rim: C.orange, build() {
+      const g = group(), S = 1.0;
+      [[3, 0, C.navy], [2, 1, C.plum], [1, 2, C.apricot]].forEach(([n, andar, cor]) => {
+        for (let i = 0; i < n; i++) g.add(box(S - 0.06, S - 0.06, 1.3, clay(cor, { roughness: 0.7 }), (i - (n - 1) / 2) * S, S / 2 + andar * S, -0.3));
+      });
+      g.add(at(pawn(C.orange, { size: 0.7 }), 0, 3 * S, -0.3), at(pawn(C.green, { size: 0.7 }), -2.6, 0, 1.2, 0.5), at(pawn(C.green, { size: 0.7 }), -1.7, 0, 1.5, 0.3), at(pawn(C.green, { size: 0.7 }), 2.4, 0, 1.3, -0.4));
+      return g;
+    } },
+
+    /* Das economias-mundo à economia global: coins and containers that cross the world */
+    'economia-global': { rim: C.orange, build() {
+      const g = group(), ouro = clay(C.gold, { roughness: 0.45 });
+      [[-2.4, 0.6, 5], [-1.6, 1.2, 3], [-2.5, 1.6, 2]].forEach(([x, z, n]) => { for (let k = 0; k < n; k++) g.add(cyl(0.42, 0.14, ouro, x, 0.07 + k * 0.16, z)); });
+      [[0.3, 0, C.orange], [0.3, 1, C.blue], [1.9, 0, C.green], [1.9, 1, C.plum], [1.1, 2, C.navy]].forEach(([x, andar, cor]) => g.add(box(1.5, 0.72, 0.9, clay(cor, { roughness: 0.7 }), x, 0.38 + andar * 0.76, -0.5)));
+      g.add(at(pawn(C.orange, { dot: true, size: 0.85 }), 0.4, 0, 1.4, 0.2));
+      return g;
+    } },
+
+    /* Organizações internacionais: countries around the same table */
+    'organizacoes-internacionais': { rim: C.orange, build() {
+      const g = group(cyl(1.7, 0.16, C.cream, 0, 0.75, 0, 48), cyl(0.3, 0.7, C.navy, 0, 0.35, 0, 16), ball(0.42, clay(C.blue, { roughness: 0.6 }), 0, 1.25, 0));
+      [C.orange, C.green, C.plum, C.navy, C.gold, C.apricot, C.blue].forEach((c, i, a) => { const t = i / a.length * Math.PI * 2 + 0.3; g.add(at(pawn(c, { size: 0.8 }), Math.sin(t) * 2.35, 0, Math.cos(t) * 1.75, t + Math.PI)); });
+      return g;
+    } },
+
+    /* A construção da democracia: a queue to vote */
+    'construcao-da-democracia': { rim: C.orange, build() {
+      const voto = box(0.8, 1.0, 0.05, C.white, 0, 1.95, 0); voto.rotation.z = 0.14;
+      const urna = group(box(1.9, 1.4, 1.5, C.blue, 0, 0.7, 0), box(1.1, 0.04, 0.16, C.navy, 0, 1.41, 0), voto);
+      return group(at(urna, -1.8, 0, -0.3, 0.2), at(pawn(C.orange, { dot: true, size: 0.9 }), -0.1, 0, 0.5, -0.6), at(pawn(C.green, { size: 0.9 }), 1.2, 0, 0.8, -0.6), at(pawn(C.plum, { size: 0.9 }), 2.4, 0, 1.1, -0.6));
+    } },
+
+    /* A região e o espaço nacional: this place on the map */
+    'regiao-e-espaco-nacional': { rim: C.orange, build() {
+      const monte = (r, x, z, cor) => mesh(new T.SphereGeometry(r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), clay(cor), x, 0, z);
+      const bico = mesh(new T.ConeGeometry(0.42, 1.0, 24), clay(C.orange, { roughness: 0.6 }), 0, 0.5, 0); bico.rotation.x = Math.PI;
+      const alfinete = group(bico, ball(0.5, clay(C.orange, { roughness: 0.6 }), 0, 1.25, 0), ball(0.17, C.white, 0, 1.25, 0.4));
+      return group(monte(1.7, -1.6, -0.5, 0x8FA36B), monte(1.15, 1.3, -1.1, C.green), at(lie(solid(roundRect(2.6, 1.3, 0.6), 0.08, clay(C.water, { roughness: 0.4 }))), 2.1, 0.04, 1.2),
+        at(house(0.8, 0.6, 0.7, C.cream, C.orange), -0.2, 0, 1.3), at(house(0.7, 0.5, 0.7, C.peach, C.navy), -1.3, 0, 1.6), at(alfinete, 0.5, 0, 0.2));
+    } },
+
+    /* De Alexandria à Era Digital: from the column and the scroll to the computer */
+    'alexandria-era-digital': { rim: C.orange, build() {
+      const coluna = group(box(1.0, 0.2, 1.0, C.cream, 0, 0.1, 0), cyl(0.36, 2.2, C.cream, 0, 1.3, 0, 20), box(0.95, 0.22, 0.95, C.cream, 0, 2.5, 0));
+      const rolo = cyl(0.16, 1.3, C.peach, 0, 0.16, 0, 16); rolo.rotation.z = Math.PI / 2;
+      const ecra = box(1.9, 1.25, 0.1, C.navy, 0, 0.72, -0.62); ecra.rotation.x = -0.22;
+      const vidro = box(1.65, 1.0, 0.02, C.blue, 0, 0.74, -0.55); vidro.rotation.x = -0.22;
+      const portatil = group(box(1.9, 0.12, 1.3, C.grey, 0, 0.06, 0), ecra, vidro);
+      return group(at(coluna, -2.3, 0, -0.5), at(group(rolo, cyl(0.2, 0.1, C.orange, -0.6, 0.16, 0, 16), cyl(0.2, 0.1, C.orange, 0.6, 0.16, 0, 16)), -0.9, 0, 1.2, 0.4), at(portatil, 1.7, 0, 0.1, -0.35));
+    } },
+
+    /* ---- Themes still to come (Psicologia) ---- */
+
+    /* Processos relacionais e comportamento profissional: people linked to one another, each in a place of the circle */
+    'processos-relacionais': { rim: C.blue, build() {
+      const g = group(at(lie(mesh(new T.TorusGeometry(1.75, 0.07, 10, 64), clay(C.gold, { roughness: 0.6 }))), 0, 0.62, 0));
+      [C.orange, C.blue, C.green, C.plum, C.navy].forEach((c, i) => { const a = i / 5 * Math.PI * 2 + 0.3; g.add(at(pawn(c, { size: 0.85, dot: i === 0 }), Math.sin(a) * 1.75, 0, Math.cos(a) * 1.75, a + Math.PI)); });
+      return g;
+    } },
+
+    /* Da diferença dos comportamentos à diferenciação na intervenção: different people, a different step for each, the same height */
+    'diferenciacao-na-intervencao': { rim: C.blue, build() {
+      const g = group(), S = 0.62;
+      [[1.05, 0, C.navy, -2.0], [0.85, 1, C.orange, 0], [0.62, 2, C.plum, 2.0]].forEach(([size, caixas, c, x]) => {
+        for (let k = 0; k < caixas; k++) g.add(box(1.1, S, 1.1, clay(k % 2 ? C.apricot : C.blue, { roughness: 0.7 }), x, S / 2 + k * S, 0));
+        g.add(at(pawn(c, { size: size }), x, caixas * S, 0));
+      });
+      g.add(box(6.2, 0.08, 0.08, C.gold, 0, 2.05, 0.6));   // the line all three now reach
+      return g;
+    } },
   };
 
   /* ---------- Turning a scene into a picture ---------- */
   let renderer;
-  /** Draws the scene called `nome` and returns the picture as a data address (WebP where the browser can write it, otherwise PNG). */
-  function imagem(nome, largura = 800, altura = 450) {
+  /** Draws the scene called `nome` and returns the picture as a data address (WebP where the browser can write it, otherwise PNG).
+   *  cru = true gives the unpainted version (one pale clay for everything), used for themes that are still to come. */
+  function imagem(nome, cru = false, largura = 800, altura = 450) {
     const cena = CENAS[nome];
     if (!renderer) {
       renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -224,7 +315,9 @@
     sun.position.set(-7, 14, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 40 });
     sun.shadow.bias = -0.0006; sun.shadow.radius = 4;
-    scene.add(sun, tile(cena.rim), cena.build());
+    const pecas = group(tile(cena.rim), cena.build());
+    if (cru) { const barro = clay(0xE3DCCE), base = clay(0xF4F0E8); pecas.traverse(o => { if (o.isMesh) o.material = barro; }); pecas.children[0].children[0].material = base; }
+    scene.add(sun, pecas);
     const camera = new T.PerspectiveCamera(24, largura / altura, 0.1, 100);
     camera.position.set(5.4, 6.9, 11.8); camera.lookAt(0.1, 0.25, 0.15);
     renderer.render(scene, camera);

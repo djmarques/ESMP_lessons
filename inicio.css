@@ -1,0 +1,190 @@
+/* =====================================================================
+   inicio.css — o aspeto da página inicial (index.html).
+   Mesmas cores e tipos de letra dos sites das aulas. Sem gradientes.
+   Ordem: 1 base · 2 barra de cima · 3 cabeçalho escuro · 4 a página da
+   turma (percurso, aulas, conceitos, teste) · 5 todas as disciplinas ·
+   6 ecrãs estreitos · 7 dentro do palco.
+   ===================================================================== */
+
+/* ---------- 1. Base ---------- */
+:root {
+  --navy: #1E2A33; --orange: #A44A16; --accent: #F0A673; --cream: #F6F3EC;
+  --fundo: #FAF8F4; --text: #414C56; --muted: #68727B; --line: #E2DDD2;
+  --blue: #2A6390; --green: #556B3C;
+  --head: Cambria, Caladea, Georgia, serif; --body: Calibri, Carlito, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--body); color: var(--text); background: var(--fundo); font-size: 18px; line-height: 1.45; }
+h1, h2, h3, p, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1168px; margin: 0 auto; padding: 0 24px; }
+svg.ic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.ic .tom { fill: currentColor; stroke: none; opacity: .22; }      /* segundo tom dos ícones, como no palco */
+button, input, select { font: inherit; }
+
+/* ---------- 2. Barra de cima: nome do site, código da sala, entrada do professor ---------- */
+.barra { background: #fff; border-bottom: 1px solid var(--line); }
+.barra .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-top: 10px; padding-bottom: 10px; }
+.marca { font-family: var(--head); font-size: 27px; font-weight: 700; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.marca img { width: 30px; height: 30px; }
+.escola { font-size: 15px; color: var(--muted); margin-right: auto; }
+.sala { display: flex; align-items: center; gap: 8px; }
+.sala label { font-size: 15px; color: var(--muted); }
+.sala input { width: 104px; min-height: 40px; padding: 6px 10px; border: 1px solid #A8A193; border-radius: 8px; color: var(--navy); text-transform: uppercase; letter-spacing: .08em; }
+.sala button { min-height: 40px; padding: 6px 16px; border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; }
+.palco { font-size: 15px; color: var(--muted); }
+
+/* ---------- 3. Cabeçalho escuro: a turma e o tema em que ela está ---------- */
+.topo { background: var(--navy); color: var(--cream); padding: 20px 0 44px; }
+.topo :focus-visible { outline-color: var(--accent); }
+.linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.turma { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; max-width: 100%; font-size: 16px; }
+.turma select { min-height: 44px; min-width: 0; max-width: 100%; text-overflow: ellipsis; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(246, 243, 236, .4); background: var(--navy); color: #fff; font-weight: 700; }
+.vivo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border-radius: 8px; background: #2B3A46; color: var(--cream); text-decoration: none; font-size: 16px; }
+.vivo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.vivo b { color: var(--accent); }
+.antes { margin-top: 38px; font-size: 17px; opacity: .8; }
+.topo h1 { margin-top: 6px; font-family: var(--head); font-size: clamp(42px, 6vw, 66px); line-height: 1.04; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.pergunta { margin-top: 10px; font-family: var(--head); font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--accent); }
+.lead { margin-top: 12px; font-size: 20px; line-height: 1.4; max-width: 46ch; }
+.acoes { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+.acoes a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.acoes .principal { background: var(--cream); color: var(--navy); }
+.acoes .principal:hover { background: #fff; }
+.acoes .outro { border: 1px solid rgba(246, 243, 236, .4); color: var(--cream); }
+.acoes .outro:hover { background: rgba(246, 243, 236, .1); }
+.acoes svg { width: 20px; height: 20px; stroke-width: 2.2; }
+
+/* ---------- 4. A página da turma ---------- */
+main { padding: 40px 0 64px; }
+#portal { display: flex; flex-direction: column; gap: 44px; margin-bottom: 56px; }
+.titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 14px; }
+.titulo h2, .cartao h2 { font-family: var(--head); color: var(--navy); font-size: 27px; line-height: 1.2; }
+.titulo p { font-size: 16px; color: var(--muted); }
+.cartao { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+.cartao .nota { margin-top: 2px; font-size: 16px; color: var(--muted); }
+
+/* o percurso do ano: uma peça por tema; as que estão por pintar são os temas que ainda vêm aí */
+.percurso { display: flex; overflow-x: auto; padding: 18px 10px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.percurso li { flex: 1 0 180px; max-width: 270px; text-align: center; font-size: 16px; line-height: 1.3; }
+.percurso a, .percurso div { display: block; padding: 0 8px; color: var(--muted); text-decoration: none; }
+.percurso img { display: block; width: 100%; height: auto; }
+.percurso .estado { display: inline-block; min-height: 24px; margin-top: 6px; padding: 2px 10px; border-radius: 999px; font-size: 14px; }
+.percurso .aqui { background: var(--orange); color: #fff; font-weight: 700; }
+.percurso .seguir { border: 1px solid #C9C2B4; color: #4F5962; }
+.percurso b { display: block; margin-top: 6px; font-family: var(--head); font-size: 18px; color: #4F5962; }
+.percurso a b { color: var(--navy); }
+.percurso a:hover b { text-decoration: underline; }
+.percurso small { display: block; margin-top: 2px; font-size: 15px; color: var(--muted); }
+
+.colunas { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.colunas > .cartao { flex: 999 1 500px; min-width: 0; padding: 22px 12px 16px; }
+.colunas > .pilha { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+/* as aulas do tema */
+#aulas h2 { padding: 0 12px 8px; }
+.aula { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; text-decoration: none; color: var(--navy); }
+.aula:hover { background: #F3EFE7; }
+.aula svg { flex: none; width: 22px; height: 22px; stroke-width: 2.4; color: #B9B2A5; }
+.aula.dada svg { color: var(--green); }
+.aula span { flex: 1; }
+.aula small { font-size: 15px; color: var(--muted); white-space: nowrap; }
+.aula.hoje { background: #FBEFE6; border-color: #E9C3A6; font-weight: 700; }
+.aula.hoje svg { color: var(--orange); }
+.aula.hoje small { color: #8A3C10; font-weight: 700; }
+.extras { margin: 12px 12px 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+.extras a, .aviso a { color: var(--orange); }
+.aviso { padding: 4px 12px 8px; font-size: 16px; }
+/* conceitos */
+.procura { display: block; margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--navy); }
+.procura input { display: block; width: 100%; margin-top: 4px; min-height: 44px; padding: 8px 12px; border: 1px solid #A8A193; border-radius: 8px; color: var(--navy); font-weight: 400; }
+.chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); text-decoration: none; font-size: 16px; }
+.chips a:hover { border-color: var(--orange); }
+.mais { margin-top: 12px; padding: 0; border: 0; background: none; color: var(--orange); font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: underline; }
+/* teste */
+.botao { margin-top: 14px; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--orange); background: var(--orange); color: #fff; font-weight: 700; cursor: pointer; }
+.botao:hover { background: #8A3C10; }
+.quanto { font-size: 15px; color: var(--muted); }
+.enunciado { margin-top: 4px; font-family: var(--head); font-size: 21px; line-height: 1.25; color: var(--navy); }
+.opcoes { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.opcoes button { text-align: left; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid #A8A193; background: #fff; color: var(--navy); cursor: pointer; }
+.opcoes button:hover:enabled { border-color: var(--navy); }
+.opcoes button:disabled { cursor: default; color: var(--text); }
+.opcoes .certa { border: 2px solid var(--green); background: #EEF2E8; font-weight: 700; color: var(--navy); }
+.opcoes .errada { border: 2px solid #9A2E22; background: #F8ECEA; }
+.veredicto { margin-top: 12px; font-size: 17px; }
+.veredicto b { color: var(--navy); }
+
+/* ---------- 5. Todas as disciplinas: uma secção por disciplina, um cartão por tema ---------- */
+.filters { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; margin: -6px 0 26px; border-bottom: 1px solid var(--line); }
+.filters::-webkit-scrollbar { display: none; }
+.filters button { font-size: 17px; white-space: nowrap; cursor: pointer; border: 0; background: none; color: var(--muted); padding: 10px 2px 9px; border-bottom: 3px solid transparent; }
+.filters button:hover { color: var(--navy); }
+.filters button[aria-pressed="true"] { color: var(--navy); font-weight: 700; border-bottom-color: var(--orange); }
+.filters button:focus-visible { outline-offset: -3px; }
+.disc { --cor: var(--orange); margin-bottom: 44px; }
+.disc header { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; margin-bottom: 18px; }
+.disc .icone { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; color: var(--cor); background: var(--cream); background: color-mix(in srgb, var(--cor) 12%, #fff); }
+.disc .icone svg { width: 26px; height: 26px; }
+.disc h3 { font-family: var(--head); color: var(--navy); font-size: 25px; line-height: 1.15; align-self: end; }
+.disc .nivel { align-self: start; font-size: 16px; color: var(--muted); }
+.temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.tema { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; transition: border-color .15s ease, box-shadow .15s ease; }
+/* a ilustração do tema (uma cena 3D guardada como imagem, ver capas/), sobre um fundo com um toque da cor da disciplina */
+.tema .capa { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-bottom: 1px solid var(--line); background: var(--cream); background: color-mix(in srgb, var(--cor) 9%, #fff); }
+.tema .texto { flex: 1; display: flex; flex-direction: column; padding: 18px 22px; }
+.tema .un { margin-bottom: 6px; font-size: 15px; font-weight: 700; color: var(--cor); }
+.tema h4 { margin: 0; font-family: var(--head); color: var(--navy); font-size: 22px; line-height: 1.2; }
+.tema .q { margin-top: 6px; font-family: var(--head); font-style: italic; font-size: 18px; line-height: 1.25; color: var(--cor); }
+.tema .desc { margin-top: 10px; font-size: 16px; line-height: 1.42; }
+.tema .go { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; color: var(--cor); }
+.tema .go svg { width: 18px; height: 18px; stroke-width: 2.2; transition: transform .15s ease; }
+.tema:hover, .tema:focus-visible { border-color: var(--cor); box-shadow: 0 4px 14px rgba(30, 42, 51, .08); }
+.tema:hover h4, .tema:focus-visible h4 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.tema:hover .go svg, .tema:focus-visible .go svg { transform: translateX(4px); }
+.avir { margin-top: 14px; font-size: 16px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); background: #fff; padding: 20px 0 24px; font-size: 15px; color: var(--muted); }
+
+/* ---------- 6. Ecrãs estreitos ---------- */
+@media (max-width: 700px) {
+  .wrap { padding: 0 18px; }
+  .escola { flex-basis: 100%; order: 3; margin: 0; }
+  .sala { margin-left: auto; }
+  .sala label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* fica só para leitores de ecrã; a caixa diz «Código» */
+  .topo { padding: 16px 0 32px; }
+  .antes { margin-top: 26px; }
+  .lead { font-size: 19px; }
+  main { padding: 30px 0 52px; }
+  #portal { gap: 36px; margin-bottom: 44px; }
+  .percurso li { flex-basis: 150px; }
+  .colunas > .cartao { padding: 18px 6px 12px; }
+  .cartao { padding: 18px; }
+  .temas { grid-template-columns: 1fr; gap: 14px; }
+  .filters { gap: 20px; }
+  .filters button { font-size: 16px; }
+}
+
+/* ---------- 7. Dentro do palco ao vivo (palco/): esta página serve de menu das aulas ----------
+   Aí o professor só precisa de escolher depressa: só os cartões, apertados e com os títulos,
+   e as disciplinas pequenas lado a lado para caber tudo sem rolar. */
+.emoldurado .barra, .emoldurado .topo, .emoldurado #portal, .emoldurado #todas > .titulo, .emoldurado footer,
+.emoldurado .capa, .emoldurado .q, .emoldurado .desc, .emoldurado .un, .emoldurado .go span, .emoldurado .avir { display: none; }
+.emoldurado main { padding: 10px 0 24px; }
+.emoldurado .filters { margin: 0 0 16px; }
+.emoldurado #lista { display: flex; flex-wrap: wrap; gap: 20px 28px; }
+.emoldurado .disc { --n: 1; flex: var(--n) 1 calc(var(--n) * 250px); margin: 0; }
+.emoldurado .disc header { margin-bottom: 10px; }
+.emoldurado .disc .icone { width: 40px; height: 40px; }
+.emoldurado .disc .icone svg { width: 22px; height: 22px; }
+.emoldurado .disc h3 { font-size: 22px; }
+.emoldurado .disc .nivel { font-size: 14.5px; }
+.emoldurado .temas { gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.emoldurado .tema .texto { flex-direction: row; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; min-height: 78px; }
+.emoldurado .tema h4 { font-size: 20px; flex: 1; }
+.emoldurado .tema .go { margin: 0; padding: 0; }
+.emoldurado .tema .go svg { width: 22px; height: 22px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -2,6 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capas das aulas (ilustrações 3D)</title>
 <style>
@@ -18,22 +19,23 @@ figcaption a { color: #A44A16; font-weight: 700; }
 </head>
 <body>
 <h1>Capas das aulas</h1>
-<p>Cada imagem é desenhada agora mesmo a partir da cena com o mesmo nome em <code>cenas.js</code>. Para mudar uma capa: altera a cena, recarrega esta página, carrega em «Guardar imagem» e põe o ficheiro nesta pasta, por cima do antigo.</p>
+<p>Cada imagem é desenhada agora mesmo a partir da cena com o mesmo nome em <code>cenas.js</code>. Há duas de cada: a pintada, para um tema que já tem site, e a que está por pintar (nome acabado em <code>-cru</code>), para um tema que ainda vem aí. Para mudar uma capa: altera a cena, recarrega esta página, carrega em «Guardar imagem» e põe o ficheiro nesta pasta, por cima do antigo.</p>
 <div id="lista"></div>
 
 <script src="../ai-2ano/o-trabalho/assets/vendor/three.min.js"></script>
 <script src="cenas.js"></script>
 <script>
-// One figure per scene: the picture and a link that saves it with the right file name.
-CAPAS.nomes.forEach(nome => {
-  const url = CAPAS.imagem(nome), tipo = url.slice(11, url.indexOf(';'));      // "webp", or "png" where the browser cannot write WebP
+// Two figures per scene: painted (theme with a site) and unpainted (theme still to come, file name ending in "-cru").
+CAPAS.nomes.forEach(nome => [false, true].forEach(cru => {
+  const url = CAPAS.imagem(nome, cru), tipo = url.slice(11, url.indexOf(';'));      // "webp", or "png" where the browser cannot write WebP
+  const ficheiro = nome + (cru ? '-cru' : '') + '.' + tipo;
   const fig = document.createElement('figure');
   fig.innerHTML = '<img alt="" width="800" height="450"><figcaption><span></span><a>Guardar imagem</a></figcaption>';
   fig.querySelector('img').src = url;
-  fig.querySelector('span').textContent = nome + '.' + tipo;
-  const a = fig.querySelector('a'); a.href = url; a.download = nome + '.' + tipo;
+  fig.querySelector('span').textContent = ficheiro;
+  const a = fig.querySelector('a'); a.href = url; a.download = ficheiro;
   document.getElementById('lista').append(fig);
-});
+}));
 </script>
 </body>
 </html>
