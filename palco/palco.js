@@ -288,6 +288,7 @@
   /** Abre uma aula no palco ('' abre a página inicial, para escolher). */
   function abrirAula(pasta, slide) {
     if (pasta && !pastaValida(pasta)) return;
+    arrumarLousa();                                        // outra aula: o quadro em branco não vai atrás
     aCarregar = pasta; pronto = false; doc = win = null; atual = null; seguirChave(); pintarModo();
     espera(null);
     quadro.src = RAIZ + (pasta ? pasta + '/' : '') + 'index.html' + (slide && idValido(slide) ? '#' + slide : '');
@@ -346,7 +347,7 @@
       if (comando && f === '') aviso('Toca numa aula para a abrir em todos os ecrãs.', false, 6000);
       return;
     }
-    if (conhecido && conhecido.f === f) aplicar(conhecido);
+    if (conhecido && conhecido.f === f) { seguirLousa(conhecido.q); aplicar(conhecido); }      // (o professor que recarrega a página fica com o quadro como estava)
     else if (comando) publicar(true);
   });
 
@@ -360,6 +361,7 @@
     if (!pronto || aplicando) return;
     const e = ler(); if (!e) return;
     const mudou = !atual || e.s !== atual.s || e.p !== atual.p || e.r.join() !== atual.r.join();
+    if (comando && lousa && atual && e.s !== atual.s) arrumarLousa();       // mudar de slide fecha o quadro em branco
     atual = e;
     if (!mudou) return;
     seguirChave(); pintar();
@@ -371,14 +373,15 @@
     if (!T || !comando || aSair || !pronto || !atual || !pastaValida(f)) return;
     const r = atual.r.join(',');
     const z = zoomTodos && zoom > 1.001 ? [zoom.toFixed(2), Math.round(zx), Math.round(zy)].join(',') : '';
-    const igual = conhecido && conhecido.f === f && conhecido.s === atual.s && conhecido.p === atual.p && conhecido.r.join(',') === r && conhecido.w === palcoW && conhecido.h === palcoH && (conhecido.z || '') === z;
+    const igual = conhecido && conhecido.f === f && conhecido.s === atual.s && conhecido.p === atual.p && conhecido.r.join(',') === r && conhecido.w === palcoW && conhecido.h === palcoH && (conhecido.z || '') === z && (conhecido.q || '') === lousa;
     if (igual && !forcar) return;
     const agora = Date.now();
     if (!forcar && agora - ultimaPub < 90) { clearTimeout(tPub); tPub = setTimeout(() => publicar(false), 90); return; }   // deslizar não enche a ligação
     ultimaPub = agora;
-    conhecido = { f: f, s: atual.s, p: atual.p, r: atual.r.slice(), w: palcoW, h: palcoH, z: z };
+    conhecido = { f: f, s: atual.s, p: atual.p, r: atual.r.slice(), w: palcoW, h: palcoH, z: z, q: lousa };
     const est = { f: f, s: atual.s, p: atual.p, r: r, w: palcoW, h: palcoH, n: agora };
     if (z) est.z = z;
+    if (lousa) est.q = lousa;                                 // quadro em branco aberto: 'e' fundo escuro, 'c' fundo claro
     T.setEstado(est).catch(falhou);
     // Lembra o último slide mostrado de cada aula (live/ultimo/<pasta, com ~ em vez de />). Ao contrário do estado, isto
     // fica guardado depois de a aula acabar: é por aqui que a página inicial sabe em que aula a turma vai.
@@ -394,12 +397,12 @@
     const w = inteiro(e.w, 320, 3840, FORMATOS[0].w), h = inteiro(e.h, 240, 2160, FORMATOS[0].h);
     const zp = String(e.z || '').split(',').map(Number);
     const zv = zp.length === 3 && zp.every(isFinite) && zp[0] > 1 ? [Math.min(4, zp[0]), Math.max(0, Math.min(w, zp[1])), Math.max(0, Math.min(h, zp[2]))] : null;
-    return { f: e.f, s: e.s, p: inteiro(e.p, 0, 500, 0), r: r, w: w, h: h, zv: zv, z: zv ? [zv[0].toFixed(2), Math.round(zv[1]), Math.round(zv[2])].join(',') : '' };
+    return { f: e.f, s: e.s, p: inteiro(e.p, 0, 500, 0), r: r, w: w, h: h, zv: zv, z: zv ? [zv[0].toFixed(2), Math.round(zv[1]), Math.round(zv[2])].join(',') : '', q: e.q === 'e' || e.q === 'c' ? e.q : '' };
   }
 
   /** Esvazia o palco e mostra uma mensagem (ninguém está a dar aula). */
   function esvaziar(texto) {
-    aCarregar = null; pronto = false; doc = win = null; f = null; atual = null; seguirChave(); pintarModo();
+    aCarregar = null; pronto = false; doc = win = null; f = null; atual = null; arrumarLousa(); seguirChave(); pintarModo();
     quadro.src = 'about:blank';
     espera(texto);
   }
@@ -423,6 +426,7 @@
     }
     if (aCarregar !== null) { if (aCarregar !== e.f) abrirAula(e.f, e.s); return; }       // ao carregar, aplica o conhecido
     if (e.f !== f) { abrirAula(e.f, e.s); return; }
+    if (!comando) seguirLousa(e.q);                         // (no aparelho do professor manda o que ele fez, não o eco)
     aplicar(e);
   }
 
@@ -459,10 +463,51 @@
   let cor = CORES[0], esp = ESPESSURAS[1], porPintar = false;
 
   const chaveDe = (pasta, slide) => pasta.replace(/\//g, '~') + '|' + slide.replace(/[.#$\[\]\/]/g, '_');
+  /** Quanto o slide está deslocado: os riscos andam com ele. O quadro em branco não se desloca. */
+  const desvio = () => (atual && !lousa ? atual.r.reduce((a, b) => a + b, 0) : 0);
+
+  /* ---------- 5b. Quadro em branco -------------------------------------
+     Um quadro vazio que tapa o slide em TODOS os ecrãs, para o professor
+     escrever à mão. Viaja dentro do estado (q: 'e' fundo escuro, 'c' fundo
+     claro) e os riscos feitos nele ficam guardados à parte dos do slide,
+     um quadro por aula. Abre-se com o botão «Quadro», ou com o «Quadro» e o
+     «Desenhar» da própria aula (ver publicarEspelho). Fecha-se no mesmo
+     botão, ou ao mudar de slide. */
+  const QUADRO = '_quadro_', elLousa = $('#lousa');
+  let lousa = '', fundoLousa = 'e', antesLousa = null;      // antesLousa: modo e cor que o professor tinha antes de abrir o quadro
+
+  function pintarLousa() { elLousa.hidden = !lousa; elLousa.dataset.fundo = lousa === 'c' ? 'claro' : 'escuro'; seguirChave(); pintar(); }
+  /** Quem segue (e o professor ao recarregar): fica com o quadro como o estado diz. */
+  function seguirLousa(q) {
+    q = q || ''; if (q === lousa) return;
+    if (!q) arrumarLousa(); else { lousa = q; if (comando) { pegarNaCaneta(q); pintarBarra(); } }
+    pintarLousa();
+  }
+  /** Ao abrir o quadro, a caneta fica ligada e a escrever a branco (ou a escuro, no fundo claro), como giz. */
+  function pegarNaCaneta(q) {
+    const aAbrir = !antesLousa;
+    if (aAbrir) antesLousa = { modo: modo, cor: cor };
+    modo = 'caneta';
+    if (aAbrir || cor === '#1E2A33' || cor === '#FFFFFF') cor = q === 'e' ? '#FFFFFF' : '#1E2A33';
+  }
+  /** Professor: abre ('e' ou 'c') ou fecha ('') o quadro em branco em todos os ecrãs. */
+  function porLousa(q) {
+    if (!comando || !T || !atual || q === lousa) return;
+    if (q) pegarNaCaneta(q);
+    else if (antesLousa) { modo = antesLousa.modo; cor = antesLousa.cor; antesLousa = null; }
+    lousa = q; pintarLousa(); pintarBarra(); publicar(true);
+  }
+  /** Fecha o quadro só neste aparelho, sem publicar (mudou de slide ou de aula: quem publica é quem chamou). */
+  function arrumarLousa() {
+    if (!lousa && !antesLousa) return;
+    if (antesLousa) { modo = antesLousa.modo; cor = antesLousa.cor; antesLousa = null; }
+    lousa = ''; elLousa.hidden = true;
+    if (comando) pintarBarra();
+  }
 
   /** Passa a ouvir os riscos do slide que está à vista. */
   function seguirChave() {
-    const ch = (pronto && atual && pastaValida(f)) ? chaveDe(f, atual.s) : null;
+    const ch = (pronto && atual && pastaValida(f)) ? chaveDe(f, lousa ? QUADRO : atual.s) : null;      // o quadro em branco tem os seus próprios riscos
     if (ch === chave) return;
     if (desliga) desliga(); desliga = null; riscos.clear(); chave = ch;
     if (ch && T) desliga = T.riscos(ch, {
@@ -490,7 +535,7 @@
   }
   function pintarJa() {
     const q = cv.width / palcoW, k = palcoW / U;
-    const dy = atual ? atual.r.reduce((a, b) => a + b, 0) : 0;
+    const dy = desvio();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(q, 0, 0, q, 0, 0);
     const um = r => {
       const P = r.pts; if (!P.length) return;
@@ -509,7 +554,7 @@
   /** Posição do dedo ou da caneta, em unidades do palco e contando com o deslocamento. */
   function ponto(e) {
     const b = cv.getBoundingClientRect();
-    const dy = atual ? atual.r.reduce((a, c) => a + c, 0) : 0;
+    const dy = desvio();
     return [Math.round((e.clientX - b.left) / b.width * U), Math.round(((e.clientY - b.top) / b.height * palcoH + dy) / palcoW * U)];
   }
   function enviarPontos() {
@@ -629,7 +674,8 @@
        · .esmp-vivo (jogos ao vivo e classificação): mostram nomes de alunos, e o
          ramo «live» pode ser lido por qualquer pessoa na internet. Os jogos ao vivo
          lançam-se no computador da sala;
-       · .esmp-quadro (D e Q): para desenhar para todos há a caneta do palco. */
+       · .esmp-quadro (D e Q): no aparelho do professor são trocados pela caneta e pelo quadro em branco
+         do palco (secção 5b), que aparecem em todos os ecrãs. */
   const ESPELHAR = '.esmp-sessao, .esmp-rapida, .esmp-grafo, .phone-modal:not([hidden])';
   const NAO_PASSA = 'script, iframe, object, embed, link, meta, base, style, audio, video';
   let ultimoEspelho = '', tEspelho = null, avisouVivo = false;
@@ -690,6 +736,15 @@
   function publicarEspelho() {
     if (!comando || !T || !pronto || !doc || !doc.body) return;
     const filhos = Array.from(doc.body.children);
+    // O «Quadro» e o «Desenhar» da própria aula só se viam neste aparelho: fecho-os e uso os do palco, que aparecem em todos os ecrãs.
+    const daAula = filhos.find(e => e.matches('.esmp-quadro'));
+    if (daAula) {
+      const fundo = daAula.dataset.fundo, fechar = daAula.querySelector('[data-a=fechar]');
+      if (fechar) fechar.click();
+      if (fundo === 'slide') { if (modo !== 'caneta') { modo = 'caneta'; pintarBarra(); } }
+      else porLousa(fundo === 'claro' ? 'c' : fundoLousa);
+      return;
+    }
     const vivo = filhos.some(e => e.matches('.esmp-vivo'));
     if (vivo && !avisouVivo) aviso('Os jogos ao vivo e a classificação não passam para os outros ecrãs, porque mostram nomes de alunos. Lança-os no computador da sala.', false, 9000);
     avisouVivo = vivo;
@@ -757,6 +812,8 @@
     btEntrar.hidden = comando || !T || ENSAIO;
     const bc = barra.querySelector('[data-a=caneta]');
     bc.setAttribute('aria-pressed', String(aDesenhar));
+    barra.querySelector('[data-a=quadro]').setAttribute('aria-pressed', String(!!lousa));
+    $('#quadro-claro').checked = fundoLousa === 'c';
     barra.querySelector('[data-a=zoom]').setAttribute('aria-pressed', String(lupaAberta));
     elCores.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cor === cor)));
     tinteiro.querySelector('[data-a=esp] i').style.setProperty('--e', Math.max(2, Math.round(esp / 10)) + 'px');
@@ -770,6 +827,7 @@
     const b = e.target.closest('button'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'caneta') modo = modo === 'caneta' ? 'mexer' : 'caneta';          // «Desenhar» liga e desliga; desligado, o dedo toca no slide
+    else if (a === 'quadro') { if (atual) porLousa(lousa ? '' : fundoLousa); else aviso('Abre primeiro uma aula.', false, 4000); }
     else if (a === 'zoom') lupaAberta = !lupaAberta;
     else if (a === 'aulas') abrirAula('');
     else if (a === 'menu') { armado = false; menu.querySelector('[data-a=limpar-tudo]').textContent = 'Apagar os riscos de todos os slides'; menu.hidden = false; }
@@ -814,6 +872,7 @@
     menu.hidden = true;
   });
   elZoomTodos.addEventListener('change', () => { zoomTodos = elZoomTodos.checked; publicar(true); });
+  $('#quadro-claro').addEventListener('change', e => { fundoLousa = e.target.checked ? 'c' : 'e'; if (lousa) porLousa(fundoLousa); });
 
   /** «Terminar e sair»: apaga o estado partilhado (os outros ecrãs ficam à espera), sai da conta
       e deixa este aparelho no menu das aulas. Os riscos ficam guardados nos slides. */

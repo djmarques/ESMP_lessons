@@ -38,6 +38,10 @@ body.com-barra.em-pe #moldura { bottom: calc(var(--barra) + var(--passos) + var(
 #palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--creme); box-shadow: 0 0 0 1px #0d1318, 0 10px 36px rgba(8, 13, 17, .55); }
 #palco[hidden] { display: none; }
 #aula { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--creme); }
+/* o quadro em branco: por cima do slide, por baixo dos riscos */
+#lousa { position: absolute; inset: 0; background: var(--navy); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14); }      /* a linha fina mostra onde o quadro acaba */
+#lousa[data-fundo=claro] { background: var(--creme); }
+#lousa[hidden] { display: none; }
 #tinta { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; }
 body.caneta #tinta { pointer-events: auto; cursor: crosshair; }
 #espera { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; }
@@ -80,7 +84,8 @@ body.em-pe #passos { left: 0; right: 0; bottom: calc(var(--barra) + var(--tintei
 #barra button[aria-pressed=true] { background: var(--laranja); border-color: var(--laranja); color: #fff; }
 #barra button[aria-pressed=true] b { color: #fff; }
 body.deitado #barra { top: 0; right: 0; bottom: 0; width: var(--barra); grid-auto-rows: 1fr; padding-right: max(8px, env(safe-area-inset-right)); }
-body.em-pe #barra { left: 0; right: 0; bottom: 0; height: var(--barra); grid-template-columns: repeat(4, 1fr); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+body.em-pe #barra button { font-size: 14px; padding: 0 2px; }
+body.em-pe #barra { left: 0; right: 0; bottom: 0; height: var(--barra); grid-template-columns: repeat(5, 1fr); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 
 /* a caneta: ao lado das ferramentas, só enquanto se desenha */
 #tinteiro { align-content: start; overflow: auto; }

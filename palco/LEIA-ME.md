@@ -83,6 +83,15 @@ Com o site servido no computador (na pasta do repositório: `python3 -m http.ser
 
 A primeira faz de professor, a segunda de projetor. Nada passa pelo Firebase nem fica guardado.
 
+## Quadro em branco
+
+O botão **Quadro** abre um quadro vazio que tapa o slide em todos os ecrãs, para escrever à mão. A caneta liga-se sozinha e fica a branco, como giz.
+
+- O que se escreve no quadro fica guardado à parte dos riscos dos slides, um quadro por aula: ao fechar, o slide volta como estava; ao reabrir, o quadro ainda tem o que lá ficou. O caixote da caneta apaga só o quadro.
+- Fecha-se no mesmo botão, ou mudando de slide.
+- Em **Mais** escolhe-se o fundo claro em vez do escuro.
+- No aparelho do professor, o «Quadro» e o «Desenhar» da barra da própria aula (teclas Q e D) fazem o mesmo que os botões do palco: antes abriam uma janela que só se via nesse aparelho.
+
 ## O que a página inicial fica a saber
 
 A página inicial do site mostra a cada turma em que aula vai. Para isso lê duas notas que o palco deixa na base de dados, ambas públicas e sem nada de pessoal (só a pasta da aula e o nome do slide):
