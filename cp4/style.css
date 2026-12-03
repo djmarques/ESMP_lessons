@@ -781,3 +781,7 @@ svg [data-step] { transform: none; }
   .af-cadeia .arr { justify-self: center; transform: rotate(90deg); }
   .af-fio .af-q { min-height: 0; }
 }
+
+/* ---- Avaliação final · temas com uma pergunta por DR (2026-12-03): many themes, so smaller chips ---- */
+.af-fio.af-muitos .af-temas { gap: 8px; margin-bottom: 14px; }
+.af-fio.af-muitos .af-temas button { font-size: 17px; padding: 6px 14px; }

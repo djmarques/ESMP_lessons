@@ -1110,3 +1110,7 @@ html:not(.m3-ok) .m3-fonte { display: none; }
   .m3-faixa { max-width: 94%; padding: 6px 10px; font-size: 14px; } .m3-faixa.titulo, .m3-faixa.legenda { font-size: 11px; }
   .m3-num { max-width: 150px; padding: 5px 8px; font-size: 12px; } .m3-num b { font-size: 26px; }
 }
+
+/* ---- Avaliação final · temas com uma pergunta por DR (2026-12-03): many themes, so smaller chips ---- */
+.af-fio.af-muitos .af-temas { gap: 8px; margin-bottom: 14px; }
+.af-fio.af-muitos .af-temas button { font-size: 17px; padding: 6px 14px; }
