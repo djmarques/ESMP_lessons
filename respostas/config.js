@@ -12,6 +12,7 @@ window.CONFIG = {
   DISCIPLINAS: {
     'ai-2ano/o-trabalho': 'AI 11.º',
     'ai-3ano/cidadania-europeia': 'AI 12.º',
+    'ai-3ano/cultura-global': 'AI 12.º',
     'psicologia/m4-aprendizagem': 'Psicologia',
     'clc6': 'CLC 6',
     'clc3': 'CLC 3',

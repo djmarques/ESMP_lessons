@@ -1,0 +1,1263 @@
+<!doctype html>
+<!--
+  Cultura global ou globalização das culturas?: interactive lesson site
+  (Área de Integração, 12.º ano, tema-problema 7.1).
+
+  This file holds all lesson CONTENT. Behaviour lives in app.js, appearance in style.css and filme.css,
+  the 3D board in mundo3d.js and the teacher's notes in notes.js.
+
+  How the content is organised
+  - Each <section class="lesson"> is one group in the left sidebar (data-title = group name).
+  - Each <article class="slide"> is one slide. Its first <h2> (or data-nav, if present) becomes the
+    sidebar label. data-src is the key of the slide's teacher notes in notes.js (key N shows them).
+  - Components are switched on by attributes, never by per-slide JavaScript:
+      data-step="n"     revealed on the n-th press of "next" (0 = visible from the start)
+      .stack            children overlap; only the latest revealed child is shown
+      .quiz / .q        quiz; data-answer="V|F" makes a true/false question,
+                        otherwise mark the right option button with data-ok
+      .game / .gq       game; data-answer says which button (a, b, c, d) is right
+      .task             research task; data-url (QR code and link) and data-minutes (timer)
+  - The animated slides have the classes "cine tabuleiro m3d": a dark screen with the 3D board of the
+    world, drawn by mundo3d.js. Inside them, each <div class="cena"> is one build (data-step):
+      <p class="fala">   the sentence of that moment, in large type at the bottom
+      <p class="nota" data-em="lisboa" data-t="2">   a note inside the picture: it appears 2 seconds
+                         after the build and points at a place, a piece or a country (see the top of
+                         mundo3d.js). class="nota conceito" is a definition card.
+    What moves at each build is listed in CAPITULOS, in mundo3d.js, under the slide's id.
+-->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cultura global ou globalização das culturas?</title>
+<meta name="description" content="Área de Integração, 12.º ano: cultura global ou globalização das culturas? Diapositivos interativos com animações 3D, jogos e pesquisas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="filme.css">
+</head>
+<body>
+
+<!-- ============ SIDEBAR: filled by app.js from the lessons below ============ -->
+<nav id="nav" aria-label="Aulas e diapositivos">
+  <header class="side-head">
+    <a class="home-link" href="../../index.html">← Todas as disciplinas</a>
+    <p class="side-kicker">Área de Integração · 12.º · Tema 7.1</p>
+    <h1 class="side-title">Cultura global ou globalização das culturas?</h1>
+    <div class="side-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <div id="toc"></div>
+  <p class="side-keys"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>N</kbd> notas · <kbd>F</kbd> ecrã inteiro</p>
+</nav>
+<button type="button" id="menu" class="menu-btn" aria-controls="nav" aria-expanded="false">☰ Índice</button>
+
+<main id="stage">
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ======================= ABERTURA ======================= -->
+<section class="lesson" data-title="Abertura">
+
+<article class="slide title-slide" id="inicio" data-src="inicio">
+  <div>
+    <p class="kicker">Área de Integração · 12.º ano · Módulo 5 · Tema-problema 7.1</p>
+    <h2 class="display">Cultura global ou globalização das culturas?</h2>
+    <p class="lead">O que viaja pelo mundo: mercadorias, dinheiro e maneiras de viver.</p>
+    <p class="byline">Daniel Marques · Turmas 3.º PIE/PMA e 3.º PMUL/PGD · 2026/2027</p>
+  </div>
+  <!-- A globe of lines with three things circling it: goods, money and culture. -->
+  <svg class="globo" viewBox="0 0 200 200" aria-label="Um globo com três pontos a circular: mercadorias, dinheiro e cultura">
+    <g fill="none" stroke="#F0A673" stroke-width="1.6">
+      <circle cx="100" cy="100" r="70"/><ellipse cx="100" cy="100" rx="70" ry="26"/><ellipse cx="100" cy="100" rx="26" ry="70"/>
+      <ellipse cx="100" cy="100" rx="52" ry="70" opacity=".5"/><path d="M30 100H170M100 30V170" opacity=".5"/>
+    </g>
+    <circle r="6" fill="#F0A673"><animateMotion dur="9s" repeatCount="indefinite" path="M30,100 a70,26 0 1,0 140,0 a70,26 0 1,0 -140,0"/></circle>
+    <circle r="6" fill="#D9B24C"><animateMotion dur="7s" repeatCount="indefinite" path="M100,30 a26,70 0 1,0 0,140 a26,70 0 1,0 0,-140"/></circle>
+    <circle r="6" fill="#B07AB0"><animateMotion dur="11s" repeatCount="indefinite" path="M100,30 a52,70 0 1,1 0,140 a52,70 0 1,1 0,-140"/></circle>
+  </svg>
+</article>
+
+<article class="slide" id="tema" data-src="tema">
+  <p class="kicker">O tema-problema</p>
+  <h2>Será que existe uma única cultura humana, ou muitas culturas que se encontram?</h2>
+  <div class="cols" style="--n:2">
+    <div>
+      <p>Para responder, precisamos de perceber primeiro como o mundo ficou tão ligado. Sete aulas:</p>
+      <ol class="steps-list">
+        <li>O que é a globalização?</li>
+        <li>Capitalismo comercial: as rotas do mundo.</li>
+        <li>Capitalismo industrial: a máquina e a fábrica.</li>
+        <li>Capitalismo financeiro: dinheiro que gera dinheiro.</li>
+        <li>A aldeia global: transportes e comunicação.</li>
+        <li>Pessoas em movimento: as migrações.</li>
+        <li>Cultura global ou globalização das culturas?</li>
+      </ol>
+    </div>
+    <div>
+      <div class="card sand" data-step="1">
+        <p class="label">Três dimensões da globalização</p>
+        <p class="h3"><i class="fa-solid fa-ship"></i> Económica <span class="small">· aulas 1 a 3</span></p>
+        <p class="h3"><i class="fa-solid fa-coins"></i> Financeira <span class="small">· aula 4</span></p>
+        <p class="h3"><i class="fa-solid fa-music"></i> Cultural <span class="small">· aulas 5 a 7</span></p>
+      </div>
+      <p class="take" data-step="2">No fim, cada um de vós defende uma resposta à pergunta do tema.</p>
+    </div>
+  </div>
+  <p class="src">Aprendizagens Essenciais de Área de Integração, cursos profissionais · manual refletE! (Areal Editores)</p>
+</article>
+</section>
+
+
+<!-- ======================= AULA 1 ======================= -->
+<section class="lesson" data-title="Aula 1 · O que é a globalização?">
+
+<article class="slide cine abertura" id="aula-1" data-src="a1" data-nav="Abertura da aula 1" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 1</p>
+    <h2 class="display">O que é a globalização?</h2>
+    <p class="lead">Por onde andou o teu telemóvel antes de chegar ao teu bolso?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#viagem"><b>A viagem do telemóvel</b><span>quatro continentes, um objeto</span></a></li>
+      <li style="--i:1"><a href="#elo"><b>E se um elo falha?</b><span>o navio que parou o mundo</span></a></li>
+      <li style="--i:2"><a href="#dimensoes"><b>Três dimensões</b><span>mercadorias, dinheiro, cultura</span></a></li>
+      <li style="--i:3"><a href="#multinacionais"><b>Empresas sem fronteiras</b><span>as multinacionais</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide" id="etiquetas" data-src="a1-etiquetas" data-nav="Atividade: de onde vem o que trazes contigo?">
+  <p class="kicker">Para começar · 5 minutos · no telemóvel</p>
+  <h2>De onde vem o que trazes contigo?</h2>
+  <p class="lead">Procura a etiqueta ou a inscrição «Made in…» em três coisas tuas.</p>
+  <div class="cols" style="--n:3">
+    <div class="card"><p class="h3"><i class="fa-solid fa-mobile-screen"></i> O telemóvel</p><p>nas definições ou na parte de trás</p></div>
+    <div class="card"><p class="h3"><i class="fa-solid fa-shoe-prints"></i> As sapatilhas</p><p>na etiqueta por dentro da língua</p></div>
+    <div class="card"><p class="h3"><i class="fa-solid fa-shirt"></i> A camisola ou a mochila</p><p>na etiqueta da costura</p></div>
+  </div>
+  <p data-step="1">Escreve os países que encontraste. Vamos ver no ecrã o mapa da turma: <b>quantos objetos foram feitos em Portugal?</b></p>
+  <p class="take" data-step="2">Quase nada do que usamos foi feito perto de nós. Porquê? É a pergunta desta aula.</p>
+  <p class="src">Professor: tecla <kbd>P</kbd> (pergunta rápida) → nuvem de palavras → «Em que países foram feitas as tuas coisas?»</p>
+</article>
+
+<!-- The four chapters below are one film on the 3D board (mundo3d.js). Each .cena is one build. -->
+<article class="slide cine tabuleiro m3d" id="viagem" data-src="a1-viagem" data-nav="Animação: a viagem do teu telemóvel" data-cap="A viagem">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 1 · Animação</p>
+    <h2>Por onde andou o teu telemóvel?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Hoje · Lisboa</time>Este telemóvel já deu a volta ao mundo antes de chegar ao teu bolso. Vamos seguir-lhe o rasto.</p>
+        <p class="nota" data-em="tele" data-t="1.5" data-lado="dir">comprado numa loja, em Lisboa</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>1 · A ideia</time>O projeto nasce na <b>Califórnia</b>: engenheiros desenham o aparelho e os programas.</p>
+        <p class="nota" data-em="sede" data-t="2.2">Aqui desenha-se.<small>Não se fabrica nenhuma peça.</small></p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>2 · As matérias-primas</time>A bateria precisa de <b>cobalto</b>, tirado de minas da República Democrática do Congo.</p>
+        <p class="nota num" data-em="mina" data-t="2.4" data-lado="dir"><b>73%</b>do cobalto do mundo saiu daqui em 2025</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>3 · As peças</time>O processador é fabricado em <b>Taiwan</b>; o ecrã, na <b>Coreia do Sul</b>.</p>
+        <p class="nota" data-em="chip" data-t="1.8" data-lado="baixo">processador</p>
+        <p class="nota" data-em="ecra" data-t="2.8">ecrã</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>4 · A montagem</time>Tudo se junta na <b>China</b>: é aqui que as peças se tornam um telemóvel.</p>
+        <p class="nota" data-em="monta" data-t="3">fábrica de montagem<small>recebe peças de dezenas de países</small></p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>5 · A viagem</time>Um navio porta-contentores leva-o até à Europa, pelo canal do Suez. Demora cerca de um mês.</p>
+        <p class="nota" data-em="suez" data-t="2.5">canal do Suez</p>
+        <p class="nota num" data-em="70,-6" data-t="4.5" data-lado="baixo"><b>80%</b>das mercadorias do mundo viajam por mar</p>
+      </div>
+      <div class="cena" data-step="6">
+        <p class="fala"><time>Em resumo</time>Quatro continentes para fazer um só objeto. A isto chamamos <b>globalização</b>.</p>
+        <p class="nota conceito" data-em="@dir" data-t="1.8"><b>Globalização</b>Processo através do qual fenómenos técnicos, socioeconómicos e culturais se relacionam e se difundem <em>à escala planetária</em>.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="elo" data-src="a1-elo" data-nav="Animação: e se um elo falha?" data-cap="E se um elo falha?">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 1 · Animação</p>
+    <h2>O que acontece se um elo da cadeia falha?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Rota Ásia–Europa</time>Os navios seguem em fila, da China para Roterdão. Na Europa, fábricas e lojas contam com eles no dia certo.</p>
+        <p class="nota" data-em="roterdao" data-t="2">porto de Roterdão</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>23 de março de 2021</time>Um porta-contentores de 400 metros, o <b>Ever Given</b>, fica atravessado no canal do Suez.</p>
+        <p class="nota aviso" data-em="ever" data-t="2.2"><b>Canal bloqueado</b> durante 6 dias</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Seis dias depois</time>Dos dois lados do canal, centenas de navios à espera.</p>
+        <p class="nota" data-em="fila3" data-t="2.5" data-lado="dir">cerca de 400 navios parados</p>
+        <p class="nota num" data-em="fila7" data-t="4.2" data-lado="baixo"><b>12%</b>do comércio mundial passa por este canal</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Na Europa</time>As entregas atrasam-se: há fábricas à espera de peças e lojas à espera de produtos.</p>
+        <p class="nota aviso" data-em="f1" data-t="1.8">fábrica <b>sem peças</b></p>
+        <p class="nota aviso" data-em="f3" data-t="3" data-lado="esq">loja <b>à espera</b></p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>O que isto mostra</time>Um navio parado no Egito sente-se em Lisboa. Os países <b>dependem uns dos outros</b>.</p>
+        <p class="nota conceito" data-em="@dir" data-t="1.6"><b>Globalização económica</b>Crescente <em>interligação e interdependência</em> entre os países, graças à liberalização dos mercados, aos transportes e à revolução tecnológica.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="dimensoes" data-src="a1-dimensoes" data-nav="Animação: três dimensões da globalização" data-cap="Três dimensões">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 1 · Animação</p>
+    <h2>O que é que circula pelo mundo?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Três dimensões</time>A globalização não são só mercadorias. Tem três dimensões: vamos acendê-las uma a uma.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>1 · Económica</time>Circulam <b>mercadorias</b>: o que se produz num país vende-se em todos os outros.</p>
+        <p class="nota conceito" data-em="@dir" data-t="2"><b>Globalização económica</b>Globalização dos <em>mercados</em>, da <em>produção</em> e do <em>consumo</em>.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>2 · Financeira</time>Circula <b>dinheiro</b>: as bolsas de todo o mundo estão ligadas e os capitais mudam de país em segundos.</p>
+        <p class="nota" data-em="b1" data-t="1.5">Bolsa de Nova Iorque</p>
+        <p class="nota" data-em="b3" data-t="2.2">Bolsa de Tóquio</p>
+        <p class="nota conceito" data-em="@esq" data-t="3.4"><b>Globalização financeira</b>Financeirização da economia: <em>interconexão e integração</em> dos mercados de capitais.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>3 · Cultural</time>Circulam <b>valores e práticas culturais</b>: música, filmes, comida, maneiras de vestir.</p>
+        <p class="nota" data-em="hollywood" data-t="1.5" data-lado="baixo">cinema de Hollywood</p>
+        <p class="nota" data-em="lisboa" data-t="2.4" data-lado="baixo">fado</p>
+        <p class="nota conceito" data-em="@dir" data-t="3.6"><b>Globalização cultural</b>Intercâmbio de valores e práticas culturais: <em>diversidade</em> e/ou <em>uniformização</em>.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>A pergunta do tema</time>As três andam juntas. E a terceira deixa uma dúvida: temos <b>uma cultura global</b> ou uma <b>globalização das culturas</b>?</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="multinacionais" data-src="a1-multinacionais" data-nav="Animação: empresas sem fronteiras" data-cap="Multinacionais">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 1 · Animação</p>
+    <h2>Quem organiza estas viagens todas?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Uma empresa</time>Uma empresa nasce num país. Aqui fica a <b>sede</b>, onde se tomam as decisões.</p>
+        <p class="nota" data-em="sede" data-t="1.6">sede</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Cresce para fora</time>Abre <b>filiais e sucursais</b> noutros países: fábricas onde produzir sai mais barato, lojas onde há clientes.</p>
+        <p class="nota conceito" data-em="@dir" data-t="3.6"><b>Empresa multinacional</b>Opera em vários países, através de sucursais e filiais, ultrapassando as fronteiras do país de origem.<small>Exemplos: Apple, Microsoft, Nestlé, McDonald's.</small></p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Os lucros</time>O dinheiro ganho em cada país volta, em grande parte, para a sede e para os donos da empresa.</p>
+        <p class="nota" data-em="cofre" data-t="3.2" data-lado="dir">lucro</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>O motor</time>Porque é que a empresa faz tudo isto? Para ter <b>lucro</b>. Este sistema económico tem um nome.</p>
+        <p class="nota conceito" data-em="@dir" data-t="1.8"><b>Capitalismo</b>Sistema económico com <em>propriedade privada</em> dos meios de produção e <em>mercado livre</em>, orientado para o <em>lucro</em> e a acumulação de riqueza.</p>
+        <p class="nota" data-em="@esq" data-t="5">Como nasceu? É a história das próximas três aulas.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide game-slide" id="jogo-1" data-src="jogo" data-nav="Jogo: O que é a globalização?">
+  <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
+  <h2>Jogo: O que é a globalização?</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 6</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>6 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">O que é a globalização?</p><div class="gopts n4"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">um acordo entre os países da União Europeia</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">um processo em que fenómenos técnicos, económicos e culturais se difundem à escala planetária</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">o crescimento da economia de um país</span><kbd>3</kbd></button><button data-opt="d" class="t3"><span class="sh" aria-hidden="true">■</span><span class="tx">uma empresa com lojas em várias cidades</span><kbd>4</kbd></button></div><p class="gfb"><b class="gverdict"></b> É um processo e é à escala do planeta.</p></div><div class="gq" data-answer="c" hidden><p class="stem">No exemplo do telemóvel, de onde vem o cobalto da bateria?</p><div class="gopts n4"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">da Califórnia</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">da China</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">da República Democrática do Congo</span><kbd>3</kbd></button><button data-opt="d" class="t3"><span class="sh" aria-hidden="true">■</span><span class="tx">de Portugal</span><kbd>4</kbd></button></div><p class="gfb"><b class="gverdict"></b> Em 2025, cerca de 73% do cobalto do mundo saiu das minas do Congo.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Em 2021, um navio parado no canal do Suez atrasou entregas em toda a Europa. Isto mostra que…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">os países dependem uns dos outros</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">o comércio por mar acabou</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">a Europa não precisa da Ásia</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Chama-se interdependência: se um elo falha, todos sentem.</p></div><div class="gq" data-answer="c" hidden><p class="stem">O dinheiro que passa de bolsa em bolsa, entre países, é a dimensão…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">cultural</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">económica</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">financeira</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Globalização financeira: os mercados de capitais estão ligados.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Uma empresa com sede num país e filiais em muitos outros é uma empresa…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">multinacional</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">pública</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">local</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Exemplos: Apple, Microsoft, Nestlé, McDonald's.</p></div><div class="gq" data-answer="b" hidden><p class="stem">No capitalismo, as fábricas e as máquinas pertencem…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">sempre ao Estado</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">a privados, que procuram o lucro</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">a quem lá trabalha, em partes iguais</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Propriedade privada dos meios de produção, mercado livre e lucro.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="revisao-1" data-nav="Revisão da aula 1">
+  <p class="kicker">Revisão · Aula 1 · para estudar em casa</p>
+  <h2>O que é a globalização: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="F"><p>A globalização diz respeito apenas à economia.</p><p class="why">Falso: tem três dimensões, a económica, a financeira e a cultural.</p></div>
+    <div class="q" data-answer="V"><p>A maior parte das mercadorias do mundo viaja por mar.</p><p class="why">Verdadeiro: cerca de 80% do volume do comércio internacional de mercadorias.</p></div>
+    <div class="q" data-answer="F"><p>Interdependência significa que cada país produz tudo aquilo de que precisa.</p><p class="why">Falso: significa que os países dependem uns dos outros; se um elo falha, todos sentem.</p></div>
+    <div class="q" data-answer="V"><p>A globalização financeira é a ligação entre os mercados de capitais de todo o mundo.</p><p class="why">Verdadeiro: o dinheiro circula entre bolsas e bancos de países diferentes.</p></div>
+    <div class="q" data-answer="F"><p>Uma empresa multinacional só tem atividade no país onde foi criada.</p><p class="why">Falso: opera em vários países, através de filiais e sucursais.</p></div>
+    <div class="q"><p>O capitalismo é um sistema económico caracterizado por…</p>
+      <div class="opts"><button>propriedade do Estado e preços fixados pelo governo</button><button data-ok>propriedade privada dos meios de produção, mercado livre e procura do lucro</button><button>troca direta de produtos, sem dinheiro</button></div>
+      <p class="why">Os meios de produção (fábricas, máquinas, terras) pertencem a privados, que produzem para vender com lucro.</p></div>
+  </div>
+</article>
+</section>
+
+
+<!-- ======================= AULA 2 ======================= -->
+<section class="lesson" data-title="Aula 2 · Capitalismo comercial">
+
+<article class="slide cine abertura" id="aula-2" data-src="a2" data-nav="Abertura da aula 2" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 2 · Séculos XV a XVIII</p>
+    <h2 class="display">Capitalismo comercial</h2>
+    <p class="lead">Porque é que um saco de pimenta levou os portugueses a dar a volta a África?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#especiarias"><b>A rota das especiarias</b><span>à procura de um caminho novo</span></a></li>
+      <li style="--i:1"><a href="#triangulo"><b>O lado escuro</b><span>o comércio triangular</span></a></li>
+      <li style="--i:2"><a href="#burguesia"><b>Quem ficou rico?</b><span>da terra para o papel</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="especiarias" data-src="a2-especiarias" data-nav="Animação: a rota das especiarias" data-cap="As especiarias">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 2 · Animação</p>
+    <h2>Como chegava a pimenta à Europa?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Século XV</time>A pimenta e a canela vêm da Índia. Chegam à Europa pelo mar Vermelho e pelo Mediterrâneo, passando de mão em mão.</p>
+        <p class="nota" data-em="pim" data-t="1.5" data-lado="baixo">pimenta e canela</p>
+        <p class="nota" data-em="alx" data-t="3" data-lado="baixo">intermediários<small>cada um acrescenta o seu lucro</small></p>
+        <p class="nota" data-em="ven" data-t="4.6">Veneza<small>vende à Europa, muito mais caro</small></p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>1498 · Portugal</time>Os portugueses procuram um caminho sem intermediários. <b>Vasco da Gama</b> contorna África e chega a Calecute.</p>
+        <p class="nota" data-em="cabo" data-t="3.5" data-lado="baixo">cabo da Boa Esperança</p>
+        <p class="nota" data-em="@dir" data-t="5.5">Dois objetivos: uma rota alternativa ao Mediterrâneo e evangelizar os povos não cristãos.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>1492 · Espanha</time>Os espanhóis navegam para oeste. <b>Colombo</b> procura a Índia e encontra um continente que os europeus não conheciam.</p>
+        <p class="nota" data-em="caraibas" data-t="3">Caraíbas, 1492</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Séculos XVI a XVIII</time>Portugueses e espanhóis fundam <b>colónias e entrepostos comerciais</b> em África, no Oriente e nas Américas.</p>
+        <p class="nota" data-em="e1" data-t="1.4" data-lado="baixo">São Jorge da Mina</p>
+        <p class="nota" data-em="e2" data-t="2.2">Goa</p>
+        <p class="nota" data-em="e4" data-t="3">Macau</p>
+        <p class="nota" data-em="@esq" data-t="4.5"><b>Entreposto</b>: lugar onde se guardam e trocam mercadorias.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Novos produtos</time>Chegam à Europa produtos que quase ninguém conhecia. É a primeira etapa da <b>mundialização do comércio</b>.</p>
+        <p class="nota" data-em="p1" data-t="0.8">açúcar</p>
+        <p class="nota" data-em="p2" data-t="1.3" data-lado="baixo">chá</p>
+        <p class="nota" data-em="p3" data-t="1.8" data-lado="dir">café</p>
+        <p class="nota" data-em="p4" data-t="2.3">tabaco</p>
+        <p class="nota" data-em="p5" data-t="2.8" data-lado="baixo">cacau</p>
+        <p class="nota" data-em="p6" data-t="3.3">algodão</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="triangulo" data-src="a2-triangulo" data-nav="Animação: o comércio triangular" data-cap="O lado escuro">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 2 · Animação</p>
+    <h2>Quem pagou o preço deste comércio?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1 · Da Europa para África</time>Os navios europeus levam tecidos, armas e aguardente para a costa africana.</p>
+        <p class="nota" data-em="g1" data-t="1.5" data-lado="esq">tecidos, armas, aguardente</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>2 · De África para as Américas</time>Em troca, compram <b>pessoas escravizadas</b>, levadas à força para as plantações e minas da América.</p>
+        <p class="nota num" data-em="-30,-22" data-t="2.4" data-lado="baixo"><b>12,5 milhões</b>de africanos embarcados à força, de 1501 a 1866</p>
+        <p class="nota aviso" data-em="-40,12" data-t="5"><b>1,8 milhões</b> morreram na travessia</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>3 · Das Américas para a Europa</time>O açúcar, o tabaco e o algodão produzidos pelo trabalho escravo seguem para a Europa, onde são vendidos com grande lucro.</p>
+        <p class="nota" data-em="s1" data-t="1.5" data-lado="esq">açúcar e tabaco</p>
+        <p class="nota" data-em="s3" data-t="2.4">algodão</p>
+        <p class="nota" data-em="@dir" data-t="4.5">Três viagens, três lucros: é o <b>comércio triangular</b>.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Impérios coloniais</time>As potências europeias dominam as rotas dos oceanos: exploram a mão de obra dos povos nativos e extraem os recursos naturais dos seus territórios.</p>
+        <p class="nota" data-em="m1" data-t="1.8" data-lado="esq">minas de prata de Potosí<small>trabalho forçado dos povos nativos</small></p>
+        <p class="nota conceito" data-em="@dir" data-t="4"><b>Monopólio comercial</b>Só um reino, ou uma companhia autorizada por ele, pode fazer comércio numa rota ou com uma colónia.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="burguesia" data-src="a2-burguesia" data-nav="Animação: quem ficou rico?" data-cap="Quem ficou rico?">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 2 · Animação</p>
+    <h2>Quem ficou rico com o comércio?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Antes</time>Durante séculos, ser rico era ter <b>terra</b>. E a terra pertencia à nobreza.</p>
+        <p class="nota" data-em="bal.esq" data-t="1.6">nobreza<small>riqueza = propriedade da terra</small></p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Com o comércio</time>Surge um novo grupo, os mercadores das cidades: a <b>burguesia</b>. Não tem terra; tem navios, mercadorias e <b>papéis de crédito</b>.</p>
+        <p class="nota" data-em="bal.dir" data-t="1.6">burguesia<small>riqueza = comércio</small></p>
+        <p class="nota conceito" data-em="@esq" data-t="4"><b>Papéis de crédito</b>Letras, títulos de empréstimo e de hipoteca: papéis que valem dinheiro e permitem fazer negócios sem transportar ouro.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>A balança muda</time>A balança da riqueza pende para o lado do comércio: é a <b>ascensão da burguesia</b> e o declínio da nobreza.</p>
+        <p class="nota" data-em="bal.dir" data-t="2.5">mais riqueza, mais poder</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Em resumo</time>Na primeira fase do capitalismo, enriquece quem compra longe e barato para vender perto e caro.</p>
+        <p class="nota conceito" data-em="@esq" data-t="1.5"><b>Capitalismo comercial</b>Primeira fase do capitalismo (séculos XV a XVIII): o lucro vem do <em>comércio</em> a longa distância.<small>Manufatura (oficinas) · mercantilismo · moeda e letras de câmbio · escravatura · colonialismo</small></p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide game-slide" id="jogo-2" data-src="jogo" data-nav="Jogo: Capitalismo comercial">
+  <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
+  <h2>Jogo: Capitalismo comercial</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 6</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>6 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="a" hidden><p class="stem">No século XV, porque era a pimenta tão cara na Europa?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">porque passava por muitos intermediários, e cada um acrescentava o seu lucro</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">porque era produzida em Veneza</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">porque ninguém a queria comprar</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Vinha da Índia pelo mar Vermelho e pelo Mediterrâneo, de mão em mão.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Quem chegou à Índia por mar, contornando África, em 1498?</p><div class="gopts n4"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">Cristóvão Colombo</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">Vasco da Gama</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">Pedro Álvares Cabral</span><kbd>3</kbd></button><button data-opt="d" class="t3"><span class="sh" aria-hidden="true">■</span><span class="tx">Fernão de Magalhães</span><kbd>4</kbd></button></div><p class="gfb"><b class="gverdict"></b> Chegou a Calecute: uma rota sem intermediários.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Que produtos chegaram à Europa com as novas rotas?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">trigo, vinho e azeite</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">açúcar, chá, café, tabaco, cacau e algodão</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">carvão e aço</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Foi a primeira etapa da mundialização do comércio.</p></div><div class="gq" data-answer="c" hidden><p class="stem">No comércio triangular, o que levavam os navios de África para as Américas?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">especiarias</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">tecidos e armas</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">pessoas escravizadas</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Cerca de 12,5 milhões de africanos, entre 1501 e 1866.</p></div><div class="gq" data-answer="c" hidden><p class="stem">Que grupo social enriqueceu com o comércio?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a nobreza</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">o clero</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">a burguesia</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Ascensão da burguesia, declínio da nobreza.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Com o capitalismo comercial, a riqueza deixou de estar ligada apenas…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">à propriedade da terra</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">aos papéis de crédito</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">ao comércio</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Passou a ligar-se também a letras e títulos de empréstimo e hipoteca.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="revisao-2" data-nav="Revisão da aula 2">
+  <p class="kicker">Revisão · Aula 2 · para estudar em casa</p>
+  <h2>Capitalismo comercial: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>Os portugueses procuraram o caminho marítimo para a Índia para comprar especiarias sem intermediários.</p><p class="why">Verdadeiro: queriam uma rota alternativa ao Mediterrâneo (e evangelizar os povos não cristãos).</p></div>
+    <div class="q" data-answer="F"><p>O açúcar, o café, o cacau e o tabaco sempre fizeram parte da alimentação e dos hábitos dos europeus.</p><p class="why">Falso: chegaram à Europa com as novas rotas, a partir dos séculos XVI e XVII.</p></div>
+    <div class="q" data-answer="V"><p>O comércio triangular ligava a Europa, a África e as Américas e incluía o tráfico de pessoas escravizadas.</p><p class="why">Verdadeiro: cerca de 12,5 milhões de africanos foram embarcados à força entre 1501 e 1866.</p></div>
+    <div class="q" data-answer="F"><p>No capitalismo comercial, a nobreza ficou mais poderosa e a burguesia perdeu importância.</p><p class="why">Falso: deu-se a ascensão da burguesia e o declínio da nobreza.</p></div>
+    <div class="q" data-answer="V"><p>Os papéis de crédito (letras, títulos de empréstimo e de hipoteca) passaram a ser uma forma de riqueza.</p><p class="why">Verdadeiro: a riqueza deixou de estar associada apenas à propriedade da terra.</p></div>
+    <div class="q"><p>No capitalismo comercial, o lucro vem sobretudo…</p>
+      <div class="opts"><button data-ok>do comércio a longa distância</button><button>da produção em fábricas com máquinas</button><button>da compra e venda de ações na Bolsa</button></div>
+      <p class="why">As fábricas são a fase seguinte (industrial) e a Bolsa a terceira (financeira).</p></div>
+  </div>
+</article>
+</section>
+
+
+<!-- ======================= AULA 3 ======================= -->
+<section class="lesson" data-title="Aula 3 · Capitalismo industrial">
+
+<article class="slide cine abertura" id="aula-3" data-src="a3" data-nav="Abertura da aula 3" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 3 · Do fim do século XVIII ao século XIX</p>
+    <h2 class="display">Capitalismo industrial</h2>
+    <p class="lead">O que acontece quando uma máquina faz o trabalho de cem pessoas?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#revolucoes"><b>Duas revoluções</b><span>1776 e 1789</span></a></li>
+      <li style="--i:1"><a href="#vapor"><b>A máquina a vapor</b><span>do carvão ao tear</span></a></li>
+      <li style="--i:2"><a href="#mercados"><b>Matérias-primas e mercados</b><span>o mundo ao serviço da fábrica</span></a></li>
+      <li style="--i:3"><a href="#oligopolio"><b>De muitos a poucos</b><span>oligopólio e monopólio</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="revolucoes" data-src="a3-revolucoes" data-nav="Animação: duas revoluções" data-cap="Duas revoluções">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 3 · Animação</p>
+    <h2>Como chegou a burguesia ao poder?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1776 · Revolução Americana</time>As colónias inglesas da América do Norte declaram a independência: nascem os Estados Unidos.</p>
+        <p class="nota" data-em="r1" data-t="1.6">Declaração de Independência<small>Filadélfia, 4 de julho de 1776</small></p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>1789 · Revolução Francesa</time>Em França acabam os privilégios da nobreza e do clero. A <b>burguesia</b> ganha direitos políticos e torna-se a classe dominante.</p>
+        <p class="nota" data-em="r2" data-t="1.8" data-lado="dir">«Liberdade, igualdade, fraternidade»</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Uma nova regra do jogo</time>O Estado deixa de dirigir o comércio. Passam a mandar a <b>livre concorrência</b> e a iniciativa privada.</p>
+        <p class="nota conceito" data-em="@esq" data-t="2"><b>Liberalismo económico</b>O mercado regula-se pela <em>lei da oferta e da procura</em>, com livre concorrência e iniciativa privada. Substitui o <em>mercantilismo</em>, em que o Estado centralizava a economia.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="vapor" data-src="a3-vapor" data-nav="Animação: a máquina a vapor" data-cap="A máquina a vapor">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 3 · Animação</p>
+    <h2>Como é que o carvão faz andar uma fábrica?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1 · O combustível</time>Tudo começa com <b>carvão</b>, queimado numa fornalha.</p>
+        <p class="nota" data-em="maq.carvao" data-t="1.5">carvão<small>a nova fonte de energia</small></p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>2 · A caldeira</time>O fogo aquece a água da caldeira até ferver. A água transforma-se em <b>vapor</b> sob pressão.</p>
+        <p class="nota" data-em="maq.caldeira" data-t="1.6">caldeira<small>água → vapor</small></p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>3 · O pistão e a roda</time>O vapor empurra o <b>pistão</b>, e o pistão faz girar a <b>roda</b>. O calor transformou-se em movimento.</p>
+        <p class="nota" data-em="maq.pistao" data-t="1.4">pistão</p>
+        <p class="nota" data-em="maq.roda" data-t="2.4">roda</p>
+        <p class="nota" data-em="@dir" data-t="4.5">James Watt aperfeiçoa a máquina a vapor a partir de 1769.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>4 · A fábrica</time>A roda move os teares. A fábrica precisa de muitas matérias-primas e de muita mão de obra: nasce o <b>operariado</b>.</p>
+        <p class="nota" data-em="maq.tear" data-t="1.4">tear mecânico</p>
+        <p class="nota" data-em="op" data-t="3.5" data-lado="baixo">operários<small>trabalham por um salário</small></p>
+        <p class="nota conceito" data-em="@esq" data-t="5.5"><b>Maquinofatura</b>Produção com máquinas, em fábricas. Substitui a manufatura, feita à mão em oficinas.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Duas classes</time>De um lado, os donos das fábricas; do outro, quem lá trabalha. Os operários organizam-se: surge o <b>movimento socialista</b>.</p>
+        <p class="nota" data-em="dono" data-t="1.6">burguesia industrial<small>dona das fábricas e das máquinas</small></p>
+        <p class="nota" data-em="op" data-t="3.4" data-lado="baixo">movimento socialista<small>defende os interesses dos trabalhadores e a justiça social</small></p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="mercados" data-src="a3-mercados" data-nav="Animação: matérias-primas e mercados" data-cap="Mercados">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 3 · Animação</p>
+    <h2>De onde vem o algodão e para onde vão os tecidos?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Inglaterra, século XIX</time>As fábricas inglesas produzem mais tecidos do que nunca. Precisam de duas coisas: matérias-primas e compradores.</p>
+        <p class="nota" data-em="fab" data-t="1.6" data-lado="dir">fábricas de tecidos de algodão</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Matérias-primas</time>O algodão chega de longe, em <b>navios a vapor</b>: da Índia e do sul dos Estados Unidos.</p>
+        <p class="nota" data-em="a1" data-t="1.5">algodão</p>
+        <p class="nota" data-em="a2" data-t="2.2">algodão</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Mercados</time>Os tecidos vendem-se no país e nas colónias. Desenvolvem-se os transportes e ampliam-se os <b>mercados</b>: o nacional e o colonial.</p>
+        <p class="nota" data-em="t1" data-t="3.4">tecidos ingleses</p>
+        <p class="nota" data-em="@dir" data-t="5">O caminho de ferro e o navio a vapor encurtam as distâncias.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="oligopolio" data-src="a3-oligopolio" data-nav="Animação: de muitos a poucos" data-cap="De muitos a poucos">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 3 · Animação</p>
+    <h2>O que acontece quando as fábricas competem?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Livre concorrência</time>Oito fábricas vendem o mesmo produto. Para ganhar clientes, cada uma baixa o preço.</p>
+        <p class="nota" data-em="cli" data-t="1.6" data-lado="dir">os clientes escolhem a mais barata</p>
+        <p class="nota num" data-em="@dir" data-t="3"><b>10</b>preço de uma camisa (exemplo)</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>As maiores crescem</time>Quem tem mais máquinas produz mais barato. As fábricas pequenas fecham ou são compradas. Ficam três.</p>
+        <p class="nota conceito" data-em="@dir" data-t="2.5"><b>Oligopólio</b>Poucas empresas dominam o mercado. Em vez de competir, podem combinar os preços.</p>
+        <p class="nota num" data-em="@esq" data-t="4.5"><b>14</b>preço</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Fica só uma</time>Uma empresa compra as outras duas. Agora é ela que decide o preço.</p>
+        <p class="nota conceito" data-em="@dir" data-t="2.5"><b>Monopólio</b>Uma única empresa domina o mercado: não tem concorrência.</p>
+        <p class="nota num" data-em="@esq" data-t="4.5"><b>25</b>preço</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>O desafio</time>A livre concorrência devia baixar os preços. Mas quem vence a concorrência pode acabar com ela: é um desafio à economia livre de mercado.</p>
+        <p class="nota" data-em="@dir" data-t="2.5">Por isso, os Estados criaram leis para defender a concorrência.<small>A primeira grande lei foi a dos Estados Unidos, em 1890.</small></p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide game-slide" id="jogo-3" data-src="jogo" data-nav="Jogo: Capitalismo industrial">
+  <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
+  <h2>Jogo: Capitalismo industrial</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 6</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>6 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">Que duas revoluções abriram caminho ao poder da burguesia?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a russa e a chinesa</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">a americana (1776) e a francesa (1789)</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">a portuguesa e a espanhola</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Criaram as condições para a burguesia se tornar a classe dominante.</p></div><div class="gq" data-answer="a" hidden><p class="stem">No liberalismo económico, o que regula o mercado?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a lei da oferta e da procura</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">as ordens do rei</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">os sindicatos</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Com livre concorrência e iniciativa privada.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Na máquina a vapor, o que empurra o pistão?</p><div class="gopts n4"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">o carvão</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">o vapor de água sob pressão</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">a roda</span><kbd>3</kbd></button><button data-opt="d" class="t3"><span class="sh" aria-hidden="true">■</span><span class="tx">o vento</span><kbd>4</kbd></button></div><p class="gfb"><b class="gverdict"></b> O carvão aquece a água; o vapor empurra o pistão; o pistão faz girar a roda.</p></div><div class="gq" data-answer="b" hidden><p class="stem">A produção com máquinas, em fábricas, chama-se…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">manufatura</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">maquinofatura</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">artesanato</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> A manufatura era feita à mão, em oficinas.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Que movimento se organizou para defender os trabalhadores das fábricas?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">o movimento socialista</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">o mercantilismo</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">o liberalismo</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Em defesa dos interesses dos trabalhadores e da justiça social.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Quando uma única empresa domina o mercado, temos um…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">oligopólio</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">monopólio</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">mercado livre</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Oligopólio: poucas empresas. Monopólio: uma só.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="revisao-3" data-nav="Revisão da aula 3">
+  <p class="kicker">Revisão · Aula 3 · para estudar em casa</p>
+  <h2>Capitalismo industrial: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>As revoluções americana (1776) e francesa (1789) criaram condições para a burguesia se tornar a classe dominante.</p><p class="why">Verdadeiro: acabaram privilégios da nobreza e do clero e deram direitos políticos à burguesia.</p></div>
+    <div class="q" data-answer="F"><p>No liberalismo económico, é o Estado que decide os preços e quem pode produzir.</p><p class="why">Falso: valem a livre concorrência, a iniciativa privada e a lei da oferta e da procura.</p></div>
+    <div class="q" data-answer="V"><p>Na máquina a vapor, o calor do carvão transforma água em vapor, e o vapor empurra um pistão que faz girar uma roda.</p><p class="why">Verdadeiro: é assim que o calor se transforma em movimento.</p></div>
+    <div class="q" data-answer="F"><p>A maquinofatura é a produção feita à mão, em pequenas oficinas.</p><p class="why">Falso: essa é a manufatura. A maquinofatura é a produção com máquinas, em fábricas.</p></div>
+    <div class="q" data-answer="V"><p>O movimento socialista organizou-se para defender os interesses dos trabalhadores e a justiça social.</p><p class="why">Verdadeiro: surge com o operariado, a nova classe de trabalhadores das fábricas.</p></div>
+    <div class="q"><p>Num mercado dominado por três grandes empresas, falamos de…</p>
+      <div class="opts"><button>livre concorrência</button><button data-ok>oligopólio</button><button>monopólio</button></div>
+      <p class="why">Poucas empresas: oligopólio. Uma só: monopólio.</p></div>
+  </div>
+</article>
+</section>
+
+
+<!-- ======================= AULA 4 ======================= -->
+<section class="lesson" data-title="Aula 4 · Capitalismo financeiro">
+
+<article class="slide cine abertura" id="aula-4" data-src="a4" data-nav="Abertura da aula 4" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 4 · Séculos XX e XXI</p>
+    <h2 class="display">Capitalismo financeiro</h2>
+    <p class="lead">É possível ganhar dinheiro sem produzir nada?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#bolsa"><b>A Bolsa</b><span>comprar barato, vender caro</span></a></li>
+      <li style="--i:1"><a href="#crash"><b>1929</b><span>de Nova Iorque para o mundo</span></a></li>
+      <li style="--i:2"><a href="#deslocalizar"><b>A fábrica muda de país</b><span>a deslocalização</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="bolsa" data-src="a4-bolsa" data-nav="Animação: como funciona a Bolsa" data-cap="A Bolsa">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 4 · Animação</p>
+    <h2>Como se ganha dinheiro na Bolsa?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Uma empresa precisa de dinheiro</time>Para crescer, a empresa divide-se em pequenas partes, as <b>ações</b>, e põe-nas à venda.</p>
+        <p class="nota" data-em="emp" data-t="1.2">empresa</p>
+        <p class="nota" data-em="ac" data-t="2.8" data-lado="baixo">ações<small>cada uma é um pedaço da empresa</small></p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>A Bolsa de Valores</time>Os investidores compram as ações na <b>Bolsa</b>. A empresa recebe o dinheiro; eles ficam donos de uma parte dela.</p>
+        <p class="nota" data-em="bol" data-t="1.2">Bolsa de Valores</p>
+        <p class="nota" data-em="inv" data-t="2.4" data-lado="baixo">investidores</p>
+        <p class="nota" data-em="din" data-t="4" data-lado="baixo">dinheiro para investir</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>O preço muda todos os dias</time>Se muita gente quer comprar uma ação, o preço sobe. Se muita gente quer vender, o preço desce.</p>
+        <p class="nota" data-em="@dir" data-t="2.5">Cada barra é o preço da ação num dia.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Comprar barato…</time>Um investidor compra quando o preço está baixo.</p>
+        <p class="nota num" data-em="gr.compra" data-t="1.6"><b>14 €</b>compra</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>…vender caro</time>E vende quando o preço sobe. Ganhou 25 euros por ação <b>sem produzir nada</b>.</p>
+        <p class="nota num" data-em="gr.venda" data-t="1.6"><b>39 €</b>vende</p>
+        <p class="nota conceito" data-em="@dir" data-t="4"><b>Especulação</b>Comprar para vender mais caro pouco depois, aproveitando as subidas e descidas dos preços de ações, moedas, matérias-primas ou imóveis.</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>Uma nova fase</time>No <b>capitalismo financeiro</b>, quem domina já não é a fábrica: são os bancos, as instituições financeiras e a Bolsa.</p>
+        <p class="nota" data-em="gr.topo" data-t="2">todos querem comprar: o preço dispara</p>
+        <p class="nota aviso" data-em="@dir" data-t="4.5">E se, um dia, <b>todos quiserem vender</b>?</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="crash" data-src="a4-crash" data-nav="Animação: a crise de 1929" data-cap="1929">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 4 · Animação</p>
+    <h2>O que acontece quando todos querem vender?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Nova Iorque, anos 1920</time>Milhões de americanos compram ações, muitos com dinheiro emprestado. Os preços não param de subir.</p>
+        <p class="nota" data-em="ny" data-t="1.6">Bolsa de Nova Iorque<small>Wall Street</small></p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Outubro de 1929</time>De repente, todos querem vender e ninguém quer comprar. O preço das ações cai a pique.</p>
+        <p class="nota aviso" data-em="ny" data-t="1.8"><b>crise bolsista de 1929</b></p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>A Grande Depressão</time>A crise espalha-se pelo mundo: bancos vão à falência, fábricas fecham, milhões de pessoas ficam sem trabalho.</p>
+        <p class="nota aviso" data-em="d4" data-t="2.4" data-lado="baixo"><b>desemprego</b></p>
+        <p class="nota aviso" data-em="d2" data-t="3.6"><b>fábricas paradas</b></p>
+        <p class="nota" data-em="@esq" data-t="5.5">Porque se espalhou? Porque as economias já dependiam umas das outras.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Segunda metade do século XX</time>As <b>novas tecnologias de informação e comunicação</b> ligam as bolsas do mundo inteiro. O capitalismo financeiro consolida-se com a globalização.</p>
+        <p class="nota" data-em="b3" data-t="2.5">o dinheiro circula 24 horas por dia</p>
+        <p class="nota conceito" data-em="@esq" data-t="4.5"><b>Capitalismo financeiro</b>Os lucros vêm de <em>ações, investimentos e especulação</em> e são gerados a curto prazo. Dominam os bancos, as instituições financeiras e a Bolsa de Valores.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="deslocalizar" data-src="a4-deslocalizar" data-nav="Animação: a fábrica muda de país" data-cap="Deslocalização">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 4 · Animação</p>
+    <h2>Porque é que as fábricas mudam de país?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Uma fábrica na Europa</time>Uma empresa produz no seu país de origem e dá trabalho a centenas de pessoas.</p>
+        <p class="nota" data-em="trab" data-t="1.6" data-lado="baixo">trabalhadores</p>
+        <p class="nota" data-em="sede" data-t="2.6" data-lado="esq">sede</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>As novas tecnologias</time>Com a internet, a sede consegue dirigir uma fábrica do outro lado do mundo.</p>
+        <p class="nota" data-em="106,16" data-t="2.6" data-lado="baixo">aqui, produzir custa menos</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>A fábrica muda de país</time>A empresa fecha a fábrica na Europa e abre-a onde os custos são mais baixos.</p>
+        <p class="nota aviso" data-em="trab" data-t="2" data-lado="baixo">ficam <b>sem emprego</b></p>
+        <p class="nota" data-em="novos" data-t="4" data-lado="baixo">novos trabalhadores<small>salários mais baixos</small></p>
+        <p class="nota conceito" data-em="@centro" data-t="5.5"><b>Deslocalização</b>Mudança de uma empresa do país de origem para outro. Razões: <em>custos de trabalho</em> mais baixos, <em>incentivos</em> do país de acolhimento e <em>regras</em> laborais, fiscais e ambientais menos exigentes.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Cadeias globais</time>Os produtos voltam de navio para serem vendidos na Europa. É a cadeia do teu telemóvel: desenhado num país, fabricado noutro, vendido em todos.</p>
+        <p class="nota" data-em="sede" data-t="2.5" data-lado="esq">a sede e os lucros ficam</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide" id="fases" data-src="a4-fases" data-nav="Três fases, um objetivo">
+  <p class="kicker">Aulas 2 a 4 · Resumo</p>
+  <h2>Três fases do capitalismo, um só objetivo</h2>
+  <div class="fases">
+    <div class="card"><p class="quando">Séculos XV a XVIII</p><p class="h3">Comercial</p><p>O lucro vem do <b>comércio</b>.</p>
+      <ul data-step="1"><li>Intensificação das trocas comerciais</li><li>Manufatura (oficinas)</li><li>Escravatura e exploração da mão de obra nativa</li><li>Mercantilismo</li><li>Moeda e letras de câmbio</li></ul></div>
+    <div class="card"><p class="quando">Fim do século XVIII e século XIX</p><p class="h3">Industrial</p><p>O lucro vem da <b>produção</b>.</p>
+      <ul data-step="2"><li>Máquina a vapor e transportes</li><li>Maquinofatura (fábricas)</li><li>Trabalho assalariado, operariado e sindicatos</li><li>Liberalismo económico</li><li>Moeda e produtos bancários</li></ul></div>
+    <div class="card"><p class="quando">Séculos XX e XXI</p><p class="h3">Financeiro</p><p>O lucro vem das <b>finanças</b>.</p>
+      <ul data-step="3"><li>Novas tecnologias de informação e comunicação</li><li>Especulação e mercados financeiros</li><li>Deslocalização da produção</li><li>Neoliberalismo</li><li>Bolsa de Valores, ações e títulos</li></ul></div>
+  </div>
+  <p class="take" data-step="4">O objetivo é sempre o mesmo: lucro e acumulação de riqueza. O que muda é a maneira de lá chegar.</p>
+  <p class="src">Quadro adaptado do manual refletE! (Areal Editores)</p>
+</article>
+
+<article class="slide game-slide" id="jogo-4" data-src="jogo" data-nav="Jogo: Capitalismo financeiro">
+  <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
+  <h2>Jogo: Capitalismo financeiro</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 6</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>6 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">O que é uma ação?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">um empréstimo do banco</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">uma pequena parte de uma empresa</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">um imposto</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Compra-se e vende-se na Bolsa de Valores.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Comprei uma ação a 14 euros e vendi-a a 39. Ganhei 25 euros…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">porque produzi alguma coisa</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">porque o preço subiu entre a compra e a venda</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">porque a empresa me pagou um salário</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Chama-se especulação: lucro sem produzir nada.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Em que cidade começou a crise bolsista de 1929?</p><div class="gopts n4"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">Londres</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">Nova Iorque</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">Tóquio</span><kbd>3</kbd></button><button data-opt="d" class="t3"><span class="sh" aria-hidden="true">■</span><span class="tx">Lisboa</span><kbd>4</kbd></button></div><p class="gfb"><b class="gverdict"></b> Na Bolsa de Nova Iorque. Seguiu-se a Grande Depressão.</p></div><div class="gq" data-answer="b" hidden><p class="stem">No capitalismo financeiro, quem passa a dominar a economia?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">os artesãos</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">os bancos, as instituições financeiras e a Bolsa</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">os mercadores de especiarias</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Os agentes financeiros tomam o lugar da indústria.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Uma empresa fecha a fábrica no seu país e abre-a noutro, onde os salários são mais baixos. É uma…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">deslocalização</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">especulação</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">nacionalização</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Outras razões: incentivos e regras fiscais e ambientais menos exigentes.</p></div><div class="gq" data-answer="b" hidden><p class="stem">O que tornou possível dirigir uma fábrica do outro lado do mundo?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a máquina a vapor</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">as novas tecnologias de informação e comunicação</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">as caravelas</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Permitiram a expansão global das cadeias de produção.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="revisao-4" data-nav="Revisão da aula 4">
+  <p class="kicker">Revisão · Aula 4 · para estudar em casa</p>
+  <h2>Capitalismo financeiro: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>Uma ação é uma pequena parte de uma empresa, que pode ser comprada e vendida na Bolsa.</p><p class="why">Verdadeiro: quem a compra fica dono de uma parte da empresa.</p></div>
+    <div class="q" data-answer="F"><p>Especular é produzir mais mercadorias para as vender mais baratas.</p><p class="why">Falso: é comprar para vender mais caro pouco depois, aproveitando as variações dos preços.</p></div>
+    <div class="q" data-answer="V"><p>A crise bolsista de 1929 começou em Nova Iorque e espalhou-se pelo mundo.</p><p class="why">Verdadeiro: as economias já dependiam umas das outras. Seguiu-se a Grande Depressão.</p></div>
+    <div class="q" data-answer="F"><p>No capitalismo financeiro, os lucros são gerados sobretudo a longo prazo, pela produção de bens.</p><p class="why">Falso: são gerados a curto prazo, por transações de ações, investimentos e especulação.</p></div>
+    <div class="q" data-answer="V"><p>Uma empresa pode deslocalizar a produção para pagar salários mais baixos e cumprir regras ambientais menos exigentes.</p><p class="why">Verdadeiro: são duas das principais razões da deslocalização, com os incentivos dos países de acolhimento.</p></div>
+    <div class="q"><p>Qual é a ordem correta das três fases do capitalismo?</p>
+      <div class="opts"><button>industrial, comercial, financeiro</button><button data-ok>comercial, industrial, financeiro</button><button>financeiro, comercial, industrial</button></div>
+      <p class="why">Primeiro o comércio (séculos XV a XVIII), depois a fábrica (fim do XVIII e XIX), por fim as finanças (XX e XXI).</p></div>
+  </div>
+</article>
+</section>
+
+
+<!-- ======================= AULA 5 ======================= -->
+<section class="lesson" data-title="Aula 5 · A aldeia global">
+
+<article class="slide cine abertura" id="aula-5" data-src="a5" data-nav="Abertura da aula 5" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 5 · O que favorece a globalização cultural</p>
+    <h2 class="display">A aldeia global</h2>
+    <p class="lead">Quanto tempo demora uma notícia a dar a volta ao mundo?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#corrida"><b>O mundo encolhe</b><span>a revolução dos transportes</span></a></li>
+      <li style="--i:1"><a href="#noticia"><b>A notícia viaja</b><span>as tecnologias de informação e comunicação</span></a></li>
+      <li style="--i:2"><a href="#aldeia"><b>A aldeia global</b><span>todos sabem tudo, depressa</span></a></li>
+      <li style="--i:3"><a href="#aula-6"><b>Pessoas em movimento</b><span>as migrações: aula 6</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="corrida" data-src="a5-corrida" data-nav="Animação: o mundo encolhe" data-cap="O mundo encolhe">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 5 · Animação</p>
+    <h2>Quanto tempo demora a viagem de Lisboa ao Brasil?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1500 · À vela</time>A armada de Pedro Álvares Cabral demora <b>44 dias</b> de Lisboa ao Brasil.</p>
+        <p class="nota num" data-em="-34,24" data-t="2" data-lado="esq" data-ate="2"><b>44 dias</b>nau, 1500</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Cerca de 1900 · A vapor</time>Um navio a vapor faz a mesma viagem em cerca de <b>duas semanas</b>.</p>
+        <p class="nota num" data-em="-34,4" data-t="2" data-lado="esq" data-ate="2"><b>14 dias</b>navio a vapor, cerca de 1900</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Hoje · De avião</time>Um avião liga Lisboa ao Rio de Janeiro em cerca de <b>10 horas</b>.</p>
+        <p class="nota num" data-em="-18,-12" data-t="2" data-lado="dir"><b>10 horas</b>avião, hoje</p>
+        <p class="nota" data-em="@dir" data-t="4.5">A distância é a mesma. A viagem ficou cem vezes mais curta.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Revolução dos transportes</time>Com o caminho de ferro e o navio a vapor, o comércio mundial dispara. Os produtos de longe mudam os <b>hábitos e costumes</b> de todos.</p>
+        <p class="nota" data-em="c1" data-t="1.4">chá da China</p>
+        <p class="nota" data-em="c2" data-t="2.2" data-lado="esq">café</p>
+        <p class="nota" data-em="c3" data-t="3">lã da Austrália</p>
+        <p class="nota" data-em="c4" data-t="3.8">vinho do Porto</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="noticia" data-src="a5-noticia" data-nav="Animação: a notícia viaja" data-cap="A notícia viaja">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 5 · Animação</p>
+    <h2>E uma notícia, quanto tempo demora?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1500 · Por carta</time>A notícia da chegada ao Brasil segue numa carta, de navio. Viaja à velocidade do vento: demora <b>semanas</b>.</p>
+        <p class="nota" data-em="baia" data-t="1.6" data-lado="esq">carta de Pero Vaz de Caminha</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>1866 · Telégrafo</time>Um cabo pousado no fundo do Atlântico liga a Europa à América. A mensagem passa em <b>minutos</b>.</p>
+        <p class="nota" data-em="-32,50.5" data-t="2">cabo submarino<small>da Irlanda à Terra Nova</small></p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Século XX · Rádio e televisão</time>Uma só emissão chega a milhões de pessoas ao mesmo tempo.</p>
+        <p class="nota" data-em="a0" data-t="2.4">rádio, televisão, jornais<small>poucos emitem, muitos recebem</small></p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Hoje · Internet</time>Qualquer pessoa recebe e também publica, em tempo real. A rádio, a televisão e os jornais perderam a exclusividade.</p>
+        <p class="nota num" data-em="@dir" data-t="2"><b>6 mil milhões</b>de pessoas usam a internet (2025): três em cada quatro</p>
+        <p class="nota conceito" data-em="@esq" data-t="4.5"><b>Novas tecnologias de informação e comunicação</b>Dão acesso à informação em tempo real e permitem comunicar e trabalhar com pessoas de qualquer parte do mundo.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="aldeia" data-src="a5-aldeia" data-nav="Animação: a aldeia global" data-cap="A aldeia global">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 5 · Animação</p>
+    <h2>Em que é que o mundo se parece com uma aldeia?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Numa aldeia</time>O que acontece de manhã, à tarde já todos sabem. A notícia corre de boca em boca.</p>
+        <p class="nota" data-em="g1" data-t="1.6">«Já sabes o que aconteceu?»</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Hoje, à escala do planeta</time>Um vídeo publicado num ponto do mundo é visto, comentado e imitado em todos os continentes, em poucas horas.</p>
+        <p class="nota" data-em="ev" data-t="1.4">um vídeo publicado aqui…</p>
+        <p class="nota" data-em="saopaulo" data-t="5">…é imitado aqui</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Anos 1960 · Marshall McLuhan</time>Um filósofo canadiano deu um nome a este mundo em que todos sabem o que se passa em todo o lado.</p>
+        <p class="nota conceito" data-em="@dir" data-t="1.8"><b>Aldeia global</b>O progresso dos meios de comunicação encurta as distâncias e aproxima pessoas de territórios distantes: a informação circula como numa aldeia.<small>Marshall McLuhan, filósofo e teórico da comunicação</small></p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Mais trocas, mais choques</time>As trocas culturais aumentaram, mas não são iguais para todos. Há três dificuldades.</p>
+        <p class="nota aviso" data-em="US" data-t="1.6"><b>Assimetria</b> Os grandes centros produtores de cultura dominam as trocas.</p>
+        <p class="nota aviso" data-em="adisabeba" data-t="3.6" data-lado="dir"><b>Identidade</b> Como proteger as culturas minoritárias e mais vulneráveis?</p>
+        <p class="nota aviso" data-em="@esq" data-t="5.6"><b>Exclusão</b> Quem não tem internet nem competências digitais fica de fora: 2,2 mil milhões de pessoas (infoexclusão).</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>A resposta</time>Reconhecer que existem muitas culturas (<b>multiculturalismo</b>) não chega. As trocas têm de ser respeitosas e nos dois sentidos.</p>
+        <p class="nota conceito" data-em="@dir" data-t="2"><b>Interculturalidade</b>Intercâmbios culturais respeitosos, para que a globalização não subalternize as culturas locais nem imponha a cultura ocidental a todas as outras.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide game-slide" id="jogo-5" data-src="jogo" data-nav="Jogo: A aldeia global">
+  <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
+  <h2>Jogo: A aldeia global</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 6</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>6 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="a" hidden><p class="stem">Em 1500, a armada de Cabral demorou 44 dias de Lisboa ao Brasil. Hoje, de avião, a viagem demora cerca de…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">10 horas</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">3 dias</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">2 semanas</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> A revolução dos transportes «encolheu» o mundo.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Que invenção do século XIX permitiu enviar mensagens entre a Europa e a América em minutos?</p><div class="gopts n4"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a televisão</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">o telégrafo, por cabo submarino</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">a internet</span><kbd>3</kbd></button><button data-opt="d" class="t3"><span class="sh" aria-hidden="true">■</span><span class="tx">o avião</span><kbd>4</kbd></button></div><p class="gfb"><b class="gverdict"></b> O cabo através do Atlântico ficou a funcionar em 1866.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Quem criou o conceito de «aldeia global»?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">Marshall McLuhan</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">Karl Marx</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">James Watt</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Filósofo e teórico da comunicação canadiano, nos anos 1960.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Porque se compara o mundo a uma aldeia?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">porque há cada vez menos pessoas</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">porque a informação circula depressa e todos sabem o que se passa</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">porque todos vivem no campo</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Os meios de comunicação encurtam as distâncias.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Os grandes centros produtores de cultura dominam as trocas culturais. A esta dificuldade chamamos…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">assimetria</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">exclusão</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">hibridismo</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> As culturas mais frágeis têm menos possibilidades de se afirmarem.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Quem não tem acesso à internet nem competências digitais sofre de…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">aculturação</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">infoexclusão</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">deslocalização</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Em 2025, cerca de 2,2 mil milhões de pessoas não usavam a internet.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="revisao-5" data-nav="Revisão da aula 5">
+  <p class="kicker">Revisão · Aula 5 · para estudar em casa</p>
+  <h2>A aldeia global: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>A revolução dos transportes, as novas tecnologias de informação e comunicação e a circulação de pessoas favorecem a globalização cultural.</p><p class="why">Verdadeiro: são os três fatores estudados nas aulas 5 e 6.</p></div>
+    <div class="q" data-answer="F"><p>O caminho de ferro e o navio a vapor diminuíram as trocas comerciais e culturais.</p><p class="why">Falso: aumentaram-nas muito. Produtos de longe mudaram hábitos e costumes.</p></div>
+    <div class="q" data-answer="V"><p>Hoje, a rádio, a televisão e os jornais já não têm a exclusividade da informação.</p><p class="why">Verdadeiro: competem com muitas outras formas de comunicação que a internet tornou possíveis.</p></div>
+    <div class="q" data-answer="F"><p>«Aldeia global» significa que toda a população do mundo vive em aldeias.</p><p class="why">Falso: significa que a informação circula no mundo tão depressa como numa aldeia.</p></div>
+    <div class="q" data-answer="V"><p>A infoexclusão é uma das dificuldades da globalização cultural.</p><p class="why">Verdadeiro: quem não tem acesso à internet ou competências digitais fica excluído, por exemplo, de propostas de emprego.</p></div>
+    <div class="q"><p>A interculturalidade vai além do multiculturalismo porque…</p>
+      <div class="opts"><button>defende que só há uma cultura</button><button data-ok>não basta reconhecer que há várias culturas: é preciso que troquem entre si com respeito</button><button>recusa o contacto entre culturas</button></div>
+      <p class="why">Multiculturalismo: reconhecer a existência de múltiplas culturas. Interculturalidade: intercâmbios culturais respeitosos.</p></div>
+  </div>
+</article>
+</section>
+
+<!-- ======================= AULA 6 ======================= -->
+<section class="lesson" data-title="Aula 6 · Pessoas em movimento">
+
+<article class="slide cine abertura" id="aula-6" data-src="a6" data-nav="Abertura da aula 6" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 6 · O terceiro fator</p>
+    <h2 class="display">Pessoas em movimento</h2>
+    <p class="lead">O que leva alguém a deixar a sua terra? E o que leva consigo?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#populacao"><b>Oito mil milhões</b><span>quantos somos e onde vivemos</span></a></li>
+      <li style="--i:1"><a href="#migrar"><b>Porque se parte?</b><span>causas e consequências das migrações</span></a></li>
+      <li style="--i:2"><a href="#portugal"><b>E Portugal?</b><span>pesquisa em pares</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="populacao" data-src="a6-populacao" data-nav="Animação: oito mil milhões" data-cap="Oito mil milhões">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 6 · Animação</p>
+    <h2>Quantos somos e onde vivemos?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>2022</time>Somos <b>oito mil milhões</b> de pessoas. Cada luz é uma grande concentração de população.</p>
+        <p class="nota num" data-em="@dir" data-t="1.8"><b>8 mil milhões</b>em novembro de 2022 (ONU)</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>O futuro</time>A população continua a crescer, mas cada vez mais devagar.</p>
+        <p class="nota num" data-em="@dir" data-t="1.5"><b>9 mil milhões</b>em 2037</p>
+        <p class="nota num" data-em="@dir" data-t="3.2"><b>10,3 mil milhões</b>por volta de 2080</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Mal distribuídos</time>Não estamos espalhados por igual. Conta as luzes acima e abaixo da linha do Equador.</p>
+        <p class="nota num" data-em="@dir" data-t="2.5"><b>mais de 90%</b>vive a norte do Equador</p>
+        <p class="nota num" data-em="@esq" data-t="4.5"><b>80%</b>vive em apenas 10% da superfície da Terra</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Onde?</time>As pessoas concentram-se nas áreas atrativas, onde há melhores condições de vida: no <b>litoral</b> e nas <b>grandes cidades</b>.</p>
+        <p class="nota" data-em="toquio" data-t="1.5">Tóquio</p>
+        <p class="nota" data-em="deli" data-t="2.3">Deli</p>
+        <p class="nota" data-em="lagos" data-t="3.1" data-lado="baixo">Lagos</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="migrar" data-src="a6-migrar" data-nav="Animação: porque se parte?" data-cap="Porque se parte?">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 6 · Animação</p>
+    <h2>Porque é que as pessoas migram?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Dois tipos</time>Mudar de região dentro do mesmo país é uma migração <b>interna</b>. Mudar de país é uma migração <b>internacional</b>.</p>
+        <p class="nota" data-em="-7.8,41.3" data-t="1.5" data-lado="esq">interna<small>do interior para Lisboa</small></p>
+        <p class="nota" data-em="paris" data-t="3">internacional<small>de Portugal para França</small></p>
+        <p class="nota conceito" data-em="@dir" data-t="5"><b>Migração</b>Deslocação de populações de uma região para outra, ou de um país para outro, geralmente por motivos económicos, políticos, sociais ou ambientais.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>O que empurra</time>Na maior parte dos casos, quem parte é forçado pelas condições em que vive.</p>
+        <p class="nota aviso" data-em="o1" data-t="1.2" data-lado="baixo"><b>guerra</b></p>
+        <p class="nota aviso" data-em="o2" data-t="1.9"><b>guerra</b></p>
+        <p class="nota aviso" data-em="o3" data-t="2.6"><b>pobreza</b>, crise política</p>
+        <p class="nota aviso" data-em="o4" data-t="3.3"><b>pobreza</b>, cheias</p>
+        <p class="nota aviso" data-em="o5" data-t="4" data-lado="baixo"><b>seca</b>, conflitos</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>O que atrai</time>Procuram segurança, trabalho, educação e saúde: <b>melhores condições de vida</b>. Muitos ficam logo no país vizinho.</p>
+        <p class="nota" data-em="TR" data-t="2.5" data-lado="baixo">país vizinho</p>
+        <p class="nota" data-em="SA" data-t="3.5" data-lado="baixo">trabalho</p>
+        <p class="nota" data-em="DE" data-t="4.5">segurança e trabalho</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Quantos são?</time>Em 2024, <b>304 milhões</b> de pessoas viviam fora do país onde nasceram.</p>
+        <p class="nota num" data-em="@dir" data-t="1.5"><b>304 milhões</b>de migrantes internacionais (ONU, 2024)</p>
+        <p class="nota num" data-em="@dir" data-t="3.2"><b>3,7%</b>da população mundial</p>
+        <p class="nota" data-em="@esq" data-t="5">Ou seja: 96 em cada 100 pessoas vivem no país onde nasceram.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>O que levam consigo</time>Quem parte leva a língua, a comida, a música, a religião. O encontro de culturas pode ser pacífico, mas também pode gerar <b>tensões</b>.</p>
+        <p class="nota" data-em="cheg" data-t="3" data-lado="baixo">chegam com a sua cultura</p>
+        <p class="nota" data-em="l1" data-t="5">novos sabores, novas músicas</p>
+        <p class="nota" data-em="@dir" data-t="6.5">Efeitos económicos e culturais nos países de acolhimento.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide" id="portugal" data-src="a6-portugal" data-nav="Pesquisa: Portugal, país de partida e de chegada">
+  <p class="kicker">Pesquisa · Em pares · 12 minutos · Podem usar inteligência artificial</p>
+  <h2>Portugal: país de partida e de chegada</h2>
+  <div class="task" data-url="https://www.pordata.pt/" data-minutes="12">
+    <div>
+      <div class="cols" style="--n:2">
+        <div class="card"><p class="h3"><i class="fa-solid fa-plane-departure"></i> Quem parte</p><p>Quantas pessoas nascidas em Portugal vivem noutros países? Em que três países vivem mais?</p></div>
+        <div class="card"><p class="h3"><i class="fa-solid fa-plane-arrival"></i> Quem chega</p><p>Quantos estrangeiros vivem em Portugal? De que três países vêm mais?</p></div>
+      </div>
+      <p>Para cada número, escrevam o <b>ano</b> e a <b>fonte</b>. Depois respondam: o que é que quem chegou trouxe para a vossa terra (comida, música, palavras, festas)?</p>
+      <p class="label">Se usarem inteligência artificial</p>
+      <ol class="steps-list">
+        <li>Copiem a pergunta exata que fizeram.</li>
+        <li>Confirmem cada número numa fonte oficial.</li>
+        <li>Marquem com «?» o que não conseguiram confirmar.</li>
+      </ol>
+      <p class="take">Portugal conhece as migrações dos dois lados.</p>
+    </div>
+    <details class="answer"><summary>Mostrar onde procurar</summary>
+      <ul>
+        <li>Quem parte: Observatório da Emigração (observatorioemigracao.pt), com dados das Nações Unidas e dos países de destino.</li>
+        <li>Quem chega: Agência para a Integração, Migrações e Asilo (aima.gov.pt), relatórios anuais; PORDATA (pordata.pt), «População estrangeira com estatuto legal de residente».</li>
+        <li>Os números mudam de ano para ano: o que conta é dizer o ano e a fonte.</li>
+      </ul>
+    </details>
+  </div>
+</article>
+
+<article class="slide game-slide" id="jogo-6" data-src="jogo" data-nav="Jogo: Pessoas em movimento">
+  <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
+  <h2>Jogo: Pessoas em movimento</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 6</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>6 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">Quantos somos no mundo?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">cerca de 800 milhões</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">mais de 8 mil milhões</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">cerca de 80 mil milhões</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Os 8 mil milhões foram ultrapassados em 2022.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Onde vive a maior parte da população mundial?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a sul do Equador</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">a norte do Equador</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">nos polos</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Mais de 90% vive a norte do Equador.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Mudar-se de Bragança para Lisboa é uma migração…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">interna</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">internacional</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">forçada</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Fica dentro do mesmo país.</p></div><div class="gq" data-answer="d" hidden><p class="stem">Qual destas NÃO é uma causa habitual de migração?</p><div class="gopts n4"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">a guerra</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">a pobreza</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">os extremos climáticos</span><kbd>3</kbd></button><button data-opt="d" class="t3"><span class="sh" aria-hidden="true">■</span><span class="tx">o excesso de emprego no país de origem</span><kbd>4</kbd></button></div><p class="gfb"><b class="gverdict"></b> As pessoas partem em busca de melhores condições de vida.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Que parte da população mundial vive fora do país onde nasceu?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">cerca de 4%</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">cerca de 25%</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">mais de 50%</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> 304 milhões de pessoas em 2024: 3,7%.</p></div><div class="gq" data-answer="b" hidden><p class="stem">O que levam os migrantes para os países de acolhimento?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">nada</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">as suas tradições e a sua cultura</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">apenas dinheiro</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> O cruzamento de culturas pode ser pacífico ou gerar tensões.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="revisao-6" data-nav="Revisão da aula 6">
+  <p class="kicker">Revisão · Aula 6 · para estudar em casa</p>
+  <h2>Pessoas em movimento: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>A população mundial ultrapassou os oito mil milhões em 2022.</p><p class="why">Verdadeiro, segundo a Organização das Nações Unidas.</p></div>
+    <div class="q" data-answer="F"><p>A população está distribuída de forma igual por toda a superfície da Terra.</p><p class="why">Falso: 80% vive em 10% da superfície terrestre, sobretudo no litoral e nas grandes cidades.</p></div>
+    <div class="q" data-answer="F"><p>Uma família que se muda de Bragança para Lisboa faz uma migração internacional.</p><p class="why">Falso: é uma migração interna, porque fica no mesmo país.</p></div>
+    <div class="q" data-answer="V"><p>A guerra, a pobreza e os extremos climáticos são causas de migrações.</p><p class="why">Verdadeiro: tal como a perseguição política, as desigualdades e a falta de acesso à educação e à saúde.</p></div>
+    <div class="q" data-answer="F"><p>A maior parte da população mundial vive fora do país onde nasceu.</p><p class="why">Falso: os migrantes internacionais são cerca de 3,7% da população mundial (304 milhões em 2024).</p></div>
+    <div class="q" data-answer="V"><p>As migrações têm efeitos económicos e culturais nos países de acolhimento.</p><p class="why">Verdadeiro: quem chega traz as suas tradições; o encontro pode ser pacífico ou gerar tensões.</p></div>
+  </div>
+</article>
+</section>
+
+
+<!-- ======================= AULA 7 ======================= -->
+<section class="lesson" data-title="Aula 7 · Cultura global ou globalização das culturas?">
+
+<article class="slide cine abertura" id="aula-7" data-src="a7" data-nav="Abertura da aula 7" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 7 · A pergunta do tema</p>
+    <h2 class="display">Cultura global ou globalização das culturas?</h2>
+    <p class="lead">Vestimos, comemos e ouvimos todos o mesmo?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#america"><b>O estilo de vida americano</b><span>uma cultura que chega a todo o lado</span></a></li>
+      <li style="--i:1"><a href="#consumo"><b>A sociedade de consumo</b><span>todos compram o mesmo?</span></a></li>
+      <li style="--i:2"><a href="#hibrido"><b>As culturas respondem</b><span>aculturação e hibridismo</span></a></li>
+      <li style="--i:3"><a href="#debate"><b>Debate</b><span>a vossa resposta</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide" id="top-10" data-src="a7-top" data-nav="Atividade: o que ouve o mundo?">
+  <p class="kicker">Para começar · 5 minutos</p>
+  <h2>O que ouve o mundo?</h2>
+  <p class="lead">As dez canções e os dez artistas mais ouvidos no mundo numa plataforma de música, em 2024.</p>
+  <div class="cols" style="--n:2">
+    <div class="card"><p class="label">Canções</p>
+      <ol><li>Espresso, Sabrina Carpenter</li><li>Beautiful Things, Benson Boone</li><li>Birds of a Feather, Billie Eilish</li><li>Gata Only, FloyyMenor e Cris Mj</li><li>Lose Control, Teddy Swims</li><li>End of Beginning, Djo</li><li>Too Sweet, Hozier</li><li>One of the Girls, The Weeknd, Jennie e Lily-Rose Depp</li><li>Cruel Summer, Taylor Swift</li><li>Die With a Smile, Lady Gaga e Bruno Mars</li></ol></div>
+    <div class="card"><p class="label">Artistas</p>
+      <ol><li>Taylor Swift</li><li>The Weeknd</li><li>Bad Bunny</li><li>Drake</li><li>Billie Eilish</li><li>Travis Scott</li><li>Peso Pluma</li><li>Kanye West</li><li>Ariana Grande</li><li>Feid</li></ol></div>
+  </div>
+  <p data-step="1"><b>Contem:</b> quantas destas canções são cantadas em inglês? De quantos países vêm estes artistas?</p>
+  <p class="take" data-step="2">Oito mil milhões de pessoas, e quase todas a ouvir o mesmo estilo de música. Porquê?</p>
+  <p class="src">Top global do Spotify, 2024, como apresentado no manual refletE! (Areal Editores)</p>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="america" data-src="a7-america" data-nav="Animação: o estilo de vida americano" data-cap="O estilo americano">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 7 · Animação</p>
+    <h2>Como é que uma cultura chega a todo o lado?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Depois da I Guerra Mundial</time>A indústria dos Estados Unidos cresce a grande velocidade. Nasce um estilo de vida assente no consumo: o <b>american way of life</b>.</p>
+        <p class="nota" data-em="cons" data-t="2" data-lado="baixo">consumidores<small>automóvel, eletrodomésticos, cinema</small></p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Guerra Fria</time>Os Estados Unidos promovem este estilo de vida capitalista, de consumo, em oposição à União Soviética.</p>
+        <p class="nota" data-em="US" data-t="1.5" data-lado="baixo">Estados Unidos<small>capitalismo e consumo</small></p>
+        <p class="nota" data-em="RU" data-t="2.5">União Soviética<small>comunismo</small></p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Depois de 1989</time>Cai o Muro de Berlim e acaba a Guerra Fria. Com os meios de comunicação de massa globais, a cultura norte-americana chega a todo o lado.</p>
+        <p class="nota" data-em="tv" data-t="1.5">filmes de Hollywood</p>
+        <p class="nota" data-em="@dir" data-t="3.2">música, séries, marcas, comida rápida</p>
+        <p class="nota" data-em="@esq" data-t="4.8">E o inglês passa a ser visto como língua universal.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Todos iguais?</time>O que comemos, o que vestimos e o que ouvimos é cada vez mais parecido em todo o mundo.</p>
+        <p class="nota conceito" data-em="@dir" data-t="2"><b>Homogeneização cultural</b>Uniformização dos padrões de consumo e de produção culturais.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="consumo" data-src="a7-consumo" data-nav="Animação: a sociedade de consumo" data-cap="Sociedade de consumo">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 7 · Animação</p>
+    <h2>Porque é que acabamos todos a comprar o mesmo?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Oito lugares, oito maneiras de viver</time>Cada cor é uma maneira própria de vestir, comer e ouvir música.</p>
+        <p class="nota conceito" data-em="@centro" data-t="2.2"><b>Padrão de consumo</b>Hábitos, preferências e comportamentos dos consumidores, influenciados pela idade, o género, o rendimento, os valores, a publicidade e o marketing.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Sociedade de consumo</time>Nos países industrializados, muita gente tem rendimento para comprar mais do que o essencial. Há lojas e produtos por todo o lado.</p>
+        <p class="nota conceito" data-em="@centro" data-t="3"><b>Sociedade de consumo</b>Sociedade numa etapa avançada do capitalismo industrial, marcada pelo consumo massivo de bens e serviços.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Publicidade e marketing</time>O mesmo produto é anunciado ao mesmo tempo em todos os países. Pouco a pouco, todos compram o mesmo.</p>
+        <p class="nota" data-em="pub" data-t="1.2" data-lado="baixo">o mesmo anúncio, em todo o mundo</p>
+        <p class="nota conceito" data-em="@centro" data-t="5.5"><b>Homogeneização do consumo</b>Uniformização dos padrões de consumo: pessoas de lugares diferentes vestem, ouvem e veem o mesmo.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Consumismo</time>Consumir mais do que é preciso tem um preço: extraem-se mais recursos naturais, agrava-se a crise ambiental e aumentam as desigualdades entre países.</p>
+        <p class="nota aviso" data-em="m1" data-t="1.6"><b>extração de recursos</b></p>
+        <p class="nota" data-em="@dir" data-t="3.5"><b>Consumo</b>: usar bens e serviços.<br><b>Consumismo</b>: consumir sem necessidade.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="hibrido" data-src="a7-hibrido" data-nav="Animação: as culturas respondem" data-cap="As culturas respondem">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 7 · Animação</p>
+    <h2>As culturas locais desaparecem?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Estilos de vida</time>Cada pessoa escolhe como se veste, o que ouve, como passa o tempo livre. Mas escolhe sob a influência de uma cultura dominante.</p>
+        <p class="nota conceito" data-em="@centro" data-t="2.4"><b>Estilo de vida</b>Prática quotidiana e forma de consumo que envolve escolhas pessoais e identitárias.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Aculturação</time>Em contacto contínuo com a cultura dominante, um grupo vai adotando os valores dela. As diferenças esbatem-se.</p>
+        <p class="nota conceito" data-em="@centro" data-t="2.6"><b>Aculturação</b>Conjunto de fenómenos que leva um grupo humano, em contacto contínuo com outro de cultura diferente, a adotar os valores culturais desse outro grupo.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Mas a Índia responde</time>O cinema indiano usa as técnicas de Hollywood e junta-lhes dança, música e histórias locais. Nasce <b>Bollywood</b>.</p>
+        <p class="nota" data-em="bw" data-t="1.8" data-lado="esq">Bollywood<small>Bombaim + Hollywood</small></p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Do local para o global</time>A cozinha japonesa conquista o Ocidente. O fado, tipicamente português, é ouvido e apreciado noutros países.</p>
+        <p class="nota" data-em="a3" data-t="1.6">culinária japonesa</p>
+        <p class="nota" data-em="pt" data-t="2.8" data-lado="baixo">fado<small>World Music: músicas locais ouvidas no mundo inteiro</small></p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Nos dois sentidos</time>As culturas locais absorvem as influências de fora e transformam-nas, misturando-as com as suas tradições.</p>
+        <p class="nota conceito" data-em="@dir" data-t="2"><b>Hibridismo cultural</b>Processo de combinação de duas ou mais culturas, gerando uma nova com elementos das anteriores.</p>
+        <p class="nota" data-em="@esq" data-t="5">O desafio: equilibrar as influências globais com a preservação das culturas locais.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide" id="debate" data-src="a7-debate" data-nav="Debate: cultura global ou globalização das culturas?">
+  <p class="kicker">Debate · 15 minutos · a pergunta do tema</p>
+  <h2>Cultura global ou globalização das culturas?</h2>
+  <div class="cols" style="--n:2">
+    <div class="card peach"><p class="h3"><i class="fa-solid fa-clone"></i> Uma cultura global</p>
+      <p>A globalização está a tornar-nos todos iguais: <b>homogeneização</b>.</p>
+      <ul data-step="1"><li>As mesmas marcas, os mesmos filmes, a mesma música.</li><li>Uma cultura dominante impõe-se às outras (aculturação).</li><li>As culturas mais frágeis têm menos meios para se fazerem ouvir (assimetria).</li></ul></div>
+    <div class="card sky"><p class="h3"><i class="fa-solid fa-shuffle"></i> Uma globalização das culturas</p>
+      <p>A globalização põe as culturas em contacto e elas misturam-se: <b>hibridismo</b>.</p>
+      <ul data-step="2"><li>Nunca tivemos acesso a tantas culturas diferentes.</li><li>As culturas locais transformam o que recebem (Bollywood).</li><li>O que é local chega ao mundo inteiro (fado, culinária japonesa).</li></ul></div>
+  </div>
+  <p data-step="3"><b>A vossa vez:</b> escolham um lado e defendam-no com <b>um exemplo da vossa vida</b> (o que ouvem, o que vestem, o que comem, o que veem).</p>
+  <p class="take" data-step="4">A globalização atua nos dois sentidos. O que fazemos com ela também depende de nós.</p>
+  <p class="src">Professor: tecla <kbd>P</kbd> (pergunta rápida) → escala de 1 a 5 → «1 = estamos todos a ficar iguais · 5 = as culturas misturam-se e renovam-se»</p>
+</article>
+
+<article class="slide game-slide" id="jogo-7" data-src="jogo" data-nav="Jogo: Cultura global ou globalização das culturas?">
+  <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
+  <h2>Jogo: Cultura global ou globalização das culturas?</h2>
+  <div class="game" data-seconds="20">
+  <div class="ghead"><span class="gcount">Pergunta <b>1</b> / 6</span><span class="gstreak"></span><span class="gscore">Pontos <b>0</b></span><button class="gsound" aria-label="Som ligado ou desligado" title="Som"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"></path></svg><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path></svg></button></div>
+  <div class="gtimer"><div class="track"><span></span></div><output>20</output></div>
+  <div class="gstart"><span class="ic xl"><svg stroke-width="0" viewBox="0 0 640 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"></path></svg></span><h3>Prontos?</h3><p>6 perguntas · 20 segundos cada · respondam de braço no ar</p><button class="btn orange gbegin">Começar o jogo</button><p class="sm">Teclas 1 a 4 escolhem a resposta; Enter passa à seguinte.</p></div>
+  <div class="gq" data-answer="b" hidden><p class="stem">O «american way of life» é um estilo de vida marcado…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">pela poupança</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">pelo consumo</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">pela vida no campo</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Promovido durante a Guerra Fria, em oposição à União Soviética.</p></div><div class="gq" data-answer="b" hidden><p class="stem">A uniformização dos padrões de consumo e de produção culturais chama-se…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">hibridismo cultural</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">homogeneização cultural</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">multiculturalismo</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Vestimos, comemos e ouvimos cada vez mais o mesmo.</p></div><div class="gq" data-answer="a" hidden><p class="stem">O que caracteriza uma sociedade de consumo?</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">o consumo massivo de bens e serviços</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">a troca direta de produtos</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">a falta de lojas</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> É uma etapa avançada do capitalismo industrial.</p></div><div class="gq" data-answer="a" hidden><p class="stem">Um grupo, em contacto contínuo com outra cultura, adota os valores dela. É a…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">aculturação</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">especulação</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">migração</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Tem como efeitos a padronização e a homogeneização culturais.</p></div><div class="gq" data-answer="b" hidden><p class="stem">Bollywood junta as técnicas de Hollywood à dança e à música indianas. É um exemplo de…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">homogeneização</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">hibridismo cultural</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">infoexclusão</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> Duas culturas combinam-se e nasce algo novo.</p></div><div class="gq" data-answer="b" hidden><p class="stem">O fado ouvido e apreciado noutros países mostra que a globalização…</p><div class="gopts n3"><button data-opt="a" class="t0"><span class="sh" aria-hidden="true">▲</span><span class="tx">só destrói as culturas locais</span><kbd>1</kbd></button><button data-opt="b" class="t1"><span class="sh" aria-hidden="true">◆</span><span class="tx">também leva as culturas locais ao mundo</span><kbd>2</kbd></button><button data-opt="c" class="t2"><span class="sh" aria-hidden="true">●</span><span class="tx">não afeta a música</span><kbd>3</kbd></button></div><p class="gfb"><b class="gverdict"></b> A globalização atua nos dois sentidos.</p></div>
+  <button class="btn gnext" hidden>Seguinte →</button>
+  <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
+</article>
+
+<article class="slide" id="revisao-7" data-nav="Revisão da aula 7">
+  <p class="kicker">Revisão · Aula 7 · para estudar em casa</p>
+  <h2>Cultura global ou globalização das culturas: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>O «american way of life» é um estilo de vida capitalista marcado pelo consumo.</p><p class="why">Verdadeiro: surgiu depois da I Guerra Mundial e foi promovido durante a Guerra Fria, em oposição à União Soviética.</p></div>
+    <div class="q" data-answer="F"><p>Homogeneização cultural significa que as culturas se tornam cada vez mais diferentes umas das outras.</p><p class="why">Falso: é a uniformização dos padrões de consumo e de produção culturais.</p></div>
+    <div class="q" data-answer="V"><p>A publicidade e o marketing contribuem para a homogeneização do consumo.</p><p class="why">Verdadeiro: o mesmo produto é promovido em simultâneo em vários países.</p></div>
+    <div class="q" data-answer="F"><p>O consumismo não tem consequências para o ambiente.</p><p class="why">Falso: implica extrair recursos naturais sem necessidade, agravando a crise ambiental e as desigualdades.</p></div>
+    <div class="q" data-answer="V"><p>Na aculturação, um grupo adota os valores culturais de outro grupo com o qual está em contacto contínuo.</p><p class="why">Verdadeiro: os seus efeitos são a padronização e a homogeneização culturais.</p></div>
+    <div class="q"><p>Bollywood é um exemplo de hibridismo cultural porque…</p>
+      <div class="opts"><button>copia exatamente os filmes de Hollywood</button><button data-ok>combina as técnicas de Hollywood com dança, música e narrativas das culturas locais</button><button>recusa qualquer influência de fora</button></div>
+      <p class="why">Hibridismo: combinação de duas ou mais culturas, gerando uma nova com elementos das anteriores.</p></div>
+  </div>
+</article>
+</section>
+
+<!-- ======================= FECHO ======================= -->
+<section class="lesson" data-title="Fecho">
+
+<article class="slide" id="levar" data-src="levar">
+  <p class="kicker">Para levar</p>
+  <h2>O tema em sete ideias</h2>
+  <ol class="steps-list">
+    <li data-step="1"><span><b>Globalização:</b> fenómenos técnicos, socioeconómicos e culturais difundem-se à escala planetária.</span></li>
+    <li data-step="2"><span><b>Três dimensões:</b> económica (mercadorias), financeira (dinheiro) e cultural (valores e práticas).</span></li>
+    <li data-step="3"><span><b>O motor é o capitalismo</b>, em três fases: comercial, industrial e financeiro.</span></li>
+    <li data-step="4"><span><b>Três fatores</b> favorecem a globalização cultural: transportes, tecnologias de informação e comunicação, migrações.</span></li>
+    <li data-step="5"><span><b>Aldeia global:</b> a informação circula no mundo como numa aldeia. Dificuldades: assimetria, identidade, exclusão.</span></li>
+    <li data-step="6"><span><b>Homogeneização:</b> a sociedade de consumo e a publicidade tornam-nos mais parecidos.</span></li>
+    <li data-step="7"><span><b>Hibridismo:</b> as culturas locais transformam o que recebem. A globalização atua nos dois sentidos.</span></li>
+  </ol>
+</article>
+
+<article class="slide" id="fontes" data-src="fontes">
+  <p class="kicker">Fontes</p>
+  <h2>De onde vêm os números e os mapas</h2>
+  <ul>
+    <li>Conteúdos e definições: manual <i>refletE!</i>, Área de Integração (Areal Editores), tema-problema 7.1.</li>
+    <li>Cobalto (73% da produção mundial na República Democrática do Congo, 2025): Serviço Geológico dos Estados Unidos, <i>Mineral Commodity Summaries 2026</i>.</li>
+    <li>Comércio por mar (cerca de 80% do volume) e canal do Suez: Conferência das Nações Unidas sobre Comércio e Desenvolvimento, <i>Review of Maritime Transport</i>.</li>
+    <li>Tráfico de pessoas escravizadas (12,5 milhões embarcados, 1501–1866): base de dados SlaveVoyages (slavevoyages.org).</li>
+    <li>População mundial: Nações Unidas, <i>World Population Prospects 2024</i>. Migrantes internacionais (304 milhões, 2024): Nações Unidas, <i>International Migrant Stock 2024</i>.</li>
+    <li>Utilizadores da internet (6 mil milhões, 2025): União Internacional das Telecomunicações, <i>Facts and Figures 2025</i>.</li>
+    <li>Mapa: Natural Earth (domínio público), projeção Equal Earth, que respeita as áreas dos continentes.</li>
+  </ul>
+</article>
+</section>
+
+
+<!-- ============ CONTROLS (round bar at the bottom right, as in the other sites) and TEACHER NOTES panel ============ -->
+<footer id="controls">
+  <div class="pill" role="toolbar" aria-label="Navegação">
+    <button type="button" id="prev" aria-label="Anterior (←)">←</button>
+    <span id="where" aria-live="polite"></span>
+    <button type="button" id="next" aria-label="Seguinte (→ ou espaço)">→</button>
+    <button type="button" id="notes-btn" aria-controls="notes" aria-pressed="false" aria-label="Notas do professor (N)">Notas</button>
+  </div>
+  <button type="button" id="full-btn" hidden>Ecrã inteiro</button>
+</footer>
+</main>
+
+<aside id="notes" hidden aria-label="Notas do professor"></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+<script src="filme.js"></script>
+<!-- the 3D board of the world: three.js (kept in the repository), the outlines of the countries, and the board itself -->
+<script src="assets/vendor/three.min.js"></script>
+<script src="mundo-mapa.js"></script>
+<script src="mundo3d.js"></script>
+<!-- ferramentas comuns a todas as aulas: telemóvel em todos os questionários, respostas da turma, quadro, grafo, pergunta rápida (ver comum/LEIA-ME.md) -->
+<script src="../../comum/partilhado.js"></script>
+<script src="../../comum/aula.js"></script>
+</body>
+</html>

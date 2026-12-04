@@ -53,7 +53,7 @@ window.CATALOGO = [
     publico: 'profissional',
     temas: [
       { titulo: 'Cidadania europeia', descricao: 'Tema-problema 5.2: a União Europeia e o que significa ser cidadão europeu.', pasta: 'ai-3ano/cidadania-europeia/', imagem: 'capas/cidadania-europeia.webp', perguntas: ['O que significa ser cidadão europeu?', 'O que é a União Europeia?'] },
-      { titulo: 'Cultura global ou globalização das culturas?', descricao: 'Tema-problema 7.1.', imagem: 'capas/cultura-global.webp' },
+      { titulo: 'Cultura global ou globalização das culturas?', descricao: 'Tema-problema 7.1: a viagem de um telemóvel, as três fases do capitalismo, a aldeia global, as migrações, homogeneização e hibridismo cultural.', pasta: 'ai-3ano/cultura-global/', imagem: 'capas/cultura-global.webp', perguntas: ['Por onde andou o teu telemóvel?', 'É possível ganhar dinheiro sem produzir nada?', 'As culturas locais desaparecem?'] },
       { titulo: 'O ser humano e a Terra', descricao: 'Tema-problema 3.1.', modulo: 'Módulo 6', imagem: 'capas/ser-humano-e-a-terra.webp' },
       { titulo: 'As organizações do trabalho', descricao: 'Tema-problema 6.3.', modulo: 'Módulo 6', imagem: 'capas/organizacoes-do-trabalho.webp' },
       { titulo: 'Das economias-mundo à economia global', descricao: 'Tema-problema 8.1.', modulo: 'Módulo 6', imagem: 'capas/economia-global.webp' },

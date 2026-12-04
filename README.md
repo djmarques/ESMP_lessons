@@ -17,6 +17,7 @@ cp4/                CP 4 · Processos identitários
 cp8/                CP 8 · Construção de projetos pessoais e sociais (trabalho autónomo, portefólio)
 ai-3ano/
   cidadania-europeia/   Área de Integração 12.º · Cidadania europeia (copiar para aqui)
+  cultura-global/       Área de Integração 12.º · Cultura global ou globalização das culturas?
 ```
 
 Cada tema é um site independente na sua pasta (ver o README dentro de `clc6/` para editar slides, questionários e pesquisas).
