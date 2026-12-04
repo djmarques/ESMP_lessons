@@ -89,7 +89,7 @@ O botão **Quadro** abre um quadro vazio que tapa o slide em todos os ecrãs, pa
 
 - O que se escreve no quadro fica guardado à parte dos riscos dos slides, um quadro por aula: ao fechar, o slide volta como estava; ao reabrir, o quadro ainda tem o que lá ficou. O caixote da caneta apaga só o quadro.
 - Fecha-se no mesmo botão, ou mudando de slide.
-- Em **Mais** escolhe-se o fundo claro em vez do escuro.
+- Com o quadro aberto, a caneta ganha uma tecla (um círculo meio cheio) que troca o fundo entre escuro e claro, em todos os ecrãs. A cor da caneta acompanha: branco no escuro, azul-escuro no claro. A escolha fica para a próxima vez que abrires o quadro.
 - No aparelho do professor, o «Quadro» e o «Desenhar» da barra da própria aula (teclas Q e D) fazem o mesmo que os botões do palco: antes abriam uma janela que só se via nesse aparelho.
 
 ## O que a página inicial fica a saber

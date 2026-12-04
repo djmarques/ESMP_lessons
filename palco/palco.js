@@ -194,7 +194,7 @@
     // B: ferramentas · P: anterior e seguinte · C: caneta, só enquanto se desenha
     const B = comando ? (deitado ? 100 : 78) : 0;
     const P = comando ? (deitado ? 92 : 84) : 0;
-    const C = comando && modo === 'caneta' ? (deitado ? 96 : 60) : 0;
+    const C = comando && modo === 'caneta' ? (deitado ? 96 : (document.body.classList.contains('com-lousa') ? 112 : 60)) : 0;
     const raiz = document.documentElement.style;
     raiz.setProperty('--barra', B + 'px'); raiz.setProperty('--passos', P + 'px'); raiz.setProperty('--tinteiro', C + 'px');
     area.w = innerWidth - (deitado ? B + P + C : 0); area.h = innerHeight - (deitado ? 0 : B + P + C);
@@ -472,11 +472,16 @@
      claro) e os riscos feitos nele ficam guardados à parte dos do slide,
      um quadro por aula. Abre-se com o botão «Quadro», ou com o «Quadro» e o
      «Desenhar» da própria aula (ver publicarEspelho). Fecha-se no mesmo
-     botão, ou ao mudar de slide. */
+     botão, ou ao mudar de slide. O fundo troca-se na tecla que aparece na
+     caneta enquanto o quadro está aberto. */
   const QUADRO = '_quadro_', elLousa = $('#lousa');
   let lousa = '', fundoLousa = 'e', antesLousa = null;      // antesLousa: modo e cor que o professor tinha antes de abrir o quadro
 
-  function pintarLousa() { elLousa.hidden = !lousa; elLousa.dataset.fundo = lousa === 'c' ? 'claro' : 'escuro'; seguirChave(); pintar(); }
+  function pintarLousa() {
+    elLousa.hidden = !lousa; elLousa.dataset.fundo = lousa === 'c' ? 'claro' : 'escuro';
+    document.body.classList.toggle('com-lousa', !!lousa);      // (a caneta ganha a tecla do fundo)
+    seguirChave(); pintar();
+  }
   /** Quem segue (e o professor ao recarregar): fica com o quadro como o estado diz. */
   function seguirLousa(q) {
     q = q || ''; if (q === lousa) return;
@@ -501,7 +506,7 @@
   function arrumarLousa() {
     if (!lousa && !antesLousa) return;
     if (antesLousa) { modo = antesLousa.modo; cor = antesLousa.cor; antesLousa = null; }
-    lousa = ''; elLousa.hidden = true;
+    lousa = ''; elLousa.hidden = true; document.body.classList.remove('com-lousa');
     if (comando) pintarBarra();
   }
 
@@ -539,7 +544,9 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(q, 0, 0, q, 0, 0);
     const um = r => {
       const P = r.pts; if (!P.length) return;
-      ctx.strokeStyle = r.c; ctx.fillStyle = r.c; ctx.lineWidth = r.e * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      // no quadro em branco, o «giz» acompanha o fundo: o que foi escrito a branco passa a escuro no fundo claro, e vice-versa
+      const c = lousa === 'c' && r.c.toUpperCase() === '#FFFFFF' ? '#1E2A33' : (lousa === 'e' && r.c.toUpperCase() === '#1E2A33' ? '#FFFFFF' : r.c);
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = r.e * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       const X = i => P[i][0] * k, Y = i => P[i][1] * k - dy;
       ctx.beginPath();
       if (P.length === 1) { ctx.arc(X(0), Y(0), r.e * k / 2, 0, 7); ctx.fill(); return; }
@@ -813,7 +820,7 @@
     const bc = barra.querySelector('[data-a=caneta]');
     bc.setAttribute('aria-pressed', String(aDesenhar));
     barra.querySelector('[data-a=quadro]').setAttribute('aria-pressed', String(!!lousa));
-    $('#quadro-claro').checked = fundoLousa === 'c';
+    tinteiro.querySelector('[data-a=fundo]').hidden = !lousa;      // trocar o fundo do quadro: só com o quadro aberto
     barra.querySelector('[data-a=zoom]').setAttribute('aria-pressed', String(lupaAberta));
     elCores.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cor === cor)));
     tinteiro.querySelector('[data-a=esp] i').style.setProperty('--e', Math.max(2, Math.round(esp / 10)) + 'px');
@@ -841,6 +848,7 @@
     else if (a === 'esp') esp = ESPESSURAS[(ESPESSURAS.indexOf(esp) + 1) % ESPESSURAS.length];
     else if (a === 'desfazer') { const ks = Array.from(riscos.keys()); if (ks.length && chave) T.apaga(chave, ks[ks.length - 1]).catch(falhou); }
     else if (a === 'limpar') { if (chave) T.limpa(chave).catch(falhou); }
+    else if (a === 'fundo') { fundoLousa = lousa === 'e' ? 'c' : 'e'; porLousa(fundoLousa); }      // fica escolhido para a próxima vez que abrir o quadro
     pintarBarra();
   });
 
@@ -872,7 +880,6 @@
     menu.hidden = true;
   });
   elZoomTodos.addEventListener('change', () => { zoomTodos = elZoomTodos.checked; publicar(true); });
-  $('#quadro-claro').addEventListener('change', e => { fundoLousa = e.target.checked ? 'c' : 'e'; if (lousa) porLousa(fundoLousa); });
 
   /** «Terminar e sair»: apaga o estado partilhado (os outros ecrãs ficam à espera), sai da conta
       e deixa este aparelho no menu das aulas. Os riscos ficam guardados nos slides. */
