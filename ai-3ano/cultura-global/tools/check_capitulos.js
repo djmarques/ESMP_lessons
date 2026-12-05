@@ -20,7 +20,7 @@ for (const art of html.split('<article').slice(1)) {
     for (const name in (CAP[id][k] || {}).pecas || {}) known.add(name);
     for (const em of [...c.matchAll(/data-em="([^"]+)"/g)].map((x) => x[1])) {
       const base = em.split('.')[0];
-      if (em[0] === '@' || /^-?[\d.]+,-?[\d.]+$/.test(em) || known.has(base) || LUG[em] || PAI[em]) continue;
+      if (em[0] === '@' || /^~?-?[\d.]+,-?[\d.]+$/.test(em) || known.has(base) || LUG[em] || PAI[em]) continue;
       console.log('UNKNOWN ANCHOR', id, 'build', k, em); bad++;
     }
   });

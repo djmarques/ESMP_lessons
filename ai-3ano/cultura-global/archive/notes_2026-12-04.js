@@ -1,0 +1,160 @@
+/* Teacher notes, shown with the N key. One entry per slide, by its data-src; each string is one paragraph. Written by hand: edit freely. */
+window.NOTES = {
+"inicio": [
+ "Tema-problema 7.1, a seguir a «Cidadania europeia». Sete aulas de um tempo (cerca de 50 minutos) e um fecho; sobram tempos para o debate final, trabalho dos alunos e avaliação. Todas as aulas têm a mesma forma: abertura com a pergunta do dia, dois a quatro capítulos animados no tabuleiro 3D do mundo, um jogo e uma revisão para casa.",
+ "Como funcionam os diapositivos escuros: cada clique (seta para a direita) é um momento. Em baixo fica a frase do momento, em letra grande; dentro da imagem aparecem notas, uma a uma, ao ritmo da animação, cada uma ligada por uma linha tracejada àquilo que descreve. Os cartões claros com a palavra «Conceito» são as definições do manual. A seta para a esquerda recua um momento. O botão Reproduzir avança sozinho, 10 segundos por momento. O altifalante liga e desliga os sons.",
+ "Para mudar um texto: procura a frase no index.html (cada momento é um <div class=\"cena\">). Para mudar o que se mexe: tabela CAPITULOS, no princípio do mundo3d.js, pelo id do diapositivo."
+],
+"tema": [
+ "O plano das sete aulas segue os teus diapositivos e o manual: as aulas 1 a 4 tratam das dimensões económica e financeira (definição de globalização e as três fases do capitalismo); as aulas 5 a 7, da dimensão cultural (fatores, aldeia global, migrações, homogeneização e hibridismo).",
+ "A pergunta do tema fica em aberto até à aula 7, que acaba num debate."
+],
+"a1": [
+ "Plano (cerca de 50 minutos): etiquetas, 6 minutos; a viagem do telemóvel, 10; e se um elo falha?, 7; três dimensões, 7; multinacionais, 7; jogo, 8; o que sobrar, perguntas. O telemóvel é o fio condutor do tema: volta na aula 4 (deslocalização) e na aula 7 (o que vemos e ouvimos nele)."
+],
+"a1-etiquetas": [
+ "Aquecimento com o telemóvel: tecla P (pergunta rápida), nuvem de palavras, «Em que países foram feitas as tuas coisas?». Costumam dominar a China, o Vietname, o Bangladesh, a Índia, a Turquia. Pergunta de seguimento: porque não Portugal? Guardar a resposta para o fim da aula."
+],
+"a1-viagem": [
+ "O exemplo é simplificado mas realista para um telemóvel de gama alta: projeto nos Estados Unidos, processador fabricado em Taiwan, ecrã na Coreia do Sul, montagem na China. Um aparelho real tem peças de dezenas de países.",
+ "Cobalto: em 2025 a República Democrática do Congo extraiu cerca de 73% do cobalto do mundo (Serviço Geológico dos Estados Unidos, Mineral Commodity Summaries 2026). Vale a pena dizer que parte dessa extração é feita em minas artesanais, com trabalho infantil documentado: liga à aula 2 (quem paga o preço).",
+ "Cerca de 80% do volume do comércio internacional de mercadorias viaja por mar (Conferência das Nações Unidas sobre Comércio e Desenvolvimento). A duração da viagem da China à Europa pelo Suez, cerca de um mês, é uma ordem de grandeza: depende do porto e das escalas.",
+ "No mapa, o navio que traz o cobalto parte da costa da Tanzânia (Dar es Salaam), um dos portos por onde sai o minério do Congo."
+],
+"a1-elo": [
+ "Facto real: o porta-contentores Ever Given encalhou no canal do Suez a 23 de março de 2021 e bloqueou-o durante seis dias, até 29 de março. Ia da Malásia para Roterdão. Chegaram a estar parados cerca de 400 navios; pelo canal passa cerca de 12% do comércio mundial.",
+ "É este o mecanismo a fixar: interdependência. Pergunta para a turma: que outros «elos» podem falhar? (Uma pandemia, uma guerra, uma greve num porto, uma seca no canal do Panamá.)",
+ "A definição de globalização económica está abreviada; a do manual: «crescente interligação e interdependência entre os países, em resultado de processos de liberalização dos mercados e da crescente mobilidade e interconexão das pessoas, exponenciadas pelo desenvolvimento da rede de transportes e pela revolução tecnológica»."
+],
+"a1-dimensoes": [
+ "Três cores, que se mantêm até ao fim do tema: pêssego para as mercadorias (económica), dourado para o dinheiro (financeira), lilás para a cultura (cultural). As linhas são ilustrativas, não representam fluxos medidos.",
+ "No último momento, a pergunta do tema aparece pela primeira vez. Pedir duas ou três opiniões rápidas, sem corrigir: voltam a ser pedidas na aula 7."
+],
+"a1-multinacionais": [
+ "A empresa do mapa é inventada (sede nos Estados Unidos). O manual distingue pouco «multinacional» de «transnacional»; se perguntarem: a transnacional já não tem um país de origem dominante, a gestão e a produção estão espalhadas.",
+ "Capitalismo: é a definição do manual. Serve de ponte para as aulas 2 a 4."
+],
+"a2": [
+ "Plano (cerca de 50 minutos): a rota das especiarias, 12 minutos; o comércio triangular, 10; quem ficou rico?, 8; jogo, 8; conversa final, o que sobrar. Ligação a Portugal: é a parte do tema em que a história do país é a história do mundo."
+],
+"a2-especiarias": [
+ "Datas: Colombo chega às Caraíbas em 1492; Vasco da Gama chega a Calecute em maio de 1498. No mapa, a rota do Cabo é esquemática. A rota antiga (mar Vermelho, Alexandria, Veneza) era dominada por mercadores muçulmanos e venezianos.",
+ "Os dois objetivos da expansão são os do teu diapositivo: uma rota alternativa ao Mediterrâneo e a evangelização.",
+ "Produtos: açúcar (Brasil), chá (China), café (originário da Etiópia, difundido a partir da Arábia), tabaco (Caraíbas), cacau (México), algodão (Índia). A origem no mapa é a zona de produção, não o porto de embarque."
+],
+"a2-triangulo": [
+ "Números da base de dados SlaveVoyages: cerca de 12,5 milhões de africanos embarcados entre 1501 e 1866; cerca de 10,7 milhões chegaram vivos; perto de 1,8 milhões morreram na travessia. Portugal e o Brasil transportaram quase metade (cerca de 5,8 milhões).",
+ "As mercadorias levadas para África (tecidos, armas, aguardente) e a expressão «comércio triangular» não estão no manual: são o enquadramento habitual dos programas de História. O manual fala em «tráfico intercontinental de seres humanos (escravatura)» e «exploração da mão de obra de povos nativos».",
+ "Potosí (na atual Bolívia): minas de prata exploradas pelos espanhóis com trabalho forçado dos povos andinos (a mita)."
+],
+"a2-burguesia": [
+ "A balança pesa a riqueza: o prato que desce é o que tem mais. De início só a nobreza (terra); com o comércio entra a burguesia (navios, mercadorias, papéis de crédito) e a balança acaba por pender para ela.",
+ "O cartão final junta os termos do quadro do manual para a fase comercial: manufatura, mercantilismo (com protecionismo e metalismo), moeda e letras de câmbio, escravatura, colonialismo metropolitano."
+],
+"a3": [
+ "Plano (cerca de 50 minutos): duas revoluções, 6 minutos; a máquina a vapor, 12; matérias-primas e mercados, 7; de muitos a poucos, 10; jogo, 8.",
+ "Se quiseres ir mais fundo na máquina a vapor, a aula do 11.º ano tem a animação do comboio e a física da caldeira e do pistão: ai-2ano/o-trabalho/index.html#s-ci-vapor."
+],
+"a3-revolucoes": [
+ "Declaração de Independência dos Estados Unidos: Filadélfia, 4 de julho de 1776. Revolução Francesa: 1789. O manual junta-as como «conjunto de transformações políticas, sociais e económicas» que permitem à burguesia tornar-se classe dominante."
+],
+"a3-vapor": [
+ "Esquema simplificado: fornalha, caldeira, cilindro com pistão, roda e tear. Na máquina real há ainda a biela, as válvulas e o condensador (a grande melhoria de Watt, patenteada em 1769).",
+ "Sequência a pedir aos alunos, por palavras deles: carvão → calor → vapor → pistão → roda → tear. É o mecanismo que explica a maquinofatura.",
+ "Operariado e movimento socialista: como no teu diapositivo. Liga ao que a turma do 11.º estudou sobre sindicatos e direito à greve."
+],
+"a3-mercados": [
+ "O algodão da indústria inglesa vinha sobretudo do sul dos Estados Unidos (produzido por pessoas escravizadas até 1865) e da Índia. Os tecidos eram vendidos no mercado nacional e nas colónias. As rotas são esquemáticas (a da Índia contorna África; o canal do Suez só abre em 1869)."
+],
+"a3-oligopolio": [
+ "Os preços (10, 14, 25) são um exemplo inventado para mostrar o mecanismo; dizê-lo à turma. O manual diz: «a propriedade industrial é detida por uma minoria, originando-se os oligopólios».",
+ "A primeira grande lei de defesa da concorrência é o Sherman Act (Estados Unidos, 1890). Hoje, em Portugal, quem vigia é a Autoridade da Concorrência e, na União Europeia, a Comissão Europeia: boa ligação ao tema anterior.",
+ "Pergunta para a turma: conhecem mercados com poucas empresas? (Telecomunicações, combustíveis, sistemas operativos dos telemóveis.)"
+],
+"a4": [
+ "Plano (cerca de 50 minutos): a Bolsa, 12 minutos; 1929, 8; a fábrica muda de país, 8; três fases (quadro), 6; jogo, 8. É a aula mais abstrata: vale a pena parar em cada momento da Bolsa e pedir a um aluno que diga o que aconteceu."
+],
+"a4-bolsa": [
+ "Os valores são inventados: cada barra é o preço da ação num dia; compra a 14 euros, venda a 39, ganho de 25. A empresa só recebe dinheiro na primeira venda das ações; depois, as ações passam de investidor para investidor.",
+ "Especulação, segundo o manual: lucros «gerados no curto prazo, por meio da exploração das flutuações de preços de ativos, como ações, moedas, commodities (matérias-primas) ou imóveis».",
+ "As últimas barras do gráfico (a vermelho) só aparecem no capítulo seguinte: a queda."
+],
+"a4-crash": [
+ "A queda da Bolsa de Nova Iorque foi no fim de outubro de 1929 (quinta-feira 24 e terça-feira 29). Muitos pequenos investidores tinham comprado ações com dinheiro emprestado. Seguiu-se a Grande Depressão dos anos 1930.",
+ "O manual situa aqui o início do capitalismo financeiro («surgiu no final dos anos 1920… abalado pela crise bolsista de 1929, consolidou-se com a globalização económica a partir da segunda metade do século XX»)."
+],
+"a4-deslocalizar": [
+ "Exemplo inventado: uma fábrica alemã que se muda para o Vietname. As três razões do cartão são as do manual. Pergunta: quem ganha e quem perde? (A empresa e os consumidores, com preços mais baixos; os novos trabalhadores, com emprego; quem ficou sem trabalho no país de origem.)",
+ "Liga à aula 1: a montagem do telemóvel na China é uma deslocalização."
+],
+"a4-fases": [
+ "Quadro adaptado do manual (Comercial, Industrial, Financeiro). Um clique por coluna; o quinto mostra a ideia final. Ficaram de fora, por simplificação: protecionismo e metalismo, colonialismo metropolitano e transnacional, trabalho remoto, freelance e nómadas digitais."
+],
+"a5": [
+ "Plano (cerca de 50 minutos): o mundo encolhe, 8 minutos; a notícia viaja, 8; a aldeia global, 14; jogo, 8. Os três fatores que favorecem a globalização cultural (transportes, tecnologias de informação e comunicação, circulação de pessoas) estão no índice desta abertura; o terceiro é a aula 6."
+],
+"a5-corrida": [
+ "1500: a armada de Cabral saiu de Lisboa a 9 de março e avistou terra a 22 de abril, 44 dias depois. Hoje: um voo direto Lisboa–Rio de Janeiro demora cerca de 10 horas.",
+ "A confirmar se quiseres usar o número com rigor: «cerca de duas semanas» para um navio a vapor por volta de 1900 é uma ordem de grandeza (os paquetes da época faziam Lisboa–Rio em 11 a 14 dias), não um valor de uma fonte única.",
+ "No último momento, os produtos são os do manual: chá da China, café, lã («ovelhas da Austrália») e vinho do Porto."
+],
+"a5-noticia": [
+ "A carta de Pero Vaz de Caminha tem a data de 1 de maio de 1500 e seguiu para Lisboa num navio da armada. O primeiro cabo telegráfico transatlântico duradouro ficou a funcionar em 1866, entre a Irlanda e a Terra Nova (houve um primeiro, em 1858, que durou poucas semanas).",
+ "Internet: cerca de 6 mil milhões de utilizadores em 2025, perto de três quartos da população mundial; 2,2 mil milhões continuam fora (União Internacional das Telecomunicações, Facts and Figures 2025).",
+ "As linhas azuis do último momento lembram os cabos submarinos de fibra ótica, por onde passa quase todo o tráfego entre continentes; o traçado é esquemático."
+],
+"a5-aldeia": [
+ "McLuhan: o manual dá 1964 (Understanding Media). A expressão já aparece em The Gutenberg Galaxy, de 1962; por isso o diapositivo diz «anos 1960».",
+ "O vídeo que sai da Coreia do Sul é um exemplo inventado (podes trocar por um caso que a turma conheça). As luzes acendem-se por ordem de distância.",
+ "As três dificuldades são as do quadro amarelo do manual: assimetria, identidade, exclusão. A linha fina que vai de África para a América mostra a assimetria: muito num sentido, pouco no outro.",
+ "Multiculturalismo e interculturalidade: como no manual («reconhecer a existência de múltiplas culturas não é suficiente… práticas interculturais, isto é, intercâmbios culturais respeitosos»)."
+],
+"a6": [
+ "Plano (cerca de 50 minutos): oito mil milhões, 8 minutos; porque se parte?, 12; pesquisa sobre Portugal, 15; jogo, 8. Atenção à turma: pode haver alunos migrantes ou filhos de migrantes; a pesquisa pede o que as pessoas trouxeram, não de onde vem cada um."
+],
+"a6-populacao": [
+ "Nações Unidas, World Population Prospects 2024: 8 mil milhões em novembro de 2022; máximo de cerca de 10,3 mil milhões em meados da década de 2080. O manual dá 9 mil milhões em 2037 e 10,3 mil milhões em 2080.",
+ "«80% em 10% da superfície» e «mais de 90% a norte do Equador» são os valores do manual. As 80 luzes são grandes cidades e servem só para dar a ideia da distribuição: não estão à escala da população."
+],
+"a6-migrar": [
+ "Exemplos reais de causas e destinos: Síria (guerra; Turquia e Alemanha), Ucrânia (guerra; Polónia), Venezuela (crise económica e política; Colômbia), Bangladesh e Etiópia (pobreza, cheias, seca; Arábia Saudita), México (Estados Unidos). As setas são ilustrativas.",
+ "Nações Unidas, International Migrant Stock 2024: 304 milhões de migrantes internacionais em 2024, 3,7% da população mundial (eram 154 milhões em 1990).",
+ "Último momento: as cores são «culturas». Pergunta para a turma: exemplos de encontros pacíficos? E de tensões?"
+],
+"a6-portugal": [
+ "Os números mudam todos os anos, por isso o diapositivo não os dá: os alunos procuram e indicam o ano e a fonte. Fontes a aceitar: Observatório da Emigração, Agência para a Integração, Migrações e Asilo (AIMA), PORDATA, Instituto Nacional de Estatística.",
+ "Ordem de grandeza para corrigir: mais de dois milhões de pessoas nascidas em Portugal vivem noutros países (a França e a Suíça à frente) e mais de um milhão de estrangeiros vive em Portugal (a nacionalidade mais representada é a brasileira). Confirma os valores do ano antes da aula."
+],
+"a7": [
+ "Plano (cerca de 50 minutos): o que ouve o mundo?, 5 minutos; o estilo de vida americano, 8; a sociedade de consumo, 8; as culturas respondem, 10; debate, 12; jogo, se houver tempo (ou na aula seguinte, com a revisão)."
+],
+"a7-top": [
+ "Listas do manual (Top global Spotify 2024). Respostas: nove das dez canções são cantadas em inglês (a exceção é «Gata Only», em espanhol); nos artistas, três cantam em espanhol (Bad Bunny, Peso Pluma, Feid). Serve para as duas leituras do debate: homogeneização (quase tudo em inglês) e sinais de mistura (o espanhol a entrar)."
+],
+"a7-america": [
+ "Como no manual: o american way of life surge depois da I Guerra Mundial e é retomado na Guerra Fria, em oposição à União Soviética. No mapa, a mancha vermelha é a Rússia atual: a União Soviética era maior (incluía, por exemplo, a Ucrânia e o Cazaquistão).",
+ "No último momento, os países a azul não são uma medida: mostram a ideia de que o mesmo estilo de vida chega a todo o lado."
+],
+"a7-consumo": [
+ "Oito grupos de peões, cada um com a sua cor. Com a publicidade, um a um, ficam todos da mesma cor: homogeneização do consumo. Parar antes do terceiro clique e perguntar o que vai acontecer.",
+ "Consumo e consumismo: o manual diz que o consumismo «implica a extração e utilização não necessárias de recursos naturais, agravando a crise ambiental e acentuando as assimetrias e as desigualdades entre países desenvolvidos e países em desenvolvimento»."
+],
+"a7-hibrido": [
+ "Primeiro a aculturação (os três grupos ficam da cor da cultura dominante), depois a resposta: Bollywood (Índia), a culinária japonesa e o fado, exemplos do manual. No fim, cada grupo recupera a sua cor e as trocas fazem-se em todos os sentidos.",
+ "World Music: o manual situa as origens nas décadas de 1960–1970. O fado é Património Cultural Imaterial da Humanidade (UNESCO, 2011).",
+ "Outros exemplos que a turma conhece e que não estão no manual: o K-pop, o anime, o reggaeton, o afrobeats."
+],
+"a7-debate": [
+ "Um clique por coluna, depois a tarefa. Dar dois minutos para cada aluno escolher um lado e um exemplo da sua vida; ouvir três ou quatro de cada lado. Votação: tecla P (pergunta rápida), escala de 1 a 5.",
+ "Não há resposta certa: o manual conclui que «a globalização é uma força que atua em dois sentidos». O que se avalia é o uso dos conceitos (homogeneização, aculturação, hibridismo, assimetria) e o exemplo."
+],
+"levar": [
+ "Um clique por ideia. Pedir a um aluno que dê um exemplo antes de mostrar a seguinte."
+],
+"fontes": [
+ "Fontes dos números acrescentados ao manual. Valores a rever no próximo ano letivo: cobalto, utilizadores da internet, migrantes internacionais."
+],
+"jogo": [
+ "Jogo para a turma: o botão «Jogar» abre o código QR, o jogo neste dispositivo e o jogo ao vivo; as respostas ficam na folha «Avaliação contínua» (AI 12.º). «Só neste ecrã» serve para quando não há telemóveis: ler a pergunta em voz alta, pedir respostas de braço no ar e clicar na mais votada (teclas 1 a 4; Enter passa à seguinte). A revisão que se segue fica para estudar em casa."
+]
+};

@@ -19,7 +19,8 @@
         <p class="fala">     the sentence of that moment (large, at the bottom)
         <p class="nota" data-em="lisboa" data-t="2">   a note INSIDE the picture: it
             appears 2 seconds after the build and points at a place (see LUGARES), a
-            piece of the chapter (its name in `pecas`), a country (PT, CN…) or a free
+            piece of the chapter (its name in `pecas`), a country (PT, CN…), a point of the
+            map ("70,-6" = longitude, latitude; "~70,-6" = the same without the line) or a free
             corner (@dir, @esq, @centro). class="nota conceito" is a definition card.
             data-lado = cima | baixo | esq | dir (where the note sits), data-ate = last
             build in which it stays on screen.
@@ -79,6 +80,7 @@
     aviao: { cor: C.creme, dur: 4.5 }, mercadorias: { cor: C.foco, dur: 4, pontos: true }, dinheiro: { cor: C.ouro, dur: 3, pontos: true },
     cultura: { cor: C.roxo, dur: 3.6, pontos: true }, dados: { cor: C.ceu, dur: 1.6, pontos: true }, gente: { cor: C.creme, dur: 7 },
     fio: { cor: C.ceu, dur: 1.2, pontos: true, mar: true }, carta: { cor: C.creme, dur: 9, mar: true },
+    petroleiro: { cor: C.ouro, dur: 10, mar: true }, oleoduto: { cor: C.navy, dur: 2.4, pontos: true },
   };
 
   /* ---------- Building blocks ---------- */
@@ -127,6 +129,7 @@
     ZA: ["710", "África do Sul"], ET: ["231", "Etiópia"], MA: ["504", "Marrocos"], US: ["840", "Estados Unidos"], CA: ["124", "Canadá"], MX: ["484", "México"],
     BR: ["076", "Brasil"], AR: ["032", "Argentina"], PE: ["604", "Peru"], BO: ["068", "Bolívia"], CU: ["192", "Cuba"], HT: ["332", "Haiti"], VE: ["862", "Venezuela"],
     CO: ["170", "Colômbia"], CH: ["756", "Suíça"], IR: ["364", "Irão"], PK: ["586", "Paquistão"],
+    IQ: ["368", "Iraque"], KW: ["414", "Kuwait"], QA: ["634", "Catar"], OM: ["512", "Omã"],
   };
   // places: name → [longitude, latitude]
   const LUGARES = {
@@ -138,6 +141,8 @@
     kolwezi: [25.5, -10.7], daressalam: [39.3, -6.8], mina: [-1.35, 5.1], luanda: [13.2, -8.8], lagos: [3.4, 6.5], cabo: [18.5, -34.4], adisabeba: [38.7, 9],
     california: [-121.9, 37.3], hollywood: [-118.3, 34.1], novaiorque: [-74, 40.7], filadelfia: [-75.2, 39.95], novaorleaes: [-90.1, 29.95], detroit: [-83, 42.3],
     mexico: [-99.1, 19.4], caraibas: [-70.5, 18.6], baia: [-38.5, -13], rio: [-43.2, -22.9], saopaulo: [-46.6, -23.5], potosi: [-65.8, -19.6], lima: [-77, -12],
+    ormuz: [56.45, 26.5], rastanura: [50.1, 26.6], ghawar: [49.2, 24.9], basra: [47.6, 30.6], abudhabi: [54.2, 24.0], khuzestan: [49.6, 31.6], yanbu: [38.1, 24.1], fujairah: [56.4, 25.2],
+    jamnagar: [70, 22.4], ningbo: [121.8, 29.9], panama: [-79.7, 9.1],
     atlantico: [-35, 30], atlsul: [-15, -15], indico: [70, -12], pacifico: [-150, 10],
   };
   const SEA = { x0: -19.7, x1: 19.7, z0: -9.9, z1: 8.0 };
@@ -178,7 +183,8 @@
     tiles[id] = { m, mat: material, x: (x0 + x1) / 2, z: -(y0 + y1) / 2, y: -0.14, color: new T.Color(C.terra) };
   }
   // where a few large countries should carry their name and their notes (the middle of the outline is not always a good spot)
-  const CENTROS = { US: [-98, 39], CA: [-105, 57], RU: [60, 60], CN: [104, 35], IN: [79, 22], BR: [-52, -10], FR: [2.5, 46.8], GB: [-1.5, 52.8], ID: [114, -1], JP: [138.5, 36.5], PT: [-8, 39.6] };
+  const CENTROS = { US: [-98, 39], CA: [-105, 57], RU: [60, 60], CN: [104, 35], IN: [79, 22], BR: [-52, -10], FR: [2.5, 46.8], GB: [-1.5, 52.8], ID: [114, -1], JP: [138.5, 36.5], PT: [-8, 39.6],
+    SA: [44.5, 23.5], IR: [54, 32.5], IQ: [43.5, 33], OM: [57.2, 21.5], AE: [54.3, 23.3], QA: [51.2, 25.3], KW: [47.6, 29.3] };
   for (const code in CENTROS) { const t = tiles[PAISES[code][0]]; if (t) [t.x, t.z] = geo(...CENTROS[code]); }
 
   // the Equator: a thin line across the map
@@ -279,6 +285,22 @@
     },
     carvao() { const g = group(); [[0, 0], [0.25, 0.1], [-0.2, 0.15], [0.05, -0.2], [0.1, 0.05]].forEach(([x, z], i) => g.add(mesh(new T.IcosahedronGeometry(0.2, 0), clay(C.carvao, { flatShading: true }), x, i === 4 ? 0.42 : 0.17, z))); g.userData = { h: 0.7 }; return g; },
     fardo(p) { const g = group(box(0.5, 0.36, 0.36, cor(p.cor, C.creme), 0, 0.18, 0), box(0.06, 0.38, 0.38, C.madeira, -0.12, 0.18, 0), box(0.06, 0.38, 0.38, C.madeira, 0.12, 0.18, 0)); g.userData = { h: 0.5 }; return g; },
+    torre() {                                                  // an oil well: a derrick and a nodding pump
+      const legs = mesh(new T.ConeGeometry(0.34, 1.2, 4, 1, true), clay(C.navy, { wireframe: true }), 0, 0.6, 0), arm = box(0.7, 0.07, 0.07, C.laranja, 0.45, 0.42, 0);
+      const g = group(cyl(0.42, 0.06, C.escuro, 0, 0.03, 0, 18), legs, cyl(0.03, 1.2, C.navy, 0, 0.6, 0, 6), box(0.1, 0.4, 0.1, C.navy, 0.45, 0.2, 0), arm, ball(0.09, glow(C.ouro, 0.8), 0, 1.25, 0));
+      g.userData = { h: 1.4, vive(t) { arm.rotation.z = Math.sin(t * 2.2) * 0.35; } }; return g;
+    },
+    refinaria() {                                              // a refinery: storage tanks, distillation towers and a flare
+      const flame = ball(0.09, glow(0xff7a2a, 1.6), 0.55, 1.45, -0.2);
+      const g = group(box(1.5, 0.08, 1.0, C.escuro, 0, 0.04, 0), cyl(0.26, 0.42, C.creme, -0.45, 0.29, 0.2, 18), cyl(0.26, 0.42, C.creme, 0.1, 0.29, 0.25, 18), cyl(0.2, 0.34, 0xcfc6b4, -0.2, 0.25, -0.25, 16),
+        cyl(0.09, 1.0, 0x9fb9cc, 0.35, 0.58, -0.2, 10), cyl(0.07, 0.8, 0x9fb9cc, 0.15, 0.48, -0.3, 10), cyl(0.03, 1.3, C.navy, 0.55, 0.73, -0.2, 6), flame);
+      g.userData = { h: 1.6, vive(t, q) { flame.scale.setScalar(q.parada ? 0.001 : 1 + 0.35 * Math.sin(t * 9)); } }; return g;
+    },
+    posto(p) {                                                 // a filling station: a canopy and two pumps
+      const m = clay(cor(p.cor, C.laranja)), g = group(box(1.0, 0.07, 0.7, m, 0, 0.72, 0), cyl(0.04, 0.7, C.creme, -0.4, 0.35, 0, 8), cyl(0.04, 0.7, C.creme, 0.4, 0.35, 0, 8), box(0.14, 0.3, 0.1, C.creme, -0.15, 0.15, 0), box(0.14, 0.3, 0.1, C.creme, 0.15, 0.15, 0), box(1.0, 0.03, 0.7, C.escuro, 0, 0.015, 0));
+      g.userData = { h: 0.95, mat: m }; return g;
+    },
+    petroleiro: () => vessel("petroleiro"),
     nau: () => vessel("nau"), vapor: () => vessel("vapor"), cargueiro: () => vessel("cargueiro"), aviao: () => vessel("aviao"),
     /* ----- mechanisms on the table ----- */
     balanca(p) {                                               // a seesaw: land and the noble on the left, papers, coins and the merchant on the right
@@ -352,6 +374,7 @@
     let g;
     if (kind === "nau") g = group(box(0.3, 0.16, 0.85, C.madeira, 0, 0.1, 0), box(0.22, 0.12, 0.2, C.madeira, 0, 0.22, -0.32), cyl(0.02, 0.75, C.navy, 0, 0.5, 0.12, 6), cyl(0.02, 0.6, C.navy, 0, 0.45, -0.2, 6), box(0.44, 0.34, 0.03, C.creme, 0, 0.6, 0.15), box(0.34, 0.26, 0.03, C.creme, 0, 0.52, -0.17), box(0.1, 0.1, 0.01, C.vermelho, 0, 0.62, 0.17));
     else if (kind === "vapor") g = group(box(0.3, 0.18, 1.0, C.navy, 0, 0.1, 0), box(0.24, 0.14, 0.5, C.creme, 0, 0.26, -0.05), cyl(0.07, 0.34, C.laranja, 0, 0.48, 0.02, 10), cyl(0.07, 0.34, C.laranja, 0, 0.48, -0.2, 10), ball(0.1, clay(0xcfd6dc, { transparent: true, opacity: 0.7 }), 0, 0.78, -0.12));
+    else if (kind === "petroleiro") { g = group(box(0.36, 0.16, 1.45, C.navy, 0, 0.09, 0), box(0.32, 0.03, 1.1, 0x8a3b22, 0, 0.185, 0.12), box(0.05, 0.05, 1.0, C.creme, 0, 0.22, 0.12), box(0.3, 0.3, 0.16, C.creme, 0, 0.32, -0.58), cyl(0.05, 0.16, C.laranja, 0, 0.52, -0.6, 8)); }
     else if (kind === "cargueiro") { g = group(box(0.34, 0.16, 1.3, C.navy, 0, 0.09, 0), box(0.3, 0.3, 0.16, C.creme, 0, 0.32, -0.5)); [C.laranja, C.azul, C.foco, C.verde, C.creme, C.laranja].forEach((c, i) => g.add(box(0.28, 0.14 + (i % 2) * 0.12, 0.16, c, 0, 0.24 + (i % 2) * 0.06, -0.3 + i * 0.16))); }
     else { g = group(box(0.14, 0.14, 0.9, C.creme, 0, 0, 0), box(1.0, 0.04, 0.24, C.creme, 0, 0, 0.05), box(0.36, 0.04, 0.14, C.creme, 0, 0.02, -0.4), box(0.04, 0.2, 0.16, C.foco, 0, 0.1, -0.4)); }
     g.userData = { h: 0.9 };
@@ -372,6 +395,7 @@
        onda    { em, cor }: rings spreading from a place (this build only)
        luzes   number of city lights that are on (0 to 80), or { n, de: place } to light them from a place outwards
        mesa    true: the table is on stage · equador: true · limpa: true empties the board · semnomes: true hides the names of the countries
+       k       size of the pieces on the map, for very close shots (0 = chosen by the camera's distance)
      ====================================================================== */
   const VISTAS = {
     mundo: [-128, -38, 152, 64], atlantico: [-100, -36, 30, 58], europa: [-14, 33, 34, 60], indico: [-28, -40, 98, 52], eurasia: [-16, -12, 136, 56],
@@ -398,6 +422,29 @@
       { cam: "eurasia", rotas: { r1: null, r2: null, r3: null, r4: null, mar: { de: "shenzhen", para: "sines", via: VIA.suezEuropa, tipo: "cargueiro", n: 3 } } },
       { cam: "mundo", rotas: { r2: { de: "taiwan", para: "shenzhen", tipo: "mercadorias", n: 3, alt: 0.6 }, r3: { de: "seul", para: "shenzhen", tipo: "mercadorias", n: 4, alt: 1 }, r4: { de: "california", para: "shenzhen", tipo: "dados", n: 6, alt: 3 },
         r1: { de: "daressalam", para: "shenzhen", via: [[60, -6], [82, 2], [97, 5], [104.5, 1], [113, 12]], tipo: "cargueiro" } } },
+      { cam: "mundo" },
+    ],
+    ormuz: [
+      { cam: [40, 15, 66, 36], k: 0.5, paises: { SA: "ouro", IQ: "ouro", KW: "ouro", AE: "ouro", QA: "ouro", IR: "ceu" },
+        pecas: { t1: { tipo: "torre", em: "ghawar", t: 0.4 }, t2: { tipo: "torre", em: "basra", t: 0.8 }, t3: { tipo: "torre", em: "abudhabi", t: 1.2 }, t4: { tipo: "torre", em: "khuzestan", t: 1.6 }, t5: { tipo: "torre", em: [45.5, 27.5], t: 2.0 } } },
+      { cam: [44, 19, 64, 33], k: 0.26, paises: { OM: "verde" }, rotas: { sai: { de: "rastanura", para: [63, 21], via: [[51.6, 27.3], [53.4, 26.3], [55.1, 26.05], [56.4, 26.6], [57.0, 25.9], [58.6, 24.7], [61, 23]], tipo: "petroleiro", n: 4, dur: 12 } } },
+      { cam: [-14, -8, 142, 56], k: 0, paises: { CN: "laranja", IN: "laranja", JP: "laranja", KR: "laranja" }, rotas: { sai: null,
+          india: { de: "rastanura", para: "jamnagar", via: [[51.6, 27.3], [53.4, 26.3], [55.1, 26.05], [56.4, 26.6], [57.0, 25.9], [58.6, 24.7], [61, 23]].concat([[66, 21.5]]), tipo: "petroleiro", n: 2 },
+          china: { de: "rastanura", para: "ningbo", via: [[51.6, 27.3], [53.4, 26.3], [55.1, 26.05], [56.4, 26.6], [57.0, 25.9], [58.6, 24.7], [61, 23]].concat([[66, 15], [78, 5], [95, 5.5], [104.5, 1], [112, 12], [121, 24]]), tipo: "petroleiro", n: 5, dur: 14 },
+          japao: { de: "rastanura", para: "toquio", via: [[51.6, 27.3], [53.4, 26.3], [55.1, 26.05], [56.4, 26.6], [57.0, 25.9], [58.6, 24.7], [61, 23]].concat([[68, 12], [80, 3.5], [96, 4.5], [105.5, 0.5], [116, 14], [128, 27], [139, 33.5]]), tipo: "petroleiro", n: 4, dur: 16 },
+          europa: { de: "rastanura", para: "roterdao", via: [[51.6, 27.3], [53.4, 26.3], [55.1, 26.05], [56.4, 26.6], [57.0, 25.9], [58.6, 24.7], [61, 23]].concat([[58, 17], [47, 12], [42.5, 14.5], [36, 25], [32.5, 31.5], [20, 34.5], [10, 37.6], [-5.6, 36], [-10.4, 39], [-10, 45], [-4, 49.5], [2, 51.3]]), tipo: "petroleiro", n: 3, dur: 16 } } },
+      { cam: [96, 12, 136, 42], k: 0.5, pecas: { ref: { tipo: "refinaria", em: "ningbo", dx: -0.5 }, pst: { tipo: "posto", em: [117.5, 31.5], t: 2.2 }, fab: { tipo: "fabrica", em: "shenzhen", t: 3.4 } },
+        rotas: { camiao: { de: [121, 30], para: [117.5, 31.5], tipo: "oleoduto", n: 3, t: 2, alt: 0 }, camiao2: { de: [121, 29.5], para: "shenzhen", via: [[118, 26]], tipo: "oleoduto", n: 4, t: 3, alt: 0 } } },
+      { cam: [44, 19, 64, 33], k: 0.26, semnomes: true, paises: { CN: null, IN: null, JP: null, KR: null }, pecas: { ref: null, pst: null, fab: null, t1: { s: 0 }, t2: { s: 0 }, t3: { s: 0 }, t4: { s: 0 }, t5: { s: 0 },
+          b1: { tipo: "petroleiro", em: [52.0, 26.9], r: 1.9, t: 0.5 }, b2: { tipo: "petroleiro", em: [53.3, 26.4], r: 1.9, t: 0.8 }, b3: { tipo: "petroleiro", em: [54.4, 26.0], r: 1.7, t: 1.1 }, b4: { tipo: "petroleiro", em: [55.3, 26.1], r: 1.4, t: 1.4 },
+          b5: { tipo: "petroleiro", em: [51.0, 27.7], r: 2.2, t: 1.7 }, b6: { tipo: "petroleiro", em: [52.6, 25.6], r: 1.6, t: 2.0 }, b7: { tipo: "petroleiro", em: [58.4, 24.7], r: 5.2, t: 2.3 }, b8: { tipo: "petroleiro", em: [59.8, 23.7], r: 5.2, t: 2.6 } },
+        rotas: { india: null, china: null, japao: null, europa: null, camiao: null, camiao2: null }, onda: { em: "ormuz", cor: "vermelho", raio: 1.6 } },
+      { cam: [-14, -8, 142, 56], k: 0, semnomes: false, paises: { CN: "escuro", IN: "escuro", JP: "escuro", KR: "escuro" }, onda: { em: "ormuz", cor: "vermelho", raio: 22 },
+        pecas: { r1: { tipo: "refinaria", em: "ningbo", parada: true }, r2: { tipo: "refinaria", em: "jamnagar", parada: true }, r3: { tipo: "refinaria", em: "roterdao", parada: true }, r4: { tipo: "posto", em: "lisboa", cor: "cinza" }, r5: { tipo: "refinaria", em: "toquio", parada: true } } },
+      { cam: [26, 10, 66, 38], k: 0.36, onda: null, paises: { CN: null, IN: null, JP: null, KR: null }, pecas: { r1: null, r2: null, r3: null, r4: null, r5: null },
+        rotas: { saudita: { de: "ghawar", para: "yanbu", via: [[45, 24.6], [41, 24.3]], tipo: "oleoduto", n: 9, alt: 0 }, emirados: { de: "abudhabi", para: "fujairah", via: [[55.4, 24.6]], tipo: "oleoduto", n: 3, alt: 0 },
+          mar1: { de: "yanbu", para: [32.5, 31.4], via: [[36.5, 25.5], [34.2, 27.6], [32.6, 29.9]], tipo: "petroleiro", n: 2, t: 2.5 }, mar2: { de: "fujairah", para: [66, 18], via: [[58.5, 24], [62, 21]], tipo: "petroleiro", n: 2, t: 3 } } },
+      { cam: "mundo", k: 0, limpa: true, semnomes: true, paises: { IR: "ceu", OM: "verde", EG: "ouro" }, pecas: { c1: { tipo: "petroleiro", em: "ormuz", s: 0.9 }, c2: { tipo: "cargueiro", em: "suez", s: 0.9 }, c3: { tipo: "cargueiro", em: "malaca", s: 0.9 }, c4: { tipo: "cargueiro", em: "panama", s: 0.9 } } },
     ],
     elo: [
       { cam: "eurasia", paises: { CN: "laranja", EG: "ouro" }, pecas: { monta: { tipo: "fabrica", em: "shenzhen" } }, rotas: { mar: { de: "shenzhen", para: "roterdao", via: VIA.suezEuropa.concat([[-11, 44], [-4, 49.5], [2, 51.3]]), tipo: "cargueiro", n: 4 } } },
@@ -578,11 +625,11 @@
   /** The state of the board at build `step` of chapter `id`: every change up to it. */
   function stateAt(id, step) {
     const builds = CAPITULOS[id] || [{}];
-    const st = { cam: "mundo", paises: {}, rotas: {}, pecas: {}, mesa: false, equador: false, luzes: 0, onda: null };
+    const st = { cam: "mundo", paises: {}, rotas: {}, pecas: {}, mesa: false, equador: false, luzes: 0, onda: null, k: 0 };
     for (let k = 0; k <= Math.min(step, builds.length - 1); k++) {
       const b = builds[k];
       if (b.limpa) { st.paises = {}; st.rotas = {}; st.pecas = {}; }
-      for (const key of ["cam", "mesa", "equador", "luzes", "semnomes"]) if (key in b) st[key] = b[key];
+      for (const key of ["cam", "mesa", "equador", "luzes", "semnomes", "k"]) if (key in b) st[key] = b[key];
       for (const kind of ["paises", "rotas", "pecas"]) for (const name in b[kind] || {}) {
         const v = b[kind][name];
         if (v === null) delete st[kind][name];
@@ -620,7 +667,7 @@
     const kind = TIPOS[spec.tipo] || TIPOS.mercadorias;
     const a = place(spec.de), b = place(spec.para), mid = (spec.via || []).map(([lon, lat]) => geo(lon, lat));
     const flat = [a, ...mid, b], pts = [];
-    if (kind.mar || spec.alt === 0) flat.forEach(([x, z]) => pts.push(new T.Vector3(x, kind.mar ? 0.06 : 0.19, z)));
+    if (kind.mar || spec.alt === 0) flat.forEach(([x, z]) => pts.push(new T.Vector3(x, kind.mar ? 0.06 : 0.34, z)));
     else {                                                     // an arc in the air, through the points
       let total = 0; const acc = [0];
       for (let i = 1; i < flat.length; i++) { total += Math.hypot(flat[i][0] - flat[i - 1][0], flat[i][1] - flat[i - 1][1]); acc.push(total); }
@@ -787,7 +834,7 @@
       if (sub && ud.ancoras && ud.ancoras[sub]) return ud.ancoras[sub].getWorldPosition(out);
       return out.copy(piece.obj.position).setY(piece.obj.position.y + (ud.h || 1) * piece.obj.scale.x);
     }
-    if (em.includes(",")) { const [lon, lat] = em.split(",").map(Number); const [x, z] = geo(lon, lat); return out.set(x, 0.3, z); }
+    if (em.includes(",")) { const [lon, lat] = em.replace("~", "").split(",").map(Number); const [x, z] = geo(lon, lat); return out.set(x, 0.3, z); }
     const [x, z] = place(em);
     return out.set(x, PAISES[em] ? 0.25 : 0.35, z);
   }
@@ -899,7 +946,7 @@
     tmp.copy(shot.from); tmp.x += Math.sin(t / 5) * shot.dist * 0.008; tmp.y += Math.cos(t / 6.5) * shot.dist * 0.005;
     eye.lerp(tmp, k);
     camera.position.copy(eye); camera.lookAt(look);
-    K = ease(K, clamp(eye.distanceTo(look) / 34, 0.8, 2.2), dt, 3);
+    K = ease(K, st.k || clamp(eye.distanceTo(look) / 34, 0.8, 2.2), dt, 3);   // st.k: a chapter filmed from very close sets the size itself
     renderer.render(scene, camera);
 
     // country names
@@ -966,7 +1013,7 @@
       placed.push({ x0: best.x0 - 5, x1: best.x1 + 5, y0: best.y0 - 5, y1: best.y1 + 5 });
       if (p) {                                               // the line from the note to what it points at
         const ex = clamp(p[0], n.x + 8, n.x + w - 8), ey = clamp(p[1], n.y, n.y + h);
-        const inside = p[0] > n.x && p[0] < n.x + w && p[1] > n.y && p[1] < n.y + h;
+        const inside = n.em[0] === "~" || (p[0] > n.x && p[0] < n.x + w && p[1] > n.y && p[1] < n.y + h);
         n.wire.style.display = n.dot.style.display = inside ? "none" : "";
         n.wire.setAttribute("d", `M${p[0].toFixed(1)},${p[1].toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`);
         n.dot.setAttribute("cx", p[0].toFixed(1)); n.dot.setAttribute("cy", p[1].toFixed(1));

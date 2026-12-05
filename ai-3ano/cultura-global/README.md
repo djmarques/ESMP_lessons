@@ -24,7 +24,7 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 
 | Lesson | Animated chapters (slide ids) |
 |---|---|
-| 1 · O que é a globalização? | `viagem` (the journey of a phone), `elo` (the ship that blocked the Suez Canal), `dimensoes`, `multinacionais` |
+| 1 · O que é a globalização? | `viagem` (the journey of a phone and its supply chain), `elo` (the ship that blocked the Suez Canal), `ormuz` (the oil supply chain and the 2026 closure of the Strait of Hormuz), `dimensoes`, `multinacionais` |
 | 2 · Capitalismo comercial | `especiarias`, `triangulo`, `burguesia` (a seesaw: land against trade) |
 | 3 · Capitalismo industrial | `revolucoes`, `vapor` (the steam engine, part by part), `mercados`, `oligopolio` |
 | 4 · Capitalismo financeiro | `bolsa` (a share price, day by day), `crash` (1929), `deslocalizar`; then a plain summary slide, `fases` |
@@ -50,7 +50,7 @@ Words and movement are kept apart, so either can be changed without touching the
   animation and not all at once, and a dotted line ties it to what it describes. `data-em` says what it points at:
   a place (`lisboa`, `suez`… see `LUGARES` in `mundo3d.js`), a piece of that chapter (its name in `pecas`, or
   `name.part` for a part of a mechanism, such as `maq.caldeira`), a country (`PT`, `CN`…), a point (`"70,-6"` =
-  longitude, latitude) or a free corner (`@dir`, `@esq`, `@centro`). `data-lado` (`cima`, `baixo`, `esq`, `dir`) is
+  longitude, latitude; `"~70,-6"` places the note there without the dotted line) or a free corner (`@dir`, `@esq`, `@centro`). `data-lado` (`cima`, `baixo`, `esq`, `dir`) is
   the side it prefers; `data-ate` is the last build in which it stays.
 - Kinds of note: plain, `conceito` (a definition card), `num` (a large figure), `aviso` (something that goes wrong).
 - On a phone, and where 3D is not available, the notes become a list under the sentence.
@@ -68,7 +68,9 @@ Seconds per build when playing by itself: `SECONDS_PER_BUILD` in `filme.js`.
 
 Cobalt mined in the Democratic Republic of the Congo (73%, 2025); internet users (6 thousand million, 2025);
 international migrants (304 million, 2024); world population projections. Sources are on the slide «Fontes» and in
-the teacher notes. One figure is an order of magnitude rather than a sourced value: the two weeks of a steamship
+the teacher notes. The chapter `ormuz` describes a crisis that was still going on when it was written (December 2026): check the
+state of the strait on the day and change the last note of the slide (`Dezembro de 2026: …`) when it changes; its
+teacher note lists what each figure is and where it comes from. One figure is an order of magnitude rather than a sourced value: the two weeks of a steamship
 from Lisbon to Rio de Janeiro around 1900 (see the note of the slide `corrida`).
 
 ## Licences

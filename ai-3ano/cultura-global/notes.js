@@ -10,7 +10,9 @@ window.NOTES = {
  "A pergunta do tema fica em aberto até à aula 7, que acaba num debate."
 ],
 "a1": [
- "Plano (cerca de 50 minutos): etiquetas, 6 minutos; a viagem do telemóvel, 10; e se um elo falha?, 7; três dimensões, 7; multinacionais, 7; jogo, 8; o que sobrar, perguntas. O telemóvel é o fio condutor do tema: volta na aula 4 (deslocalização) e na aula 7 (o que vemos e ouvimos nele)."
+ "Com o estreito de Ormuz, a aula 1 tem cinco capítulos animados e já não cabe num tempo de 50 minutos. Sugestão: dois tempos. Primeiro tempo: etiquetas (6 minutos), a viagem do telemóvel (12), e se um elo falha? (8), o estreito de Ormuz (15). Segundo tempo: retomar Ormuz com as notícias do dia (5), três dimensões (8), multinacionais (8), jogo (10).",
+ "Se só houver um tempo: saltar «E se um elo falha?» (o navio no canal do Suez) pela barra de capítulos; o estreito de Ormuz faz o mesmo trabalho com um caso que a turma conhece.",
+ "O telemóvel é o fio condutor do tema: volta na aula 4 (deslocalização) e na aula 7 (o que vemos e ouvimos nele)."
 ],
 "a1-etiquetas": [
  "Aquecimento com o telemóvel: tecla P (pergunta rápida), nuvem de palavras, «Em que países foram feitas as tuas coisas?». Costumam dominar a China, o Vietname, o Bangladesh, a Índia, a Turquia. Pergunta de seguimento: porque não Portugal? Guardar a resposta para o fim da aula."
@@ -19,12 +21,23 @@ window.NOTES = {
  "O exemplo é simplificado mas realista para um telemóvel de gama alta: projeto nos Estados Unidos, processador fabricado em Taiwan, ecrã na Coreia do Sul, montagem na China. Um aparelho real tem peças de dezenas de países.",
  "Cobalto: em 2025 a República Democrática do Congo extraiu cerca de 73% do cobalto do mundo (Serviço Geológico dos Estados Unidos, Mineral Commodity Summaries 2026). Vale a pena dizer que parte dessa extração é feita em minas artesanais, com trabalho infantil documentado: liga à aula 2 (quem paga o preço).",
  "Cerca de 80% do volume do comércio internacional de mercadorias viaja por mar (Conferência das Nações Unidas sobre Comércio e Desenvolvimento). A duração da viagem da China à Europa pelo Suez, cerca de um mês, é uma ordem de grandeza: depende do porto e das escalas.",
- "No mapa, o navio que traz o cobalto parte da costa da Tanzânia (Dar es Salaam), um dos portos por onde sai o minério do Congo."
+ "No mapa, o navio que traz o cobalto parte da costa da Tanzânia (Dar es Salaam), um dos portos por onde sai o minério do Congo.",
+ "Penúltimo momento, a cadeia de abastecimento: os cinco elos são numerados sobre o mapa (matérias-primas, peças, montagem, transporte, venda). A definição não está no manual; é a habitual: conjunto das etapas e das empresas por que um produto passa, da matéria-prima ao consumidor. Os mesmos cinco números voltam no capítulo do estreito de Ormuz, aplicados ao petróleo."
 ],
 "a1-elo": [
  "Facto real: o porta-contentores Ever Given encalhou no canal do Suez a 23 de março de 2021 e bloqueou-o durante seis dias, até 29 de março. Ia da Malásia para Roterdão. Chegaram a estar parados cerca de 400 navios; pelo canal passa cerca de 12% do comércio mundial.",
  "É este o mecanismo a fixar: interdependência. Pergunta para a turma: que outros «elos» podem falhar? (Uma pandemia, uma guerra, uma greve num porto, uma seca no canal do Panamá.)",
- "A definição de globalização económica está abreviada; a do manual: «crescente interligação e interdependência entre os países, em resultado de processos de liberalização dos mercados e da crescente mobilidade e interconexão das pessoas, exponenciadas pelo desenvolvimento da rede de transportes e pela revolução tecnológica»."
+ "A definição de globalização económica está abreviada; a do manual: «crescente interligação e interdependência entre os países, em resultado de processos de liberalização dos mercados e da crescente mobilidade e interconexão das pessoas, exponenciadas pelo desenvolvimento da rede de transportes e pela revolução tecnológica».",
+ "Este capítulo vem antes do estreito de Ormuz e serve de ensaio: um acidente, seis dias, um elo. Ormuz é o caso grande: uma guerra, meses, energia. O conceito de ponto de estrangulamento aparece no fim do capítulo de Ormuz, com o Suez entre os exemplos."
+],
+"a1-ormuz": [
+ "A mesma cadeia de cinco elos, agora com o petróleo: 1 extração (Golfo Pérsico), 2 transporte (petroleiros, pelo estreito de Ormuz), 3 refinação, 4 distribuição, 5 consumo. A fábrica do terceiro momento é a fábrica de montagem do telemóvel: a energia e os plásticos também fazem parte da cadeia dele.",
+ "Antes da crise (dados de 2024, Administração de Informação de Energia dos Estados Unidos): passavam pelo estreito cerca de 20 milhões de barris por dia, o equivalente a um quinto do consumo mundial de petróleo, e cerca de um quinto do comércio mundial de gás natural liquefeito, sobretudo do Catar. Segundo a Agência Internacional de Energia, cerca de 80% seguia para a Ásia.",
+ "A crise: a guerra começou a 28 de fevereiro de 2026, com ataques dos Estados Unidos e de Israel ao Irão; o Irão fechou o estreito aos navios estrangeiros. A Organização Marítima Internacional estimou em cerca de 1000 os navios e 20 mil os tripulantes retidos no Golfo. A Agência Internacional de Energia chamou-lhe a maior interrupção de abastecimento da história do mercado do petróleo; o preço do barril de Brent chegou a estar mais de 60% acima do valor de antes do conflito, no fim de abril; a 11 de março os países membros acordaram libertar 400 milhões de barris das reservas de emergência.",
+ "É uma guerra em curso, e a turma pode ter opiniões fortes. O diapositivo descreve o mecanismo (o que passa no estreito, para onde vai, o que acontece ao preço) e não toma partido sobre a guerra: vale a pena manter essa separação na aula.",
+ "A rever no próprio dia: o estado da passagem muda de semana para semana (houve um cessar-fogo em abril, um memorando em junho e novo agravamento em julho). No início de dezembro de 2026 as fontes não coincidiam: umas davam o estreito como praticamente fechado, outras falavam em travessias escoltadas e em exportações do Golfo acima de 80% do nível de antes da guerra. Por isso o último momento diz apenas «muito condicionada»; troca a frase no index.html quando a situação mudar.",
+ "Simplificações: «poucas dezenas de quilómetros» (as fontes dão entre 33 e 39 km no ponto mais estreito); «o preço do barril é mundial» (há vários preços de referência, que sobem e descem juntos); os dois oleodutos são o Leste–Oeste da Arábia Saudita, até Yanbu, no mar Vermelho, e o dos Emirados Árabes Unidos até Fujairah. Os traçados e as rotas dos navios são esquemáticos.",
+ "Perguntas para a turma: o preço do gasóleo lá em casa mudou este ano? O que mais ficou caro por causa da energia e do transporte? Que outros produtos dependem de uma só passagem ou de um só país (lembrar o cobalto do Congo)?"
 ],
 "a1-dimensoes": [
  "Três cores, que se mantêm até ao fim do tema: pêssego para as mercadorias (económica), dourado para o dinheiro (financeira), lilás para a cultura (cultural). As linhas são ilustrativas, não representam fluxos medidos.",
@@ -152,7 +165,7 @@ window.NOTES = {
  "Um clique por ideia. Pedir a um aluno que dê um exemplo antes de mostrar a seguinte."
 ],
 "fontes": [
- "Fontes dos números acrescentados ao manual. Valores a rever no próximo ano letivo: cobalto, utilizadores da internet, migrantes internacionais."
+ "Fontes dos números acrescentados ao manual. Valores a rever no próximo ano letivo: cobalto, utilizadores da internet, migrantes internacionais. Os do estreito de Ormuz são de uma crise em curso: rever antes de cada aula."
 ],
 "jogo": [
  "Jogo para a turma: o botão «Jogar» abre o código QR, o jogo neste dispositivo e o jogo ao vivo; as respostas ficam na folha «Avaliação contínua» (AI 12.º). «Só neste ecrã» serve para quando não há telemóveis: ler a pergunta em voz alta, pedir respostas de braço no ar e clicar na mais votada (teclas 1 a 4; Enter passa à seguinte). A revisão que se segue fica para estudar em casa."
