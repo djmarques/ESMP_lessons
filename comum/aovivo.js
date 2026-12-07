@@ -8,7 +8,9 @@
       barras das respostas, a resposta certa e a classificação.
    2. Classificação de uma atividade feita ao ritmo de cada um (com nomes,
       só com a chave do professor).
-   3. Jogos de turma (comum/jogos.js): mariposas e fábrica de sapatos.
+   3. Jogos de turma (comum/jogos.js): mariposas, fábrica de sapatos e, com
+      uma só função (jogoDeTurma), neurónio, reagir e decidir, treinar ao espelho
+      e perceptrão. A rede que reconhece algarismos tem a sua (secção 3d).
    Tudo passa pelo Google Apps Script de respostas/config.js (versão 4):
    ver comum/vivo.js para a explicação da ligação e dos seus limites.
    Sons e animações (comum/efeitos.js): música na sala de espera e durante
@@ -391,6 +393,172 @@
     }
   }
 
+  /* =====================================================================
+     3c. Jogos de turma com a mesma forma (comum/jogos.js, secções 3 a 5):
+         «Sê um neurónio», «Reagir e decidir», «Treinar ao espelho».
+         Todos jogam ao mesmo tempo no telemóvel; no fim, o projetor junta
+         os resultados e desenha-os (G.painel). As rondas ficam numa tabela.
+     ===================================================================== */
+  const TURMA = {
+    neuronio: { letra: 'n', titulo: 'Sê um neurónio: a turma toda', ir: 'Largar os sinais', nome: 'neurónio', plural: 'neurónios', jogando: 'A turma está a disparar!',
+      info: 'Cada telemóvel é um neurónio. Chegam salvas de sinais e a carga sobe: só se carrega em «Dispara!» quando a carga passa o <b>limiar</b>. No fim, o ecrã mostra uma linha por aluno, com um traço em cada disparo. Joguem com um som fraco e com um som forte.',
+      msg: 'Vais ser um neurónio. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: os disparos da turma inteira.' },
+    reflexo: { letra: 'r', titulo: 'Reagir e decidir: a turma toda', ir: 'Começar', nome: 'aluno', plural: 'alunos', jogando: 'Seis tentativas: olhos no telemóvel!',
+      info: 'Seis tentativas. <b>Reagir</b>: tocar mal o círculo acenda. <b>Decidir</b>: o círculo acende a laranja ou a azul e é preciso carregar no botão da mesma cor. No fim, cada aluno é um ponto numa régua de tempo. Joguem primeiro «Reagir» e depois «Decidir».',
+      msg: 'Vamos medir o teu tempo de reação. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: os tempos da turma.' },
+    treino: { letra: 't', titulo: 'Treinar ao espelho: a turma toda', ir: 'Começar', nome: 'aluno', plural: 'alunos', jogando: 'Oito alvos: olhos no telemóvel!',
+      info: 'Cada um leva a bola a oito alvos, arrastando o dedo. <b>Com espelho</b>, a bola vai para o lado contrário ao do dedo. No fim, o ecrã desenha o tempo de cada alvo: a curva de aprendizagem da turma. Joguem com espelho duas vezes e comparem.',
+      msg: 'Vais treinar um gesto novo. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: a curva da turma.' },
+    perceptrao: { letra: 'p', titulo: 'Um neurónio que faz contas: a turma toda', ir: 'Começar', nome: 'neurónio', plural: 'neurónios', jogando: 'Oito casos: olhos no telemóvel!',
+      info: 'Cada telemóvel é um neurónio com duas entradas (0 ou 1), dois pesos e um limiar. Em cada caso, somam-se os pesos das entradas que estão a 1; se a soma chegar ao limiar, carrega-se em «Dispara». No fim, o ecrã mostra o que a turma respondeu em cada combinação, e que operação o neurónio faz. Joguem com limiar 1, com limiar 2 e com um peso negativo.',
+      msg: 'Vais ser um neurónio que faz contas. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: a tabela da turma.' }
+  };
+  function jogoDeTurma(id) {
+    return async function () {
+      const G = J[id], o = TURMA[id];
+      const ctx = await abrirSala(o.titulo, 'jogo de turma');
+      if (!ctx) return;
+      const historia = [], memoria = {}; let ronda = 0, modo = Object.keys(G.MODOS)[0];
+      const controlos = () => '<div class="ev-modos">' + Object.keys(G.MODOS).map(m => '<button type="button" data-m="' + m + '" class="' + (m === modo ? 'sel' : '') + '">' + G.MODOS[m] + '</button>').join('') + '</div><button type="button" class="ev-ir">' + o.ir + ' · ' + Math.round(G.DUR / 1000) + ' segundos</button>';
+      function ligar(c) {
+        c.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { modo = b.dataset.m; c.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('sel', x === b)); }));
+        c.querySelector('.ev-ir').addEventListener('click', jogar);
+      }
+      const tabelaRondas = () => historia.length ? '<table class="ev-turnos"><thead><tr>' + G.COLUNAS.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' + historia.map((h, k) => '<tr><td>' + (k + 1) + '</td>' + h.map((c, i) => '<td>' + (i >= 2 ? '<b>' + c + '</b>' : c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' : '';
+      ligar(espera(ctx, '<p class="ev-info">' + o.info + '</p>' + controlos()));
+      ctx.publicar({ fase: 'espera', titulo: 'Estás dentro!', msg: o.msg });
+
+      async function jogar() {
+        const n = ctx.presentes().length;
+        if (!n) return alert('Ainda ninguém entrou na sala.');
+        ctx.aMeio = true; ctx.aoEntrar = null; ronda++;
+        const inicio = ctx.sala.agora() + 6000, r = o.letra + ronda, semente = 1 + Math.floor(Math.random() * 1e9);
+        ctx.publicar({ fase: 'jogo', jogo: id, ronda: ronda, modo: modo, semente: semente, inicio: inicio, dur: G.DUR });
+        ctx.corpo.innerHTML = '<div class="ev-jogo ev-turma"><div class="ev-palco"><div class="ev-quadro"></div><div class="ev-grande"></div></div><div class="ev-lado2"><p class="ev-k">Ronda ' + ronda + ' · ' + G.MODOS[modo] + '</p><p class="ev-estado">Prepara-te…</p><div class="ev-tempo"><span></span></div><div class="ev-controlos"></div></div><div class="ev-hist">' + tabelaRondas() + '</div></div>';
+        const painel = G.painel(ctx.corpo.querySelector('.ev-quadro'), { modo: modo, semente: semente, memoria: memoria }), grande = ctx.corpo.querySelector('.ev-grande'), estado = ctx.corpo.querySelector('.ev-estado'), barra = ctx.corpo.querySelector('.ev-tempo span');
+        painel.preparar(ctx.presentes().map(u => primeiro(ctx.lista[u] || '?')));
+        let bip = null, tic = null;
+        S.musica.parar();
+        while (ctx.vivo) {                                  // contagem e jogo, pelo relógio do servidor
+          const t = ctx.sala.agora() - inicio, cs = t < 0 ? Math.ceil(-t / 1000) : 0, falta = Math.ceil((G.DUR - t) / 1000);
+          if (cs !== bip) { bip = cs; if (cs <= 3) S.fx.contagem(cs); if (cs === 0) S.musica.tocar('jogo'); }
+          if (t >= 0 && falta <= 5 && falta >= 1 && falta !== tic) { tic = falta; S.fx.tique(falta); S.musica.tensao(true); }
+          if (t < 0) { grande.textContent = Math.ceil(-t / 1000); estado.textContent = n + ' ' + (n === 1 ? o.nome + ' pronto' : o.plural + ' prontos') + '…'; }
+          else if (t < G.DUR) { grande.textContent = ''; estado.textContent = o.jogando; barra.style.width = (100 - t / G.DUR * 100) + '%'; if (painel.aoVivo) painel.aoVivo(t); }
+          else break;
+          await esperar(100);
+        }
+        S.musica.parar(); S.fx.fim(true);
+        barra.style.width = '0%'; estado.textContent = 'A juntar os resultados de todos…';
+        let msgs = {};
+        for (let k = 0; k < 5 && ctx.vivo; k++) {           // os telemóveis enviam no fim: espera até 7 segundos por todos
+          await esperar(1400);
+          const m = await ctx.recolher(r);
+          if (m) { msgs = m; if (Object.keys(m).length >= ctx.presentes().length) break; }
+        }
+        if (!ctx.vivo) return;
+        const res = ctx.presentes().map(u => ({ nome: primeiro(ctx.lista[u] || '?'), d: msgs[u] })).filter(x => G.valido(x.d));
+        if (!res.length) estado.textContent = 'Não chegou nenhum resultado. Verifica a ligação e joguem outra vez.';
+        else {
+          const fecho = await painel.repetir(res, html => { estado.innerHTML = html; });
+          if (!ctx.vivo) return;
+          estado.innerHTML = fecho.frase; if (fecho.linha) historia.push(fecho.linha);
+        }
+        ctx.aMeio = false;
+        ctx.publicar({ fase: 'espera', titulo: 'Fim da ronda', msg: o.fim });
+        ctx.corpo.querySelector('.ev-hist').innerHTML = tabelaRondas();
+        const c = ctx.corpo.querySelector('.ev-controlos'); c.innerHTML = controlos(); ligar(c);
+      }
+    };
+  }
+  const neuronio = jogoDeTurma('neuronio'), reflexo = jogoDeTurma('reflexo'), treino = jogoDeTurma('treino'), perceptrao = jogoDeTurma('perceptrao');
+
+  /* =====================================================================
+     3d. A turma é uma rede: reconhecer um algarismo (comum/jogos.js, secção 7)
+         Cada telemóvel é um neurónio com um papel: sensor de um segmento ou
+         neurónio de um algarismo. Uma ronda tem dois passos, um por camada:
+         1) os sensores olham para o desenho no ecrã e respondem 0 ou 1;
+         2) os neurónios dos algarismos recebem esses sinais, somam e decidem.
+         Onde há vários alunos no mesmo papel, conta a maioria; onde não há
+         ninguém, o computador faz de neurónio («automático»).
+     ===================================================================== */
+  async function rede() {
+    const D = J.rede;
+    const ctx = await abrirSala('A turma é uma rede: reconhecer um algarismo', 'jogo de turma');
+    if (!ctx) return;
+    const historia = []; let ronda = 0, bits = D.bits(4);
+    const mini = () => '<div class="ev-rede-escolha"><p class="ev-k">O que a rede vai ver</p><div class="ev-rede-num">' + D.ALG.map((_, a) => '<button type="button" data-a="' + a + '"' + (D.qual(bits) === a ? ' class="sel"' : '') + '>' + a + '</button>').join('') +
+      '</div><button type="button" class="ev-rede-falha">Apagar um segmento ao acaso</button></div><button type="button" class="ev-ir">Mostrar à rede</button>';
+    function ligar(c, aoMudar) {
+      const mudar = () => { c.querySelectorAll('[data-a]').forEach(b => b.classList.toggle('sel', D.qual(bits) === +b.dataset.a)); if (aoMudar) aoMudar(); };
+      c.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { bits = D.bits(+b.dataset.a); mudar(); }));
+      c.querySelector('.ev-rede-falha').addEventListener('click', () => { const on = bits.map((v, k) => (v ? k : -1)).filter(k => k >= 0); if (on.length > 1) { bits[on[Math.floor(Math.random() * on.length)]] = 0; mudar(); } });
+      c.querySelector('.ev-ir').addEventListener('click', jogar);
+    }
+    const tabelaRondas = () => historia.length ? '<table class="ev-turnos"><thead><tr><th>Ronda</th><th>Desenho</th><th>A rede respondeu</th><th>Neurónios que se enganaram</th></tr></thead><tbody>' + historia.map((h, k) => '<tr><td>' + (k + 1) + '</td><td>' + h[0] + '</td><td><b>' + h[1] + '</b></td><td><b>' + h[2] + '</b></td></tr>').join('') + '</tbody></table>' : '';
+    ligar(espera(ctx, '<p class="ev-info">Cada telemóvel é um neurónio. Sete <b>sensores</b> vigiam um segmento cada um; dez neurónios, um por <b>algarismo</b>, somam os sinais que chegam (+1 dos seus segmentos, −1 dos outros) e disparam se a soma chegar ao limiar. Nenhum neurónio vê o algarismo inteiro. Com menos de 17 alunos, o computador faz dos neurónios que faltam.</p>' + mini()));
+    ctx.publicar({ fase: 'espera', titulo: 'Estás dentro!', msg: 'Vais ser um neurónio de uma rede. Olha para o ecrã da sala.' });
+
+    /** Espera pelas respostas de um passo: até todos os `us` responderem ou o tempo acabar. Devolve { u: 0 | 1 }. */
+    async function passo(r, us, dur, estado, barra, texto) {
+      const fim = ctx.sala.agora() + dur; let msgs = {};
+      while (ctx.vivo) {
+        const resto = fim - ctx.sala.agora(), tem = us.filter(u => msgs[u] && (msgs[u].v === 0 || msgs[u].v === 1)).length;
+        barra.style.width = Math.max(0, resto / dur * 100) + '%'; estado.innerHTML = texto + '<br><b>' + tem + '</b> de ' + us.length + ' já responderam';
+        if ((us.length && tem >= us.length) || resto < -1500) break;
+        await esperar(1300);
+        const m = await ctx.recolher(r); if (m) msgs = m;
+      }
+      const out = {}; us.forEach(u => { if (msgs[u] && (msgs[u].v === 0 || msgs[u].v === 1)) out[u] = msgs[u].v; });
+      return out;
+    }
+    /** Junta as respostas dos alunos de cada papel: a maioria decide; sem respostas, vale o valor certo (automático). */
+    function camada(papeis, prefixo, chaves, resp, certo) {
+      const vals = [], erros = []; let enganos = 0;
+      chaves.forEach((ch, k) => {
+        const v = Object.keys(papeis).filter(u => papeis[u] === prefixo + ch && resp[u] !== undefined).map(u => resp[u]);
+        enganos += v.filter(x => x !== certo[k]).length;
+        vals.push(v.length ? (v.filter(x => x === 1).length * 2 > v.length ? 1 : 0) : certo[k]); erros.push(vals[k] !== certo[k]);
+      });
+      return { vals: vals, erros: erros, enganos: enganos };
+    }
+
+    async function jogar() {
+      const us = ctx.presentes();
+      if (!us.length) return alert('Ainda ninguém entrou na sala.');
+      ctx.aMeio = true; ctx.aoEntrar = null; ronda++;
+      const papeis = D.distribuir(us, ronda), quem = {}, desenho = bits.slice(), SEGS = D.SEG.split(''), ALGS = D.ALG.map((_, a) => String(a));
+      us.forEach(u => { (quem[papeis[u]] = quem[papeis[u]] || []).push(primeiro(ctx.lista[u] || '?')); });
+      ctx.corpo.innerHTML = '<div class="ev-jogo ev-turma"><div class="ev-palco"><div class="ev-quadro"></div></div><div class="ev-lado2"><p class="ev-k">Ronda ' + ronda + '</p><p class="ev-estado"></p><div class="ev-tempo"><span></span></div><div class="ev-controlos"></div></div><div class="ev-hist">' + tabelaRondas() + '</div></div>';
+      const painel = D.painel(ctx.corpo.querySelector('.ev-quadro')), estado = ctx.corpo.querySelector('.ev-estado'), barra = ctx.corpo.querySelector('.ev-tempo span');
+      painel.desenho(desenho); painel.papeis(quem); painel.sensores(null); painel.algarismos(null);
+      S.musica.parar(); S.fx.contagem(0);
+      // passo 1: os sensores
+      ctx.publicar({ fase: 'jogo', jogo: 'rede', ronda: ronda, passo: 1, papeis: papeis });
+      const r1 = await passo('k' + ronda + 'a', us.filter(u => papeis[u][0] === 's'), 20000, estado, barra, 'Passo 1 · os <b>sensores</b> olham para o desenho: o seu segmento está aceso?');
+      if (!ctx.vivo) return;
+      const c1 = camada(papeis, 's', SEGS, r1, desenho);
+      painel.sensores(c1.vals, c1.erros); S.fx.fim(true);
+      estado.innerHTML = 'Os sensores dispararam. Os sinais seguem para os neurónios dos algarismos…'; await esperar(2200);
+      if (!ctx.vivo) return;
+      // passo 2: os neurónios dos algarismos, com os sinais que os sensores enviaram (certos ou não)
+      ctx.publicar({ fase: 'jogo', jogo: 'rede', ronda: ronda, passo: 2, papeis: papeis, s: c1.vals });
+      const r2 = await passo('k' + ronda + 'b', us.filter(u => papeis[u][0] === 'd'), 40000, estado, barra, 'Passo 2 · os neurónios dos <b>algarismos</b> somam os sinais: a soma chega ao limiar?');
+      if (!ctx.vivo) return;
+      const certo2 = D.ALG.map((_, a) => D.dispara(a, c1.vals)), c2 = camada(papeis, 'd', ALGS, r2, certo2);
+      const quais = painel.algarismos(c2.vals, c1.vals, c2.erros), era = D.qual(desenho), enganos = c1.enganos + c2.enganos;
+      const dito = quais.length === 1 ? String(quais[0]) : quais.length ? quais.join(' e ') : 'nenhum';
+      barra.style.width = '0%'; S.fx.fim(true);
+      estado.innerHTML = 'Desenho: <b>' + (era >= 0 ? era : 'um algarismo com falhas') + '</b>. A rede respondeu: <b>' + dito + '</b>. ' + (enganos ? '<b>' + enganos + '</b> ' + (enganos === 1 ? 'neurónio enganou-se' : 'neurónios enganaram-se') + (c1.erros.concat(c2.erros).some(Boolean) ? ' (a tracejado, onde o engano passou).' : ', mas a maioria corrigiu.') : 'Todos os neurónios acertaram.');
+      historia.push([era >= 0 ? String(era) : 'com falhas', dito, enganos]);
+      ctx.aMeio = false;
+      ctx.publicar({ fase: 'espera', titulo: 'A rede respondeu: ' + dito, msg: 'Olha para o ecrã da sala. Na próxima ronda mudas de neurónio.' });
+      ctx.corpo.querySelector('.ev-hist').innerHTML = tabelaRondas();
+      const c = ctx.corpo.querySelector('.ev-controlos'); c.innerHTML = mini(); ligar(c);
+    }
+  }
+  const JOGOS = { mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede };
+
   /* ---------- menu «Ao vivo» (tecla J) e botões nos slides ---------- */
   function defDoSlide() {
     const slide = document.querySelector('.slide.current'); if (!slide) return null;
@@ -404,19 +572,24 @@
     const ov = el('<div class="esmp-ov esmp-rapida"><div class="es-caixa ev-menu"><header><div><p class="es-k">Ao vivo · a turma toda ao mesmo tempo</p><h3>O que queres jogar?</h3></div><button type="button" class="es-x">Fechar ✕</button></header>' +
       '<button type="button" data-j="quiz"' + (def ? '' : ' disabled') + '><b>Questionário deste slide</b><span>' + (def ? esc(def.titulo) + ': uma pergunta de cada vez, com classificação' : 'este slide não tem questionário nem jogo') + '</span></button>' +
       '<button type="button" data-j="mariposas"><b>Sê o pássaro</b><span>a turma caça mariposas claras e escuras durante 10 segundos (seleção natural)</span></button>' +
-      '<button type="button" data-j="fabrica"><b>A fábrica de sapatos</b><span>artesãos contra linha de montagem (divisão do trabalho, produtividade)</span></button></div></div>');
+      '<button type="button" data-j="fabrica"><b>A fábrica de sapatos</b><span>artesãos contra linha de montagem (divisão do trabalho, produtividade)</span></button>' +
+      '<button type="button" data-j="neuronio"><b>Sê um neurónio</b><span>cada telemóvel dispara quando a carga passa o limiar; a turma faz um gráfico de disparos</span></button>' +
+      '<button type="button" data-j="reflexo"><b>Reagir e decidir</b><span>tempos de reação da turma, com e sem escolha (quanto tempo demora uma decisão)</span></button>' +
+      '<button type="button" data-j="treino"><b>Treinar ao espelho</b><span>um gesto novo, oito alvos: a curva de aprendizagem da turma</span></button>' +
+      '<button type="button" data-j="perceptrao"><b>Um neurónio que faz contas</b><span>entradas, pesos e limiar: o mesmo neurónio faz «OU» ou «E»</span></button>' +
+      '<button type="button" data-j="rede"><b>A turma é uma rede</b><span>cada telemóvel é um neurónio; juntos reconhecem um algarismo</span></button></div></div>');
     X.abrir(ov);
     ov.querySelector('.es-x').addEventListener('click', () => X.fechar(ov));
     ov.addEventListener('click', e => {
       if (e.target === ov) return X.fechar(ov);
       const b = e.target.closest('[data-j]'); if (!b || b.disabled) return;
-      X.fechar(ov); ({ quiz: () => quiz(def), mariposas: mariposas, fabrica: fabrica })[b.dataset.j]();
+      X.fechar(ov); (b.dataset.j === 'quiz' ? () => quiz(def) : JOGOS[b.dataset.j])();
     });
   }
   document.querySelectorAll('[data-esmp-jogo]').forEach(b => {
     X.isolar(b);
-    b.addEventListener('click', () => ({ mariposas: mariposas, fabrica: fabrica })[b.dataset.esmpJogo]());
+    b.addEventListener('click', () => { const f = JOGOS[b.dataset.esmpJogo]; if (f) f(); });
   });
 
-  window.ESMP_VIVO = { quiz: quiz, ranking: ranking, mariposas: mariposas, fabrica: fabrica, menu: menu };
+  window.ESMP_VIVO = { quiz: quiz, ranking: ranking, mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, menu: menu };
 })();

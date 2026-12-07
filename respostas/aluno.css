@@ -102,6 +102,7 @@ input.palavra { margin-top:8px; }
 .jg-conta { font-family: var(--head); font-size: 26px; }
 .jg-tempo { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; } .jg-tempo span { display: block; height: 100%; width: 100%; background: var(--orange); }
 .jg-tronco { display: block; width: 100%; height: auto; max-height: 68vh; border-radius: 14px; user-select: none; -webkit-user-select: none; }
+.jg-quadro { display: block; width: 100%; height: auto; max-height: 66vh; border-radius: 14px; user-select: none; -webkit-user-select: none; touch-action: none; }   /* neurónio, reagir e decidir, treinar ao espelho */
 .jg-sapato { display: block; width: 100%; height: auto; background: #fff; border: 2px solid var(--line); border-radius: 14px; user-select: none; -webkit-user-select: none; }
 .jg-msg { font-size: 17px; margin: 10px 0 0; } .jg-papel { background: var(--orange-light); border-radius: 12px; padding: 10px 12px; font-size: 16px; margin: 0 0 10px; }
 

@@ -22,15 +22,23 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 
 ## The lessons
 
-| Lesson | Animated chapters (slide ids) |
+Ten lessons of about 50 minutes: eight of content, one of debate and review, and the test (which has no slides).
+The first note of the site (key N on the title slide) says what to cut, and in which order, if a lesson is lost.
+
+| Lesson | Animated chapters (slide ids) and other slides |
 |---|---|
-| 1 · O que é a globalização? | `viagem` (the journey of a phone and its supply chain), `elo` (the ship that blocked the Suez Canal), `ormuz` (the oil supply chain and the 2026 closure of the Strait of Hormuz), `dimensoes`, `multinacionais` |
-| 2 · Capitalismo comercial | `especiarias`, `triangulo`, `burguesia` (a seesaw: land against trade) |
-| 3 · Capitalismo industrial | `revolucoes`, `vapor` (the steam engine, part by part), `mercados`, `oligopolio` |
-| 4 · Capitalismo financeiro | `bolsa` (a share price, day by day), `crash` (1929), `deslocalizar`; then a plain summary slide, `fases` |
-| 5 · A aldeia global | `corrida` (Lisbon to Brazil: 44 days, 14 days, 10 hours), `noticia`, `aldeia` |
-| 6 · Pessoas em movimento | `populacao`, `migrar`; then a research task, `portugal` |
-| 7 · Cultura global ou globalização das culturas? | `america`, `consumo`, `hibrido`; then the debate |
+| 1 · O que é a globalização? | `etiquetas` (warm-up on the phone), `viagem` (the journey of a phone and its supply chain), `elo` (the ship that blocked the Suez Canal) |
+| 2 · Um estreito e três dimensões | `ormuz` (the oil supply chain and the 2026 closure of the Strait of Hormuz), `dimensoes`, `multinacionais` |
+| 3 · Capitalismo comercial | `especiarias`, `triangulo`, `burguesia` (a seesaw: land against trade) |
+| 4 · Capitalismo industrial | `revolucoes`, `vapor` (the steam engine, part by part), `mercados`, `oligopolio` |
+| 5 · Capitalismo financeiro | `bolsa` (a share price, day by day), `crash` (1929), `deslocalizar`; then a plain summary slide, `fases` |
+| 6 · A aldeia global | `corrida` (Lisbon to Brazil: 44 days, 14 days, 10 hours), `noticia`, `aldeia` |
+| 7 · Pessoas em movimento | `populacao`, `migrar`; then a research task, `portugal` |
+| 8 · Cultura global ou globalização das culturas? | `top-10` (warm-up), `america`, `consumo`, `hibrido` |
+| 9 · Debate e revisão | `debate`, `levar` (the theme in seven ideas), `jogo-9` (ten questions on the whole theme) |
+| 10 · Teste | no slides |
+
+Every content lesson ends with a game (`jogo-1` to `jogo-8`) and a review quiz to study at home (`revisao-1` to `revisao-8`).
 
 ## How an animated slide is written
 

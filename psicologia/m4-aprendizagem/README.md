@@ -116,6 +116,43 @@ O slide do alarme (`s-hab-sim`) usa o mesmo modelo: a habituação é a probabil
 
 As versões anteriores a esta mudança estão em `archive/`, com o sufixo `_2026-11-28b`.
 
+## Aula de jogos: «Jogos: o cérebro em ação» (6 de dezembro de 2026)
+
+Cinco slides novos, a seguir ao bloco «Por dentro do cérebro» e antes do Degrau 1, para consolidar esse bloco com jogos de turma. Seguem a lógica do jogo das mariposas: todos jogam ao mesmo tempo no telemóvel, e depois o projetor junta e desenha os resultados da turma.
+
+| Slide | Jogo | O que a turma vê no fim | Ideia |
+| --- | --- | --- | --- |
+| `s-j-abertura` | | | Os três jogos e como se entra |
+| `s-j-neuronio` | Sê um neurónio | Um gráfico de disparos: uma linha por aluno, um traço por disparo | Limiar, tudo ou nada, intensidade = número de disparos |
+| `s-j-reflexo` | Reagir e decidir | Um ponto por aluno numa régua de tempo, com e sem escolha | Um sinal demora tempo; decidir acrescenta estações |
+| `s-j-treino` | Treinar ao espelho | A curva de aprendizagem da turma, alvo a alvo | Plasticidade, memória de procedimentos |
+| `s-j-quiz` | Jogo final | Escolha múltipla, 6 perguntas (grava na folha) | Revisão |
+
+**Onde está o código.** Os três jogos estão com os outros jogos de turma do site, em `comum/jogos.js` (secções 3 a 5: o que o telemóvel desenha e o gráfico do projetor), `comum/aovivo.js` (secção 3c, uma só função para os três) e `respostas/vivo.js`. Abrem-se pelo botão de cada slide (`data-esmp-jogo="neuronio"`, `"reflexo"`, `"treino"`) ou pela tecla `J`, em qualquer aula do site. Não foi preciso mexer no script do Google.
+
+Nesta pasta ficam só `jogos-cerebro.js` e `jogos-cerebro.css`: o desenho de cada jogo nos slides (`.jc-cartaz`) e o modo «Experimentar neste ecrã» (`data-jc-solo`), que corre o jogo no computador da sala, sem telemóveis nem internet, com o gráfico ao lado.
+
+**Para mudar um jogo:** as durações, o limiar e o número de tentativas ou de alvos estão no cimo de cada secção de `comum/jogos.js` (`N`, `R`, `T`). As salvas, as tentativas e os alvos de cada ronda saem de uma «semente» que o projetor envia, para serem iguais em todos os telemóveis.
+
+**Limites.** Os três jogos de turma não gravam na folha «Avaliação contínua». Os tempos de reação medidos em telemóveis incluem o atraso do ecrã e do toque: servem para comparar rondas, não alunos nem valores de laboratório. Os jogos foram testados com telemóveis simulados (toques automáticos), não com uma turma.
+
+## «Do neurónio à inteligência artificial» (7 de dezembro de 2026)
+
+Quatro slides novos, a seguir à aula de jogos e antes do Degrau 1. A ideia: cada telemóvel é um neurónio que só pode responder 0 ou 1. Primeiro um neurónio sozinho, depois a turma ligada em rede, e por fim a ponte para a inteligência artificial.
+
+| Slide | O que tem | Jogo de turma |
+| --- | --- | --- |
+| `s-ia-neuronio` | Um neurónio com duas entradas, dois pesos e um limiar, em que se toca; a tabela das quatro combinações vai-se preenchendo | «Um neurónio que faz contas»: oito casos por aluno; o projetor mostra, para cada combinação, que parte da turma disparou. Três rondas: limiar 1 («OU»), limiar 2 («E»), um peso negativo |
+| `s-ia-rede` | Uma rede que reconhece um algarismo de sete segmentos, a correr sozinha: sete sensores e dez neurónios, um por algarismo | «A turma é uma rede»: cada telemóvel recebe um papel (sensor ou algarismo); uma ronda tem dois passos, um por camada |
+| `s-ia-ia` | Neurónio real e neurónio artificial, alinhados: entradas, pesos, limiar, saída | |
+| `s-ia-quiz` | Escolha múltipla, 6 perguntas (grava na folha) | |
+
+**Como funciona a rede.** Cada neurónio de algarismo soma +1 por cada sinal que vem de um segmento seu e −1 por cada sinal de um segmento que não é seu, e dispara se a soma chegar ao número de segmentos do algarismo. Com estes pesos, para os dez algarismos bem desenhados dispara exatamente um neurónio (verificado para os dez). Com um segmento apagado, pode não disparar nenhum, ou disparar o de outro algarismo (o 8 sem o segmento do meio é um 0).
+
+**Onde está o código.** Em `comum/jogos.js`, secções 6 (`perceptrao`) e 7 (`rede`); em `comum/aovivo.js`, a entrada `perceptrao` de `TURMA` e a secção 3d (`rede`, que tem dois passos por ronda); em `respostas/vivo.js`, a função `fJogo`. Nesta pasta ficam `neuronio-ia.js` e `neuronio-ia.css`, que põem os mesmos desenhos a funcionar nos slides. Não foi preciso mexer no script do Google.
+
+**Limites.** Os dois jogos não gravam na folha «Avaliação contínua». No jogo da rede, cada passo espera pelas respostas (até 20 segundos para os sensores e 40 para os algarismos); os telemóveis leem o estado da sala de 2 em 2 segundos, por isso uma ronda demora perto de meio minuto. Foram testados com telemóveis simulados, não com uma turma. A rede é um exemplo com pesos escolhidos à mão: não aprende.
+
 ## Texto de apoio
 
 Cada slide tem, por baixo do título, um parágrafo curto de contexto (a classe `lede`), útil na aula e para quem estuda em casa. As notas do professor (tecla `N`) começam por um guião, «COMO CONDUZIR»: objetivo, o que dizer, o que perguntar e o que mostra cada clique. Os textos estão no ficheiro `leads.js` do gerador; no site, ficam diretamente no `index.html` e no `notes.js`.
@@ -128,6 +165,8 @@ Cada slide tem, por baixo do título, um parágrafo curto de contexto (a classe 
 | `style.css` | Aspeto (secção 16: as composições e simulações deste módulo; secção 17: as cenas animadas da lição 2) |
 | `app.js` | Comportamento: navegação, passos, jogos, simulações, temporizadores |
 | `notes.js` | Notas do professor, uma por slide |
+| `jogos-cerebro.js`, `jogos-cerebro.css` | Aula de jogos: o desenho de cada jogo nos slides e o modo «neste ecrã» |
+| `neuronio-ia.js`, `neuronio-ia.css` | Aula «Do neurónio à inteligência artificial»: o neurónio e a rede com que se mexe nos slides |
 | `neuro3d.js`, `neuro3d.css` | As cenas 3D e o seu aspeto (uma secção por cena) |
 | `neuro-feixes.js` | Feixes de fibras reais usados nas cenas 3D (gerado por `tools/build_feixes.py`) |
 

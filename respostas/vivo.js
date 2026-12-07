@@ -9,7 +9,8 @@
      pergunta   uma pergunta de escolha, com tempo; a resposta é enviada logo
      revelar    a resposta certa, os pontos ganhos e o lugar na turma
      fim        o lugar final
-     jogo       um jogo de turma (comum/jogos.js): mariposas ou fábrica
+     jogo       um jogo de turma (comum/jogos.js): mariposas, fábrica, neurónio, reflexo, treino,
+                perceptrão ou a rede que reconhece algarismos
    O telemóvel nunca recebe os nomes dos colegas: só o seu lugar e os seus pontos.
    Sons curtos e animações (comum/efeitos.js): tiques nos últimos 5 segundos,
    papelinhos e vibração na resposta certa, série de certas, subida de lugar.
@@ -196,7 +197,15 @@
   /* ---- jogos de turma ---- */
   function fJogo(e) {
     clearInterval(relogio);
-    const r = (e.jogo === 'mariposas' ? 'm' : 'f') + e.ronda;
+    if (e.jogo === 'rede' && J.rede) {                  // a rede tem dois passos por ronda e não prende o telemóvel: ele continua a ler o estado
+      const papel = (e.papeis || {})[U];
+      if (!papel) return aviso('Entraste a meio de uma ronda', 'Na próxima já és um neurónio. Olha para o ecrã da sala.');
+      const rr = 'k' + e.ronda + (e.passo === 1 ? 'a' : 'b');
+      return J.rede.telefone(ecra, { papel: papel, passo: e.passo, s: e.s, feito: respondi[rr], aoResponder: v => { respondi[rr] = v; sala.enviar(S, U, rr, { v: v }).catch(() => sala.enviar(S, U, rr, { v: v }).catch(() => {})); } });
+    }
+    const LETRA = { mariposas: 'm', fabrica: 'f', neuronio: 'n', reflexo: 'r', treino: 't', perceptrao: 'p' };
+    if (!LETRA[e.jogo] || !J[e.jogo]) return aviso('Jogo novo', 'Fecha esta página e lê outra vez o código QR, para ires buscar a versão mais recente.');
+    const r = LETRA[e.jogo] + e.ronda;
     if (respondi[r]) return aviso('Jogada enviada', 'Olha para o ecrã da sala.');
     const espera = e.inicio - sala.agora();
     if (espera < -2500) return aviso('Esta ronda já começou', 'Entras na próxima. Olha para o ecrã da sala.');
@@ -208,6 +217,8 @@
     };
     if (e.jogo === 'mariposas') {
       J.mariposas.jogar(ecra, { tronco: e.tronco, dur: e.dur, espera: espera }).then(fimJogo);
+    } else if (e.jogo !== 'fabrica') {                 // neurónio, reagir e decidir, treinar ao espelho: todos com a mesma forma
+      J[e.jogo].jogar(ecra, { modo: e.modo, semente: e.semente, dur: e.dur, espera: espera }).then(fimJogo);
     } else {
       const papel = (e.papeis || {})[U];
       if (!papel) { ocupado = false; return aviso('Entraste depois de os postos serem distribuídos', 'Jogas na próxima ronda.'); }

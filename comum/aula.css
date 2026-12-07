@@ -128,8 +128,8 @@
 .es-vivo button[data-v="ranking"] { background: #1E2A33; }
 .es-vivo button[data-v="local"] { background: none; color: #1E2A33; box-shadow: inset 0 0 0 2px #C9D1D8; margin-left: auto; }
 .es-vivo button[data-v="local"]:hover { box-shadow: inset 0 0 0 2px #1E2A33; }
-.ev-menu { display: grid; gap: 10px; }
-.ev-menu > button[data-j] { text-align: left; font: inherit; border: 2px solid #E2DED7; background: #fff; border-radius: 12px; padding: 12px 16px; cursor: pointer; display: grid; gap: 2px; color: #1E2A33; }
+.ev-menu { display: grid; gap: 8px; max-height: calc(100vh - 32px); overflow-y: auto; }     /* oito jogos: num ecrã baixo, a lista desliza */
+.ev-menu > button[data-j] { text-align: left; font: inherit; border: 2px solid #E2DED7; background: #fff; border-radius: 12px; padding: 8px 16px; cursor: pointer; display: grid; gap: 2px; color: #1E2A33; }
 .ev-menu > button[data-j]:hover:not(:disabled) { border-color: #A44A16; }
 .ev-menu > button[data-j]:disabled { opacity: .45; cursor: default; }
 .ev-menu > button b { font: 700 21px Caladea, Cambria, Georgia, serif; }
@@ -207,6 +207,12 @@
 /* jogos de turma */
 .ev-jogo { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
 .ev-palco { position: relative; } .ev-tronco .jg-tronco { display: block; width: 100%; height: auto; max-height: calc(100vh - 150px); border-radius: 14px; }
+/* jogos de turma com painel (neurónio, reagir e decidir, treinar ao espelho): o gráfico da turma à esquerda, a tabela das rondas por baixo */
+.ev-quadro .jg-painel { display: block; width: 100%; height: auto; max-height: calc(100vh - 260px); border-radius: 14px; }
+.ev-rede-escolha { margin: 0 0 12px; } .ev-rede-num { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.ev-rede-num button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(246, 243, 236, .45); background: none; color: #F6F3EC; font: 700 22px Carlito, Calibri, sans-serif; cursor: pointer; } .ev-rede-num button.sel { background: #F6F3EC; color: #1E2A33; }
+.ev-rede-falha { border: 1px solid rgba(246, 243, 236, .45); border-radius: 999px; padding: 6px 14px; background: none; color: #F6F3EC; font: 400 16px Carlito, Calibri, sans-serif; cursor: pointer; }
+.ev-turma .ev-hist { grid-column: 1 / -1; } .ev-turma .ev-k { margin: 0 0 6px; }
 .ev-grande { position: absolute; inset: 0; display: grid; place-items: center; font: 700 22vh Caladea, Cambria, Georgia, serif; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.6); pointer-events: none; }
 .ev-estado { font-size: 22px; line-height: 1.3; margin: 0 0 10px; min-height: 2.6em; } .ev-estado b { color: #F0A673; }
 .ev-lado2 .ev-tempo { flex: none; margin-bottom: 14px; }

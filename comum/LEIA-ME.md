@@ -47,7 +47,7 @@ Quem tem «reduzir movimento» ligado no sistema vê menos papelinhos e nada aba
 | Ficheiro | O que faz |
 | --- | --- |
 | `vivo.js` | A ligação entre o projetor e os telemóveis («salas»), usada pelos dois lados |
-| `jogos.js` | Os jogos de turma: desenho e regras (mariposas, fábrica de sapatos) |
+| `jogos.js` | Os jogos de turma: desenho e regras (mariposas, fábrica de sapatos, neurónio, reagir e decidir, treinar ao espelho) |
 | `aovivo.js` | O lado do professor: questionário ao vivo, classificação, jogos |
 
 O `aula.js` carrega estes três ficheiros sozinho. Precisa do script do Google na versão 4 (ver `respostas/LEIA-ME.md`) e do site publicado.
@@ -58,13 +58,22 @@ O `aula.js` carrega estes três ficheiros sozinho. Precisa do script do Google n
 - **Sê o pássaro:** cada telemóvel recebe um tronco com 12 mariposas claras e 12 escuras e 10 segundos. No fim, o projetor repete as caçadas de todos ao mesmo tempo, num só tronco, e soma as contagens do tronco limpo e do tronco com fuligem.
 - **A fábrica de sapatos:** três maneiras de trabalhar, à tua escolha em cada turno de 45 segundos: todos artesãos (cada um faz o sapato inteiro, quatro tarefas, e perde tempo a trocar de ferramenta), todos na linha de montagem (cada um repete uma tarefa; a linha produz tantos sapatos quantas as peças do posto mais lento) ou metade de cada. O projetor mostra a produção a crescer e, no fim, a tabela dos turnos (sapatos por pessoa).
 
+- **Sê um neurónio** (dezembro de 2026): cada telemóvel é um neurónio durante 20 segundos. Chegam salvas de sinais, a carga sobe, e só se carrega em «Dispara!» quando ela passa o limiar. O projetor desenha uma linha por aluno, com um traço em cada disparo; a tabela compara o som fraco com o som forte.
+- **Reagir e decidir:** seis tentativas de tempo de reação, primeiro só a reagir, depois a escolher a cor. O projetor mostra um ponto por aluno numa régua de tempo e a mediana da turma em cada ronda.
+- **Treinar ao espelho:** levar uma bola a oito alvos com o comando trocado. O projetor desenha a curva de aprendizagem da turma e guarda as rondas anteriores no mesmo gráfico.
+
+- **Um neurónio que faz contas** (`perceptrao`): cada telemóvel é um neurónio com duas entradas (0 ou 1), dois pesos e um limiar. O aluno soma e decide «dispara» ou «não dispara» em oito casos. O projetor mostra, para cada combinação de entradas, que parte da turma disparou, e o nome da operação («OU», «E», «A, mas não B»).
+- **A turma é uma rede** (`rede`): cada telemóvel recebe um papel, sensor de um segmento ou neurónio de um algarismo, e a turma reconhece um algarismo de sete segmentos em dois passos (primeiro os sensores, depois os algarismos). Onde há vários alunos no mesmo papel conta a maioria; onde não há ninguém, o computador faz de neurónio.
+
+Os quatro primeiros têm a mesma forma (`jogar` no telemóvel, `painel` no projetor) e usam uma só função em `aovivo.js` (`jogoDeTurma`). A rede tem a sua própria função (`rede`, secção 3d), porque uma ronda tem dois passos: o projetor publica o passo 1, recolhe as respostas, e publica o passo 2 com os sinais dos sensores; o telemóvel desenha cada passo com `jogos.rede.telefone` e continua a ler o estado da sala. Foram feitos para Psicologia (pasta `psicologia/m4-aprendizagem`, slides `s-j-…` e `s-ia-…`), mas abrem em qualquer aula.
+
 **Classificação** de uma atividade feita ao ritmo de cada um: janela «Respostas da turma» → «🏆 Classificação». Mostra nomes, por isso pede a tua chave de professor.
 
-**Um botão dentro de um slide:** `<button type="button" data-esmp-jogo="mariposas">Jogar com a turma toda</button>` (ou `data-esmp-jogo="fabrica"`). Exemplos: AI 11.º, slides «Jogo: sê o pássaro» e «Adam Smith: a fábrica de alfinetes».
+**Um botão dentro de um slide:** `<button type="button" data-esmp-jogo="mariposas">Jogar com a turma toda</button>` (ou `"fabrica"`, `"neuronio"`, `"reflexo"`, `"treino"`, `"perceptrao"`, `"rede"`). Exemplos: AI 11.º, slides «Jogo: sê o pássaro» e «Adam Smith: a fábrica de alfinetes».
 
 Na sala de espera, clicar num nome tira esse telemóvel do jogo (para nomes que não são nomes).
 
-**Um jogo novo** precisa de três coisas: as regras e o desenho em `jogos.js` (uma função para o telemóvel que devolve o resultado), uma função em `aovivo.js` que abre a sala, publica `{ fase: 'jogo', jogo: '…', ronda, inicio, dur }` e recolhe os resultados, e uma linha em `respostas/vivo.js` (função `fJogo`).
+**Um jogo novo** precisa de três coisas: as regras e o desenho em `jogos.js` (uma função para o telemóvel que devolve o resultado), uma função em `aovivo.js` que abre a sala, publica `{ fase: 'jogo', jogo: '…', ronda, inicio, dur }` e recolhe os resultados, e uma linha em `respostas/vivo.js` (função `fJogo`). O caminho mais curto é copiar um dos três jogos de dezembro: com `MODOS`, `DUR`, `jogar`, `painel`, `valido` e `COLUNAS` em `jogos.js`, basta acrescentar uma entrada a `TURMA` em `aovivo.js` e uma letra a `LETRA` em `respostas/vivo.js`.
 
 ## O que aparece nos slides
 
@@ -80,7 +89,7 @@ Na sala de espera, clicar num nome tira esse telemóvel do jogo (para nomes que 
 | `Q` | Quadro em branco, escuro ou claro |
 | `G` | Grafo de vocabulário |
 | `P` | Pergunta rápida no telemóvel |
-| `J` | Ao vivo: questionário do slide, mariposas, fábrica de sapatos |
+| `J` | Ao vivo: questionário do slide e os jogos de turma (mariposas, fábrica de sapatos, neurónio, reagir e decidir, treinar ao espelho) |
 | `Esc` | Fecha a ferramenta aberta |
 
 No quadro, `Z` ou a tecla de apagar desfaz o último risco.

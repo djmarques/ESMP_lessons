@@ -1,0 +1,51 @@
+/* =====================================================================
+   neuronio-ia.css — a aula «Do neurónio à inteligência artificial» (slides s-ia-…)
+   ---------------------------------------------------------------------
+   1. O slide do neurónio: o desenho à esquerda, a tabela e os botões à direita.
+   2. O slide da rede: uma barra com os algarismos e o botão do jogo, e a rede a toda a largura.
+   3. O slide «neurónio real / neurónio artificial».
+   Os desenhos do neurónio e da rede vêm de ../../comum/jogos.js; os cartões
+   de baixo e os botões usam as regras de jogos-cerebro.css (.jc-fecho, .jc-botoes).
+   ===================================================================== */
+
+/* ---------- 1. O neurónio em que se mexe ---------- */
+.slide.ia h2 { margin-bottom: 16px; }
+.ia-split { display: grid; grid-template-columns: minmax(260px, 52vh) 1fr; gap: 26px; align-items: center; }
+.ia-neur svg, .ia-rede svg { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 6px 22px rgba(30, 42, 51, .25); user-select: none; -webkit-user-select: none; }
+.ia-modos { display: inline-flex; border: 2px solid var(--navy); border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.ia-modos button { padding: 8px 14px; border: 0; background: none; color: var(--navy); font: 700 18px var(--body, Carlito, Calibri, sans-serif); cursor: pointer; }
+.ia-modos button + button { border-left: 2px solid var(--navy); }
+.ia-modos button.sel { background: var(--navy); color: #fff; }
+.ia-tabela table { border-collapse: collapse; width: 100%; max-width: 440px; }
+.ia-tabela th { font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 10px 4px; text-align: center; }
+.ia-tabela td { font: 700 23px var(--head); color: var(--navy); padding: 2px 10px; text-align: center; border-top: 1px solid var(--line); }
+.ia-tabela tr.agora td { background: var(--orange-light); }
+.ia-tabela i { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--navy); font-style: normal; font-size: 20px; }
+.ia-tabela i.um { background: #F0A673; }
+.ia-tabela b.sim { color: var(--orange); }
+.ia-op { font-size: 20px; line-height: 1.3; margin: 8px 0 10px; min-height: 2.6em; }
+.slide.ia .jc-botoes { flex-wrap: nowrap; margin-bottom: 0; } .slide.ia .jc-botoes .btn, .slide.ia .jc-botoes button { font-size: 17px; white-space: nowrap; } .ia-op b { color: var(--orange); }
+
+/* ---------- 2. A rede ---------- */
+.ia-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+.ia-barra .jc-botoes { margin: 0 0 0 auto; }
+.ia-k { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.ia-num { display: flex; gap: 6px; }
+.ia-num button { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--navy); background: none; color: var(--navy); font: 700 22px var(--head); cursor: pointer; }
+.ia-num button.sel { background: var(--navy); color: #fff; }
+.ia-rede svg { max-height: calc(100vh - 322px); margin: 0 auto; }
+.slide.ia .ask { margin: 10px 0 0; font-size: 22px; max-width: calc(100% - 250px); }
+.slide.ia .source { margin-top: 6px; }
+
+/* ---------- 3. Neurónio real e neurónio artificial ---------- */
+.ia-par { display: block; width: 100%; height: auto; max-height: calc(100vh - 330px); font-family: Carlito, Calibri, sans-serif; }
+.ia-par [data-step] { transform: none; }                                /* aparecem no sítio, sem deslizar */
+
+@media (max-width: 700px) {
+  .ia-split { grid-template-columns: 1fr; }
+  .ia-rede svg, .ia-par { max-height: none; }
+  .slide.ia .jc-botoes { flex-wrap: wrap; } .slide.ia .ask { max-width: none; }
+  .ia-tabela th, .ia-tabela td { padding-left: 3px; padding-right: 3px; }
+  .ia-num { flex-wrap: wrap; } .ia-barra .jc-botoes { margin-left: 0; }
+  .ia-rede { overflow-x: auto; } .ia-rede svg { min-width: 660px; }      /* num telemóvel a rede não cabe: desliza-se para o lado */
+}

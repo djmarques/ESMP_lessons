@@ -172,3 +172,6 @@
 .fases .quando { font: 700 .8rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
 @media (max-width: 900px) { .fases { grid-template-columns: 1fr; } }
 .globo { width: min(22rem, 40vw); flex: none; }
+/* the list of the ten lessons on the theme slide: two columns, so that it fits */
+.steps-list.dez { columns: 2; column-gap: 1.6rem; font-size: .98rem; }
+.steps-list.dez li { break-inside: avoid; }

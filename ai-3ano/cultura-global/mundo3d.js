@@ -424,6 +424,15 @@
         r1: { de: "daressalam", para: "shenzhen", via: [[60, -6], [82, 2], [97, 5], [104.5, 1], [113, 12]], tipo: "cargueiro" } } },
       { cam: "mundo" },
     ],
+    elo: [
+      { cam: "eurasia", paises: { CN: "laranja", EG: "ouro" }, pecas: { monta: { tipo: "fabrica", em: "shenzhen" } }, rotas: { mar: { de: "shenzhen", para: "roterdao", via: VIA.suezEuropa.concat([[-11, 44], [-4, 49.5], [2, 51.3]]), tipo: "cargueiro", n: 4 } } },
+      { cam: "suez", rotas: { mar: { parado: true } }, pecas: { ever: { tipo: "cargueiro", em: "suez", r: 1.2, s: 1.5 } } },
+      { cam: "suez", pecas: NAVIOS_PARADOS([[34.5, 27, 2.6], [36.5, 24, 2.6], [38.5, 21, 2.6], [40, 18.4, 2.7], [42, 15.6, 2.7], [31.5, 32.4, 1], [28.5, 33.2, 1.2], [25, 33.8, 1.3], [21.5, 34.6, 1.3], [18, 35.4, 1.3]]) },
+      { cam: [-14, 8, 62, 60], semnomes: true, paises: { DE: "escuro", FR: "escuro", NL: "escuro", GB: "escuro", ES: "escuro", PT: "escuro", IT: "escuro" },
+        pecas: { f1: { tipo: "fabrica", em: "frankfurt", parada: true, cor: "cinza" }, f2: { tipo: "loja", em: "paris", cor: "cinza" }, f3: { tipo: "loja", em: "lisboa", cor: "cinza" }, f4: { tipo: "fabrica", em: "manchester", parada: true, cor: "cinza", s: 0.9 } } },
+      { cam: "eurasia", limpa: true, semnomes: false, paises: { CN: "laranja", EG: "ouro" }, pecas: { monta: { tipo: "fabrica", em: "shenzhen" } }, rotas: { mar: { de: "shenzhen", para: "roterdao", via: VIA.suezEuropa.concat([[-11, 44], [-4, 49.5], [2, 51.3]]), tipo: "cargueiro", n: 4 } } },
+    ],
+    /* ---------- Aula 2 ---------- */
     ormuz: [
       { cam: [40, 15, 66, 36], k: 0.5, paises: { SA: "ouro", IQ: "ouro", KW: "ouro", AE: "ouro", QA: "ouro", IR: "ceu" },
         pecas: { t1: { tipo: "torre", em: "ghawar", t: 0.4 }, t2: { tipo: "torre", em: "basra", t: 0.8 }, t3: { tipo: "torre", em: "abudhabi", t: 1.2 }, t4: { tipo: "torre", em: "khuzestan", t: 1.6 }, t5: { tipo: "torre", em: [45.5, 27.5], t: 2.0 } } },
@@ -446,14 +455,6 @@
           mar1: { de: "yanbu", para: [32.5, 31.4], via: [[36.5, 25.5], [34.2, 27.6], [32.6, 29.9]], tipo: "petroleiro", n: 2, t: 2.5 }, mar2: { de: "fujairah", para: [66, 18], via: [[58.5, 24], [62, 21]], tipo: "petroleiro", n: 2, t: 3 } } },
       { cam: "mundo", k: 0, limpa: true, semnomes: true, paises: { IR: "ceu", OM: "verde", EG: "ouro" }, pecas: { c1: { tipo: "petroleiro", em: "ormuz", s: 0.9 }, c2: { tipo: "cargueiro", em: "suez", s: 0.9 }, c3: { tipo: "cargueiro", em: "malaca", s: 0.9 }, c4: { tipo: "cargueiro", em: "panama", s: 0.9 } } },
     ],
-    elo: [
-      { cam: "eurasia", paises: { CN: "laranja", EG: "ouro" }, pecas: { monta: { tipo: "fabrica", em: "shenzhen" } }, rotas: { mar: { de: "shenzhen", para: "roterdao", via: VIA.suezEuropa.concat([[-11, 44], [-4, 49.5], [2, 51.3]]), tipo: "cargueiro", n: 4 } } },
-      { cam: "suez", rotas: { mar: { parado: true } }, pecas: { ever: { tipo: "cargueiro", em: "suez", r: 1.2, s: 1.5 } } },
-      { cam: "suez", pecas: NAVIOS_PARADOS([[34.5, 27, 2.6], [36.5, 24, 2.6], [38.5, 21, 2.6], [40, 18.4, 2.7], [42, 15.6, 2.7], [31.5, 32.4, 1], [28.5, 33.2, 1.2], [25, 33.8, 1.3], [21.5, 34.6, 1.3], [18, 35.4, 1.3]]) },
-      { cam: [-14, 8, 62, 60], semnomes: true, paises: { DE: "escuro", FR: "escuro", NL: "escuro", GB: "escuro", ES: "escuro", PT: "escuro", IT: "escuro" },
-        pecas: { f1: { tipo: "fabrica", em: "frankfurt", parada: true, cor: "cinza" }, f2: { tipo: "loja", em: "paris", cor: "cinza" }, f3: { tipo: "loja", em: "lisboa", cor: "cinza" }, f4: { tipo: "fabrica", em: "manchester", parada: true, cor: "cinza", s: 0.9 } } },
-      { cam: "eurasia", limpa: true, semnomes: false, paises: { CN: "laranja", EG: "ouro" }, pecas: { monta: { tipo: "fabrica", em: "shenzhen" } }, rotas: { mar: { de: "shenzhen", para: "roterdao", via: VIA.suezEuropa.concat([[-11, 44], [-4, 49.5], [2, 51.3]]), tipo: "cargueiro", n: 4 } } },
-    ],
     dimensoes: [
       { cam: "mundo" },
       { cam: "mundo", rotas: { m1: { de: "shenzhen", para: "sines", via: VIA.suezEuropa, tipo: "cargueiro", n: 3 }, m2: { de: "saopaulo", para: "roterdao", via: [[-30, -5], [-20, 30], [-8, 47]], tipo: "cargueiro", n: 2 }, m3: { de: "novaiorque", para: "liverpool", via: [[-50, 44], [-20, 51]], tipo: "cargueiro", n: 2 },
@@ -474,7 +475,7 @@
         pecas: { cofre: { tipo: "moedas", em: "detroit", dx: 1.0, s: 1.4, t: 2.5 } } },
       { cam: "mundo" },
     ],
-    /* ---------- Aula 2 ---------- */
+    /* ---------- Aula 3 ---------- */
     especiarias: [
       { cam: [-14, 2, 84, 50], paises: { IN: "verde", IT: "ouro" }, pecas: { pim: { tipo: "caixas", em: "calecute", cor: "vermelho" }, ven: { tipo: "forte", em: "veneza", bandeira: "ouro", s: 0.9 }, alx: { tipo: "forte", em: "alexandria", bandeira: "verde", s: 0.8 } },
         rotas: { levante: { de: "calecute", para: "veneza", via: VIA.levante, tipo: "nau", n: 3 } } },
@@ -501,7 +502,7 @@
       { cam: "mesa", pecas: { bal: { inclina: 1 } } },
       { cam: "mesa" },
     ],
-    /* ---------- Aula 3 ---------- */
+    /* ---------- Aula 4 ---------- */
     revolucoes: [
       { cam: "atlnorte", paises: { US: "azul" }, pecas: { r1: { tipo: "pessoas", em: "filadelfia", n: 7, cor: "azul" } } },
       { cam: "atlnorte", paises: { FR: "azul" }, pecas: { r2: { tipo: "pessoas", em: "paris", n: 7, cor: "azul" } }, onda: { em: "paris", cor: "ceu", raio: 5 } },
@@ -530,7 +531,7 @@
       { cam: "mesa", pecas: { f2: { s: 0 }, f5: { s: 0 }, f0: { s: 2.4, m: [0, -0.8] } } },
       { cam: "mesa" },
     ],
-    /* ---------- Aula 4 ---------- */
+    /* ---------- Aula 5 ---------- */
     bolsa: [
       { cam: "mesa", mesa: true, pecas: { emp: { tipo: "fabrica", m: [-6.6, -1.6], s: 1.3 }, bol: { tipo: "templo", m: [6.6, -1.6], s: 1.5 }, ac: { tipo: "papeis", m: [-4.6, -1.2], de: [-6.6, -1.2], t: 1.2 } } },
       { cam: "mesa", pecas: { ac: { m: [4.4, -1.2] }, din: { tipo: "moedas", m: [-4.8, -1.4], de: [5.0, -1.4], t: 1.6 }, inv: { tipo: "pessoas", m: [4.6, 0.6], n: 5, cor: "foco" } } },
@@ -553,7 +554,7 @@
       { cam: "eurasia", pecas: { fab: { em: [106, 16], s: 1.2 }, trab: { cor: "cinza" }, novos: { tipo: "pessoas", em: [106, 16], n: 8, cor: "foco", dz: 1.0, t: 2.5 } } },
       { cam: "eurasia", rotas: { volta: { de: [106.7, 10.8], para: "roterdao", via: [[110, 6], [104.5, 1], [96, 6], [80, 5], [60, 12], [45, 12], [41, 17], [34.5, 27], [32.5, 31.5], [20, 34.5], [10, 37.6], [-5.6, 36], [-10.2, 38], [-11, 44], [-4, 49.5], [2, 51.3]], tipo: "cargueiro", n: 3 } } },
     ],
-    /* ---------- Aula 5 ---------- */
+    /* ---------- Aula 6 ---------- */
     corrida: [
       { cam: "rota", paises: { PT: "foco", BR: "verde" }, rotas: { r1500: { de: "lisboa", para: "rio", via: [[-18, 26], [-27, 6], [-36, -12]], tipo: "nau", uma: true, dur: 26, t: 1 } } },
       { cam: "rota", rotas: { r1900: { de: "lisboa", para: "rio", via: [[-17, 26], [-26, 6], [-35, -12]], tipo: "vapor", uma: true, dur: 9, t: 1 } } },
@@ -578,7 +579,7 @@
       { cam: "mundo", luzes: 80, paises: { US: null }, rotas: { c1: null, c2: null, c3: null, c4: null, c5: null, v1: null, i1: { de: "lisboa", para: "mumbai", tipo: "cultura", n: 6 }, i2: { de: "mumbai", para: "lisboa", tipo: "cultura", n: 6, alt: 3.4 }, i3: { de: "saopaulo", para: "lagos", tipo: "cultura", n: 5 }, i4: { de: "lagos", para: "saopaulo", tipo: "cultura", n: 5, alt: 3 },
         i5: { de: "toquio", para: "paris", tipo: "cultura", n: 7, alt: 4 }, i6: { de: "paris", para: "toquio", tipo: "cultura", n: 7, alt: 5 } } },
     ],
-    /* ---------- Aula 6 ---------- */
+    /* ---------- Aula 7 ---------- */
     populacao: [
       { cam: "mundo", luzes: 62 },
       { cam: "mundo", luzes: 80 },
@@ -594,7 +595,7 @@
       { cam: "mundo" },
       { cam: "europa", limpa: true, paises: { PT: "foco" }, pecas: { loc: { tipo: "pessoas", em: "lisboa", n: 6, cor: "foco" }, cheg: { tipo: "pessoas", em: "lisboa", n: 5, cor: "verde", dx: 1.1, de: [-22, 30], t: 1 }, l1: { tipo: "loja", em: "lisboa", dz: -1.0, cor: "verde", t: 4 } } },
     ],
-    /* ---------- Aula 7 ---------- */
+    /* ---------- Aula 8 ---------- */
     america: [
       { cam: "americas", paises: { US: "azul" }, pecas: { f1: { tipo: "fabrica", em: "detroit" }, f2: { tipo: "fabrica", em: "novaiorque", s: 0.9, dx: 0.3 }, lj: { tipo: "loja", em: [-95, 38] }, cons: { tipo: "pessoas", em: [-95, 38], n: 7, cor: "foco", dz: 0.9 } } },
       { cam: "mundo", semnomes: true, paises: { RU: "vermelho" }, rotas: { p1: { de: "novaiorque", para: "berlim", tipo: "cultura", n: 7 }, p2: { de: "hollywood", para: "toquio", tipo: "cultura", n: 7, alt: 3 }, p3: { de: "novaiorque", para: "paris", tipo: "cultura", n: 6, alt: 2 } } },

@@ -1,0 +1,174 @@
+/* ==========================================================================
+   The lessons of this theme, staged as films. Loaded after style.css and uses its
+   tokens (--navy, --orange, --cream…). Adapted from fundadores.css of the site
+   «Cidadania europeia».
+   A slide with the class "cine" is a dark screen; with "tabuleiro m3d" it carries
+   the 3D board drawn by mundo3d.js.
+
+     2. The screen
+     3. Chapter bar, play button, time bar
+     4. The usual slide components, recoloured for the dark screen
+     5. Motion; 5b, the 3D board; 5c, sound button and chapter list
+     6. Phones
+     7. The words of the 3D board: the sentence at the bottom (.fala) and the
+        notes inside the picture (.nota)
+   ========================================================================== */
+
+/* ---------- 2. The screen ---------- */
+.slide.cine { --tinta: #F6F3EC; --escuro: #12191F; position: relative; padding: 0; gap: 0; background: var(--escuro); color: var(--tinta); }
+.slide.cine.current { display: grid; grid-template-columns: 24% minmax(0, 1fr); animation: corte .9s ease-out; }
+.slide.cine.abertura.current { grid-template-columns: 1fr; }
+.slide.cine > * { width: auto; max-width: none; margin: 0; }
+@keyframes corte { from { opacity: 0; filter: brightness(.2); } }
+/* Old-film look: a faint grain over everything (it only moves while the film is playing). */
+.slide.cine::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.a-tocar .slide.cine::after { animation: grao .5s steps(4) infinite; }
+@keyframes grao { 25% { background-position: 30px -20px; } 50% { background-position: -20px 30px; } 75% { background-position: 20px 20px; } }
+
+
+.cine-corpo { position: relative; display: flex; flex-direction: column; justify-content: center; gap: .65rem; min-width: 0; padding: 3.4rem 2.5rem 4.6rem 1.8rem; }
+.abertura .cine-corpo { padding-left: clamp(1.5rem, 6vw, 5rem); }
+.cine-corpo > * { position: relative; z-index: 1; }
+
+/* ---------- 3. Chapter bar, play button, time bar, background year ---------- */
+.capitulos { position: absolute; z-index: 2; top: 1rem; left: 2rem; right: 1.5rem; display: flex; align-items: center; gap: .4rem; font-size: .8rem; }
+.abertura .capitulos { left: clamp(1.5rem, 6vw, 5rem); }
+.capitulos a, .capitulos button { padding: .2rem .75rem; border: 1px solid rgba(246, 243, 236, .3); border-radius: 99px; background: none; color: var(--sand); text-decoration: none; white-space: nowrap; }
+.capitulos a:hover { border-color: var(--tinta); color: var(--tinta); }
+.capitulos a.visto { border-color: var(--apricot); color: var(--apricot); }
+.capitulos a[aria-current] { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 700; }
+.capitulos button { margin-left: auto; border-color: var(--apricot); color: var(--apricot); font-weight: 700; }
+.capitulos button:hover, .a-tocar .capitulos button { background: var(--apricot); color: var(--escuro); }
+.tempo { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 4px; background: var(--apricot); transform: scaleX(0); transform-origin: left; }
+@keyframes tempo { to { transform: scaleX(1); } }
+
+/* ---------- 4. The usual components on the dark screen ---------- */
+.cine h2 { color: var(--tinta); }
+.cine .card { background: rgba(246, 243, 236, .09); }
+.cine .card.sky { background: rgba(72, 140, 190, .26); }
+.cine .card.peach { background: rgba(190, 92, 34, .45); }
+.cine .lead { font-size: 1.12rem; }
+.cine .take { font-size: 1.1rem; }
+
+/* ---------- 5. Motion ---------- */
+/* Arriving on a slide: title, then the rest, one after the other. */
+.cine.current .cine-corpo > :nth-child(1) { animation-delay: .35s; }
+.cine.current .cine-corpo > :nth-child(2) { animation-delay: .5s; }
+.cine.current .cine-corpo > :nth-child(3) { animation-delay: .65s; }
+.cine.current .cine-corpo > :nth-child(n + 4) { animation-delay: .85s; }
+@keyframes sobe { from { opacity: 0; transform: translateY(1.4rem); } }
+/* Builds come into focus instead of just fading in. */
+.cine [data-step] { transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); }
+.cine [data-step]:not(.on):not([data-keep]) { transform: translateY(1.3rem) scale(.95); filter: blur(6px); }
+@keyframes pulso { 30% { box-shadow: 0 0 0 .9rem rgba(240, 166, 115, .35); } to { box-shadow: 0 0 0 1.6rem rgba(240, 166, 115, 0); } }
+
+/* ---------- 5b. The board animation (#tabuleiro, drawn by tabuleiro.js) ---------- */
+.slide.cine.tabuleiro.current { grid-template-columns: 1fr; }
+.tabuleiro .cine-corpo { justify-content: space-between; padding: 3.4rem 2.5rem 1.3rem; }
+.tabuleiro h2 { font-size: 1.6rem; text-shadow: 0 2px 12px var(--escuro); }
+.cine-corpo > .palco { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #2b3945, var(--escuro) 78%); }
+.palco canvas { display: block; width: 100%; height: 100%; }
+.palco.sem-3d::after { content: "A animação 3D não está disponível neste navegador: as legendas contam a história."; position: absolute; inset: 40% 10% auto; text-align: center; color: var(--sand); }
+/* Labels that follow the pieces. A person's label is the photograph, the name and an arrow pointing at the pawn. */
+.etiqueta { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .5s; pointer-events: none; white-space: nowrap; will-change: transform; }
+.etiqueta.visivel { opacity: 1; }
+.pais-et { font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta); text-shadow: 0 1px 6px #000, 0 0 2px #000; }
+.nota-et { padding: 0 .45rem; border-radius: 99px; background: rgba(0, 0, 0, .5); font-size: .72rem; color: var(--sand); }
+
+/* ---------- 5c. Sound button and the chapter list on the opening slide of each lesson ---------- */
+.capitulos .eu-som { margin-left: auto; padding: .2rem .55rem; border-color: rgba(246, 243, 236, .3); color: var(--tinta); font-weight: 400; }
+.capitulos .eu-som + .tocar { margin-left: 0; }
+/* Chapter list on the openings of lessons 4 and 5. */
+.indice li { margin: 0; }
+.indice { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; max-width: 62rem; margin-top: 1.2rem; padding: 0; list-style: none; counter-reset: cap; }
+.indice a { display: grid; gap: .2rem; height: 100%; padding: .9rem 1rem 1rem; border: 1px solid rgba(246, 243, 236, .25); border-top: 4px solid var(--apricot); border-radius: 6px; background: rgba(246, 243, 236, .06); color: inherit; text-decoration: none; transition: transform .3s var(--ease), background .3s; }
+.indice a::before { counter-increment: cap; content: counter(cap); font: 700 1.6rem/1 var(--serif); color: var(--apricot); }
+.indice a:hover, .indice a:focus-visible { transform: translateY(-.35rem); background: rgba(246, 243, 236, .12); }
+.indice b { font: 700 1.1rem/1.2 var(--serif); }
+.indice span { font-size: .85rem; color: var(--sand); }
+.abertura .indice { margin-right: 4.5rem; }                   /* clear of the teacher's tools on the right */
+.current .indice li { animation: elenco-entra .9s var(--ease) both; animation-delay: calc(var(--i) * .2s + .9s); }
+
+/* ---------- 6. Phones: photograph on top, content below ---------- */
+@media (max-width: 900px) {
+  .slide.cine.current { grid-template-columns: 1fr; grid-template-rows: 32vh auto; align-content: start; }
+  .slide.cine.abertura.current { grid-template-rows: auto; }
+  .cine-corpo { justify-content: flex-start; padding: 3.2rem 1.2rem 6rem; }
+  .abertura .cine-corpo { padding-top: 6.5rem; }
+  .capitulos, .abertura .capitulos { top: .6rem; left: 1.2rem; right: .8rem; overflow-x: auto; scrollbar-width: none; }
+  .abertura .capitulos { top: 3.6rem; }
+  .slide.cine:not(.abertura) .capitulos { left: 7rem; }       /* clear of the menu button */
+  .slide.cine.tabuleiro.current { grid-template-rows: 1fr; }
+  .tabuleiro .cine-corpo { box-sizing: border-box; min-height: 100%; padding: 3.9rem 1rem 7.5rem; }   /* border-box: the padding stays inside the screen, so the caption clears the navigation pill */
+  .tabuleiro h2 { font-size: 1.25rem; }
+  .pais-et { font-size: .62rem; }
+  .indice { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .abertura .indice { margin-right: 0; }
+  .indice a { padding: .6rem .7rem; }
+}
+
+/* ---------- 7. The words of the 3D board (mundo3d.js) ----------
+   .falas   the box at the bottom left: one .cena per build, only the latest shows
+   .fala    the sentence of the moment: large, so the back of the room can read it
+   .nota    a note INSIDE the picture: mundo3d.js moves it next to what it describes and draws a line to it.
+            .conceito = a definition card; .num = a large figure; .aviso = something that goes wrong.
+   On a phone (and when 3D is not available) the notes stay under the sentence, as a list. */
+.m3d .cine-corpo { justify-content: space-between; padding: 3.4rem 2.5rem 1.2rem; }
+.m3d h2 { font-size: 1.7rem; max-width: 46rem; text-shadow: 0 2px 12px var(--escuro), 0 0 3px var(--escuro); }
+.m3d .palco:not(.sem-3d)::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 9rem; pointer-events: none; background: linear-gradient(var(--escuro), rgba(18, 25, 31, .7) 45%, transparent); }
+.m-camada .pais-et { max-width: 9.5rem; white-space: normal; text-align: center; line-height: 1.15; font-size: .8rem; }
+.m-camada { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.m-fios { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.m-fios path { fill: none; stroke: var(--apricot); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.m-fios circle { fill: var(--apricot); stroke: var(--escuro); stroke-width: 2; }
+.falas { max-width: 47rem; margin-right: 15rem; padding: .7rem 1.2rem .8rem; border-left: 5px solid var(--orange); border-radius: 4px; background: rgba(18, 25, 31, .9); }
+.fala { margin: 0; font: 400 1.6rem/1.25 var(--serif); color: var(--tinta); text-wrap: balance; }
+.fala b { color: var(--apricot); }
+.fala time { display: block; margin-bottom: .25rem; font: 700 .95rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--apricot); }
+/* a note: hidden until its moment, then it pops in */
+.nota { margin: 0; opacity: 0; transition: opacity .45s var(--ease); }
+.nota.visivel { opacity: 1; }
+.m-camada .nota { position: absolute; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: 17rem; padding: .4rem .75rem .45rem; border-radius: 6px; border-bottom: 3px solid var(--apricot);
+  background: rgba(18, 25, 31, .93); box-shadow: 0 .4rem 1.2rem rgba(0, 0, 0, .5); font: 400 1.22rem/1.25 var(--sans); color: var(--tinta); will-change: transform; }
+.m-camada .nota.visivel { animation: nota-entra .5s var(--ease); }
+@keyframes nota-entra { from { scale: .6; filter: blur(4px); } }
+.nota b { color: var(--apricot); }
+.nota small { display: block; margin-top: .15rem; font-size: .9rem; line-height: 1.2; color: var(--sand); }
+.m-camada .nota.num { border-bottom-color: var(--tinta); text-align: center; }
+.nota.num b { display: block; font: 700 2.3rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+.m-camada .nota.aviso { border-bottom-color: #e2725b; }
+.nota.aviso b { color: #f0a090; }
+/* a definition card: cream, like a card laid on the board */
+.m-camada .nota.conceito { max-width: 23rem; padding: .6rem 1rem .75rem; border: 0; border-top: 6px solid var(--orange); background: var(--tinta); color: var(--escuro); font-size: 1.2rem; }
+.nota.conceito b { display: block; margin-bottom: .2rem; font: 700 1.55rem/1.15 var(--serif); color: var(--orange); }
+.nota.conceito b::before { content: "Conceito"; display: block; margin-bottom: .15rem; font: 700 .72rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #6b7680; }
+.nota.conceito em { font-style: normal; font-weight: 700; }
+.nota.conceito small { color: #4a5560; }
+/* without 3D, or on a phone: the notes are a list under the sentence */
+.cena .nota { margin-top: .45rem; padding-left: .8rem; border-left: 3px solid var(--apricot); font-size: 1.05rem; color: var(--sand); opacity: 1; }
+.m3d-vivo .cena .nota { display: none; }
+.m3d-vivo .cena .nota.visivel { display: block; animation: sobe .5s var(--ease); }
+.cena .nota.conceito { border-left-color: var(--orange); color: var(--tinta); }
+.cena .nota.conceito b { font-size: 1.15rem; }
+.cena .nota.conceito b::before { display: none; }
+.cena .nota.num b { display: inline; font-size: 1.2rem; }
+@media (max-width: 900px) {
+  .m3d .cine-corpo { padding: 3.9rem 1rem 7.5rem; }
+  .m3d h2 { font-size: 1.2rem; }
+  .falas { margin-right: 3.6rem; padding: .55rem .8rem .6rem; }
+  .fala { font-size: 1.12rem; }
+  .fala time { font-size: .75rem; }
+  .cena .nota { font-size: .92rem; margin-top: .3rem; }
+}
+/* the opening slide of a lesson: the question in large type */
+.abertura .lead { max-width: 48rem; font-size: 1.35rem; }
+/* slides that are not films keep the light look of the rest of the site; a small strip of cards for the three phases */
+.fases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: .6rem; }
+.fases .card { border-top: 6px solid var(--orange); }
+.fases .card:nth-child(2) { border-top-color: var(--blue); }
+.fases .card:nth-child(3) { border-top-color: #5E7A3A; }
+.fases ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .98rem; }
+.fases .quando { font: 700 .8rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+@media (max-width: 900px) { .fases { grid-template-columns: 1fr; } }
+.globo { width: min(22rem, 40vw); flex: none; }
