@@ -1,0 +1,225 @@
+/* Teacher notes, shown with the N key. One entry per slide, by its data-src; each string is one paragraph. Written by hand: edit freely. */
+window.NOTES = {
+"inicio": [
+ "Tema-problema 7.3, a seguir a «O trabalho». Onze tempos de cerca de 50 minutos: nove aulas de matéria, uma de revisão só com jogos (aula 10) e o teste (aula 11). Não há debates: onde o manual pedia debate, há um jogo ou uma votação no telemóvel.",
+ "Todas as aulas têm a mesma forma: abertura com a pergunta do dia, dois ou três capítulos animados no tabuleiro 3D, um jogo relâmpago a meio (cartas de 10 a 15 segundos), um jogo de 4 ou 5 perguntas no fim e uma revisão de verdadeiro ou falso para quem quiser estudar.",
+ "Se faltar tempo, cortar por esta ordem: 1) «Como funciona a Bolsa», na aula 1 (é a ideia que deixaste nas notas do PowerPoint; a aula vive sem ela); 2) o segundo jogo relâmpago da aula 4, «Portugal pertence?» (pode abrir a aula 5); 3) a pesquisa da aula 7; 4) o capítulo da população, na aula 9. Não cortar o jogo do fundo comum (aula 1): é ele que dá sentido ao resto do tema.",
+ "Como funcionam os diapositivos escuros: cada clique (seta para a direita) é um momento. Em baixo fica a frase do momento, em letra grande; dentro da imagem aparecem notas, uma a uma, ao ritmo da animação, cada uma ligada por uma linha tracejada àquilo que descreve. Os cartões claros com a palavra «Conceito» são as definições. A seta para a esquerda recua um momento. O botão Reproduzir avança sozinho, 10 segundos por momento. O altifalante liga e desliga os sons.",
+ "Para mudar um texto: procura a frase no index.html (cada momento é um <div class=\"cena\">). Para mudar o que se mexe: tabela CAPITULOS, no mundo3d.js, pelo id do diapositivo."
+],
+"tema": [
+ "O plano segue os teus diapositivos e o manual, por esta ordem: espaço mundial e globalização (aulas 1 e 2), organizações internacionais e a sua abrangência (aula 3), organizações intergovernamentais (aula 4), a ONU (aula 5), o estudo de caso da Declaração Universal e do Museu do Aljube (aula 6), as organizações não governamentais (aula 7) e os organismos da ONU (aulas 8 e 9).",
+ "As «três famílias» do cartão são uma arrumação para os alunos: entre governos (intergovernamentais), a ONU (que é intergovernamental, mas merece aulas próprias) e sem governos (não governamentais)."
+],
+"jogo": [
+ "Botão «Jogar»: abre a janela com o código QR, «Jogar neste dispositivo» (para quem está no computador ou no tablet), «Jogar ao vivo» (uma pergunta de cada vez, tu avanças, com classificação e pódio) e «Só neste ecrã» (braço no ar, sem registo). As respostas ficam na folha «Avaliação contínua», num separador com o título do diapositivo.",
+ "As perguntas usam só o que foi dito na aula. Para acrescentar uma: copiar um <div class=\"gq\"> no index.html e mudar os textos; data-answer diz qual é a opção certa (a, b, c ou d)."
+],
+"relampago": [
+ "Jogo relâmpago: cartas curtas, com as mesmas opções em todas (ou quase), 10 a 15 segundos cada. Funciona melhor em «Jogar ao vivo»: a turma responde ao mesmo tempo, vê-se a percentagem de certas e podes comentar cada carta antes de avançar.",
+ "Faz-se a meio da aula, logo a seguir à matéria que testa. Se a turma estiver cansada, joga-se «Só neste ecrã», de braço no ar."
+],
+"a1": [
+ "Plano (cerca de 50 minutos): nuvem de palavras, 4 minutos; a nova ordem mundial, 9; a Bolsa, 8 (primeiro corte, se faltar tempo); jogo do fundo comum, 12; conversa sobre o jogo, 5; jogo final, 6.",
+ "A ideia a fixar hoje: há problemas que não param na fronteira, e por isso os países cooperam. O jogo do fundo comum faz a turma sentir porque é que cooperar é difícil sem regras."
+],
+"a1-conheces": [
+ "Aquecimento. O código QR e a nuvem aparecem no próprio diapositivo (o código só aparece com o site publicado no GitHub Pages). Costumam aparecer a ONU, a NATO, a União Europeia, a FIFA, a UNICEF, a Organização Mundial da Saúde, a Cruz Vermelha.",
+ "Não corrigir nada nesta altura. Se aparecerem a FIFA ou o Comité Olímpico, aproveitar: o manual diz que há organizações internacionais com objetivos desportivos. Se aparecerem empresas (Google, Amazon), guardar para o capítulo seguinte: são multinacionais, não organizações internacionais."
+],
+"a1-ordem": [
+ "Segue o texto «Espaço mundial, um cenário de relações complexas» do manual: a globalização da economia originou uma nova ordem mundial; os mercados e o sistema financeiro passaram para o controlo de grandes empresas e consórcios internacionais; os Estados ficaram «esvaziados de poder de intervenção e capacidade de resposta»; a cooperação surge como resposta ao isolamento.",
+ "As duas definições são as do manual, abreviadas. A de organização internacional completa: «associação voluntária de sujeitos de direito internacional, instituída por tratado ou por ato não convencional, destinada a reger o comportamento dos Estados soberanos e outros atores do sistema internacional».",
+ "A empresa do mapa é inventada (sede nos Estados Unidos). O quarto momento não nomeia nenhuma crise em particular; exemplos que a turma conhece: a crise financeira de 2008, a pandemia de 2020, as alterações climáticas.",
+ "Ligação ao 12.º ano: quem tem irmãos ou colegas no 12.º pode ter ouvido falar da viagem do telemóvel e do estreito de Ormuz (tema 7.1)."
+],
+"a1-bolsa": [
+ "Vem da tua nota no PowerPoint: «mencionar o funcionamento da bolsa de valores no contexto da globalização». É o capítulo da Bolsa do tema 7.1 do 12.º ano, com um final novo: as Bolsas estão ligadas e o dinheiro circula sem fronteiras.",
+ "O exemplo dos preços (14 € e 39 €) é inventado. Serve para mostrar que se pode ganhar dinheiro com a diferença de preço, sem produzir nada, e que quem compra ações fica dono de uma parte da empresa, esteja ela onde estiver.",
+ "É o primeiro corte se a aula estiver atrasada: saltar diretamente para o jogo do fundo comum."
+],
+"a1-fundo": [
+ "Jogo de turma novo (botão «Jogar com a turma toda», ou tecla J → «O fundo comum»). Precisa do site publicado e dos telemóveis; quem não tem telemóvel joga com um colega.",
+ "Regras: cada telemóvel é um país com 10 moedas; em 15 segundos decide, em segredo, pôr 0, 5 ou 10 no fundo comum; o fundo duplica e é dividido por todos, tenham dado ou não. No fim de cada ronda, o ecrã mostra quantos escolheram cada opção, o fundo, a parte de cada um e com quanto ficou cada grupo. Não aparecem nomes.",
+ "Como jogar: duas rondas «Sem regras» (na segunda, quem deu tudo na primeira costuma dar menos: vale a pena perguntar porquê) e uma ronda «Com tratado» (todos se comprometem a dar as 10 moedas; quem der menos paga uma multa de 12, e por isso deixa de compensar ficar de fora). A tabela das rondas fica no ecrã para comparar.",
+ "As contas dos três cartões: se ninguém der nada, cada um fica com as suas 10. Se todos derem tudo, o fundo é 10 × número de alunos, duplica, e cada um recebe 20. Se só um não der nada, numa turma de 20, fica com 10 + 19 = 29 e os outros com 19.",
+ "O que o jogo mostra: cooperar é o melhor para o grupo, mas cada um tem a tentação de deixar os outros pagar. É o problema que os tratados resolvem: regras iguais para todos e alguém que verifique. O jogo mostra o mecanismo; não é uma experiência, e o resultado da turma pode ser diferente do esperado (se todos cooperarem logo à primeira, tanto melhor: perguntar o que os fez confiar)."
+],
+"a2": [
+ "Plano (cerca de 50 minutos): estimativa no telemóvel, 4 minutos; vários centros de poder, 9; do G7 ao G20, 10; jogo relâmpago, 5; jogo final, 7.",
+ "Corresponde ao texto «Globalização e a nova ordem mundial» e às figuras 1 e 2 do manual (países do G7 e do G20)."
+],
+"a2-estimar": [
+ "Duas estimativas com cursor; o histograma da turma aparece ao lado do código QR. Só depois de todos responderem, avançar para o slide seguinte, que mostra as barras certas: cerca de 10% da população mundial e cerca de 45% do produto interno bruto (números do manual).",
+ "Os quadros do manual com o produto interno bruto de cada país do G7 têm as unidades erradas («mil milhões de dólares» onde deviam estar biliões): não foram usados."
+],
+"a2-multipolar": [
+ "É o parágrafo do manual sobre o espaço económico multipolar: tríade Estados Unidos, União Europeia e Japão; China; países emergentes (Índia, Filipinas, Vietname); potências regionais (Rússia, Austrália, África do Sul); espaços periféricos (a maioria dos países da África subsariana, da Ásia e da América Latina).",
+ "O manual só diz que os espaços periféricos «são dependentes dos espaços centrais». O cartão acrescenta «têm menos riqueza e menos peso nas decisões», para os alunos perceberem em que consiste a dependência. No mapa, os países a escuro são uma ilustração da ideia, não uma classificação oficial.",
+ "A caixa do manual «Os países mais poderosos · ONU, 2020» não foi usada: essa lista é de uma revista norte-americana (U.S. News & World Report), não da ONU."
+],
+"a2-g7g20": [
+ "G7: fórum informal surgido em 1975; Canadá, França, Alemanha, Itália, Japão, Reino Unido e Estados Unidos. G8 entre 1998 e 2014; a Rússia foi suspensa por ter anexado a Crimeia. Cerca de 10% da população mundial e 45% do produto interno bruto (manual).",
+ "G20: criado em 1999. O manual diz «as 19 maiores economias do mundo mais a União Europeia». Acrescentei a União Africana, membro permanente desde a cimeira de Nova Deli, em setembro de 2023 (fontes: g20.org e au.int). Os 85% da riqueza mundial são da página oficial do G20.",
+ "«Fórum» não está definido no manual; a definição do cartão é a corrente. O que importa: nem o G7 nem o G20 aprovam leis nem têm sede."
+],
+"a3": [
+ "Plano (cerca de 50 minutos): do problema ao tratado, 10 minutos; cada vez mais organizações, 5; mundial ou regional, 8; jogo relâmpago, 5; duas famílias, 3; jogo final, 7.",
+ "A aula mais «teórica» do tema. A animação do tratado dá-lhe um mecanismo: problema comum, Estados soberanos, tratado, órgãos comuns, novos membros."
+],
+"a3-nascer": [
+ "O manual diz que as organizações internacionais surgiram em meados do século XIX, para a cooperação técnica entre as potências europeias. O exemplo é meu: a União Telegráfica Internacional, criada em Paris em 1865 por vinte Estados, hoje União Internacional de Telecomunicações (está na lista de organismos da ONU do manual, com a sigla UIT). Outro exemplo da mesma época: a União Postal Universal, de 1874.",
+ "«Estado soberano» e «tratado» aparecem na definição do manual sem serem explicados; as duas definições dos cartões são as correntes, em linguagem simples.",
+ "Pergunta para a turma, antes do último momento: o que acontece se um Estado assinar e depois não cumprir? (Liga ao jogo do fundo comum.)"
+],
+"a3-historia": [
+ "Os quatro passos são os quatro pontos do teu diapositivo «Organizações internacionais»: meados do século XIX; século XX (depois das guerras mundiais e da Guerra Fria); interdependência crescente a partir de meados do século XX; integração em espaços económicos e políticos."
+],
+"a3-abrangencia": [
+ "Corresponde às figuras 3 e 4 do manual. Usei só os exemplos que não levantam dúvidas: mundiais, a ONU, a Organização Mundial do Comércio, o Fundo Monetário Internacional e o Banco Mundial; regionais, a Organização dos Estados Americanos, a União Europeia, a União Africana e a Comunidade dos Países de Língua Portuguesa.",
+ "A figura 3 do manual põe a OCDE, a Organização para a Segurança e Cooperação na Europa e o Conselho da Europa entre as de «abrangência mundial». As duas últimas são europeias e a OCDE tem 38 membros: deixei-as de fora para não ensinar uma classificação discutível.",
+ "A Comunidade dos Países de Língua Portuguesa tem nove membros (Angola, Brasil, Cabo Verde, Guiné-Bissau, Guiné Equatorial, Moçambique, Portugal, São Tomé e Príncipe, Timor-Leste) e sede em Lisboa. O mapa não desenha Cabo Verde nem São Tomé e Príncipe à escala (são demasiado pequenos), mas as linhas chegam lá."
+],
+"a3-familias": [
+ "Prepara as duas definições que vêm a seguir: organização intergovernamental (aula 4) e organização não governamental (aula 7)."
+],
+"a4": [
+ "Plano (cerca de 50 minutos): os quatro degraus, 12 minutos; jogo «Que degrau é este?», 5; o mapa, 12; jogo «Portugal pertence?», 4; jogo final, 7. É a aula mais cheia: se faltar tempo, «Portugal pertence?» abre a aula 5.",
+ "A pergunta de abertura parte de uma coisa que os alunos fazem: comprar na internet. Uma encomenda vinda de Espanha não passa na alfândega; uma vinda de fora da União Europeia passa."
+],
+"a4-degraus": [
+ "São os quatro tipos de associação de Estados do manual, pela mesma ordem e com as mesmas definições: zona de comércio livre, união aduaneira, mercado comum, união económica e monetária. A animação mostra que cada degrau acrescenta uma coisa ao anterior.",
+ "Como ler a animação: três países (azul, laranja, verde) e, à esquerda, o resto do mundo (cinzento). As cancelas entre eles são as alfândegas; os muros à frente de cada país são a tarifa que cada um cobra a quem vem de fora (alturas diferentes = tarifas diferentes). No terceiro degrau aparecem um peão (as pessoas) e pontos dourados (os capitais) a circular; no quarto, as três moedas diferentes dão lugar a uma só.",
+ "Exemplos: mantive os do manual para os três primeiros degraus (NAFTA, Mercosul, União Europeia). No quarto, o manual dá a Comunidade de Estados Independentes, «que mantém o rublo como moeda»: não é exato (cada um desses países tem hoje a sua moeda), por isso usei a zona euro, que os alunos conhecem. São 21 países desde 1 de janeiro de 2026, com a entrada da Bulgária (Banco Central Europeu).",
+ "A definição de organização intergovernamental é a do manual. «Tarifa alfandegária» não está definida no manual; o cartão explica-a em linguagem simples."
+],
+"a4-mapa": [
+ "Corresponde à figura 6 do manual e à atividade 4 («indica um país-membro de cada organização» e «refere as organizações a que Portugal pertence»). Os países pintados são os membros em dezembro de 2026.",
+ "NAFTA: em vigor desde 1994; foi substituído em 2020 por um novo acordo entre os mesmos três países (em inglês, USMCA). Em julho de 2026, na revisão prevista no próprio acordo, os Estados Unidos não aceitaram renová-lo na forma atual; continua em vigor até 2036, com revisões anuais. A rever se o assunto voltar às notícias.",
+ "Mercosul: Argentina, Brasil, Paraguai e Uruguai, mais a Bolívia, membro de pleno direito desde 2024. A parte comercial do acordo entre a União Europeia e o Mercosul aplica-se, a título provisório, desde 1 de maio de 2026: bom exemplo de atualidade, se houver tempo.",
+ "Comunidade para o Desenvolvimento da África Austral: o manual diz «fundada em 1994»; o tratado é de 1992. Comunidade de Estados Independentes: o manual fala em 11 repúblicas; hoje participam menos (a Geórgia saiu, a Ucrânia deixou de participar, a Moldávia está de saída). O mapa pinta oito e o diapositivo não dá número.",
+ "NATO: 32 países desde a entrada da Suécia, em março de 2024. Portugal é um dos doze fundadores (1949). A frase «um ataque a um é um ataque a todos» resume o artigo 5.º do Tratado do Atlântico Norte.",
+ "Organização dos Países Exportadores de Petróleo: criada em 1960, sede em Viena. Os Emirados Árabes Unidos anunciaram a saída com efeitos a 1 de maio de 2026 (Angola tinha saído em 2024); o mapa mostra os onze membros que ficam. A confirmar no dia, porque a página da organização demorou a atualizar a lista.",
+ "OCDE: 38 países; a convenção foi assinada em 1960 e entrou em vigor em 1961. Portugal é fundador.",
+ "Portugal: ONU desde 14 de dezembro de 1955; Comunidade Económica Europeia (hoje União Europeia) desde 1 de janeiro de 1986; Comunidade dos Países de Língua Portuguesa desde a fundação, em 1996. Estas datas não estão no manual."
+],
+"a5": [
+ "Plano (cerca de 50 minutos): nasce em 1945, 8 minutos; seis órgãos, 10; o veto, 10; jogo «Passa ou não passa?», 5; jogo final, 7.",
+ "Corresponde à página «Organismos especializados da ONU» do manual (texto de abertura e quadro dos principais órgãos)."
+],
+"a5-fundacao": [
+ "Do manual: criada em 1945 por 51 países; hoje 193; quatro pilares do Preâmbulo da Carta (paz e segurança, direitos humanos, Estado de Direito e desenvolvimento); sede em Nova Iorque e três sedes subsidiárias, em Genebra, Viena e Nairobi.",
+ "A Carta foi assinada em São Francisco a 26 de junho de 1945 e entrou em vigor a 24 de outubro (Dia das Nações Unidas). No primeiro momento, os países a escuro são alguns dos mais atingidos pela guerra; é uma ilustração, não uma lista.",
+ "«Dezenas de milhões de mortos»: as estimativas para a Segunda Guerra Mundial variam entre 70 e 85 milhões."
+],
+"a5-orgaos": [
+ "Os seis quadros do manual, com as mesmas funções. Um reparo: a Carta das Nações Unidas tem seis órgãos principais, e o sexto é o Conselho de Tutela (parado desde 1994), não os organismos especializados. Mantive a arrumação do manual porque é a que os alunos têm no livro.",
+ "António Guterres: Secretário-Geral desde 1 de janeiro de 2017; o segundo mandato termina a 31 de dezembro de 2026. Foi primeiro-ministro de Portugal e Alto-Comissário das Nações Unidas para os Refugiados. Quando o sucessor for escolhido, acrescentar o nome à nota do peão (index.html, capítulo «orgaos», terceiro momento).",
+ "O Tribunal Internacional de Justiça fica em Haia e tem 15 juízes. Não confundir com o Tribunal Penal Internacional, que julga pessoas e não pertence à ONU."
+],
+"a5-veto": [
+ "O veto não está no manual; acrescentei-o porque explica muitas notícias que os alunos ouvem. Regra (artigo 27.º da Carta): as decisões precisam de 9 votos a favor em 15, e nenhum dos cinco membros permanentes pode votar contra. A abstenção de um membro permanente não bloqueia.",
+ "Como ler a animação: os cinco peões dourados, ao fundo, são os membros permanentes. Verde = a favor; vermelho = contra; cinzento = abstenção. A lâmpada no meio fica verde se a decisão passa e vermelha se cai.",
+ "O caso de 2026 é real: o Conselho de Segurança tem de recomendar à Assembleia-Geral o próximo Secretário-Geral. Entre 30 de julho e 30 de novembro fez dez votações informais; na décima, a candidata mais votada, Rebeca Grynspan, da Costa Rica, teve 11 votos de encorajamento e 4 contra, dois deles de membros permanentes (fontes: Security Council Report e imprensa). São votações informais, mas mostram onde estão os vetos.",
+ "A REVER NO DIA: quando deres esta aula, o Secretário-Geral pode já estar escolhido (o mandato começa a 1 de janeiro de 2027). Nesse caso, acrescentar uma frase ao quarto momento com o nome e a data. A história das dez votações continua a servir de exemplo.",
+ "O último momento apresenta os dois argumentos habituais sem tomar partido. Não é para debate: chega pedir braços no ar (ou tecla P, pergunta rápida, «verdadeiro ou falso») e seguir para o jogo."
+],
+"a6": [
+ "Plano (cerca de 50 minutos): a Declaração, 7 minutos; o Aljube, 12; jogo «Que direito foi violado?», 6; votação da turma, 6; jogo final, 7.",
+ "É o «estudo de caso 1» do manual: Declaração Universal dos Direitos Humanos e Museu do Aljube. A atividade do manual pedia um debate em grupo; aqui, a identificação dos direitos violados (atividade 3.2) faz-se em jogo, e a importância da Declaração (3.1) numa votação.",
+ "Se algum aluno tiver familiares que foram presos políticos ou que viveram a guerra colonial, pode querer contar. Vale a pena dar-lhe espaço."
+],
+"a6-dudh": [
+ "Aprovada pela Assembleia-Geral da ONU a 10 de dezembro de 1948, em Paris; 30 artigos. As citações são da tradução portuguesa oficial (Diário da República, I Série, n.º 57, de 9 de março de 1978).",
+ "«Direitos humanos» não está definido no manual; a definição do cartão é simples de propósito. Portugal só entrou na ONU em 1955, ainda em ditadura."
+],
+"a6-aljube": [
+ "Factos que não estão no manual (o manual mostra só fotografias do museu): o Aljube foi cadeia política da ditadura até 1965; por lá passaram milhares de presos, levados pela polícia política (a PIDE, a partir de 1945); o museu abriu a 25 de abril de 2015. Fonte: Museu do Aljube, Resistência e Liberdade (museudoaljube.pt).",
+ "Os quatro artigos citados são os que as fotografias do manual sugerem: as celas (artigo 9.º), o interrogatório (artigo 5.º), os ficheiros e a censura (artigo 19.º). O artigo 20.º (reunião e associação) completa o quadro. A animação não mostra violência: há um preso, um polícia, um jornal riscado e um grupo.",
+ "As celas mais pequenas do Aljube ficaram conhecidas como «curros» ou «gavetas»: cerca de um metro por dois. Se houver possibilidade de visita de estudo, o museu fica junto à Sé de Lisboa."
+],
+"a6-escolha": [
+ "Votação sem resposta certa: as barras da turma aparecem ao lado do código QR. A segunda pergunta («porquê?», uma frase) só tu a vês, na folha.",
+ "Não é um debate: mostrar o resultado, ler em voz alta duas ou três justificações (sem dizer de quem são) e fechar com a frase final. O artigo 26.º é o direito à educação."
+],
+"a7": [
+ "Plano (cerca de 50 minutos): três organizações, 10 minutos; a força da opinião pública, 8; jogo «De que família é?», 5; pesquisa em pares, 10; jogo final, 7. Se faltar tempo, a pesquisa cai.",
+ "Corresponde às páginas do manual sobre as organizações não governamentais (Amnistia Internacional, Greenpeace, Médicos Sem Fronteiras) e à atividade 5."
+],
+"a7-ong": [
+ "Do manual: Amnistia Internacional (movimento global em mais de 150 países, independente, financiado por quotas e donativos); Greenpeace (1971, protesto contra os testes nucleares dos Estados Unidos no Alasca, doze pessoas num barco de pesca alugado, intercetados pela Guarda Costeira, criação de um santuário de aves); Médicos Sem Fronteiras (criada em França em 1971 por médicos e jornalistas, voluntários no Biafra no fim dos anos 1960; Nobel da Paz em 1999).",
+ "Acrescentado: a Amnistia nasceu em Londres, em 1961, de um artigo do advogado Peter Benenson. Segundo a própria organização, o artigo foi escrito depois de ele ler que dois estudantes portugueses tinham sido presos por brindarem à liberdade; os historiadores nunca conseguiram identificar esses estudantes. É uma boa ponte com a aula anterior, desde que se diga que é a versão da organização.",
+ "O manual fala em «mais de 7 milhões de pessoas»; a Amnistia fala hoje em mais de 10 milhões. O diapositivo diz apenas «milhões».",
+ "No mapa, a ilha dos testes (Amchitka, nas Aleutas) está desenhada do lado esquerdo; na realidade fica mesmo em cima da linha de mudança de data. O barco chamava-se Phyllis Cormack."
+],
+"a7-pressao": [
+ "É o parágrafo do manual sobre o papel das organizações não governamentais: a sua atividade «influencia a formação da opinião pública, nacional e internacional, exercendo, por essa via, pressão sobre os Estados que identificam como violadores de direitos humanos ou que governam de forma antidemocrática»; e também «ações de cariz humanitário, ambiental ou outro».",
+ "«Opinião pública» não está definida no manual. Pergunta para a turma: já assinaram alguma petição? Já deixaram de comprar uma marca por causa de uma notícia?",
+ "O quinto momento diz «nem sempre, e raramente depressa» de propósito: a pressão não funciona como um interruptor."
+],
+"a7-noticias": [
+ "É a atividade 5 do manual (notícias com exemplos de ações de cada organização), em pares e com tempo marcado. As respostas escrevem-se no telemóvel (botão «Escrever a resposta no telemóvel»; o botão ao lado, «Respostas da turma», abre o código QR) e ficam na folha.",
+ "O código QR do diapositivo leva à página da Amnistia em Portugal. Os Médicos Sem Fronteiras não têm página em português de Portugal."
+],
+"a8": [
+ "Plano (cerca de 50 minutos): 17 objetivos, 8 minutos; a fome, 10; crianças e saúde, 10; jogo «Quem trata disto?», 6; jogo final, 7.",
+ "Corresponde às páginas do manual sobre o Programa das Nações Unidas para o Desenvolvimento (com a Agenda 2030), a Organização para a Alimentação e a Agricultura, o Programa Mundial de Alimentação, a UNICEF e a Organização Mundial da Saúde."
+],
+"a8-ods": [
+ "Do manual: os Objetivos de Desenvolvimento Sustentável foram pensados a partir dos Objetivos de Desenvolvimento do Milénio (2000 a 2015) e vão mais longe; aplicam-se a países desenvolvidos e em desenvolvimento; «ninguém deve ser deixado para trás». O Programa das Nações Unidas para o Desenvolvimento existe desde 1966 e avalia todos os anos a progressão.",
+ "Os números dos quadrados são os dos objetivos; as cores aproximam-se das oficiais. Os nomes em português de Portugal: 1, erradicar a pobreza; 2, erradicar a fome; 3, saúde de qualidade; 4, educação de qualidade; 13, ação climática; 14, proteger a vida marinha; 15, proteger a vida terrestre.",
+ "«Desenvolvimento sustentável»: a expressão «sem comprometerem as gerações futuras» está no texto do manual sobre o Programa para o Meio Ambiente."
+],
+"a8-fome": [
+ "Números atualizados (o manual citava 780 milhões, de uma notícia de 2023): 645 milhões de pessoas passaram fome em 2025, 7,8% da população mundial, e pela primeira vez África tem mais pessoas com fome do que a Ásia. Fonte: O Estado da Segurança Alimentar e da Nutrição no Mundo 2026, das Nações Unidas (julho de 2026).",
+ "Programa Mundial de Alimentação: o manual fala em 90 milhões de pessoas por ano; em 2025 foram 121 milhões (wfp.org). Sede em Roma, como a da FAO. As pressões são as do manual: falta de acesso às zonas de guerra e falta de financiamento, que obriga a cortar rações.",
+ "No mapa, as rotas de ajuda são ilustrativas. Gaza aparece porque é o exemplo das notícias do manual."
+],
+"a8-criancas": [
+ "UNICEF: sede em Nova Iorque; a única organização mundial dedicada especificamente às crianças (manual). Convenção sobre os Direitos da Criança: adotada a 20 de novembro de 1989, 54 artigos, quatro pilares (manual).",
+ "Acrescentado: 196 Estados ratificaram a Convenção; só os Estados Unidos não o fizeram. No mapa aparecem a cinzento.",
+ "Organização Mundial da Saúde: a definição de saúde é a do manual. Se os alunos perguntarem: os Estados Unidos saíram da organização a 22 de janeiro de 2026. O diapositivo não fala nisso; é um bom exemplo de que a participação é voluntária e de que as organizações dependem do dinheiro dos membros."
+],
+"a9": [
+ "Plano (cerca de 50 minutos): estimativa, 3 minutos; refugiados, 10; oito mil milhões, 7 (primeiro corte); ambiente, cultura e voluntários, 9; sopa de siglas, 5; jogo final, 7.",
+ "Corresponde às páginas do manual sobre o Alto Comissariado para os Refugiados, o Fundo de População, o Programa para o Meio Ambiente, a UNESCO e o Programa de Voluntários."
+],
+"a9-quantos": [
+ "Uma estimativa com cursor (de 0 a 300 milhões). Conta como certa entre 100 e 140. Depois de todos responderem, o slide seguinte mostra o número.",
+ "117,8 milhões de pessoas deslocadas à força no fim de 2025, uma em cada 70; em 2024 eram 123,2 milhões. Fonte: Alto Comissariado das Nações Unidas para os Refugiados, Global Trends 2025 (junho de 2026). O número junta refugiados (os que atravessaram uma fronteira) e deslocados dentro do próprio país. Portugal tem cerca de 10,7 milhões de habitantes."
+],
+"a9-refugiados": [
+ "Números atualizados (o manual citava 108,4 milhões, de 2022). Os motivos e as três soluções (repatriamento, integração local ou noutro país) são os do manual. A definição de refugiado do cartão é a corrente, simplificada.",
+ "65% dos refugiados vivem em países vizinhos do seu (Global Trends 2025). No mapa, os percursos e os campos são ilustrativos.",
+ "É um tema que pode tocar alunos da turma. A animação mostra percursos, não sofrimento."
+],
+"a9-populacao": [
+ "É a figura 8 do manual transformada em escada: mil milhões em 1804, 2 mil milhões em 1927 (123 anos), e depois 1960, 1974, 1987, 1999, 2011 e 2022 (8 mil milhões). As duas últimas barras, a azul, são previsões.",
+ "O manual fala num pico de 10,4 mil milhões nos anos 2080; a revisão de 2024 das Nações Unidas aponta para cerca de 10,3 mil milhões a meio dessa década. O diapositivo diz «cerca de 10 mil milhões».",
+ "Fundo de População das Nações Unidas: criado em 1969 (manual)."
+],
+"a9-planeta": [
+ "Programa das Nações Unidas para o Meio Ambiente: sede em Nairobi, criado em 1972; a definição de economia verde é a do manual. Tratado dos plásticos: as negociações começaram em 2022 e deviam ter acabado em 2024; em 2026 continuavam sem acordo. A rever: se entretanto houver tratado, mudar a frase do segundo momento.",
+ "UNESCO: fundada em 1945, sede em Paris (manual). Acrescentado: a Torre de Belém e o Mosteiro dos Jerónimos são Património Mundial desde 1983; o fado é Património Cultural Imaterial da Humanidade desde 2011.",
+ "Programa de Voluntários das Nações Unidas: sede em Bona; cerca de 70% servem fora do seu país (manual)."
+],
+"a10": [
+ "Aula só de jogos. Sugestão (cerca de 50 minutos): o tema em oito ideias, 6 minutos; «Quem sou eu?» ao vivo, 8; o grande jogo ao vivo, com pódio, 14; o fundo comum, a desforra, 10. O verdadeiro ou falso fica para quem acabar mais cedo ou para estudar em casa.",
+ "Os dois jogos grandes funcionam melhor em «Jogar ao vivo»: uma pergunta de cada vez, classificação entre perguntas e pódio no fim. A classificação com nomes pede a tua chave de professor."
+],
+"levar": [
+ "As oito ideias cobrem as nove aulas e são o guião do teste. Um clique de cada vez; pedir à turma um exemplo para cada uma antes de avançar."
+],
+"relampago-final": [
+ "Dez frases sem tempo. No telemóvel (botão «Responder no telemóvel»), cada aluno responde ao seu ritmo e vê a explicação de cada frase."
+],
+"a10-desforra": [
+ "O mesmo jogo da aula 1. Jogar uma ronda «Sem regras» e uma «Com tratado» e comparar com a tabela: o que mudou desde a primeira aula? É a conclusão do tema."
+],
+"teste": [
+ "O teste não tem diapositivos. A turma tem 50 minutos e, pela regra da escola, o teste não deve ser difícil."
+],
+"fontes": [
+ "Tudo o que não vem do manual está assinalado nas notas de cada diapositivo, com a fonte. Os números de 2025 e 2026 (fome, refugiados, zona euro, membros das organizações, escolha do Secretário-Geral) foram confirmados em dezembro de 2026: vale a pena revê-los se o tema for dado noutro ano."
+]
+};

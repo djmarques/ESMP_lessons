@@ -47,7 +47,7 @@ Quem tem «reduzir movimento» ligado no sistema vê menos papelinhos e nada aba
 | Ficheiro | O que faz |
 | --- | --- |
 | `vivo.js` | A ligação entre o projetor e os telemóveis («salas»), usada pelos dois lados |
-| `jogos.js` | Os jogos de turma: desenho e regras (mariposas, fábrica de sapatos, neurónio, reagir e decidir, treinar ao espelho) |
+| `jogos.js` | Os jogos de turma: desenho e regras (mariposas, fábrica de sapatos, neurónio, reagir e decidir, treinar ao espelho, neurónio que faz contas, rede, fundo comum) |
 | `aovivo.js` | O lado do professor: questionário ao vivo, classificação, jogos |
 
 O `aula.js` carrega estes três ficheiros sozinho. Precisa do script do Google na versão 4 (ver `respostas/LEIA-ME.md`) e do site publicado.
@@ -65,11 +65,13 @@ O `aula.js` carrega estes três ficheiros sozinho. Precisa do script do Google n
 - **Um neurónio que faz contas** (`perceptrao`): cada telemóvel é um neurónio com duas entradas (0 ou 1), dois pesos e um limiar. O aluno soma e decide «dispara» ou «não dispara» em oito casos. O projetor mostra, para cada combinação de entradas, que parte da turma disparou, e o nome da operação («OU», «E», «A, mas não B»).
 - **A turma é uma rede** (`rede`): cada telemóvel recebe um papel, sensor de um segmento ou neurónio de um algarismo, e a turma reconhece um algarismo de sete segmentos em dois passos (primeiro os sensores, depois os algarismos). Onde há vários alunos no mesmo papel conta a maioria; onde não há ninguém, o computador faz de neurónio.
 
+- **O fundo comum** (`fundo`, dezembro de 2026): cada telemóvel é um país com 10 moedas e decide, em segredo, quantas põe num fundo comum (0, 5 ou 10). O fundo duplica e é dividido por todos, tenham dado ou não. O projetor mostra quantos escolheram cada opção, o fundo e com quanto ficou cada grupo, sem nomes. «Sem regras», quem não dá nada fica a ganhar; «Com tratado» (todos prometem dar as 10 e quem der menos paga uma multa de 12), deixa de compensar ficar de fora. Feito para a Área de Integração do 11.º ano (`ai-2ano/organizacoes-internacionais`, slides «O fundo comum»), mas abre em qualquer aula. Tem a mesma forma dos jogos de dezembro: uma entrada em `TURMA` e a letra `c` em `LETRA`.
+
 Os quatro primeiros têm a mesma forma (`jogar` no telemóvel, `painel` no projetor) e usam uma só função em `aovivo.js` (`jogoDeTurma`). A rede tem a sua própria função (`rede`, secção 3d), porque uma ronda tem dois passos: o projetor publica o passo 1, recolhe as respostas, e publica o passo 2 com os sinais dos sensores; o telemóvel desenha cada passo com `jogos.rede.telefone` e continua a ler o estado da sala. Foram feitos para Psicologia (pasta `psicologia/m4-aprendizagem`, slides `s-j-…` e `s-ia-…`), mas abrem em qualquer aula.
 
 **Classificação** de uma atividade feita ao ritmo de cada um: janela «Respostas da turma» → «🏆 Classificação». Mostra nomes, por isso pede a tua chave de professor.
 
-**Um botão dentro de um slide:** `<button type="button" data-esmp-jogo="mariposas">Jogar com a turma toda</button>` (ou `"fabrica"`, `"neuronio"`, `"reflexo"`, `"treino"`, `"perceptrao"`, `"rede"`). Exemplos: AI 11.º, slides «Jogo: sê o pássaro» e «Adam Smith: a fábrica de alfinetes».
+**Um botão dentro de um slide:** `<button type="button" data-esmp-jogo="mariposas">Jogar com a turma toda</button>` (ou `"fabrica"`, `"neuronio"`, `"reflexo"`, `"treino"`, `"perceptrao"`, `"rede"`, `"fundo"`). Exemplos: AI 11.º, slides «Jogo: sê o pássaro» e «Adam Smith: a fábrica de alfinetes».
 
 Na sala de espera, clicar num nome tira esse telemóvel do jogo (para nomes que não são nomes).
 

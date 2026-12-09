@@ -27,6 +27,11 @@
                           neurónios de algarismos reconhecem um algarismo de
                           sete segmentos, em dois passos. Tem a sua própria
                           forma: telefone(host, o) e painel(host).
+   ESMP.jogos.fundo       «O fundo comum»: cada telemóvel é um país com 10 moedas
+                          e decide quantas põe num fundo que duplica e é
+                          dividido por todos. O projetor mostra o que a turma
+                          decidiu e com quanto ficou cada grupo (cooperação,
+                          tratados, organizações internacionais).
    Os quatro primeiros têm a mesma forma: jogar(host, { modo, semente, dur, espera })
    no telemóvel e painel(host, { modo, semente, memoria }) no projetor.
    Os desenhos são feitos aqui, com as cores escritas no próprio SVG, para
@@ -1006,6 +1011,119 @@
         resp.setAttribute('font-size', quais.length > 2 ? 56 : 124);
         resp2.textContent = vals === null ? '' : quais.length === 1 ? '' : quais.length ? 'dispararam vários' : 'nenhum disparou';
         return quais;
+      }
+    };
+  };
+
+  /* ================= 8. O fundo comum (cooperar ou ficar de fora) ================= */
+  /* Um jogo de bens públicos, feito para a Área de Integração (o papel das
+     organizações internacionais). Cada telemóvel é um país com 10 moedas e
+     decide, em segredo, quantas põe no fundo comum: 0, 5 ou 10. O fundo
+     duplica e é dividido por todos, tenham dado ou não. Se todos derem tudo,
+     cada um fica com 20; mas quem não dá nada recebe a sua parte na mesma e
+     fica com mais do que os que deram. «Com tratado», todos se comprometem a
+     dar as 10 moedas e quem der menos paga uma multa de 12: deixa de compensar
+     ficar de fora. O projetor mostra quantos países escolheram cada
+     opção, o fundo a duplicar e com quanto ficou cada grupo.
+     Mostra o mecanismo (porque é que a cooperação precisa de regras); não é
+     uma experiência controlada. */
+  const FC = J.fundo = { DUR: 15000, MOEDAS: 10, MULTA: 12, OPCOES: [0, 5, 10], MODOS: { livre: 'Sem regras', tratado: 'Com tratado' } };
+  /** Com quanto fica um país que deu `d`, quando cada um recebe `parte` do fundo já duplicado (nunca menos de zero). */
+  FC.fica = (modo, d, parte) => Math.max(0, FC.MOEDAS - d + parte - (modo === 'tratado' && d < FC.MOEDAS ? FC.MULTA : 0));
+  /** Telemóvel: três botões; a escolha pode mudar até o tempo acabar. Devolve uma promessa com { d: 0 | 5 | 10 }. */
+  FC.jogar = function (host, o) {
+    const W = 600, H = 640, tratado = o.modo === 'tratado';
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-quadro" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Três botões: não dar nada, dar metade ou dar tudo"></svg><p class="jg-msg">' +
+      'És um país e tens <b>10 moedas</b>. O que puseres no fundo comum <b>duplica</b> e é dividido por todos os países.' + (tratado ? ' <b>Tratado:</b> todos prometeram pôr as 10; quem puser menos paga uma multa de ' + FC.MULTA + '.' : '') + '</p>';
+    const svg = host.querySelector('svg'), conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span');
+    svg.style.touchAction = 'none';
+    svgEl('rect', { width: W, height: H, rx: 22, fill: '#18222B' }, svg);
+    texto(svg, 300, 62, tratado ? 'Com tratado: menos de 10 dá multa' : 'Sem regras: decides como quiseres', { 'font-size': 30, 'text-anchor': 'middle', 'font-weight': 700, fill: tratado ? '#FFD27A' : '#8FC4E8' });
+    const DEF = [['Não dou nada', 'fico com as minhas 10', '#5E7F99'], ['Dou metade', '5 para o fundo, 5 para mim', '#C8A24A'], ['Dou tudo', '10 para o fundo comum', '#F0A673']];
+    const botoes = DEF.map((b, i) => {
+      const y = 100 + i * 176, g = svgEl('g', {}, svg), r = svgEl('rect', { x: 30, y: y, width: 540, height: 156, rx: 26, fill: b[2], stroke: '#F6F3EC', 'stroke-width': 0 }, g);
+      texto(g, 62, y + 70, b[0], { 'font-size': 50, 'font-weight': 700, fill: '#1E2A33' }); texto(g, 62, y + 118, b[1], { 'font-size': 28, fill: '#1E2A33' });
+      texto(g, 540, y + 100, String(FC.OPCOES[i]), { 'font-size': 84, 'font-weight': 700, 'text-anchor': 'end', fill: '#1E2A33', opacity: 0.55 });
+      g.style.cursor = 'pointer'; return { g: g, r: r };
+    });
+    if (o.cartaz) return null;
+    return new Promise(resolve => {
+      let vivo = false, escolha = -1, t0 = 0;
+      const pintar = () => botoes.forEach((b, i) => { b.g.setAttribute('opacity', escolha < 0 || i === escolha ? 1 : 0.35); b.r.setAttribute('stroke-width', i === escolha ? 8 : 0); });
+      botoes.forEach((b, i) => b.g.addEventListener('pointerdown', ev => { ev.preventDefault(); if (!vivo) return; escolha = i; pintar(); som(660 + i * 160, 0.1, 0.08); vibrar(20); conta.textContent = 'Podes mudar até o tempo acabar'; }));
+      function fim() {
+        if (!vivo) return; vivo = false; barra.style.width = '0%';
+        const d = escolha < 0 ? 0 : FC.OPCOES[escolha];
+        if (escolha < 0) { escolha = 0; pintar(); }
+        conta.textContent = d ? 'Puseste ' + d + ' moedas no fundo' : 'Não puseste nada no fundo';
+        host.querySelector('.jg-msg').textContent = 'Agora olha para o ecrã da sala: o que os outros países fizeram, e com quanto ficaste.';
+        resolve({ d: d });
+      }
+      contagem(conta, o.espera, () => {
+        vivo = true; t0 = performance.now(); conta.textContent = 'Quanto pões no fundo comum?';
+        (function tic() { if (!vivo) return; const resto = o.dur - (performance.now() - t0); barra.style.width = Math.max(0, resto / o.dur * 100) + '%'; if (resto <= 0) return fim(); requestAnimationFrame(tic); })();
+      });
+    });
+  };
+  FC.valido = d => d && typeof d.d === 'number';
+  FC.COLUNAS = ['Ronda', 'Regras', 'Países', 'Deram tudo', 'Não deram nada', 'Quem deu tudo ficou com', 'Quem não deu nada ficou com'];
+  /** Projetor: quantos países escolheram cada opção, o fundo a duplicar e com quanto ficou cada grupo. */
+  FC.painel = function (host, o) {
+    const W = 1200, H = 600, COR = ['#5E7F99', '#C8A24A', '#F0A673'], NOME = ['não deu nada', 'deu metade', 'deu tudo'], X0 = 60, LARG = 150, BASE = 430, ALT = 300;
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="O fundo comum: quantos países deram 0, 5 ou 10 moedas, e com quanto ficou cada grupo"></svg>';
+    const svg = host.querySelector('svg'); let barras = [], contas = [], linhas = [], lFundo = null, lParte = null, lTodos = null;
+    function base() {
+      svg.replaceChildren(); svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+      texto(svg, 40, 52, o.modo === 'tratado' ? 'Com tratado: quem der menos de 10 paga uma multa de ' + FC.MULTA : 'Sem regras', { 'font-size': 34, 'font-weight': 700, fill: '#FFD27A' });
+      texto(svg, X0, 100, 'O que cada país pôs no fundo', { 'font-size': 24, opacity: 0.8 });
+      barras = []; contas = []; linhas = [];
+      FC.OPCOES.forEach((d, i) => {
+        const x = X0 + i * (LARG + 30);
+        svgEl('rect', { x: x, y: BASE - ALT, width: LARG, height: ALT, rx: 10, fill: '#0F171D' }, svg);
+        barras.push(svgEl('rect', { x: x, y: BASE, width: LARG, height: 0, rx: 10, fill: COR[i] }, svg));
+        contas.push(texto(svg, x + LARG / 2, BASE - 14, '', { 'font-size': 44, 'font-weight': 700, 'text-anchor': 'middle' }));
+        texto(svg, x + LARG / 2, BASE + 46, String(d), { 'font-size': 46, 'font-weight': 700, 'text-anchor': 'middle', fill: COR[i] });
+        texto(svg, x + LARG / 2, BASE + 78, d === 1 ? 'moeda' : 'moedas', { 'font-size': 22, 'text-anchor': 'middle', opacity: 0.8 });
+      });
+      lFundo = texto(svg, 660, 150, '', { 'font-size': 36, 'font-weight': 700 });
+      lParte = texto(svg, 660, 204, '', { 'font-size': 32, fill: '#FFD27A', 'font-weight': 700 });
+      FC.OPCOES.forEach((d, i) => linhas.push(texto(svg, 660, 290 + i * 62, '', { 'font-size': 32, fill: COR[i], 'font-weight': 700 })));
+      lTodos = texto(svg, 660, 520, '', { 'font-size': 28, opacity: 0.9 });
+    }
+    return {
+      preparar: base,
+      aoVivo: null,
+      repetir: function (res, dizer) {
+        base();
+        const n = res.length, c = FC.OPCOES.map(d => res.filter(r => r.d.d === d).length), soma = res.reduce((t, r) => t + r.d.d, 0), parte = n ? 2 * soma / n : 0, maior = Math.max(1, c[0], c[1], c[2]);
+        const fica = FC.OPCOES.map(d => FC.fica(o.modo, d, parte));
+        if (dizer) dizer('Primeiro: o que cada país decidiu, em segredo.');
+        return new Promise(resolve => {
+          let passo = 0;
+          (function mais() {
+            if (passo < 3) {
+              const h = ALT * c[passo] / maior; barras[passo].setAttribute('y', BASE - h); barras[passo].setAttribute('height', h); contas[passo].textContent = String(c[passo]); contas[passo].setAttribute('y', Math.min(BASE - 14, BASE - h + 50));
+              contas[passo].setAttribute('fill', h > 70 ? '#1E2A33' : '#F6F3EC'); som(440 + passo * 160, 0.14, 0.07); passo++; return setTimeout(mais, 900);
+            }
+            if (passo === 3) { lFundo.textContent = 'Fundo: ' + soma + ' moedas × 2 = ' + 2 * soma; if (dizer) dizer('O fundo duplica…'); som(880, 0.2, 0.08); passo++; return setTimeout(mais, 1500); }
+            if (passo === 4) { lParte.textContent = 'Cada país recebe ' + virg(parte, parte % 1 ? 1 : 0) + ', tenha dado ou não'; if (dizer) dizer('…e é dividido por todos.'); som(990, 0.2, 0.08); passo++; return setTimeout(mais, 1700); }
+            if (passo < 8) {
+              const i = passo - 5;
+              if (c[i]) linhas[i].textContent = 'Quem ' + NOME[i] + ' ficou com ' + virg(fica[i], fica[i] % 1 ? 1 : 0);
+              else linhas[i].textContent = '';
+              if (c[i]) som(520 + i * 120, 0.14, 0.07);
+              passo++; return setTimeout(mais, c[i] ? 1100 : 50);
+            }
+            lTodos.textContent = 'Se todos tivessem dado tudo: 20 moedas para cada um.';
+            const melhor = fica[0] > fica[2] && c[0] && c[2];
+            const frase = !soma ? 'Ninguém pôs nada no fundo: cada país ficou com as suas <b>10 moedas</b>. Com cooperação total, seriam 20.'
+              : c[2] === n ? 'Todos deram tudo: cada país ficou com <b>20 moedas</b>, o dobro. É o melhor resultado para o grupo.'
+              : o.modo === 'tratado' ? 'Com o tratado, quem não cumpriu pagou a multa de ' + FC.MULTA + ': quem deu tudo ficou com <b>' + virg(fica[2], fica[2] % 1 ? 1 : 0) + '</b>, mais do que os outros. Deixou de compensar ficar de fora.'
+              : melhor ? 'Quem não deu nada ficou com <b>' + virg(fica[0], fica[0] % 1 ? 1 : 0) + '</b>; quem deu tudo, com <b>' + virg(fica[2], fica[2] % 1 ? 1 : 0) + '</b>. Quem não coopera ganha mais… enquanto houver quem pague.'
+              : 'Cada país recebeu <b>' + virg(parte, parte % 1 ? 1 : 0) + '</b> do fundo. Se todos tivessem dado tudo, seriam 20.';
+            resolve({ frase: frase, linha: [FC.MODOS[o.modo], n, c[2], c[0], c[2] ? virg(fica[2], fica[2] % 1 ? 1 : 0) : '–', c[0] ? virg(fica[0], fica[0] % 1 ? 1 : 0) : '–'] });
+          })();
+        });
       }
     };
   };

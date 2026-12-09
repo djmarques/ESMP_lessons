@@ -411,7 +411,10 @@
       msg: 'Vais treinar um gesto novo. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: a curva da turma.' },
     perceptrao: { letra: 'p', titulo: 'Um neurónio que faz contas: a turma toda', ir: 'Começar', nome: 'neurónio', plural: 'neurónios', jogando: 'Oito casos: olhos no telemóvel!',
       info: 'Cada telemóvel é um neurónio com duas entradas (0 ou 1), dois pesos e um limiar. Em cada caso, somam-se os pesos das entradas que estão a 1; se a soma chegar ao limiar, carrega-se em «Dispara». No fim, o ecrã mostra o que a turma respondeu em cada combinação, e que operação o neurónio faz. Joguem com limiar 1, com limiar 2 e com um peso negativo.',
-      msg: 'Vais ser um neurónio que faz contas. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: a tabela da turma.' }
+      msg: 'Vais ser um neurónio que faz contas. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: a tabela da turma.' },
+    fundo: { letra: 'c', titulo: 'O fundo comum: a turma toda', ir: 'Abrir a ronda', nome: 'país', plural: 'países', jogando: 'Cada país decide, em segredo: quanto põe no fundo comum?',
+      info: 'Cada telemóvel é um país com <b>10 moedas</b>. Cada um decide, em segredo, quantas põe no fundo comum: 0, 5 ou 10. O fundo <b>duplica</b> e é dividido por todos, tenham dado ou não. No fim, o ecrã mostra o que a turma decidiu e com quanto ficou cada grupo. Joguem duas vezes <b>sem regras</b> e depois <b>com tratado</b> (todos prometem dar as 10; quem der menos paga uma multa de 12).',
+      msg: 'Vais ser um país. Olha para o ecrã da sala.', fim: 'Olha para o ecrã da sala: com quanto ficou cada país.' }
   };
   function jogoDeTurma(id) {
     return async function () {
@@ -471,7 +474,7 @@
       }
     };
   }
-  const neuronio = jogoDeTurma('neuronio'), reflexo = jogoDeTurma('reflexo'), treino = jogoDeTurma('treino'), perceptrao = jogoDeTurma('perceptrao');
+  const neuronio = jogoDeTurma('neuronio'), reflexo = jogoDeTurma('reflexo'), treino = jogoDeTurma('treino'), perceptrao = jogoDeTurma('perceptrao'), fundo = jogoDeTurma('fundo');
 
   /* =====================================================================
      3d. A turma é uma rede: reconhecer um algarismo (comum/jogos.js, secção 7)
@@ -557,7 +560,7 @@
       const c = ctx.corpo.querySelector('.ev-controlos'); c.innerHTML = mini(); ligar(c);
     }
   }
-  const JOGOS = { mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede };
+  const JOGOS = { mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, fundo: fundo };
 
   /* ---------- menu «Ao vivo» (tecla J) e botões nos slides ---------- */
   function defDoSlide() {
@@ -577,7 +580,8 @@
       '<button type="button" data-j="reflexo"><b>Reagir e decidir</b><span>tempos de reação da turma, com e sem escolha (quanto tempo demora uma decisão)</span></button>' +
       '<button type="button" data-j="treino"><b>Treinar ao espelho</b><span>um gesto novo, oito alvos: a curva de aprendizagem da turma</span></button>' +
       '<button type="button" data-j="perceptrao"><b>Um neurónio que faz contas</b><span>entradas, pesos e limiar: o mesmo neurónio faz «OU» ou «E»</span></button>' +
-      '<button type="button" data-j="rede"><b>A turma é uma rede</b><span>cada telemóvel é um neurónio; juntos reconhecem um algarismo</span></button></div></div>');
+      '<button type="button" data-j="rede"><b>A turma é uma rede</b><span>cada telemóvel é um neurónio; juntos reconhecem um algarismo</span></button>' +
+      '<button type="button" data-j="fundo"><b>O fundo comum</b><span>cada telemóvel é um país: cooperar ou ficar de fora? (tratados, organizações internacionais)</span></button></div></div>');
     X.abrir(ov);
     ov.querySelector('.es-x').addEventListener('click', () => X.fechar(ov));
     ov.addEventListener('click', e => {
@@ -591,5 +595,5 @@
     b.addEventListener('click', () => { const f = JOGOS[b.dataset.esmpJogo]; if (f) f(); });
   });
 
-  window.ESMP_VIVO = { quiz: quiz, ranking: ranking, mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, menu: menu };
+  window.ESMP_VIVO = { quiz: quiz, ranking: ranking, mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, fundo: fundo, menu: menu };
 })();

@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="filme.css">
+<link rel="stylesheet" href="diagramas.css">
 </head>
 <body>
 
@@ -79,36 +80,13 @@
   </svg>
 </article>
 
-<article class="slide" id="tema" data-src="tema">
-  <p class="kicker">O tema-problema</p>
-  <h2>Será que existe uma única cultura humana, ou muitas culturas que se encontram?</h2>
-  <div class="cols" style="--n:2">
-    <div>
-      <p>Para responder, precisamos de perceber primeiro como o mundo ficou tão ligado. Dez aulas:</p>
-      <ol class="steps-list dez">
-        <li>A viagem de um telemóvel.</li>
-        <li>Um estreito e três dimensões.</li>
-        <li>Capitalismo comercial: as rotas do mundo.</li>
-        <li>Capitalismo industrial: a máquina e a fábrica.</li>
-        <li>Capitalismo financeiro: dinheiro que gera dinheiro.</li>
-        <li>A aldeia global: transportes e comunicação.</li>
-        <li>Pessoas em movimento: as migrações.</li>
-        <li>Cultura global ou globalização das culturas?</li>
-        <li>Debate e revisão.</li>
-        <li>Teste.</li>
-      </ol>
-    </div>
-    <div>
-      <div class="card sand" data-step="1">
-        <p class="label">Três dimensões da globalização</p>
-        <p class="h3"><i class="fa-solid fa-ship"></i> Económica <span class="small">· aulas 1 a 4</span></p>
-        <p class="h3"><i class="fa-solid fa-coins"></i> Financeira <span class="small">· aula 5</span></p>
-        <p class="h3"><i class="fa-solid fa-music"></i> Cultural <span class="small">· aulas 6 a 8</span></p>
-      </div>
-      <p class="take" data-step="2">Na aula 9, cada um de vós defende uma resposta à pergunta do tema.</p>
-    </div>
+<article class="slide cine dg" id="tema" data-src="tema" data-nav="O fio do tema" data-cap="O fio do tema">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">O tema-problema · nove perguntas</p>
+    <h2>Uma única cultura humana, ou muitas culturas que se encontram?</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="0"></div>
+    <div class="dg-rodape"></div>
   </div>
-  <p class="src">Aprendizagens Essenciais de Área de Integração, cursos profissionais · manual refletE! (Areal Editores)</p>
 </article>
 </section>
 
@@ -124,6 +102,7 @@
     <ol class="indice">
       <li style="--i:0"><a href="#etiquetas"><b>De onde vem o que trazes?</b><span>as etiquetas da turma</span></a></li>
       <li style="--i:1"><a href="#viagem"><b>A viagem do telemóvel</b><span>quatro continentes, um objeto</span></a></li>
+      <li style="--i:5"><a href="#porque"><b>Porquê tão longe?</b><span>seis passos até à interdependência</span></a></li>
       <li style="--i:2"><a href="#elo"><b>E se um elo falha?</b><span>o navio que parou o mundo</span></a></li>
     </ol>
   </div>
@@ -193,6 +172,15 @@
   </div>
 </article>
 
+<article class="slide cine dg" id="porque" data-src="a1-porque" data-nav="Diagrama: porquê tão longe?" data-cap="Porquê tão longe?">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 1 · Diagrama</p>
+    <h2>Porque é que uma t-shirt vem do outro lado do mundo?</h2></div>
+    <div class="dg-palco" data-dg="cadeia" data-cadeia="porque"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
 <article class="slide cine tabuleiro m3d" id="elo" data-src="a1-elo" data-nav="Animação: e se um elo falha?" data-cap="E se um elo falha?">
   <div class="cine-corpo">
     <div class="palco"></div>
@@ -259,9 +247,20 @@
     <p class="lead">Porque é que um estreito tão longe mexe no preço da gasolina?</p>
     <ol class="indice">
       <li style="--i:0"><a href="#ormuz"><b>O estreito de Ormuz</b><span>quando a torneira do petróleo fecha</span></a></li>
+      <li style="--i:5"><a href="#preco"><b>O preço</b><span>menos oferta, a mesma procura</span></a></li>
       <li style="--i:1"><a href="#dimensoes"><b>Três dimensões</b><span>mercadorias, dinheiro, cultura</span></a></li>
       <li style="--i:2"><a href="#multinacionais"><b>Empresas sem fronteiras</b><span>as multinacionais</span></a></li>
+      <li style="--i:5"><a href="#marcas"><b>As marcas</b><span>de onde são, onde vendem</span></a></li>
     </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="fio-2" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 2 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="2"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -318,6 +317,15 @@
         <p class="nota aviso" data-em="@dir" data-t="6.5">Dezembro de 2026: a passagem por Ormuz continua <b>muito condicionada</b>.</p>
       </div>
     </div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="preco" data-src="a2-preco" data-nav="Diagrama: oferta, procura e preço" data-cap="O preço">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 2 · Diagrama</p>
+    <h2>O que acontece ao preço quando o estreito fecha?</h2></div>
+    <div class="dg-palco" data-dg="preco"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -380,6 +388,15 @@
   </div>
 </article>
 
+<article class="slide cine dg" id="marcas" data-src="a2-marcas" data-nav="Diagrama: de onde são as marcas?" data-cap="As marcas">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 2 · Adivinhem</p>
+    <h2>De onde são as marcas que usamos todos os dias?</h2></div>
+    <div class="dg-palco" data-dg="marcas"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
 <article class="slide game-slide" id="jogo-2" data-src="jogo" data-nav="Jogo: Um estreito e três dimensões">
   <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
   <h2>Jogo: Um estreito e três dimensões</h2>
@@ -418,9 +435,19 @@
     <p class="lead">Porque é que um saco de pimenta levou os portugueses a dar a volta a África?</p>
     <ol class="indice">
       <li style="--i:0"><a href="#especiarias"><b>A rota das especiarias</b><span>à procura de um caminho novo</span></a></li>
+      <li style="--i:5"><a href="#ciclo"><b>O ciclo do lucro</b><span>comprar, transportar, vender, reinvestir</span></a></li>
       <li style="--i:1"><a href="#triangulo"><b>O lado escuro</b><span>o comércio triangular</span></a></li>
       <li style="--i:2"><a href="#burguesia"><b>Quem ficou rico?</b><span>da terra para o papel</span></a></li>
     </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="fio-3" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 3 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="3"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -462,6 +489,15 @@
         <p class="nota" data-em="p6" data-t="3.3">algodão</p>
       </div>
     </div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="ciclo" data-src="a3-ciclo" data-nav="Diagrama: o ciclo do lucro" data-cap="O ciclo do lucro">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 3 · Diagrama</p>
+    <h2>Como é que o comércio faz crescer o dinheiro?</h2></div>
+    <div class="dg-palco" data-dg="cadeia" data-cadeia="comercial"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -564,7 +600,17 @@
       <li style="--i:1"><a href="#vapor"><b>A máquina a vapor</b><span>do carvão ao tear</span></a></li>
       <li style="--i:2"><a href="#mercados"><b>Matérias-primas e mercados</b><span>o mundo ao serviço da fábrica</span></a></li>
       <li style="--i:3"><a href="#oligopolio"><b>De muitos a poucos</b><span>oligopólio e monopólio</span></a></li>
+      <li style="--i:5"><a href="#cadeia-industrial"><b>O que liga tudo</b><span>a aula inteira em seis passos</span></a></li>
     </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="fio-4" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 4 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="4"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -678,6 +724,15 @@
   </div>
 </article>
 
+<article class="slide cine dg" id="cadeia-industrial" data-src="a4-cadeia" data-nav="Diagrama: da máquina ao oligopólio" data-cap="O que liga tudo">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 4 · Diagrama</p>
+    <h2>Da máquina a vapor ao oligopólio: o que liga tudo?</h2></div>
+    <div class="dg-palco" data-dg="cadeia" data-cadeia="industrial"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
 <article class="slide game-slide" id="jogo-4" data-src="jogo" data-nav="Jogo: Capitalismo industrial">
   <p class="kicker">Jogo · 6 perguntas · 20 segundos cada</p>
   <h2>Jogo: Capitalismo industrial</h2>
@@ -718,8 +773,18 @@
     <ol class="indice">
       <li style="--i:0"><a href="#bolsa"><b>A Bolsa</b><span>comprar barato, vender caro</span></a></li>
       <li style="--i:1"><a href="#crash"><b>1929</b><span>de Nova Iorque para o mundo</span></a></li>
+      <li style="--i:5"><a href="#crise"><b>A crise de 2008</b><span>uma crise que deu a volta ao mundo</span></a></li>
       <li style="--i:2"><a href="#deslocalizar"><b>A fábrica muda de país</b><span>a deslocalização</span></a></li>
     </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="fio-5" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 5 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="5"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -791,6 +856,15 @@
   </div>
 </article>
 
+<article class="slide cine dg" id="crise" data-src="a5-crise" data-nav="Diagrama: a crise de 2008" data-cap="A crise de 2008">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 5 · Diagrama</p>
+    <h2>Como é que casas na América tiram empregos em Portugal?</h2></div>
+    <div class="dg-palco" data-dg="cadeia" data-cadeia="crise"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
 <article class="slide cine tabuleiro m3d" id="deslocalizar" data-src="a5-deslocalizar" data-nav="Animação: a fábrica muda de país" data-cap="Deslocalização">
   <div class="cine-corpo">
     <div class="palco"></div>
@@ -820,19 +894,13 @@
   </div>
 </article>
 
-<article class="slide" id="fases" data-src="a5-fases" data-nav="Três fases, um objetivo">
-  <p class="kicker">Aulas 3 a 5 · Resumo</p>
-  <h2>Três fases do capitalismo, um só objetivo</h2>
-  <div class="fases">
-    <div class="card"><p class="quando">Séculos XV a XVIII</p><p class="h3">Comercial</p><p>O lucro vem do <b>comércio</b>.</p>
-      <ul data-step="1"><li>Intensificação das trocas comerciais</li><li>Manufatura (oficinas)</li><li>Escravatura e exploração da mão de obra nativa</li><li>Mercantilismo</li><li>Moeda e letras de câmbio</li></ul></div>
-    <div class="card"><p class="quando">Fim do século XVIII e século XIX</p><p class="h3">Industrial</p><p>O lucro vem da <b>produção</b>.</p>
-      <ul data-step="2"><li>Máquina a vapor e transportes</li><li>Maquinofatura (fábricas)</li><li>Trabalho assalariado, operariado e sindicatos</li><li>Liberalismo económico</li><li>Moeda e produtos bancários</li></ul></div>
-    <div class="card"><p class="quando">Séculos XX e XXI</p><p class="h3">Financeiro</p><p>O lucro vem das <b>finanças</b>.</p>
-      <ul data-step="3"><li>Novas tecnologias de informação e comunicação</li><li>Especulação e mercados financeiros</li><li>Deslocalização da produção</li><li>Neoliberalismo</li><li>Bolsa de Valores, ações e títulos</li></ul></div>
+<article class="slide cine dg" id="fases" data-src="a5-fases" data-nav="Diagrama: três fases, um objetivo" data-cap="Três fases">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aulas 3 a 5 · A que fase pertence?</p>
+    <h2>Três fases do capitalismo: a que fase pertence cada caso?</h2></div>
+    <div class="dg-palco" data-dg="colunas" data-colunas="fases"></div>
+    <div class="dg-rodape"></div>
   </div>
-  <p class="take" data-step="4">O objetivo é sempre o mesmo: lucro e acumulação de riqueza. O que muda é a maneira de lá chegar.</p>
-  <p class="src">Quadro adaptado do manual refletE! (Areal Editores)</p>
 </article>
 
 <article class="slide game-slide" id="jogo-5" data-src="jogo" data-nav="Jogo: Capitalismo financeiro">
@@ -878,6 +946,15 @@
       <li style="--i:2"><a href="#aldeia"><b>A aldeia global</b><span>todos sabem tudo, depressa</span></a></li>
       <li style="--i:3"><a href="#aula-7"><b>Pessoas em movimento</b><span>as migrações: aula 7</span></a></li>
     </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="fio-6" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 6 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="6"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -1009,9 +1086,19 @@
     <p class="lead">O que leva alguém a deixar a sua terra? E o que leva consigo?</p>
     <ol class="indice">
       <li style="--i:0"><a href="#populacao"><b>Oito mil milhões</b><span>quantos somos e onde vivemos</span></a></li>
+      <li style="--i:5"><a href="#emigrar"><b>Emigrar ou imigrar</b><span>a mesma viagem, dois nomes</span></a></li>
       <li style="--i:1"><a href="#migrar"><b>Porque se parte?</b><span>causas e consequências das migrações</span></a></li>
       <li style="--i:2"><a href="#portugal"><b>E Portugal?</b><span>pesquisa em pares</span></a></li>
     </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="fio-7" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 7 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="7"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -1042,6 +1129,15 @@
         <p class="nota" data-em="lagos" data-t="3.1" data-lado="baixo">Lagos</p>
       </div>
     </div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="emigrar" data-src="a7-emigrar" data-nav="Diagrama: emigrante ou imigrante?" data-cap="Emigrar ou imigrar">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 7 · Diagrama</p>
+    <h2>Emigrante ou imigrante? Depende de quem conta a viagem</h2></div>
+    <div class="dg-palco" data-dg="migra"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -1151,11 +1247,20 @@
     <h2 class="display">Cultura global ou globalização das culturas?</h2>
     <p class="lead">Vestimos, comemos e ouvimos todos o mesmo?</p>
     <ol class="indice">
-      <li style="--i:0"><a href="#america"><b>O estilo de vida americano</b><span>uma cultura que chega a todo o lado</span></a></li>
+      <li style="--i:0"><a href="#america"><b>O estilo de vida americano</b><span>um restaurante conquista o mundo</span></a></li>
       <li style="--i:1"><a href="#consumo"><b>A sociedade de consumo</b><span>todos compram o mesmo?</span></a></li>
       <li style="--i:2"><a href="#hibrido"><b>As culturas respondem</b><span>aculturação e hibridismo</span></a></li>
-      <li style="--i:3"><a href="#aula-9"><b>Debate</b><span>a vossa resposta: aula 9</span></a></li>
+      <li style="--i:3"><a href="#classificar"><b>Classificar</b><span>seis casos: mais parecidos ou mais misturados?</span></a></li>
     </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="fio-8" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 8 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="8"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -1174,30 +1279,41 @@
   <p class="src">Top global do Spotify, 2024, como apresentado no manual refletE! (Areal Editores)</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="america" data-src="a8-america" data-nav="Animação: o estilo de vida americano" data-cap="O estilo americano">
+<article class="slide cine tabuleiro m3d" id="america" data-src="a8-america" data-nav="Animação: um restaurante conquista o mundo" data-cap="O estilo americano">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 8 · Animação</p>
+    <div><p class="kicker">Aula 8 · Animação · a azul: países onde a cadeia tem restaurantes</p>
     <h2>Como é que uma cultura chega a todo o lado?</h2></div>
     <div class="stack falas">
       <div class="cena">
-        <p class="fala"><time>Depois da I Guerra Mundial</time>A indústria dos Estados Unidos cresce a grande velocidade. Nasce um estilo de vida assente no consumo: o <b>american way of life</b>.</p>
-        <p class="nota" data-em="cons" data-t="2" data-lado="baixo">consumidores<small>automóvel, eletrodomésticos, cinema</small></p>
+        <p class="fala"><time>Estados Unidos · século XX</time>Depois da I Guerra Mundial, a indústria dos Estados Unidos cresce a grande velocidade. Nasce um estilo de vida assente no consumo: o <b>american way of life</b>.</p>
+        <p class="nota" data-em="r0" data-t="2" data-lado="esq">1940, Califórnia<small>abre um restaurante de hambúrgueres: o primeiro McDonald's</small></p>
+        <p class="nota" data-em="cons" data-t="3.6" data-lado="baixo">consumidores<small>automóvel, eletrodomésticos, cinema, comida rápida</small></p>
       </div>
       <div class="cena" data-step="1">
-        <p class="fala"><time>Guerra Fria</time>Os Estados Unidos promovem este estilo de vida capitalista, de consumo, em oposição à União Soviética.</p>
-        <p class="nota" data-em="US" data-t="1.5" data-lado="baixo">Estados Unidos<small>capitalismo e consumo</small></p>
-        <p class="nota" data-em="RU" data-t="2.5">União Soviética<small>comunismo</small></p>
+        <p class="fala"><time>1967 a 1979 · Guerra Fria</time>Os Estados Unidos promovem este estilo de vida, em oposição à União Soviética. A cadeia abre restaurantes noutros países, mas só no bloco capitalista.</p>
+        <p class="nota" data-em="CA" data-t="1.2">Canadá<small>1967</small></p>
+        <p class="nota" data-em="JP" data-t="2.2" data-lado="baixo">Japão<small>1971</small></p>
+        <p class="nota" data-em="DE" data-t="3.2" data-lado="baixo">Europa ocidental<small>desde 1971</small></p>
+        <p class="nota" data-em="BR" data-t="4.2" data-lado="dir">Brasil<small>1979</small></p>
+        <p class="nota aviso" data-em="RU" data-t="5.4">União Soviética<small>comunismo: aqui não entra</small></p>
       </div>
       <div class="cena" data-step="2">
-        <p class="fala"><time>Depois de 1989</time>Cai o Muro de Berlim e acaba a Guerra Fria. Com os meios de comunicação de massa globais, a cultura norte-americana chega a todo o lado.</p>
-        <p class="nota" data-em="tv" data-t="1.5">filmes de Hollywood</p>
-        <p class="nota" data-em="@dir" data-t="3.2">música, séries, marcas, comida rápida</p>
-        <p class="nota" data-em="@esq" data-t="4.8">E o inglês passa a ser visto como língua universal.</p>
+        <p class="fala"><time>1990 · Fim da Guerra Fria</time>Cai o Muro de Berlim. A 31 de janeiro de 1990 abre o primeiro restaurante em Moscovo: 30 mil clientes no primeiro dia.</p>
+        <p class="nota num" data-em="moscovo" data-t="1.4"><b>1990</b>Moscovo<small>30 mil clientes no primeiro dia</small></p>
+        <p class="nota" data-em="CN" data-t="3" data-lado="baixo">China<small>1990</small></p>
+        <p class="nota" data-em="PT" data-t="4.2" data-lado="baixo">Portugal<small>1991</small></p>
       </div>
       <div class="cena" data-step="3">
-        <p class="fala"><time>Todos iguais?</time>O que comemos, o que vestimos e o que ouvimos é cada vez mais parecido em todo o mundo.</p>
+        <p class="fala"><time>Hoje</time>Mais de 45 mil restaurantes em mais de 100 países. O que comemos, o que vestimos e o que ouvimos é cada vez mais parecido em todo o mundo.</p>
         <p class="nota conceito" data-em="@dir" data-t="2"><b>Homogeneização cultural</b>Uniformização dos padrões de consumo e de produção culturais.</p>
+        <p class="nota" data-em="20,2" data-t="4.4" data-lado="baixo">quase toda a África fica de fora</p>
+        <p class="nota" data-em="95,62" data-t="5.6">saiu da Rússia em 2022</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Igual em todo o lado?</time>Nem tudo é igual: para vender em cada país, a cadeia adapta-se à cultura local. Então as culturas locais desaparecem, ou respondem?</p>
+        <p class="nota" data-em="IN" data-t="1.6" data-lado="baixo">Índia<small>sem carne de vaca: o Maharaja Mac é de frango</small></p>
+        <p class="nota" data-em="PT" data-t="3.2" data-lado="baixo">Portugal<small>sopa e pastel de nata no menu</small></p>
       </div>
     </div>
   </div>
@@ -1240,6 +1356,9 @@
       <div class="cena">
         <p class="fala"><time>Estilos de vida</time>Cada pessoa escolhe como se veste, o que ouve, como passa o tempo livre. Mas escolhe sob a influência de uma cultura dominante.</p>
         <p class="nota conceito" data-em="@centro" data-t="2.4"><b>Estilo de vida</b>Prática quotidiana e forma de consumo que envolve escolhas pessoais e identitárias.</p>
+        <p class="nota" data-em="a1" data-t="1" data-lado="baixo">Índia</p>
+        <p class="nota" data-em="a2" data-t="1.3" data-lado="baixo">Brasil</p>
+        <p class="nota" data-em="a3" data-t="1.6" data-lado="baixo">Japão</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Aculturação</time>Em contacto contínuo com a cultura dominante, um grupo vai adotando os valores dela. As diferenças esbatem-se.</p>
@@ -1257,9 +1376,19 @@
       <div class="cena" data-step="4">
         <p class="fala"><time>Nos dois sentidos</time>As culturas locais absorvem as influências de fora e transformam-nas, misturando-as com as suas tradições.</p>
         <p class="nota conceito" data-em="@dir" data-t="2"><b>Hibridismo cultural</b>Processo de combinação de duas ou mais culturas, gerando uma nova com elementos das anteriores.</p>
-        <p class="nota" data-em="@esq" data-t="5">O desafio: equilibrar as influências globais com a preservação das culturas locais.</p>
+        <p class="nota" data-em="x4" data-t="3.4" data-lado="baixo">música: Portugal ⇄ Brasil<small>cada uma transforma a outra</small></p>
+        <p class="nota" data-em="@esq" data-t="6">O desafio: equilibrar as influências globais com a preservação das culturas locais.</p>
       </div>
     </div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="classificar" data-src="a8-classificar" data-nav="Diagrama: mais parecidos ou mais misturados?" data-cap="Classificar">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 8 · A resposta à pergunta do tema</p>
+    <h2>Mais parecidos ou mais misturados?</h2></div>
+    <div class="dg-palco" data-dg="colunas" data-colunas="cultura"></div>
+    <div class="dg-rodape"></div>
   </div>
 </article>
 
@@ -1292,51 +1421,47 @@
 </section>
 
 
-
 <!-- ======================= AULA 9 ======================= -->
-<section class="lesson" data-title="Aula 9 · Debate e revisão">
+<section class="lesson" data-title="Aula 9 · Caso prático e revisão">
 
 <article class="slide cine abertura" id="aula-9" data-src="a9" data-nav="Abertura da aula 9" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 9 · Antes do teste</p>
-    <h2 class="display">Debate e revisão</h2>
-    <p class="lead">Cultura global ou globalização das culturas? Hoje, a resposta é vossa.</p>
+    <h2 class="display">Caso prático e revisão</h2>
+    <p class="lead">Hoje a empresa é vossa: cinco decisões, e cada uma usa uma ideia das aulas anteriores.</p>
     <ol class="indice">
-      <li style="--i:0"><a href="#debate"><b>Debate</b><span>escolher um lado e defendê-lo</span></a></li>
-      <li style="--i:1"><a href="#levar"><b>O tema em sete ideias</b><span>o que fica das oito aulas</span></a></li>
+      <li style="--i:0"><a href="#caso"><b>A vossa empresa</b><span>cinco decisões e o que cada uma custa</span></a></li>
+      <li style="--i:1"><a href="#levar"><b>O tema em nove respostas</b><span>o fio do tema, de uma ponta à outra</span></a></li>
       <li style="--i:2"><a href="#jogo-9"><b>Jogo de revisão</b><span>dez perguntas sobre o tema todo</span></a></li>
     </ol>
   </div>
 </article>
 
-<article class="slide" id="debate" data-src="a9-debate" data-nav="Debate: cultura global ou globalização das culturas?">
-  <p class="kicker">Debate · 20 minutos · a pergunta do tema</p>
-  <h2>Cultura global ou globalização das culturas?</h2>
-  <div class="cols" style="--n:2">
-    <div class="card peach"><p class="h3"><i class="fa-solid fa-clone"></i> Uma cultura global</p>
-      <p>A globalização está a tornar-nos todos iguais: <b>homogeneização</b>.</p>
-      <ul data-step="1"><li>As mesmas marcas, os mesmos filmes, a mesma música.</li><li>Uma cultura dominante impõe-se às outras (aculturação).</li><li>As culturas mais frágeis têm menos meios para se fazerem ouvir (assimetria).</li></ul></div>
-    <div class="card sky"><p class="h3"><i class="fa-solid fa-shuffle"></i> Uma globalização das culturas</p>
-      <p>A globalização põe as culturas em contacto e elas misturam-se: <b>hibridismo</b>.</p>
-      <ul data-step="2"><li>Nunca tivemos acesso a tantas culturas diferentes.</li><li>As culturas locais transformam o que recebem (Bollywood).</li><li>O que é local chega ao mundo inteiro (fado, culinária japonesa).</li></ul></div>
+<article class="slide cine dg" id="fio-9" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 9 · O fio do tema</p>
+    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="9"></div>
+    <div class="dg-rodape"></div>
   </div>
-  <p data-step="3"><b>A vossa vez:</b> escolham um lado e defendam-no com <b>um exemplo da vossa vida</b> (o que ouvem, o que vestem, o que comem, o que veem).</p>
-  <p class="take" data-step="4">A globalização atua nos dois sentidos. O que fazemos com ela também depende de nós.</p>
-  <p class="src">Professor: tecla <kbd>P</kbd> (pergunta rápida) → escala de 1 a 5 → «1 = estamos todos a ficar iguais · 5 = as culturas misturam-se e renovam-se»</p>
 </article>
 
-<article class="slide" id="levar" data-src="levar">
-  <p class="kicker">Revisão · para levar</p>
-  <h2>O tema em sete ideias</h2>
-  <ol class="steps-list">
-    <li data-step="1"><span><b>Globalização:</b> fenómenos técnicos, socioeconómicos e culturais difundem-se à escala planetária.</span></li>
-    <li data-step="2"><span><b>Três dimensões:</b> económica (mercadorias), financeira (dinheiro) e cultural (valores e práticas).</span></li>
-    <li data-step="3"><span><b>O motor é o capitalismo</b>, em três fases: comercial, industrial e financeiro.</span></li>
-    <li data-step="4"><span><b>Três fatores</b> favorecem a globalização cultural: transportes, tecnologias de informação e comunicação, migrações.</span></li>
-    <li data-step="5"><span><b>Aldeia global:</b> a informação circula no mundo como numa aldeia. Dificuldades: assimetria, identidade, exclusão.</span></li>
-    <li data-step="6"><span><b>Homogeneização:</b> a sociedade de consumo e a publicidade tornam-nos mais parecidos.</span></li>
-    <li data-step="7"><span><b>Hibridismo:</b> as culturas locais transformam o que recebem. A globalização atua nos dois sentidos.</span></li>
-  </ol>
+<article class="slide cine dg" id="caso" data-src="a9-caso" data-nav="Caso prático: a vossa empresa" data-cap="A vossa empresa">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Caso prático · 20 minutos · votem de braço no ar</p>
+    <h2>A vossa marca de sapatilhas vai conquistar o mundo</h2></div>
+    <div class="dg-palco" data-dg="empresa"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="levar" data-src="levar" data-nav="Revisão: o tema em nove respostas" data-cap="Nove respostas">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Revisão · quem se lembra da resposta?</p>
+    <h2>O tema em nove respostas</h2></div>
+    <div class="dg-palco" data-dg="mapa" data-aqui="10"></div>
+    <div class="dg-rodape"></div>
+  </div>
 </article>
 
 <article class="slide game-slide" id="jogo-9" data-src="jogo" data-nav="Jogo: Revisão do tema">
@@ -1353,7 +1478,6 @@
 </section>
 
 
-
 <!-- ======================= FECHO ======================= -->
 <section class="lesson" data-title="Fecho">
 
@@ -1368,6 +1492,8 @@
     <li>Tráfico de pessoas escravizadas (12,5 milhões embarcados, 1501–1866): base de dados SlaveVoyages (slavevoyages.org).</li>
     <li>População mundial: Nações Unidas, <i>World Population Prospects 2024</i>. Migrantes internacionais (304 milhões, 2024): Nações Unidas, <i>International Migrant Stock 2024</i>.</li>
     <li>Utilizadores da internet (6 mil milhões, 2025): União Internacional das Telecomunicações, <i>Facts and Figures 2025</i>.</li>
+    <li>Empresas (restaurantes, lojas, vendas, datas de abertura): relatórios anuais de 2025 e páginas oficiais da McDonald's, da Inditex e da Jerónimo Martins.</li>
+    <li>Crise de 2008 e pedido de assistência de Portugal (78 mil milhões de euros, 2011): Comissão Europeia, <i>Programa de Ajustamento Económico para Portugal</i>.</li>
     <li>Mapa: Natural Earth (domínio público), projeção Equal Earth, que respeita as áreas dos continentes.</li>
   </ul>
 </article>
@@ -1392,6 +1518,8 @@
 <script src="notes.js"></script>
 <script src="app.js"></script>
 <script src="filme.js"></script>
+<!-- the diagrams that show the logic of the theme (class "dg") -->
+<script src="diagramas.js"></script>
 <!-- the 3D board of the world: three.js (kept in the repository), the outlines of the countries, and the board itself -->
 <script src="assets/vendor/three.min.js"></script>
 <script src="mundo-mapa.js"></script>

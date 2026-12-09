@@ -203,7 +203,7 @@
       const rr = 'k' + e.ronda + (e.passo === 1 ? 'a' : 'b');
       return J.rede.telefone(ecra, { papel: papel, passo: e.passo, s: e.s, feito: respondi[rr], aoResponder: v => { respondi[rr] = v; sala.enviar(S, U, rr, { v: v }).catch(() => sala.enviar(S, U, rr, { v: v }).catch(() => {})); } });
     }
-    const LETRA = { mariposas: 'm', fabrica: 'f', neuronio: 'n', reflexo: 'r', treino: 't', perceptrao: 'p' };
+    const LETRA = { mariposas: 'm', fabrica: 'f', neuronio: 'n', reflexo: 'r', treino: 't', perceptrao: 'p', fundo: 'c' };
     if (!LETRA[e.jogo] || !J[e.jogo]) return aviso('Jogo novo', 'Fecha esta página e lê outra vez o código QR, para ires buscar a versão mais recente.');
     const r = LETRA[e.jogo] + e.ronda;
     if (respondi[r]) return aviso('Jogada enviada', 'Olha para o ecrã da sala.');

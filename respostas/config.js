@@ -11,6 +11,7 @@ window.CONFIG = {
   // e nas perguntas rápidas; as atividades de atividades.js trazem a sua)
   DISCIPLINAS: {
     'ai-2ano/o-trabalho': 'AI 11.º',
+    'ai-2ano/organizacoes-internacionais': 'AI 11.º',
     'ai-3ano/cidadania-europeia': 'AI 12.º',
     'ai-3ano/cultura-global': 'AI 12.º',
     'psicologia/m4-aprendizagem': 'Psicologia',

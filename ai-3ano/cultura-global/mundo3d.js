@@ -130,6 +130,9 @@
     BR: ["076", "Brasil"], AR: ["032", "Argentina"], PE: ["604", "Peru"], BO: ["068", "Bolívia"], CU: ["192", "Cuba"], HT: ["332", "Haiti"], VE: ["862", "Venezuela"],
     CO: ["170", "Colômbia"], CH: ["756", "Suíça"], IR: ["364", "Irão"], PK: ["586", "Paquistão"],
     IQ: ["368", "Iraque"], KW: ["414", "Kuwait"], QA: ["634", "Catar"], OM: ["512", "Omã"],
+    SE: ["752", "Suécia"], NO: ["578", "Noruega"], FI: ["246", "Finlândia"], DK: ["208", "Dinamarca"], IE: ["372", "Irlanda"], BE: ["056", "Bélgica"],
+    AT: ["040", "Áustria"], GR: ["300", "Grécia"], CZ: ["203", "Chéquia"], HU: ["348", "Hungria"], RO: ["642", "Roménia"], CL: ["152", "Chile"],
+    NZ: ["554", "Nova Zelândia"], PH: ["608", "Filipinas"], TH: ["764", "Tailândia"], MY: ["458", "Malásia"],
   };
   // places: name → [longitude, latitude]
   const LUGARES = {
@@ -388,6 +391,8 @@
      CAPITULOS: one entry per chapter (the slide's id), one line per build.
        cam     camera shot: a name in VISTAS, or [west, south, east, north] in degrees
        paises  { PT: "foco" }: colour and name a country (null takes it away)
+               RULE: nothing is on the map for decoration. A colour, a piece or a line stays only if a note or the
+               sentence of that build says what it is; a line needs both of its ends named.
        rotas   { name: { de, para, via: [[lon, lat]…], tipo, n, uma, t } } (null takes it away)
                tipo: nau, vapor, cargueiro, aviao, gente, carta (they sail or fly) · mercadorias, dinheiro, cultura, dados, fio (sparks)
                uma: true = one trip only · parado: true = stopped · t = seconds to wait after the build
@@ -574,10 +579,10 @@
         g1: { tipo: "pessoas", m: [0, 0.2], n: 3, cor: "foco", s: 1.8 }, g2: { tipo: "pessoas", m: [-5.6, 0.6], n: 2, cor: "creme", s: 1.8, de: [0, 0.2], t: 2 }, g3: { tipo: "pessoas", m: [5.6, 0.6], n: 2, cor: "creme", s: 1.8, de: [0, 0.2], t: 3 }, g4: { tipo: "pessoas", m: [0.2, 2.7], n: 3, cor: "creme", s: 1.8, de: [0, 0.2], t: 4 } } },
       { cam: "mundo", mesa: false, limpa: true, luzes: { n: 80, de: "seul" }, onda: { em: "seul", cor: "foco", raio: 30 }, pecas: { ev: { tipo: "antena", em: "seul", cor: "foco", s: 1.2 } } },
       { cam: "mundo", luzes: 80, pecas: { ev: { tipo: "antena", em: "seul", cor: "foco", s: 1.2 } } },
-      { cam: "mundo", luzes: 80, paises: { US: "roxo" }, rotas: { c1: { de: "hollywood", para: "lisboa", tipo: "cultura", n: 7, alt: 3.5 }, c2: { de: "hollywood", para: "toquio", tipo: "cultura", n: 7, alt: 3 }, c3: { de: "novaiorque", para: "lagos", tipo: "cultura", n: 6 }, c4: { de: "hollywood", para: "saopaulo", tipo: "cultura", n: 6 }, c5: { de: "novaiorque", para: "mumbai", tipo: "cultura", n: 8, alt: 5 },
-        v1: { de: "adisabeba", para: "novaiorque", tipo: "cultura", n: 1, alt: 4 } }, pecas: { ev: null } },
-      { cam: "mundo", luzes: 80, paises: { US: null }, rotas: { c1: null, c2: null, c3: null, c4: null, c5: null, v1: null, i1: { de: "lisboa", para: "mumbai", tipo: "cultura", n: 6 }, i2: { de: "mumbai", para: "lisboa", tipo: "cultura", n: 6, alt: 3.4 }, i3: { de: "saopaulo", para: "lagos", tipo: "cultura", n: 5 }, i4: { de: "lagos", para: "saopaulo", tipo: "cultura", n: 5, alt: 3 },
-        i5: { de: "toquio", para: "paris", tipo: "cultura", n: 7, alt: 4 }, i6: { de: "paris", para: "toquio", tipo: "cultura", n: 7, alt: 5 } } },
+      // asymmetry: culture leaves one centre and nothing comes back
+      { cam: "mundo", luzes: 0, paises: { US: "roxo" }, pecas: { ev: null }, rotas: { c1: { de: "hollywood", para: "lisboa", tipo: "cultura", n: 7, alt: 3.5 }, c3: { de: "novaiorque", para: "lagos", tipo: "cultura", n: 6 }, c5: { de: "novaiorque", para: "mumbai", tipo: "cultura", n: 8, alt: 5 } } },
+      // the answer: exchanges in both directions
+      { cam: "mundo", luzes: 0, paises: { US: null }, rotas: { c1: null, c3: null, c5: null, i1: { de: "cabo", para: "mumbai", tipo: "cultura", n: 6 }, i2: { de: "mumbai", para: "cabo", tipo: "cultura", n: 6, alt: 3.4 }, i3: { de: "saopaulo", para: "lagos", tipo: "cultura", n: 5 }, i4: { de: "lagos", para: "saopaulo", tipo: "cultura", n: 5, alt: 3 } } },
     ],
     /* ---------- Aula 7 ---------- */
     populacao: [
@@ -597,10 +602,12 @@
     ],
     /* ---------- Aula 8 ---------- */
     america: [
-      { cam: "americas", paises: { US: "azul" }, pecas: { f1: { tipo: "fabrica", em: "detroit" }, f2: { tipo: "fabrica", em: "novaiorque", s: 0.9, dx: 0.3 }, lj: { tipo: "loja", em: [-95, 38] }, cons: { tipo: "pessoas", em: [-95, 38], n: 7, cor: "foco", dz: 0.9 } } },
-      { cam: "mundo", semnomes: true, paises: { RU: "vermelho" }, rotas: { p1: { de: "novaiorque", para: "berlim", tipo: "cultura", n: 7 }, p2: { de: "hollywood", para: "toquio", tipo: "cultura", n: 7, alt: 3 }, p3: { de: "novaiorque", para: "paris", tipo: "cultura", n: 6, alt: 2 } } },
-      { cam: "mundo", paises: { RU: null }, pecas: { tv: { tipo: "antena", em: "hollywood", cor: "roxo", s: 1.3 } }, rotas: Object.fromEntries(["lisboa", "moscovo", "lagos", "saopaulo", "mumbai", "xangai", "sydney", "cabo", "mexico", "dubai"].map((em, i) => ["h" + i, { de: i % 2 ? "novaiorque" : "hollywood", para: em, tipo: "cultura", n: 6, t: i * 0.2, alt: 3 }])) },
-      { cam: "mundo", paises: Object.fromEntries(["PT", "ES", "FR", "GB", "DE", "IT", "PL", "RU", "BR", "MX", "AR", "NG", "ZA", "IN", "CN", "JP", "KR", "AU", "CA", "TR", "EG", "ID"].map((c) => [c, "azul"])) },
+      { cam: "americas", paises: { US: "azul" }, pecas: { r0: { tipo: "loja", em: "california", cor: "ouro", s: 1.3 }, cons: { tipo: "pessoas", em: [-95, 38], n: 7, cor: "foco" } } },
+      { cam: "mundo", semnomes: true, pecas: { cons: null, r0: null }, paises: { CA: "azul", JP: "azul", NL: "azul", DE: "azul", AU: "azul", FR: "azul", GB: "azul", BR: "azul", RU: "vermelho" } },
+      { cam: "mundo", paises: { RU: "azul", CN: "azul", PT: "azul" }, pecas: { msk: { tipo: "loja", em: "moscovo", cor: "ouro", s: 1.2 } } },
+      // today: the countries of the engine's list where the chain has restaurants (it left Russia in 2022)
+      { cam: "mundo", pecas: { msk: null }, paises: Object.assign({ RU: null }, Object.fromEntries("US CA MX BR AR PE CO VE CL PT ES FR GB DE IT NL PL UA TR CH SE NO FI DK IE BE AT GR CZ HU RO EG SA AE KW QA OM MA ZA IN PK CN TW KR JP VN ID PH TH MY AU NZ".split(" ").map((c) => [c, "azul"]))) },
+      { cam: "mundo", paises: { IN: "verde", PT: "verde" } },
     ],
     consumo: [
       { cam: "mundo", pecas: Object.fromEntries([["cabo", "foco"], ["lagos", "verde"], ["mumbai", "ouro"], ["toquio", "vermelho"], ["saopaulo", "ceu"], ["novaiorque", "azul"], ["dubai", "roxo"], ["sydney", "creme"]].map(([em, c], i) => ["p" + i, { tipo: "pessoas", em, n: 5, cor: c }])) },
@@ -611,15 +618,13 @@
         pecas: { pub: null, m1: { tipo: "mina", em: "kolwezi" }, m2: { tipo: "mina", em: [-60, -8] }, m3: { tipo: "mina", em: [120, -25] } } },
     ],
     hibrido: [
-      { cam: "mundo", paises: { US: "azul" }, rotas: { h1: { de: "hollywood", para: "mumbai", tipo: "cultura", n: 9, alt: 3 }, h2: { de: "hollywood", para: "saopaulo", tipo: "cultura", n: 6, alt: 2 }, h3: { de: "hollywood", para: "toquio", tipo: "cultura", n: 9, alt: 4.6 } },
-        pecas: { a1: { tipo: "pessoas", em: "mumbai", n: 5, cor: "ouro" }, a2: { tipo: "pessoas", em: "saopaulo", n: 5, cor: "verde" }, a3: { tipo: "pessoas", em: "toquio", n: 5, cor: "vermelho" } } },
-      { cam: "mundo", pecas: { a1: { cor: "azul" }, a2: { cor: "azul" }, a3: { cor: "azul" } }, paises: { IN: "azul", BR: "azul", JP: "azul" } },
-      { cam: "asia", paises: { IN: "verde", BR: null, JP: null }, pecas: { a1: { cor: "verde" }, bw: { tipo: "antena", em: "mumbai", cor: "verde", dx: 0.9, s: 1.2 } }, rotas: { h2: null, h3: null, b1: { de: "mumbai", para: "dubai", tipo: "cultura", n: 4 }, b2: { de: "mumbai", para: "singapura", tipo: "cultura", n: 5 }, b3: { de: "mumbai", para: "londres", tipo: "cultura", n: 7, alt: 3 } } },
-      { cam: "mundo", paises: { IN: null, JP: "vermelho", PT: "foco", US: null }, pecas: { a1: null, bw: null, a2: null, pt: { tipo: "pessoas", em: "lisboa", n: 5, cor: "foco" }, a3: { cor: "vermelho" } }, rotas: { h1: null, b1: null, b2: null, b3: null, s1: { de: "toquio", para: "paris", tipo: "cultura", n: 7, alt: 4 }, s2: { de: "toquio", para: "novaiorque", tipo: "cultura", n: 9, alt: 5.5 }, s3: { de: "toquio", para: "saopaulo", tipo: "cultura", n: 9, via: [[100, 5], [40, -20]], alt: 5 },
-        f1: { de: "lisboa", para: "novaiorque", tipo: "cultura", n: 6 }, f2: { de: "lisboa", para: "toquio", tipo: "cultura", n: 8, alt: 5 }, f3: { de: "lisboa", para: "saopaulo", tipo: "cultura", n: 6 } } },
-      { cam: "mundo", paises: { JP: null, PT: null }, pecas: { pt: null, a3: null, x1: { tipo: "pessoas", em: "lisboa", n: 6, cor: "foco" }, x2: { tipo: "pessoas", em: "mumbai", n: 6, cor: "verde" }, x3: { tipo: "pessoas", em: "toquio", n: 6, cor: "vermelho" }, x4: { tipo: "pessoas", em: "lagos", n: 6, cor: "ouro" }, x5: { tipo: "pessoas", em: "saopaulo", n: 6, cor: "ceu" }, x6: { tipo: "pessoas", em: "novaiorque", n: 6, cor: "azul" } },
-        rotas: { s1: null, s2: null, s3: null, f1: null, f2: null, f3: null, i1: { de: "lisboa", para: "mumbai", tipo: "cultura", n: 6 }, i2: { de: "mumbai", para: "toquio", tipo: "cultura", n: 6 }, i3: { de: "saopaulo", para: "lagos", tipo: "cultura", n: 5 }, i4: { de: "lagos", para: "lisboa", tipo: "cultura", n: 5 },
-          i5: { de: "novaiorque", para: "saopaulo", tipo: "cultura", n: 6 }, i6: { de: "lisboa", para: "novaiorque", tipo: "cultura", n: 6 } } },
+      { cam: "mundo", paises: { US: "azul" }, pecas: { a1: { tipo: "pessoas", em: "mumbai", n: 5, cor: "ouro" }, a2: { tipo: "pessoas", em: "saopaulo", n: 5, cor: "verde" }, a3: { tipo: "pessoas", em: "toquio", n: 5, cor: "vermelho" } } },
+      { cam: "mundo", semnomes: true, pecas: { a1: { cor: "azul" }, a2: { cor: "azul" }, a3: { cor: "azul" } }, paises: { IN: "azul", BR: "azul", JP: "azul" } },
+      { cam: "asia", semnomes: false, paises: { IN: "verde", BR: null, JP: null }, pecas: { a1: { cor: "verde" }, bw: { tipo: "antena", em: "mumbai", cor: "verde", dx: 0.9, s: 1.2 } } },
+      { cam: "mundo", paises: { IN: null, JP: "vermelho", PT: "foco", US: null }, pecas: { a1: null, bw: null, a2: null, pt: { tipo: "pessoas", em: "lisboa", n: 5, cor: "foco" }, a3: { cor: "vermelho" } },
+        rotas: { s1: { de: "toquio", para: "paris", tipo: "cultura", n: 7, alt: 4 }, f1: { de: "lisboa", para: "novaiorque", tipo: "cultura", n: 6 } } },
+      { cam: "mundo", semnomes: true, paises: { JP: null, PT: null }, pecas: { pt: null, a3: null, x1: { tipo: "pessoas", em: "lisboa", n: 5, cor: "foco" }, x4: { tipo: "pessoas", em: "saopaulo", n: 5, cor: "ceu" } },
+        rotas: { s1: null, f1: null, i1: { de: "lisboa", para: "saopaulo", tipo: "cultura", n: 6 }, i2: { de: "saopaulo", para: "lisboa", tipo: "cultura", n: 6, alt: 3.6 } } },
     ],
   };
 
@@ -844,7 +849,7 @@
   function frame(time) {
     if (!current || !current.el.classList.contains("current")) { running = false; return; }
     requestAnimationFrame(frame);
-    const dt = Math.min((time - lastTime) / 1000 || 0.016, 0.1);   // capped, so a pause (another tab) does not make pieces jump
+    const dt = clamp((time - lastTime) / 1000 || 0.016, 0, 0.1);   // capped, so a pause (another tab) does not make pieces jump; never negative (two frames may come out of order when a slide opens)
     lastTime = time;
     const t = time / 1000;
     const step = stepOf(current.el);
@@ -900,6 +905,7 @@
       r.line.geometry.setDrawRange(0, Math.floor(r.drawn * r.SEG) * 30);
       if (!spec.parado) r.u += dt / dur;
       const lead = once ? Math.max(r.hold, Math.min(1, (t - r.start) / dur)) : 0;
+      if (!(r.u >= 0)) r.u = 0;                              // a position along a line is never negative
       if (r.swarm) {
         for (let i = 0; i < r.n; i++) {
           const u = (r.u + i / r.n) % 1;
@@ -941,10 +947,10 @@
       w.visible = since < 60; w.position.set(x, 0.4, z); w.scale.setScalar(0.3 + u * R); w.material.opacity = 0.85 * (1 - u); w.material.color.setHex(cor(st.onda.cor));
     });
 
-    // camera: glide to this build's shot (never a cut), with a slow drift; pieces on the map grow a little in wide shots
+    // camera: glide to this build's shot (never a cut), then stand still; pieces on the map grow a little in wide shots
     const k = 1 - Math.exp(-dt * 1.9);
     look.lerp(shot.at, k);
-    tmp.copy(shot.from); tmp.x += Math.sin(t / 5) * shot.dist * 0.008; tmp.y += Math.cos(t / 6.5) * shot.dist * 0.005;
+    tmp.copy(shot.from);
     eye.lerp(tmp, k);
     camera.position.copy(eye); camera.lookAt(look);
     K = ease(K, st.k || clamp(eye.distanceTo(look) / 34, 0.8, 2.2), dt, 3);   // st.k: a chapter filmed from very close sets the size itself

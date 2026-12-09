@@ -19,23 +19,25 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 | `mundo-mapa.js` | The outlines of the countries: Natural Earth 1:50m (public domain), Equal Earth projection (keeps areas honest). Made by `tools/build_mundo.js` (`npm i world-atlas@2 topojson-client@3`, then `node tools/build_mundo.js mundo-mapa.js`) |
 | `assets/vendor/three.min.js` | three.js (release 160, MIT licence), the library that draws the board. Kept in the repository so the animations also work without internet |
 | `notes.js` | Teacher notes (key N), one entry per slide, written by hand: timings, how to read each animation, sources, and what to confirm before teaching |
+| `diagramas.js`, `diagramas.css` | The 2D diagrams that show the logic of the theme, for every slide with the classes `cine dg`: the thread of the theme, chains of causes, cases to sort, the price of oil, the companies, the case study. Every sentence the students read is in a table at the top of its diagram |
+| `assets/logos/` | Empty by default: company logos are not kept in the repository. To show one on the slide `marcas`, save the image here and write its file name in the `logo` field of the table `CASOS` (diagram `marcas`, in `diagramas.js`) |
 
 ## The lessons
 
-Ten lessons of about 50 minutes: eight of content, one of debate and review, and the test (which has no slides).
+Ten lessons of about 50 minutes: eight of content, one case study with review, and the test (which has no slides). Every lesson from the second on opens with the slide `fio-N`: the thread of the theme, with the questions already answered and the question of the day.
 The first note of the site (key N on the title slide) says what to cut, and in which order, if a lesson is lost.
 
 | Lesson | Animated chapters (slide ids) and other slides |
 |---|---|
-| 1 · O que é a globalização? | `etiquetas` (warm-up on the phone), `viagem` (the journey of a phone and its supply chain), `elo` (the ship that blocked the Suez Canal) |
-| 2 · Um estreito e três dimensões | `ormuz` (the oil supply chain and the 2026 closure of the Strait of Hormuz), `dimensoes`, `multinacionais` |
-| 3 · Capitalismo comercial | `especiarias`, `triangulo`, `burguesia` (a seesaw: land against trade) |
-| 4 · Capitalismo industrial | `revolucoes`, `vapor` (the steam engine, part by part), `mercados`, `oligopolio` |
-| 5 · Capitalismo financeiro | `bolsa` (a share price, day by day), `crash` (1929), `deslocalizar`; then a plain summary slide, `fases` |
+| 1 · O que é a globalização? | `etiquetas` (warm-up on the phone), `viagem` (the journey of a phone and its supply chain), **`porque`** (diagram: why so far away?), `elo` (the ship that blocked the Suez Canal) |
+| 2 · Um estreito e três dimensões | `ormuz` (the oil supply chain and the 2026 closure of the Strait of Hormuz), **`preco`** (diagram: supply, demand and price, with a slider), `dimensoes`, `multinacionais`, **`marcas`** (six real companies: where is each one from?) |
+| 3 · Capitalismo comercial | `especiarias`, **`ciclo`** (diagram: the cycle of profit), `triangulo`, `burguesia` (a seesaw: land against trade) |
+| 4 · Capitalismo industrial | `revolucoes`, `vapor` (the steam engine, part by part), `mercados`, `oligopolio`, **`cadeia-industrial`** (diagram: the lesson in six steps) |
+| 5 · Capitalismo financeiro | `bolsa` (a share price, day by day), `crash` (1929), **`crise`** (diagram: the 2008 crisis, from houses in the United States to jobs in Portugal), `deslocalizar`, **`fases`** (six cases to sort into the three phases) |
 | 6 · A aldeia global | `corrida` (Lisbon to Brazil: 44 days, 14 days, 10 hours), `noticia`, `aldeia` |
-| 7 · Pessoas em movimento | `populacao`, `migrar`; then a research task, `portugal` |
-| 8 · Cultura global ou globalização das culturas? | `top-10` (warm-up), `america`, `consumo`, `hibrido` |
-| 9 · Debate e revisão | `debate`, `levar` (the theme in seven ideas), `jogo-9` (ten questions on the whole theme) |
+| 7 · Pessoas em movimento | `populacao`, **`emigrar`** (diagram: emigrant or immigrant?), `migrar`; then a research task, `portugal` |
+| 8 · Cultura global ou globalização das culturas? | `top-10` (warm-up), `america` (one restaurant chain, country by country), `consumo`, `hibrido`, **`classificar`** (six cases: more alike or more mixed? This answers the question of the theme) |
+| 9 · Caso prático e revisão | **`caso`** (the class runs a company: five decisions), **`levar`** (the thread of the theme with its nine answers), `jogo-9` (ten questions on the whole theme) |
 | 10 · Teste | no slides |
 
 Every content lesson ends with a game (`jogo-1` to `jogo-8`) and a review quiz to study at home (`revisao-1` to `revisao-8`).
@@ -72,6 +74,36 @@ points at a place, a piece or a country that exists.
 Sizes of the text: section 7 of `filme.css` (`.fala`, `.m-camada .nota`, `.nota.conceito`).
 Seconds per build when playing by itself: `SECONDS_PER_BUILD` in `filme.js`.
 
+## How a diagram slide is written
+
+Slides in bold in the table above are 2D diagrams drawn by `diagramas.js`:
+
+```html
+<article class="slide cine dg" id="ciclo" data-src="a3-ciclo" data-nav="Diagrama: o ciclo do lucro" data-cap="O ciclo do lucro">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 3 · Diagrama</p><h2>Como é que o comércio faz crescer o dinheiro?</h2></div>
+    <div class="dg-palco" data-dg="cadeia" data-cadeia="comercial"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+```
+
+| `data-dg` | What it draws | Where its texts are (in `diagramas.js`) |
+|---|---|---|
+| `mapa` | the thread of the theme; `data-aqui="0"` whole path, `"1"` to `"9"` «you are here», `"10"` revision | `PERCURSO` (questions and answers), `LIGA` (linking sentences) |
+| `cadeia` | six boxes joined by arrows; `data-cadeia="porque"`, `"comercial"`, `"industrial"` or `"crise"` | `CADEIAS`: each box is [linking word, title, sentence] |
+| `colunas` | cases to sort into columns; `data-colunas="fases"` or `"cultura"` | `TABELAS` |
+| `preco` | supply, demand and price, with a slider | `T` |
+| `marcas` | six companies: where is each one from? | `CASOS` (also the `logo` field) |
+| `migra` | one person, one border, two words | `T` |
+| `empresa` | the case study: five decisions, three meters | `CASOS`, `MEDIDORES` |
+
+Adding a line to a table adds its builds by itself. The diagrams with cases (`marcas`, `colunas`, `empresa`) can be answered by touching the picture (the class's answer) or with the arrow key (which just shows the answer).
+
+## Rule for the maps
+
+Nothing is on a 3D map for decoration. A colour, a piece or a line appears only if the sentence or a note of that build says what it is, and a line needs both of its ends named. The camera glides between builds and then stands still.
+
 ## Figures to check before teaching (they change)
 
 Cobalt mined in the Democratic Republic of the Congo (73%, 2025); internet users (6 thousand million, 2025);
@@ -80,6 +112,9 @@ the teacher notes. The chapter `ormuz` describes a crisis that was still going o
 state of the strait on the day and change the last note of the slide (`Dezembro de 2026: …`) when it changes; its
 teacher note lists what each figure is and where it comes from. One figure is an order of magnitude rather than a sourced value: the two weeks of a steamship
 from Lisbon to Rio de Janeiro around 1900 (see the note of the slide `corrida`).
+Company figures (slides `marcas`, `america`, `classificar`, `caso`): restaurants and countries of McDonald's (45 356 at the end of 2025),
+stores of Inditex (5460), the share of Biedronka in the sales of Jerónimo Martins (70%). They come from the 2025 annual reports and change every year.
+The unemployment rate of 2013 on the slide `crise` («passa os 16 %») was not checked against a primary source: confirm it.
 
 ## Licences
 
