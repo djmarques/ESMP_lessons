@@ -172,7 +172,7 @@
     ormuz: [56.45, 26.5], rastanura: [50.1, 26.6], ghawar: [49.2, 24.9], basra: [47.6, 30.6], abudhabi: [54.2, 24.0], khuzestan: [49.6, 31.6], yanbu: [38.1, 24.1], fujairah: [56.4, 25.2],
     jamnagar: [70, 22.4], ningbo: [121.8, 29.9], panama: [-79.7, 9.1],
     genebra: [6.14, 46.2], viena: [16.37, 48.2], haia: [4.3, 52.08], bruxelas: [4.35, 50.85], roma: [12.5, 41.9], bona: [7.1, 50.73], nairobi: [36.82, -1.29], cartum: [32.5, 15.6], niamey: [2.1, 13.5], biafra: [7.5, 5.6], kinshasa: [15.3, -4.3],
-    gaza: [34.4, 31.4], cabul: [69.2, 34.5], saofrancisco: [-122.4, 37.77], vancouver: [-123.1, 49.28], amchitka: [-178, 51.5], otava: [-75.7, 45.4], brasilia: [-47.9, -15.8],
+    washington: [-77.04, 38.9], reiquiavique: [-21.9, 64.1], budapeste: [19.04, 47.5], gaza: [34.4, 31.4], cabul: [69.2, 34.5], saofrancisco: [-122.4, 37.77], vancouver: [-123.1, 49.28], amchitka: [-178, 51.5], otava: [-75.7, 45.4], brasilia: [-47.9, -15.8],
     maputo: [32.6, -25.97], praia: [-23.5, 14.9], bissau: [-15.6, 11.86], saotome: [6.7, 0.3], malabo: [8.8, 3.75], dili: [125.6, -8.55],
     atlantico: [-35, 30], atlsul: [-15, -15], indico: [70, -12], pacifico: [-150, 10],
   };
@@ -609,6 +609,19 @@
       { cam: "mundo", paises: Object.assign(grupo("SUBSARIANA", "escuro"), grupo("LATINA", "escuro"), grupo("ASIAPERIF", "escuro")),
         rotas: { p1: { de: "lagos", para: "roterdao", via: [[-12, 3], [-19, 22], [-11, 44], [-4, 49.5]], tipo: "cargueiro", n: 2 }, p2: { de: "saopaulo", para: "xangai", via: [[-20, -32], [18, -37], [60, -20], [100, -8], [118, 15]], tipo: "cargueiro", n: 3 }, p3: { de: "kolwezi", para: "novaiorque", tipo: "mercadorias", n: 6 } } },
       { cam: "mundo", rotas: { p1: null, p2: null, p3: null } },
+    ],
+    // «Uma crise sem fronteiras»: after the nine 2008 slides (crise2008.js), the crisis seen from the map and how the organisations answered
+    contagio: [
+      { cam: "atlnorte", paises: { US: "vermelho" }, pecas: { leh: { tipo: "templo", em: "novaiorque", s: 0.9, cor: "vermelho", t: 0.6 } }, onda: { em: "novaiorque", cor: "vermelho", raio: 12 } },
+      { cam: "mundo", rotas: varios("c", ["londres", "frankfurt", "paris", "lisboa", "toquio", "saopaulo"], (em, i) => ({ de: "novaiorque", para: em, tipo: "dinheiro", n: 4, t: 0.3 + i * 0.35, linha: 0.4 })), onda: { em: "novaiorque", cor: "vermelho", raio: 30 } },
+      { cam: "mundo", semnomes: true, rotas: varios("c", [0, 1, 2, 3, 4, 5], () => null), todos: "vermelho" },
+      { cam: "mundo", todos: null, paises: Object.assign(grupo("G20", "laranja"), { US: "laranja" }), pecas: { leh: null, mr: { tipo: "mesaredonda", em: [-36, 26], n: 20, raio: 1.6, s: 1.25, t: 1.4 } },
+        rotas: varios("v", ["londres", "pequim", "brasilia", "deli", "toquio", "cabo"], (em, i) => ({ de: em, para: [-36, 26], tipo: "aviao", uma: true, t: i * 0.25, linha: 0.35 })) },
+      { cam: "mundo", pecas: { mr: null, fmi: { tipo: "sede", em: "washington", s: 1.0, cor: "ceu", t: 0.8 } },
+        rotas: Object.assign(varios("v", [0, 1, 2, 3, 4, 5], () => null), varios("f", ["reiquiavique", "budapeste", "kiev", "varsovia", "mexico"], (em, i) => ({ de: "washington", para: em, tipo: "dinheiro", n: 3, t: 2 + i * 0.3, linha: 0.35 }))) },
+      { cam: [-84, 14, 44, 64], semnomes: false, paises: Object.assign(grupo("G20", null), { PT: "foco" }), pecas: { ue: { tipo: "sede", em: "bruxelas", s: 0.8, cor: "azul", t: 0.5 }, bce: { tipo: "templo", em: "frankfurt", s: 0.7, dx: 0.9, t: 0.9 } },
+        rotas: Object.assign(varios("f", [0, 1, 2, 3, 4], () => null), { t1: { de: "bruxelas", para: "lisboa", tipo: "dinheiro", n: 5, t: 1.6 }, t2: { de: "washington", para: "lisboa", tipo: "dinheiro", n: 4, t: 2 } }) },
+      { cam: [-84, 14, 44, 64] },
     ],
     g7g20: [
       { cam: "mundo", paises: grupo("G7", "foco") },

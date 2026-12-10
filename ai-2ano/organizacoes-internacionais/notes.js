@@ -46,7 +46,8 @@ window.NOTES = {
  "O que o jogo mostra: cooperar é o melhor para o grupo, mas cada um tem a tentação de deixar os outros pagar. É o problema que os tratados resolvem: regras iguais para todos e alguém que verifique. O jogo mostra o mecanismo; não é uma experiência, e o resultado da turma pode ser diferente do esperado (se todos cooperarem logo à primeira, tanto melhor: perguntar o que os fez confiar)."
 ],
 "a2": [
- "Plano (cerca de 50 minutos): estimativa no telemóvel, 4 minutos; vários centros de poder, 9; do G7 ao G20, 10; jogo relâmpago, 5; jogo final, 7.",
+ "Com a crise de 2008, esta aula passa a ter cerca de 90 minutos de material: estimativa no telemóvel, 4 minutos; vários centros de poder, 8; a crise de 2008 (abertura, nove animações e jogo rápido), 35 a 40; uma crise sem fronteiras, 7; do G7 ao G20, 8; jogo relâmpago, 5; jogo final, 7. Não cabe em 50 minutos: o mais natural é parar depois do jogo rápido da crise e começar a aula seguinte em «Uma crise sem fronteiras», que liga a crise ao G20.",
+ "Se for preciso encurtar: a estimativa (4 minutos) pode sair, porque o capítulo do G7 dá os mesmos números; os excertos do filme ficam para casa; «Longo ou curto?» e «Vender o que não se tem» podem passar depressa (são as ideias do título do filme, mas não são precisas para perceber o resto); o jogo final da aula 2 pode ser substituído pelo jogo rápido da crise.",
  "Corresponde ao texto «Globalização e a nova ordem mundial» e às figuras 1 e 2 do manual (países do G7 e do G20)."
 ],
 "a2-estimar": [
@@ -58,10 +59,60 @@ window.NOTES = {
  "O manual só diz que os espaços periféricos «são dependentes dos espaços centrais». O cartão acrescenta «têm menos riqueza e menos peso nas decisões», para os alunos perceberem em que consiste a dependência. No mapa, os países a escuro são uma ilustração da ideia, não uma classificação oficial.",
  "A caixa do manual «Os países mais poderosos · ONU, 2020» não foi usada: essa lista é de uma revista norte-americana (U.S. News & World Report), não da ONU."
 ],
+"a2-c08-abertura": [
+ "Os nove diapositivos da crise de 2008 são os da CLC 6 (aula 3), quase sem mudanças: a mesma animação (crise2008.js) e as mesmas legendas. Mudaram duas frases que remetiam para as aulas de CLC sobre o preço das casas (na «ação» e no fim da «bolha») e a pergunta final, que agora leva ao diapositivo «Uma crise sem fronteiras», onde entram as organizações internacionais.",
+ "Os dois botões abrem os excertos do filme no YouTube (precisa de internet). Sequência: ação → longo ou curto → venda a descoberto → obrigação → hipotecas em pacote → fatias → CDO → apostas → a bolha → jogo rápido → o mundo.",
+ "Fonte dos preços: índice S&P/Case-Shiller nacional: mais 105% de 2000 ao máximo de 2006; menos 33,8% do 2.º trimestre de 2006 ao fim de 2011."
+],
+"a2-c08-acao": [
+ "Seis passos. A altura dos cubos é o preço: sobem com boas notícias (130 €) e descem com más (70 €). Se a Bolsa foi dada na aula 1, lembrar: é o mesmo mecanismo, visto de perto. Se foi cortada, este diapositivo substitui-a. Números inventados (padaria de 10 000 €, 100 ações de 100 €)."
+],
+"a2-c08-longo": [
+ "Gráfico: à esquerda o preço ao longo do tempo; à direita o que ganha ou perde cada posição. Passos 1 e 2: posição longa (sobe para 150 €: +50 €; desce para 60 €: −40 €). Passos 3 e 4: posição curta (o contrário). Passo 5: barra para a turma experimentar.",
+ "Pergunta-chave: na posição longa, o pior é perder os 100 € (o preço não desce abaixo de zero); na curta, a perda não tem limite, porque o preço pode subir sempre mais. O diapositivo seguinte mostra como se vende uma ação que não se tem."
+],
+"a2-c08-short": [
+ "Oito passos; é o coração do título do filme (short = posição curta). Sequência: pedir emprestado → vender → esperar → comprar de novo → devolver. Insistir: a Ana nunca foi dona da ação; ganhou a diferença entre o preço a que vendeu (100 €) e o preço a que recomprou (60 €). Passo 6: o caso que corre mal (150 €). Na realidade, o empréstimo de ações faz-se através de um corretor e paga-se uma taxa."
+],
+"a2-c08-obrigacao": [
+ "Oito passos. Ideias: (1) uma obrigação é um empréstimo em papel; (2) o juro é o preço do dinheiro; (3) o papel pode ser vendido: é isto «vender dívida»; (4) mais risco, mais juro. Os passos 5 e 6 comparam duas padarias (3% e 12%): a que paga mais é a que fecha. Guardar esta ideia: volta nas fatias e, no fim da aula, nos juros que Portugal pagava em 2011. Números inventados."
+],
+"a2-c08-hipotecaria": [
+ "Sete passos. Ponto essencial (passo 5): quando o banco vende o pacote, deixa de ter interesse em saber se a família consegue pagar, porque ganha uma comissão por cada empréstimo. Passo 3: o pacote é vendido a investidores de todo o mundo; é por aqui que a crise vai atravessar o oceano (diapositivo «Uma crise sem fronteiras»). No filme: a cena da Margot Robbie na banheira explica as obrigações hipotecárias e o crédito de alto risco (subprime)."
+],
+"a2-c08-tranches": [
+ "Sete passos. Modelo ilustrativo: fatias de 70% (AAA), 20% (BBB) e 10% (sem nota); juros de 4%, 8% e 15%. O dinheiro entra por cima: as perdas comem de baixo para cima. Com a barra (passo 5): até 2 em 20 só perde a fatia de baixo; até 6 em 20 perde também a BBB; a AAA só perde a partir de 7 em 20 (35%).",
+ "Simplificação: na realidade, quando uma família não paga, o banco vende a casa e recupera uma parte; aqui cada família que falha é dinheiro que falta. No filme: a torre de Jenga do Jared Vennett (Ryan Gosling)."
+],
+"a2-c08-cdo": [
+ "Sete passos. As fatias BBB de muitos pacotes juntam-se num pacote novo (CDO), que é outra vez cortado em fatias; a de cima recebe AAA porque se supõe que as fatias não falham todas ao mesmo tempo. Mas falham: são todas hipotecas de risco do mesmo país.",
+ "Com a barra: com 4 em 20 (20%), a AAA do pacote recebe 100%, a «AAA» do CDO 71% e a do CDO de CDO 0%; com 6 em 20 (30%), a «AAA» do CDO fica a zero e a AAA verdadeira continua inteira. No filme: o cozinheiro Anthony Bourdain compara o CDO a uma caldeirada feita com o peixe que não se vendeu."
+],
+"a2-c08-apostas": [
+ "Sete passos. O investidor do filme é Michael Burry: como não se pode vender casas a descoberto, compra aos bancos um seguro contra o incumprimento das obrigações hipotecárias (credit default swap). Paga prémios todos os meses e recebe muito se elas falharem. Depois, o CDO sintético: apostas sobre essa aposta.",
+ "No filme: a cena da mesa de blackjack com Selena Gomez e o economista Richard Thaler; um gestor de CDO diz a Mark Baum que estas apostas valem 20 vezes mais do que as hipotecas (número do filme, não uma estatística oficial)."
+],
+"a2-c08-bolha": [
+ "Nove passos; junta tudo e volta à lei da procura e da oferta. A altura das casas é o preço (ano 2000 = 100; cerca de 205 em meados de 2006; cerca de 136 no início de 2012: índice S&P/Case-Shiller nacional; o valor de 2004 é aproximado). O «6 em 20» das casas é ilustrativo.",
+ "Factos: os preços atingem o máximo em meados de 2006 (FDIC); em abril de 2007 vai à falência a New Century, grande banco de crédito de alto risco (Federal Reserve History); 15 de setembro de 2008: falência do Lehman Brothers.",
+ "A pergunta final (como é que a crise chegou a Portugal?) é a ponte para o jogo rápido e para «Uma crise sem fronteiras». Deixar a turma arriscar uma resposta antes do jogo: os pacotes de hipotecas tinham sido vendidos a bancos de todo o mundo."
+],
+"a2-c08-jogo": [
+ "4 minutos. As mesmas seis perguntas da CLC 6, com 20 segundos cada (como os outros jogos deste tema, em vez de 25). Fecha a parte da crise nos Estados Unidos; a seguir vem o que fizeram as organizações internacionais.",
+ "Na CLC 6 havia, no fim, uma pergunta de escrita no telemóvel; aqui não há (este tema não tem atividades de escrita)."
+],
+"a2-contagio": [
+ "Diapositivo novo, a ponte entre a crise de 2008 e o tema: um problema que não pára na fronteira (a pergunta da aula 1) e as organizações que responderam. Sete momentos: a falência do Lehman Brothers; a crise atravessa o oceano; a recessão mundial; a primeira cimeira de chefes de Estado e de governo do G20; o FMI; Portugal em 2011; a troika.",
+ "Factos e fontes. Lehman Brothers: falência a 15 de setembro de 2008. Recessão: «a recessão mais profunda desde a Segunda Guerra Mundial» (FMI, relatório anual de 2009). G20: criado em 1999 ao nível dos ministros das Finanças; os líderes reuniram-se pela primeira vez em Washington, a 14 e 15 de novembro de 2008 (OCDE e G20 Research Group, Universidade de Toronto). Em 2008 o G20 tinha 20 membros (19 países e a União Europeia); a União Africana só entrou em 2023. Londres, 2 de abril de 2009: o G20 triplica os recursos do FMI para 750 mil milhões de dólares (declaração da cimeira; FMI).",
+ "Portugal: pedido de ajuda a 7 de abril de 2011; programa de 2011 a meados de 2014, com 78 mil milhões de euros: cerca de 26 mil milhões do Mecanismo Europeu de Estabilização Financeira (União Europeia), 26 mil milhões do Fundo Europeu de Estabilidade Financeira (zona euro) e cerca de 26 mil milhões do FMI (Comissão Europeia, «Financial assistance to Portugal»). A troika (Comissão Europeia, Banco Central Europeu e FMI) negociou o programa e fez as avaliações regulares; o Banco Central Europeu não emprestou dinheiro do programa.",
+ "Cuidado com a simplificação do último momento: a crise portuguesa não foi só consequência de 2008. Portugal crescia pouco desde 2000 e tinha dívida e défice altos; a crise de 2008 e depois a crise das dívidas na zona euro (Grécia e Irlanda pediram ajuda antes) fizeram subir os juros a que o Estado conseguia pedir emprestado. Liga ao diapositivo da obrigação: quem empresta a quem está em dificuldades exige mais juro.",
+ "No quarto momento, os países que voam para a mesa são só uma amostra. No quinto, as linhas de dinheiro a partir de Washington vão para países a que o FMI emprestou em 2008 e 2009 (Islândia, Hungria, Ucrânia, Polónia e México)."
+],
 "a2-g7g20": [
  "G7: fórum informal surgido em 1975; Canadá, França, Alemanha, Itália, Japão, Reino Unido e Estados Unidos. G8 entre 1998 e 2014; a Rússia foi suspensa por ter anexado a Crimeia. Cerca de 10% da população mundial e 45% do produto interno bruto (manual).",
  "G20: criado em 1999. O manual diz «as 19 maiores economias do mundo mais a União Europeia». Acrescentei a União Africana, membro permanente desde a cimeira de Nova Deli, em setembro de 2023 (fontes: g20.org e au.int). Os 85% da riqueza mundial são da página oficial do G20.",
- "«Fórum» não está definido no manual; a definição do cartão é a corrente. O que importa: nem o G7 nem o G20 aprovam leis nem têm sede."
+ "«Fórum» não está definido no manual; a definição do cartão é a corrente. O que importa: nem o G7 nem o G20 aprovam leis nem têm sede.",
+ "Quarto momento: a nota «em 1999, só ministros das Finanças» liga ao diapositivo anterior, «Uma crise sem fronteiras». O G20 nasceu em 1999 como encontro de ministros das Finanças e governadores dos bancos centrais; os chefes de Estado e de governo só se juntaram a partir de novembro de 2008, por causa da crise."
 ],
 "a3": [
  "Plano (cerca de 50 minutos): do problema ao tratado, 10 minutos; cada vez mais organizações, 5; mundial ou regional, 8; jogo relâmpago, 5; duas famílias, 3; jogo final, 7.",

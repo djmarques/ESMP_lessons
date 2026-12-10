@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 | `style.css`, `app.js` | Appearance and behaviour shared with the sites «Cidadania europeia» and «Cultura global» (same files) |
 | `filme.css`, `filme.js` | The dark «film» slides: chapter bar, Reproduzir button, the words of the 3D board. Same files as «Cultura global», plus section 8 of the stylesheet (quotations from the Universal Declaration, the button of a phone activity) |
 | `mundo3d.js` | The 3D board, for every slide with the classes `cine tabuleiro m3d`. The engine is the one of «Cultura global»; the countries (every country of the map), the groups of countries (`GRUPOS`), the pieces and the chapters (`CAPITULOS`) are this theme's |
+| `crise2008.js`, `crise2008.css` | The nine 2008 crisis animations of lesson 2 (`c08-acao` to `c08-bolha`), copied from `../../clc6/` (see «The 2008 crisis» below) |
 | `mundo-mapa.js` | The outlines of the countries: Natural Earth 1:50m (public domain), Equal Earth projection. Made by `tools/build_mundo.js` |
 | `atividades.js` | The phone activities that are not multiple-choice games: a word cloud, two estimates with a slider, a vote and a written answer |
 | `assets/vendor/three.min.js` | three.js (release 160, MIT licence), kept in the repository so the animations also work without internet |
@@ -34,7 +35,7 @@ The first note of the site (key N on the title slide) says what to cut, and in w
 | Lesson | Animated chapters (slide ids) | Games and phone activities |
 |---|---|---|
 | 1 · Porque é que os países se juntam? | `ordem` (the new world order), `bolsa` (how the stock exchange works) | `conheces` (word cloud), `fundo` (whole-class game: the common fund), `jogo-1` |
-| 2 · Quem manda no mundo? | `multipolar` (centre and periphery), `g7g20` | `estimar` (two estimates), `clube` (G7, G20 or neither?), `jogo-2` |
+| 2 · Quem manda no mundo? | `multipolar` (centre and periphery), the 2008 crisis (`c08-abertura`, nine animations `c08-acao` to `c08-bolha`), `contagio` (a crisis without borders: the G20 summit of 2008, the IMF, Portugal in 2011), `g7g20` | `estimar` (two estimates), `c08-jogo` (the 2008 crisis), `clube` (G7, G20 or neither?), `jogo-2` |
 | 3 · Como nasce uma organização internacional? | `nascer` (from a problem to a treaty), `abrangencia` (worldwide or regional) | `regiao`, `jogo-3` |
 | 4 · Juntar economias | `degraus` (the four steps of integration), `mapa` (the map of the organisations) | `degrau-jogo`, `portugal`, `jogo-4` |
 | 5 · A ONU por dentro | `fundacao` (1945), `orgaos` (six organs), `veto` (a vote in the Security Council) | `passa` (does it pass?), `jogo-5` |
@@ -46,6 +47,23 @@ The first note of the site (key N on the title slide) says what to cut, and in w
 | 11 · Teste | none | one slide |
 
 Every content lesson also ends with a true or false review (`revisao-1` to `revisao-9`).
+
+## The 2008 crisis (lesson 2)
+
+Added on 10 December 2026, between «Vários centros de poder» and «Do G7 ao G20»: the slides of CLC 6 (lesson 3) that explain the
+ideas of the film «A Queda de Wall Street» (*The Big Short*, 2015), almost unchanged. `crise2008.js` is the file of
+`../../clc6/` with three small changes, listed at its top, so that it follows this site's `app.js` (the current build is
+read from `data-at`); `crise2008.css` holds the rules it needs from CLC 6's stylesheet, so that `style.css` stays the same as
+in the other AI sites. To change a story, edit the function `pose` of that scene in `SCENES`, in `crise2008.js`; to change a
+caption, edit the `<p>` inside `.c08-leg` in `index.html`. A fix made in one copy of `crise2008.js` can be copied to the other.
+
+Changes from CLC 6: two sentences that pointed to the CLC lessons on house prices, the question at the end of «A bolha
+rebenta» (now: how did a crisis in American houses reach Portugal?), the game (20 seconds per question, no writing question at
+the end) and the opening slide, rewritten with this site's cards. After them comes one new chapter of the 3D board,
+`contagio`: the fall of Lehman Brothers, the crisis crossing the ocean, the world recession of 2009, the first G20 summit of
+heads of state and government (Washington, November 2008), the tripling of the IMF's resources (London, April 2009) and the
+78 billion euros lent to Portugal in 2011 (European Union and IMF; the troika). Sources are in the teacher notes. With these
+slides lesson 2 holds about 90 minutes of material: the first note of the lesson says where to stop and what to cut.
 
 ## Games
 
