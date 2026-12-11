@@ -18,6 +18,7 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 | `mundo3d.js` | The 3D board of the world, for every slide with the classes `cine tabuleiro m3d`. One canvas moves from chapter to chapter and the camera glides, so there is no cut |
 | `mundo-mapa.js` | The outlines of the countries: Natural Earth 1:50m (public domain), Equal Earth projection (keeps areas honest). Made by `tools/build_mundo.js` (`npm i world-atlas@2 topojson-client@3`, then `node tools/build_mundo.js mundo-mapa.js`) |
 | `assets/vendor/three.min.js` | three.js (release 160, MIT licence), the library that draws the board. Kept in the repository so the animations also work without internet |
+| `atividades.js` | The phone activities of lesson 1 that are not multiple-choice games: a word cloud, two estimates with a slider and a vote. Shown inside a slide with `<div class="esmp-ao-vivo" data-path="../../respostas/?f=ai-3ano/cultura-global&a=NAME"></div>` |
 | `notes.js` | Teacher notes (key N), one entry per slide, written by hand: timings, how to read each animation, sources, and what to confirm before teaching |
 | `diagramas.js`, `diagramas.css` | The 2D diagrams that show the logic of the theme, for every slide with the classes `cine dg`: the thread of the theme, chains of causes, cases to sort, the price of oil, the companies, the case study. Every sentence the students read is in a table at the top of its diagram |
 | `assets/logos/` | Empty by default: company logos are not kept in the repository. To show one on the slide `marcas`, save the image here and write its file name in the `logo` field of the table `CASOS` (diagram `marcas`, in `diagramas.js`) |
@@ -29,7 +30,7 @@ The first note of the site (key N on the title slide) says what to cut, and in w
 
 | Lesson | Animated chapters (slide ids) and other slides |
 |---|---|
-| 1 · O que é a globalização? | `etiquetas` (warm-up on the phone), `viagem` (the journey of a phone and its supply chain), **`porque`** (diagram: why so far away?), `elo` (the ship that blocked the Suez Canal) |
+| 1 · O que é a globalização? | An opening lesson made of games: `palavra` (word cloud), `fora` (lightning game: Portuguese or from abroad?), `quanto` and `quanto-resposta` (two estimates), `mito` (lightning game: truth or myth? each answer names the lesson that studies it), `voto` (the question of the theme, before studying it), `definicao` (the definition of globalisation, as a chain), `tema` (the thread of the theme: nine questions), `viagem` (the journey of a phone and its supply chain); if time allows, **`porque`** (diagram: why so far away?) and `elo` (the ship that blocked the Suez Canal) |
 | 2 · Um estreito e três dimensões | `ormuz` (the oil supply chain and the 2026 closure of the Strait of Hormuz), **`preco`** (diagram: supply, demand and price, with a slider), `dimensoes`, `multinacionais`, **`marcas`** (six real companies: where is each one from?) |
 | 3 · Capitalismo comercial | `especiarias`, **`ciclo`** (diagram: the cycle of profit), `triangulo`, `burguesia` (a seesaw: land against trade) |
 | 4 · Capitalismo industrial | `revolucoes`, `vapor` (the steam engine, part by part), `mercados`, `oligopolio`, **`cadeia-industrial`** (diagram: the lesson in six steps) |
