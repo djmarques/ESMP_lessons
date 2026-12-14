@@ -117,33 +117,33 @@
             .conceito = a definition card; .num = a large figure; .aviso = something that goes wrong.
    On a phone (and when 3D is not available) the notes stay under the sentence, as a list. */
 .m3d .cine-corpo { justify-content: space-between; padding: 3.4rem 2.5rem 1.2rem; }
-.m3d h2 { font-size: 1.7rem; max-width: 46rem; text-shadow: 0 2px 12px var(--escuro), 0 0 3px var(--escuro); }
+.m3d h2 { font-size: 1.8rem; max-width: 46rem; text-shadow: 0 2px 12px var(--escuro), 0 0 3px var(--escuro); }
 .m3d .palco:not(.sem-3d)::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 9rem; pointer-events: none; background: linear-gradient(var(--escuro), rgba(18, 25, 31, .7) 45%, transparent); }
-.m-camada .pais-et { max-width: 9.5rem; white-space: normal; text-align: center; line-height: 1.15; font-size: .8rem; }
+.m-camada .pais-et { max-width: 9.5rem; white-space: normal; text-align: center; line-height: 1.15; font-size: .9rem; }
 .m-camada { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .m-fios { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .m-fios path { fill: none; stroke: var(--apricot); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
 .m-fios circle { fill: var(--apricot); stroke: var(--escuro); stroke-width: 2; }
 .falas { max-width: 47rem; margin-right: 15rem; padding: .7rem 1.2rem .8rem; border-left: 5px solid var(--orange); border-radius: 4px; background: rgba(18, 25, 31, .9); }
-.fala { margin: 0; font: 400 1.6rem/1.25 var(--serif); color: var(--tinta); text-wrap: balance; }
+.fala { margin: 0; font: 400 1.75rem/1.25 var(--serif); color: var(--tinta); text-wrap: balance; }
 .fala b { color: var(--apricot); }
-.fala time { display: block; margin-bottom: .25rem; font: 700 .95rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--apricot); }
+.fala time { display: block; margin-bottom: .25rem; font: 700 1rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--apricot); }
 /* a note: hidden until its moment, then it pops in */
 .nota { margin: 0; opacity: 0; transition: opacity .45s var(--ease); }
 .nota.visivel { opacity: 1; }
-.m-camada .nota { position: absolute; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: 17rem; padding: .4rem .75rem .45rem; border-radius: 6px; border-bottom: 3px solid var(--apricot);
-  background: rgba(18, 25, 31, .93); box-shadow: 0 .4rem 1.2rem rgba(0, 0, 0, .5); font: 400 1.22rem/1.25 var(--sans); color: var(--tinta); will-change: transform; }
+.m-camada .nota { position: absolute; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: 18rem; padding: .4rem .75rem .45rem; border-radius: 6px; border-bottom: 3px solid var(--apricot);
+  background: rgba(18, 25, 31, .93); box-shadow: 0 .4rem 1.2rem rgba(0, 0, 0, .5); font: 400 1.35rem/1.25 var(--sans); color: var(--tinta); will-change: transform; }
 .m-camada .nota.visivel { animation: nota-entra .5s var(--ease); }
 @keyframes nota-entra { from { scale: .6; filter: blur(4px); } }
 .nota b { color: var(--apricot); }
-.nota small { display: block; margin-top: .15rem; font-size: .9rem; line-height: 1.2; color: var(--sand); }
+.nota small { display: block; margin-top: .15rem; font-size: 1rem; line-height: 1.2; color: var(--sand); }
 .m-camada .nota.num { border-bottom-color: var(--tinta); text-align: center; }
 .nota.num b { display: block; font: 700 2.3rem/1 var(--serif); font-variant-numeric: tabular-nums; }
 .m-camada .nota.aviso { border-bottom-color: #e2725b; }
 .nota.aviso b { color: #f0a090; }
 /* a definition card: cream, like a card laid on the board */
-.m-camada .nota.conceito { max-width: 23rem; padding: .6rem 1rem .75rem; border: 0; border-top: 6px solid var(--orange); background: var(--tinta); color: var(--escuro); font-size: 1.2rem; }
-.nota.conceito b { display: block; margin-bottom: .2rem; font: 700 1.55rem/1.15 var(--serif); color: var(--orange); }
+.m-camada .nota.conceito { max-width: 24rem; padding: .6rem 1rem .75rem; border: 0; border-top: 6px solid var(--orange); background: var(--tinta); color: var(--escuro); font-size: 1.3rem; }
+.nota.conceito b { display: block; margin-bottom: .2rem; font: 700 1.7rem/1.15 var(--serif); color: var(--orange); }
 .nota.conceito b::before { content: "Conceito"; display: block; margin-bottom: .15rem; font: 700 .72rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #6b7680; }
 .nota.conceito em { font-style: normal; font-weight: 700; }
 .nota.conceito small { color: #4a5560; }
@@ -192,3 +192,21 @@
 .resposta { max-width: 52rem; margin: 1.2rem 0; }
 .resposta .bar-row { grid-template-columns: 12rem 1fr; margin-top: 1rem; font-size: 1.3rem; }
 .resposta .bar { padding: .8rem 1rem; font-size: 1.3rem; font-weight: 700; overflow: visible; }
+
+/* ---------- 9. Lesson 1 (14 December 2026): the chain of ideas and the five organisations, on a light slide ---------- */
+.cadeia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2rem; margin: .4rem 0 0; padding: 0; list-style: none; }
+.cadeia li { position: relative; padding: .8rem 1rem .9rem; border-top: 6px solid var(--orange); border-radius: 4px; background: var(--cream); }
+.cadeia li + li::before { content: "→"; position: absolute; left: -1.75rem; top: 50%; translate: 0 -50%; font: 700 1.8rem var(--serif); color: var(--orange); }
+.cadeia b { display: block; font: 700 1.45rem/1.15 var(--serif); color: var(--navy); }
+.cadeia span { display: block; margin-top: .25rem; font-size: 1.1rem; line-height: 1.25; color: var(--slate); }
+.cadeia li:last-child { background: var(--navy); } .cadeia li:last-child b { color: var(--paper); } .cadeia li:last-child span { color: var(--sand); }
+.cinco { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; }
+.cinco div { padding: .7rem .8rem .8rem; border-radius: 4px; background: var(--sand); text-align: center; }
+.cinco span { display: block; font: 700 .85rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.cinco span::after { content: "↓"; display: block; font-size: 1.3rem; line-height: 1.1; }
+.cinco b { display: block; font: 700 1.5rem/1.15 var(--serif); color: var(--navy); }
+.cinco small { display: block; margin-top: .2rem; font-size: 1rem; color: var(--slate); }
+[data-step]:not(.on).cadeia li, .cadeia li[data-step]:not(.on), .cinco[data-step]:not(.on) { opacity: 0; }
+.cadeia li, .cinco { transition: opacity .5s var(--ease); }
+@media (max-width: 900px) { .cadeia { grid-template-columns: 1fr 1fr; gap: 1rem; } .cadeia li + li::before { display: none; } .cinco { grid-template-columns: 1fr 1fr; } }
+.abertura .display { font-size: 2.9rem; } .abertura .indice { gap: .8rem; margin-top: .8rem; } .abertura .indice a { padding: .7rem .9rem .8rem; } .abertura .indice a::before { font-size: 1.4rem; }

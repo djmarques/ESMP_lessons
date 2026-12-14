@@ -86,6 +86,7 @@
     cultura: { cor: C.roxo, dur: 3.6, pontos: true }, dados: { cor: C.ceu, dur: 1.6, pontos: true }, gente: { cor: C.creme, dur: 7 },
     fio: { cor: C.ceu, dur: 1.2, pontos: true, mar: true }, carta: { cor: C.creme, dur: 9, mar: true },
     ajuda: { cor: C.ceu, dur: 6 },
+    agua: { cor: C.ceu, dur: 7, pontos: true }, sujo: { cor: 0x9a5a2c, dur: 7, pontos: true },   // a river (use with alt: 0), clean or dirty
   };
 
   /* ---------- Building blocks ---------- */
@@ -174,6 +175,7 @@
     genebra: [6.14, 46.2], viena: [16.37, 48.2], haia: [4.3, 52.08], bruxelas: [4.35, 50.85], roma: [12.5, 41.9], bona: [7.1, 50.73], nairobi: [36.82, -1.29], cartum: [32.5, 15.6], niamey: [2.1, 13.5], biafra: [7.5, 5.6], kinshasa: [15.3, -4.3],
     washington: [-77.04, 38.9], reiquiavique: [-21.9, 64.1], budapeste: [19.04, 47.5], gaza: [34.4, 31.4], cabul: [69.2, 34.5], saofrancisco: [-122.4, 37.77], vancouver: [-123.1, 49.28], amchitka: [-178, 51.5], otava: [-75.7, 45.4], brasilia: [-47.9, -15.8],
     maputo: [32.6, -25.97], praia: [-23.5, 14.9], bissau: [-15.6, 11.86], saotome: [6.7, 0.3], malabo: [8.8, 3.75], dili: [125.6, -8.55],
+    madrid: [-3.7, 40.42], wuhan: [114.3, 30.6], zurique: [8.54, 47.37], joanesburgo: [28.05, -26.2],
     atlantico: [-35, 30], atlsul: [-15, -15], indico: [70, -12], pacifico: [-150, 10],
   };
   const SEA = { x0: -19.7, x1: 19.7, z0: -9.9, z1: 8.0 };
@@ -214,7 +216,7 @@
     tiles[id] = { m, mat: material, x: (x0 + x1) / 2, z: -(y0 + y1) / 2, y: -0.14, color: new T.Color(C.terra) };
   }
   // where a few large countries should carry their name and their notes (the middle of the outline is not always a good spot)
-  const CENTROS = { US: [-98, 39], CA: [-105, 57], RU: [60, 60], CN: [104, 35], IN: [79, 22], BR: [-52, -10], FR: [2.5, 46.8], GB: [-1.5, 52.8], ID: [114, -1], JP: [138.5, 36.5], PT: [-8, 39.6],
+  const CENTROS = { US: [-98, 39], CA: [-105, 57], RU: [60, 60], CN: [104, 35], IN: [79, 22], BR: [-52, -10], FR: [2.5, 46.8], GB: [-1.5, 52.8], ID: [114, -1], JP: [138.5, 36.5], PT: [-8, 39.6], ES: [-2.9, 38.5],
     SA: [44.5, 23.5], IR: [54, 32.5], IQ: [43.5, 33], OM: [57.2, 21.5], AE: [54.3, 23.3], QA: [51.2, 25.3], KW: [47.6, 29.3] };
   for (const code in CENTROS) { const t = PAISES[code] && tiles[PAISES[code][0]]; if (t) [t.x, t.z] = geo(...CENTROS[code]); }
 
@@ -377,6 +379,11 @@
       g.userData = { h: 0.6 }; return g;
     },
     camiao: () => vessel("camiao"),
+    bola() {                                                   // a football: the piece of the football federations
+      const g = group(ball(0.42, clay(C.creme, { roughness: 0.5 }), 0, 0.42, 0));
+      [[0, 0.84, 0], [0.36, 0.56, 0.16], [-0.3, 0.6, 0.26], [0.05, 0.5, -0.41], [-0.2, 0.2, 0.36], [0.33, 0.22, -0.26], [-0.38, 0.3, -0.16]].forEach(([x, y, z]) => g.add(ball(0.11, C.carvao, x * 0.95, 0.42 + (y - 0.42) * 0.95, z * 0.95)));
+      g.userData = { h: 1.0 }; return g;
+    },
     escudo(p) {                                                // a shield: collective defence
       const m = clay(cor(p.cor, C.azul)), disc = cyl(0.6, 0.1, m, 0, 0.85, 0, 28); disc.rotation.x = Math.PI / 2;
       const g = group(disc, cyl(0.3, 0.1, C.navy, 0, 0.05, 0, 20), box(0.1, 0.3, 0.1, C.navy, 0, 0.2, 0));
@@ -548,9 +555,13 @@
   const VISTAS = {
     mundo: [-128, -38, 152, 64], atlantico: [-100, -36, 30, 58], europa: [-14, 33, 34, 60], eurasia: [-16, -12, 136, 56], americas: [-128, -36, -30, 56], atlnorte: [-130, 20, 48, 70],
     africaeuropa: [-22, -12, 62, 52], crises: [-12, 0, 82, 56], portugal: [-34, 26, 24, 56],
+    iberia: [-11.8, 35.4, 2.2, 44.4, 0.45],   // very close: a fifth number makes the camera box lower, so the shot can go closer (use with k)
   };
   // sea lanes used by several chapters: lists of [longitude, latitude]
   const VIA = {
+    tejo: [[-2.6, 40.5], [-3.6, 40.03], [-4.02, 39.86], [-4.83, 39.96], [-5.9, 39.8], [-6.89, 39.72], [-7.6, 39.62], [-8.2, 39.46], [-8.68, 39.2]],   // the river Tagus, from its source to Lisbon
+    tejoAlto: [[-2.6, 40.5], [-3.6, 40.03], [-4.02, 39.86], [-4.83, 39.96]],
+    tejoBaixo: [[-6.89, 39.72], [-7.6, 39.62], [-8.2, 39.46], [-8.68, 39.2]],
     suezEuropa: [[113, 12], [104.5, 1], [96, 6], [80, 5], [60, 12], [45, 12], [41, 17], [34.5, 27], [32.5, 31.5], [20, 34.5], [10, 37.6], [-5.6, 36], [-10.2, 36.5]],
   };
   // groups of countries (the members of each organisation in December 2026), by ISO code; codes the map does not draw are left out
@@ -579,7 +590,40 @@
   /** Many pieces or routes of the same kind: varios("f", list, (item, i) => spec) → { f0: spec, f1: spec, … } */
   const varios = (prefix, list, make) => Object.fromEntries(list.map((item, i) => [prefix + i, make(item, i)]));
   const CAPITULOS = {
-    /* ---------- Aula 1 · Porque é que os países se juntam? ---------- */
+    /* ---------- Aula 1 · Porque é que os países se juntam? (rewritten on 14 December 2026: few concepts, no previous knowledge) ---------- */
+    // «Até onde manda um governo?»: a State, its border, a river that crosses it, and a treaty (the Albufeira Convention, 1998)
+    fronteira: [
+      { cam: "iberia", k: 0.3, paises: { PT: "foco" }, pecas: { gov: { tipo: "templo", em: "lisboa", s: 0.52 } } },
+      { cam: "iberia", paises: { ES: "azul" }, pecas: { gov2: { tipo: "templo", em: "madrid", s: 0.52 } } },
+      { cam: "iberia", rotas: { rio: { de: [-1.8, 40.3], para: [-9.2, 38.72], via: VIA.tejo, tipo: "agua", n: 16, alt: 0, linha: 0.95 } } },
+      { cam: "iberia", pecas: { fab: { tipo: "fabrica", em: [-6.0, 40.25], s: 0.8, cor: "cinza" } },
+        rotas: { rio: null, alto: { de: [-1.8, 40.3], para: [-6.1, 39.78], via: VIA.tejoAlto, tipo: "agua", n: 9, alt: 0, linha: 0.95 }, sujo: { de: [-6.1, 39.78], para: [-9.2, 38.72], via: VIA.tejoBaixo, tipo: "sujo", n: 14, alt: 0, linha: 0.95, t: 0.8 } }, onda: { em: [-6.1, 39.78], cor: "vermelho", raio: 0.5 } },
+      { cam: "iberia", onda: { em: "lisboa", cor: "vermelho", raio: 0.45 } },
+      { cam: "iberia", pecas: { mr: { tipo: "mesaredonda", em: [-6.9, 38.3], n: 2, raio: 0.9, s: 0.62 } },
+        rotas: { v1: { de: "lisboa", para: [-6.9, 38.3], tipo: "aviao", uma: true, linha: 0.35 }, v2: { de: "madrid", para: [-6.9, 38.3], tipo: "aviao", uma: true, t: 0.4, linha: 0.35 } } },
+      { cam: "iberia", pecas: { trat: { tipo: "papeis", em: [-6.9, 38.3], y: 0.11, s: 0.75 } }, rotas: { sujo: null, alto: null, v1: null, v2: null, rio: { de: [-1.8, 40.3], para: [-9.2, 38.72], via: VIA.tejo, tipo: "agua", n: 16, alt: 0, linha: 0.95 } } },
+    ],
+    // «E quando o problema é de todos os países?»: a pandemic, the World Health Organization and smallpox
+    doenca: [
+      { cam: "mundo", semnomes: true, rotas: varios("v", [["lisboa", "novaiorque"], ["londres", "dubai"], ["dubai", "singapura"], ["toquio", "california"], ["saopaulo", "lisboa"], ["paris", "lagos"], ["pequim", "frankfurt"], ["sydney", "singapura"]], ([de, para], i) => ({ de, para, tipo: "aviao", n: 1, t: i * 0.25, linha: 0.4 })) },
+      { cam: "mundo", todos: "vermelho", onda: { em: "wuhan", cor: "vermelho", raio: 30 } },
+      { cam: "portugal", paises: { PT: "foco" }, rotas: varios("v", [0, 1, 2, 3, 4, 5, 6, 7], () => null) },
+      { cam: "mundo", todos: "ceu", paises: { PT: null, US: "cinza", AR: "cinza" }, pecas: { oms: { tipo: "sede", em: "genebra", s: 1.1, cor: "creme" } } },
+      { cam: "mundo", rotas: Object.assign(varios("i", ["lagos", "deli", "saopaulo", "pequim", "mexico", "cabo"], (em, i) => ({ de: em, para: "genebra", tipo: "dados", n: 5, t: 0.3 + i * 0.2, linha: 0.4 })),
+        varios("a", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ de: "genebra", para: em, tipo: "aviao", n: 1, t: 4 + i * 0.3, linha: 0.35 }))) },
+      { cam: "mundo", rotas: varios("i", [0, 1, 2, 3, 4, 5], () => null), pecas: varios("h", ["kinshasa", "daca", "lima", "cabul", "lagos", "deli"], (em, i) => ({ tipo: "tenda", em, cruz: true, s: 0.9, t: 0.4 + i * 0.3 })) },
+      { cam: "mundo", rotas: varios("a", [0, 1, 2, 3], () => null) },
+    ],
+    // «Cinco problemas, cinco organizações»: the map the rest of the theme fills in
+    cinco: [
+      { cam: "mundo", semnomes: true, todos: "ceu", pecas: { onu: { tipo: "onu", em: "novaiorque", s: 1.0 } } },
+      { cam: "mundo", todos: null, pecas: Object.assign({ onu: { s: 0.5 }, oms: { tipo: "sede", em: "genebra", s: 1.0, cor: "creme" } }, varios("h", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ tipo: "tenda", em, cruz: true, s: 0.9, t: 1 + i * 0.3 }))),
+        rotas: varios("a", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ de: "genebra", para: em, tipo: "dados", n: 5, t: 0.6 + i * 0.3, linha: 0.4 })) },
+      { cam: "europa", paises: Object.assign(grupo("UE", "azul"), { PT: "foco" }), pecas: Object.assign({ onu: null, oms: null, ue: { tipo: "sede", em: "bruxelas", s: 0.6, cor: "ouro" } }, varios("h", [0, 1, 2, 3], () => null)), rotas: varios("a", [0, 1, 2, 3], () => null) },
+      { cam: "atlnorte", limpa: true, semnomes: true, paises: Object.assign(grupo("NATO", "azul"), { PT: "foco" }), pecas: { esc: { tipo: "escudo", em: [-38, 46], s: 1.5 } } },
+      { cam: "mundo", limpa: true, semnomes: true, todos: "verde", pecas: { fifa: { tipo: "bola", em: "zurique", s: 1.3 } } },
+    ],
+    /* ---------- Conteúdo extra (opened lesson 1 until 14 December 2026) ---------- */
     ordem: [
       { cam: "mundo", rotas: { m1: { de: "shenzhen", para: "sines", via: VIA.suezEuropa, tipo: "cargueiro", n: 3 }, d1: { de: "novaiorque", para: "londres", tipo: "dinheiro", n: 7 }, d2: { de: "londres", para: "toquio", tipo: "dinheiro", n: 8, alt: 4 },
         i1: { de: "california", para: "mumbai", tipo: "dados", n: 8, alt: 4.6 }, i2: { de: "saopaulo", para: "lagos", tipo: "dados", n: 5 } } },
@@ -935,7 +979,7 @@
     const [w, s, e, n] = Array.isArray(cam) ? cam : VISTAS[cam] || VISTAS.mundo;
     let x0 = 99, x1 = -99, z0 = 99, z1 = -99;
     for (const lon of [w, (w + e) / 2, e]) for (const lat of [s, (s + n) / 2, n]) { const [x, z] = geo(lon, lat); x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-    return [x0, 0, z0, x1, 1.5, z1];
+    return [x0, 0, z0, x1, (Array.isArray(cam) ? cam[4] : (VISTAS[cam] || [])[4]) || 1.5, z1];   // a fifth number = height of the box: lower for very close shots
   }
   function fitBox(b, dir) {
     const A = freeArea();
@@ -1002,7 +1046,7 @@
   function frame(time) {
     if (!current || !current.el.classList.contains("current")) { running = false; return; }
     requestAnimationFrame(frame);
-    const dt = Math.min((time - lastTime) / 1000 || 0.016, 0.1);   // capped, so a pause (another tab) does not make pieces jump
+    const dt = Math.max(0.001, Math.min((time - lastTime) / 1000 || 0.016, 0.1));   // capped, so a pause (another tab) does not make pieces jump; never negative (a frame asked for by hand can carry an older clock)
     lastTime = time;
     const t = time / 1000;
     const step = stepOf(current.el);

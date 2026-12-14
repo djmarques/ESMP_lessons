@@ -6,7 +6,12 @@
    respostas da turma dentro do slide). Os tipos de passo estão explicados em respostas/LEIA-ME.md.
    As respostas vão para a folha «Avaliação contínua», num separador «AI 11.º · <título>». */
 window.ATIVIDADES = {
-  // Aula 1 · aquecimento
+  // Aula 1 · votação de abertura (sem resposta certa no telemóvel: a animação «fronteira» responde)
+  rio: {
+    disciplina: 'AI 11.º', titulo: 'Quem manda parar a fábrica?',
+    passos: [{ tipo: 'opiniao', p: 'Uma fábrica em Espanha suja um rio que entra em Portugal. Quem a pode mandar parar?', o: ['O governo de Portugal', 'O governo de Espanha', 'Qualquer um dos dois', 'Ninguém'] }]
+  },
+  // Conteúdo extra (abria a aula 1 até 14 de dezembro de 2026)
   conheces: {
     disciplina: 'AI 11.º', titulo: 'Organizações que conheces',
     passos: [{ tipo: 'nuvem', p: 'Que organizações internacionais conheces? Escreve até três.', max: 3 }]

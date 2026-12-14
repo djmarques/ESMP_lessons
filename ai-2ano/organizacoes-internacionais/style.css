@@ -32,10 +32,11 @@
 
 /* Type scales with the viewport (width or height, whichever is tighter),
    so a projected slide and a laptop screen look alike. */
-html { font-size: clamp(14px, min(1vw, 1.85vh) + 4px, 26px); }
+/* 14 December 2026: larger type everywhere (was min(1vw, 1.85vh) + 4px, at most 26px), for the small classroom screen. */
+html { font-size: clamp(15px, min(1.1vw, 2.05vh) + 5px, 30px); }
 body {
   margin: 0; height: 100dvh; overflow: hidden;
-  display: grid; grid-template-columns: 17rem 1fr;
+  display: grid; grid-template-columns: 15.5rem 1fr;
   background: var(--paper); color: var(--navy);
   font: 1rem/1.45 var(--sans);
 }
@@ -88,15 +89,15 @@ body.nav-toggled #nav { display: none; }
 h2 { margin: 0; font: 700 2.2rem/1.15 var(--serif); }
 .display { font-size: 3.4rem; }
 p, ul, ol, dl, blockquote, figure { margin: 0; }
-.lead { font-size: 1.25rem; line-height: 1.4; }
+.lead { font-size: 1.35rem; line-height: 1.4; }
 .h3 { margin-bottom: .25rem; font: 700 1.12rem/1.25 var(--serif); }
 .h3 i { color: var(--orange); margin-right: .2rem; }
-.kicker, .label { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.kicker, .label { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
 .label { color: var(--slate); margin-bottom: .3rem; }
 .take { font: italic 1.25rem/1.35 var(--serif); color: var(--orange); }
-.small, small, .note { font-size: .88rem; color: var(--slate); }
+.small, small, .note { font-size: .95rem; color: var(--slate); }
 small { display: block; font-weight: 400; }
-.src { margin-top: auto; padding-top: .6rem; font-size: .72rem; color: var(--grey); }
+.src { margin-top: auto; padding-top: .6rem; font-size: .8rem; color: var(--grey); }
 blockquote { font: italic 1.3rem/1.4 var(--serif); }
 blockquote .label { font-style: normal; }
 cite { display: block; margin-top: .4rem; font: .85rem var(--sans); color: var(--slate); }
@@ -455,7 +456,7 @@ img { display: block; max-width: 100%; height: auto; }
 .organs li { break-inside: avoid; }
 
 /* ---------- 8. Quiz, research task, sorting activity ---------- */
-.quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr)); gap: .7rem; }
+.quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr)); gap: .6rem; }
 .q { padding: .6rem .85rem; border-radius: 4px; background: var(--cream); }
 .q > p:first-child { font-weight: 700; margin-bottom: .35rem; }
 .opts { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -464,7 +465,7 @@ img { display: block; max-width: 100%; height: auto; }
 .opts button:disabled { cursor: default; }
 .opts .right { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 .opts .wrong { background: var(--peach); border-color: var(--orange); text-decoration: line-through; }
-.why { margin-top: .45rem; font-size: .9rem; font-style: italic; }
+.why { margin-top: .45rem; font-size: 1rem; font-style: italic; }
 .q:not(.done) .why { display: none; }
 .quiz-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
 .quiz-foot .btn { width: auto; padding: .35rem 1rem; }
@@ -625,3 +626,18 @@ img { display: block; max-width: 100%; height: auto; }
   #controls { padding: 0 12px 14px; }
   .slide { padding-bottom: 80px; }
 }
+
+/* ---------- Larger body text on the light slides, and the extra-content groups (14 December 2026) ---------- */
+.slide { font-size: 1.1rem; }
+.toc-group.extra { color: var(--slate); font-style: italic; }
+.toc-group.extra.primeiro { margin-top: 1.6rem; padding-top: .9rem; border-top: 1px solid var(--sand); }
+.lesson.extra .kicker::before { content: "Conteúdo extra"; display: inline-block; margin-right: .7em; padding: .12em .7em; border-radius: 99px; background: var(--navy); color: var(--paper); letter-spacing: .1em; }
+.lesson.extra .cine .kicker::before { background: var(--paper); color: var(--navy); }
+.slide { justify-content: safe center; gap: .75rem; padding-top: clamp(1rem, 2.4vw, 2rem); }   /* "safe": if a slide is taller than the screen it starts at the top, so nothing is cut off */
+/* What grew too tall with the larger type is kept compact: the true or false reviews (read at home), the list of sources and the lesson openings. */
+.quiz { font-size: 1rem; } .quiz .q { padding: .45rem .8rem; } .quiz .why { margin-top: .3rem; font-size: .92rem; }
+#fontes ul { font-size: .92rem; }
+.game-slide h2 { font-size: 1.9rem; }
+.slide:has(> .quiz) h2 { font-size: 1.75rem; } .slide:has(> .quiz) { gap: .55rem; }
+#toc a { font-size: .92rem; } .toc-group { font-size: 1.02rem; }
+@media (max-width: 900px) { .slide { padding-top: 3.2rem; } }

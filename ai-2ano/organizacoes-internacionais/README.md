@@ -34,7 +34,7 @@ The first note of the site (key N on the title slide) says what to cut, and in w
 
 | Lesson | Animated chapters (slide ids) | Games and phone activities |
 |---|---|---|
-| 1 · Porque é que os países se juntam? | `ordem` (the new world order), `bolsa` (how the stock exchange works) | `conheces` (word cloud), `fundo` (whole-class game: the common fund), `jogo-1` |
+| 1 · Porque é que os países se juntam? | `fronteira` (how far a government rules: a river, a factory, a treaty), `doenca` (a problem of every country: a pandemic and the World Health Organization), `cinco` (five problems, five organisations), then `mapa-mental` (the lesson on one light slide) | `rio` (a vote), `manda` and `eounao` (lightning games), `fundo` (whole-class game: the common fund), `jogo-1` |
 | 2 · Quem manda no mundo? | `multipolar` (centre and periphery), the 2008 crisis (`c08-abertura`, nine animations `c08-acao` to `c08-bolha`), `contagio` (a crisis without borders: the G20 summit of 2008, the IMF, Portugal in 2011), `g7g20` | `estimar` (two estimates), `c08-jogo` (the 2008 crisis), `clube` (G7, G20 or neither?), `jogo-2` |
 | 3 · Como nasce uma organização internacional? | `nascer` (from a problem to a treaty), `abrangencia` (worldwide or regional) | `regiao`, `jogo-3` |
 | 4 · Juntar economias | `degraus` (the four steps of integration), `mapa` (the map of the organisations) | `degrau-jogo`, `portugal`, `jogo-4` |
@@ -47,6 +47,31 @@ The first note of the site (key N on the title slide) says what to cut, and in w
 | 11 · Teste | none | one slide |
 
 Every content lesson also ends with a true or false review (`revisao-1` to `revisao-9`).
+
+## Lesson 1, rewritten on 14 December 2026
+
+Lesson 1 now assumes the class knows no international organisation and teaches four ideas, each asking for the next:
+a government rules only as far as its border (`fronteira`), some problems cross borders, countries solve them by
+cooperating and writing the rules in a treaty, and when the problem belongs to many countries and never ends they create
+an international organisation (`doenca`). Five organisations (`cinco`) then give the class a map for the rest of the theme.
+The plan, minute by minute, and what to skip when time is short are in the first teacher note of the lesson (key N).
+
+- The three slides that opened the lesson until then (`conheces`, `ordem`, `bolsa`) were not deleted: they are the group
+  **«Conteúdo extra · A nova ordem mundial e a Bolsa»**, after «Fecho». A group of extra content is a
+  `<section class="lesson extra">`: the sidebar sets it apart and every slide in it gets the badge «Conteúdo extra».
+  To bring a slide back, move its `<article>` into a lesson.
+- `fronteira` is filmed from very close (`cam: "iberia"`, `k: 0.3`). A fifth number in a camera shot is the height of the box the
+  camera must show (default 1.5): a lower box lets the camera come closer. Rivers are routes of the kinds `agua` and
+  `sujo`, drawn flat with `alt: 0`.
+- Figures to check before teaching: the members of the World Health Organization (the United States and Argentina left
+  in 2026 and are grey in `doenca`), 193 members of the United Nations, 27 of the European Union, 32 of NATO, 211 football
+  federations in FIFA.
+
+**Larger type (same day).** `style.css`: the root size is now `min(1.1vw, 2.05vh) + 5px` (was `min(1vw, 1.85vh) + 4px`),
+labels, notes and sources grew, body text on light slides is 1.1rem and the sidebar is 15.5rem wide. `filme.css`,
+section 7: larger sentence, notes, definition cards and country names. Slides that became too tall were made more
+compact (reviews, sources, lesson openings) and a slide that is still taller than the screen now starts at the top
+(`justify-content: safe center`) and scrolls. The previous files are in `archive/`, dated 2026-12-14.
 
 ## The 2008 crisis (lesson 2)
 

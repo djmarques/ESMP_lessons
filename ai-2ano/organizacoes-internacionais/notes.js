@@ -3,7 +3,7 @@ window.NOTES = {
 "inicio": [
  "Tema-problema 7.3, a seguir a «O trabalho». Onze tempos de cerca de 50 minutos: nove aulas de matéria, uma de revisão só com jogos (aula 10) e o teste (aula 11). Não há debates: onde o manual pedia debate, há um jogo ou uma votação no telemóvel.",
  "Todas as aulas têm a mesma forma: abertura com a pergunta do dia, dois ou três capítulos animados no tabuleiro 3D, um jogo relâmpago a meio (cartas de 10 a 15 segundos), um jogo de 4 ou 5 perguntas no fim e uma revisão de verdadeiro ou falso para quem quiser estudar.",
- "Se faltar tempo, cortar por esta ordem: 1) «Como funciona a Bolsa», na aula 1 (é a ideia que deixaste nas notas do PowerPoint; a aula vive sem ela); 2) o segundo jogo relâmpago da aula 4, «Portugal pertence?» (pode abrir a aula 5); 3) a pesquisa da aula 7; 4) o capítulo da população, na aula 9. Não cortar o jogo do fundo comum (aula 1): é ele que dá sentido ao resto do tema.",
+ "Se faltar tempo, cortar por esta ordem: 1) o segundo jogo relâmpago da aula 4, «Portugal pertence?» (pode abrir a aula 5); 2) a pesquisa da aula 7; 3) o capítulo da população, na aula 9. O jogo do fundo comum (aula 1) pode passar para o início da aula 2, mas não o cortes: é ele que faz sentir porque é que os países precisam de tratados. «A nova ordem mundial» e «Como funciona a Bolsa» saíram da aula 1 a 14 de dezembro de 2026 e estão no conteúdo extra.",
  "Como funcionam os diapositivos escuros: cada clique (seta para a direita) é um momento. Em baixo fica a frase do momento, em letra grande; dentro da imagem aparecem notas, uma a uma, ao ritmo da animação, cada uma ligada por uma linha tracejada àquilo que descreve. Os cartões claros com a palavra «Conceito» são as definições. A seta para a esquerda recua um momento. O botão Reproduzir avança sozinho, 10 segundos por momento. O altifalante liga e desliga os sons.",
  "Para mudar um texto: procura a frase no index.html (cada momento é um <div class=\"cena\">). Para mudar o que se mexe: tabela CAPITULOS, no mundo3d.js, pelo id do diapositivo."
 ],
@@ -20,20 +20,54 @@ window.NOTES = {
  "Faz-se a meio da aula, logo a seguir à matéria que testa. Se a turma estiver cansada, joga-se «Só neste ecrã», de braço no ar."
 ],
 "a1": [
- "Plano (cerca de 50 minutos): nuvem de palavras, 4 minutos; a nova ordem mundial, 9; a Bolsa, 8 (primeiro corte, se faltar tempo); jogo do fundo comum, 12; conversa sobre o jogo, 5; jogo final, 6.",
- "A ideia a fixar hoje: há problemas que não param na fronteira, e por isso os países cooperam. O jogo do fundo comum faz a turma sentir porque é que cooperar é difícil sem regras."
+ "Aula refeita a 14 de dezembro de 2026: parte do princípio de que a turma não conhece nenhuma organização internacional e fica-se por quatro ideias, pela ordem em que uma pede a outra: 1) um governo só manda até à sua fronteira (Estado soberano); 2) há problemas que atravessam fronteiras; 3) os países resolvem-nos cooperando e escrevendo as regras num tratado; 4) quando o problema é de muitos países e não acaba, criam uma organização internacional. No fim, cinco organizações concretas servem de mapa para o resto do tema.",
+ "Plano (cerca de 50 minutos): abertura, 1 minuto; votação no telemóvel, 3; «Até onde manda um governo?», 7; jogo «Quem manda aqui?», 3; «Um problema de todos», 8; jogo «É uma organização internacional?», 3; «Cinco problemas, cinco organizações», 7; o mapa do tema, 3; jogo do fundo comum, 10; jogo final, 5.",
+ "Se o tempo apertar: quando chegares ao diapositivo «O mapa do tema» com menos de 15 minutos, salta o fundo comum e vai direto ao jogo final; o fundo comum abre então a aula 2 (10 minutos). Nenhuma pergunta do jogo final depende dele.",
+ "O que saiu desta aula (nuvem de palavras «Que organizações conheces?», «A nova ordem mundial» e «Como funciona a Bolsa») não foi apagado: está no fim do índice, no grupo «Conteúdo extra». A globalização e as multinacionais voltam na aula 2; a ideia de ação e de Bolsa está em «2008 · O que é uma ação?», também na aula 2."
+],
+"a1-rio": [
+ "Votação sem resposta certa no telemóvel (3 minutos). Serve para a turma se comprometer com uma resposta antes da animação. Não corrijas: diz só que a animação seguinte responde.",
+ "A resposta que a animação dá: só o governo de Espanha manda numa fábrica que está em Espanha. Portugal não a pode fechar; pode negociar com Espanha. É daí que nasce o tratado.",
+ "Quem não tiver telemóvel responde de braço no ar. As respostas ficam na folha «Avaliação contínua», no separador «AI 11.º · Quem manda parar a fábrica?»."
+],
+"a1-fronteira": [
+ "Sete momentos. 1) Portugal: território, população e governo. 2) A fronteira e o conceito de Estado soberano. 3) O Tejo nasce em Espanha e chega a Lisboa. 4) Uma fábrica espanhola suja o rio (exemplo inventado, e o diapositivo diz que é). 5) Portugal não pode fechar a fábrica. 6) Os dois governos sentam-se à mesa: cooperação. 7) O acordo fica escrito: tratado.",
+ "Pergunta para fazer no momento 5, antes de avançar: «Então o que pode Portugal fazer?» Deixa aparecer ideias (queixar-se, pagar, ameaçar) e só depois mostra a mesa.",
+ "Rigor: o caso da fábrica é inventado para se perceber a ideia; o tratado é real. A Convenção sobre Cooperação para a Proteção e o Aproveitamento Sustentável das Águas das Bacias Hidrográficas Luso-Espanholas foi assinada em Albufeira a 30 de novembro de 1998 e está em vigor desde 17 de janeiro de 2000. Cobre os rios Minho, Lima, Douro, Tejo e Guadiana e fixa, entre outras coisas, a quantidade mínima de água que Espanha tem de deixar passar para Portugal. O traçado do Tejo no mapa é simplificado (nasce na serra de Albarracín).",
+ "A definição de Estado soberano é a mesma da aula 3 («Estado que governa o seu território sem obedecer a nenhum outro»), com uma frase a mais sobre as fronteiras. A de tratado também é a da aula 3.",
+ "Fontes: Resolução da Assembleia da República n.º 66/99 (Diário da República); Agência Portuguesa do Ambiente, nota dos 25 anos da Convenção (2023)."
+],
+"a1-doenca": [
+ "Sete momentos. 1) Pessoas a atravessar fronteiras todos os dias. 2) 2020: a covid-19 espalha-se pelo mundo; conceito de pandemia. 3) Um governo sozinho não chega. 4) A Organização Mundial da Saúde, criada por tratado em 1948, com sede em Genebra. 5) O que faz: junta informação, avisa, organiza vacinação. 6) A prova: a varíola. 7) O nome disto: organização internacional (definição do manual) e os três ingredientes.",
+ "É o exemplo que a turma viveu: pergunta-lhes do que se lembram de 2020 (escola em casa, máscaras) antes do momento 2. No momento 7, pede que apontem no mapa os três ingredientes: os países (a azul), o tratado (1948) e a sede (Genebra).",
+ "Rigor: os primeiros casos foram comunicados em Wuhan no fim de dezembro de 2019 e a Organização Mundial da Saúde declarou a pandemia a 11 de março de 2020. A organização existe desde 7 de abril de 1948, data em que o seu tratado fundador (a Constituição) entrou em vigor. O último caso natural de varíola foi em 1977, na Somália; a erradicação foi declarada a 8 de maio de 1980. A estimativa de cerca de 300 milhões de mortes no século XX é da própria organização.",
+ "A confirmar antes da aula: no mapa, os Estados Unidos e a Argentina estão a cinzento porque saíram da organização em 2026 (22 de janeiro e 17 de março). Se alguém perguntar, é um bom exemplo de que a associação é voluntária. Se a situação mudar, tira «US» e «AR» da linha do capítulo «doenca», em mundo3d.js.",
+ "O conceito de globalização não é dado aqui com esse nome (fica para a aula 2 e para o conteúdo extra): o primeiro momento mostra só a ideia."
+],
+"a1-cinco": [
+ "Cinco momentos, um por organização, sempre com a mesma forma: primeiro o problema, depois quem trata dele. ONU (guerra), Organização Mundial da Saúde (doenças), União Europeia (vizinhos separados), NATO (ser atacado), FIFA (as regras do futebol).",
+ "Antes de cada clique, pergunta: «Para este problema, o que é que os países precisavam de combinar?» O objetivo não é decorar as cinco: é perceber que cada organização responde a um problema, e ficar com um mapa para as aulas seguintes (a ONU é a aula 5; a União Europeia e a NATO voltam na aula 4; as organizações sem governos são a aula 7).",
+ "Rigor: ONU, 193 Estados-membros; Portugal entrou a 14 de dezembro de 1955. União Europeia, 27 países; Portugal entrou a 1 de janeiro de 1986. NATO, 32 países; Portugal é um dos 12 fundadores (4 de abril de 1949); em Portugal usa-se a sigla inglesa NATO, e em português também existe OTAN. FIFA: fundada em 1904, sede em Zurique, 211 federações (mais do que os países da ONU, porque há federações de territórios, como a Escócia).",
+ "A FIFA não cabe na definição do manual (associação de Estados criada por tratado): os membros são federações de futebol, não governos. Está aqui por ser a organização que todos conhecem e para abrir a porta às organizações não governamentais da aula 7. O aviso no diapositivo diz isso mesmo."
+],
+"a1-mapa": [
+ "O resumo da aula num só ecrã, para fotografar. Quatro cliques constroem a cadeia (problema, cooperação, tratado, organização internacional); o quinto mostra as cinco organizações, cada uma debaixo do seu problema; o sexto lembra que Portugal está em todas.",
+ "Antes do quinto clique, pede que olhem para ti e não para o ecrã, e pergunta que organização trata de cada problema. É o treino para o jogo final."
 ],
 "a1-conheces": [
+ "Conteúdo extra desde 14 de dezembro de 2026 (abria a aula 1). Pode servir na aula de revisão: nessa altura a turma já conhece várias organizações.",
  "Aquecimento. O código QR e a nuvem aparecem no próprio diapositivo (o código só aparece com o site publicado no GitHub Pages). Costumam aparecer a ONU, a NATO, a União Europeia, a FIFA, a UNICEF, a Organização Mundial da Saúde, a Cruz Vermelha.",
  "Não corrigir nada nesta altura. Se aparecerem a FIFA ou o Comité Olímpico, aproveitar: o manual diz que há organizações internacionais com objetivos desportivos. Se aparecerem empresas (Google, Amazon), guardar para o capítulo seguinte: são multinacionais, não organizações internacionais."
 ],
 "a1-ordem": [
+ "Conteúdo extra desde 14 de dezembro de 2026 (era o primeiro capítulo da aula 1).",
  "Segue o texto «Espaço mundial, um cenário de relações complexas» do manual: a globalização da economia originou uma nova ordem mundial; os mercados e o sistema financeiro passaram para o controlo de grandes empresas e consórcios internacionais; os Estados ficaram «esvaziados de poder de intervenção e capacidade de resposta»; a cooperação surge como resposta ao isolamento.",
  "As duas definições são as do manual, abreviadas. A de organização internacional completa: «associação voluntária de sujeitos de direito internacional, instituída por tratado ou por ato não convencional, destinada a reger o comportamento dos Estados soberanos e outros atores do sistema internacional».",
  "A empresa do mapa é inventada (sede nos Estados Unidos). O quarto momento não nomeia nenhuma crise em particular; exemplos que a turma conhece: a crise financeira de 2008, a pandemia de 2020, as alterações climáticas.",
  "Ligação ao 12.º ano: quem tem irmãos ou colegas no 12.º pode ter ouvido falar da viagem do telemóvel e do estreito de Ormuz (tema 7.1)."
 ],
 "a1-bolsa": [
+ "Conteúdo extra desde 14 de dezembro de 2026 (era o segundo capítulo da aula 1).",
  "Vem da tua nota no PowerPoint: «mencionar o funcionamento da bolsa de valores no contexto da globalização». É o capítulo da Bolsa do tema 7.1 do 12.º ano, com um final novo: as Bolsas estão ligadas e o dinheiro circula sem fronteiras.",
  "O exemplo dos preços (14 € e 39 €) é inventado. Serve para mostrar que se pode ganhar dinheiro com a diferença de preço, sem produzir nada, e que quem compra ações fica dono de uma parte da empresa, esteja ela onde estiver.",
  "É o primeiro corte se a aula estiver atrasada: saltar diretamente para o jogo do fundo comum."
