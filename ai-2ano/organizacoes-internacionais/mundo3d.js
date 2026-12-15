@@ -379,6 +379,26 @@
       g.userData = { h: 0.6 }; return g;
     },
     camiao: () => vessel("camiao"),
+    vaca(p) {                                                  // the cow of the first vaccine: «vacina» comes from «vacca»
+      const m = clay(cor(p.cor, C.creme), { roughness: 0.7 }), esc = clay(C.carvao, { roughness: 0.7 });
+      const g = group(box(1.05, 0.5, 0.46, m, 0, 0.62, 0), box(0.34, 0.3, 0.3, m, 0.62, 0.78, 0), box(0.2, 0.16, 0.2, esc, 0.78, 0.72, 0));
+      for (const [x, z] of [[-0.36, 0.16], [-0.36, -0.16], [0.34, 0.16], [0.34, -0.16]]) g.add(cyl(0.07, 0.38, esc, x, 0.19, z, 8));
+      g.add(box(0.3, 0.2, 0.22, esc, -0.1, 0.78, 0.1), box(0.24, 0.16, 0.18, esc, 0.2, 0.66, -0.14));   // the patches
+      g.userData = { h: 1.05, mat: m }; return g;
+    },
+    frasco(p) {                                                // a vial of freeze-dried vaccine
+      const vidro = clay(0xbcd2de, { roughness: 0.25, transparent: true, opacity: 0.65 });
+      const g = group(cyl(0.22, 0.62, vidro, 0, 0.31, 0, 16), cyl(0.12, 0.14, clay(C.ouro, { roughness: 0.4 }), 0, 0.69, 0, 12), cyl(0.2, 0.22, clay(C.creme, { roughness: 0.8 }), 0, 0.2, 0, 16));
+      g.userData = { h: 0.95, ancoras: { tampa: anchor(g, 0, 0.75, 0) } }; return g;
+    },
+    agulha(p) {                                                // the bifurcated needle: two prongs that hold one drop
+      const aco = clay(0xc9d2d8, { roughness: 0.3, metalness: 0.4 });
+      const g = group(cyl(0.05, 1.3, aco, 0, 0.65, 0, 10));
+      g.add(cyl(0.022, 0.34, aco, -0.05, 1.45, 0, 8), cyl(0.022, 0.34, aco, 0.05, 1.45, 0, 8));                // the two prongs
+      g.add(ball(0.08, clay(C.ceu, { roughness: 0.3, transparent: true, opacity: 0.85 }), 0, 1.45, 0));        // the drop of vaccine held between them
+      g.rotation.z = 0.32;
+      g.userData = { h: 1.75, ancoras: { ponta: anchor(g, 0, 1.6, 0) } }; return g;
+    },
     bola() {                                                   // a football: the piece of the football federations
       const g = group(ball(0.42, clay(C.creme, { roughness: 0.5 }), 0, 0.42, 0));
       [[0, 0.84, 0], [0.36, 0.56, 0.16], [-0.3, 0.6, 0.26], [0.05, 0.5, -0.41], [-0.2, 0.2, 0.36], [0.33, 0.22, -0.26], [-0.38, 0.3, -0.16]].forEach(([x, y, z]) => g.add(ball(0.11, C.carvao, x * 0.95, 0.42 + (y - 0.42) * 0.95, z * 0.95)));
@@ -555,7 +575,9 @@
   const VISTAS = {
     mundo: [-128, -38, 152, 64], atlantico: [-100, -36, 30, 58], europa: [-14, 33, 34, 60], eurasia: [-16, -12, 136, 56], americas: [-128, -36, -30, 56], atlnorte: [-130, 20, 48, 70],
     africaeuropa: [-22, -12, 62, 52], crises: [-12, 0, 82, 56], portugal: [-34, 26, 24, 56],
-    iberia: [-11.8, 35.4, 2.2, 44.4, 0.45],   // very close: a fifth number makes the camera box lower, so the shot can go closer (use with k)
+    iberia: [-11.8, 35.4, 2.2, 44.4, 0.45],
+    oesteafrica: [-16, 2, 20, 22, 0.9],   // close on West Africa, where ring vaccination was first tried
+    britanha: [-12, 47, 6, 60],           // Britain, for Jenner and the first vaccine   // very close: a fifth number makes the camera box lower, so the shot can go closer (use with k)
   };
   // sea lanes used by several chapters: lists of [longitude, latitude]
   const VIA = {
@@ -579,6 +601,10 @@
     APEC: "AU BN CA CL CN HK ID JP KR MY MX NZ PG PE PH RU SG TW TH US VN",
     CEI: "AM AZ BY KZ KG RU TJ UZ",
     CPLP: "PT BR AO MZ CV GW ST TL GQ",
+    VARIOLA67: "BR IN PK BD NP AF ID NG NE ML BF SN GN SL LR CI GH TG BJ CM TD CF SD ET SO KE UG TZ RW BI CD CG ZM MW BW ZA MR GW",
+    VARIOLA_AMERICAS: "BR",
+    VARIOLA_ASIA: "IN PK BD NP AF ID",
+    VARIOLA_AFRICA: "NG NE ML BF SN GN SL LR CI GH TG BJ CM TD CF SD ET KE UG TZ RW BI CD CG ZM MW BW ZA MR GW",
     AFRICA: "AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RW SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW",
     AMERICAS: "AR BO BR BS BZ CA CL CO CR CU DM DO EC GT GY HN HT JM MX NI PA PE PY SR SV TT US UY VE",
     SUBSARIANA: "AO BF BI BJ BW CD CF CG CI CM CV DJ ER ET GA GH GM GN GQ GW KE KM LR LS MG ML MR MU MW MZ NA NE NG RW SL SN SO SS ST SZ TD TG TZ UG ZM ZW",
@@ -622,6 +648,25 @@
       { cam: "europa", paises: Object.assign(grupo("UE", "azul"), { PT: "foco" }), pecas: Object.assign({ onu: null, oms: null, ue: { tipo: "sede", em: "bruxelas", s: 0.6, cor: "ouro" } }, varios("h", [0, 1, 2, 3], () => null)), rotas: varios("a", [0, 1, 2, 3], () => null) },
       { cam: "atlnorte", limpa: true, semnomes: true, paises: Object.assign(grupo("NATO", "azul"), { PT: "foco" }), pecas: { esc: { tipo: "escudo", em: [-38, 46], s: 1.5 } } },
       { cam: "mundo", limpa: true, semnomes: true, todos: "verde", pecas: { fifa: { tipo: "bola", em: "zurique", s: 1.3 } } },
+    ],
+    /* ---------- Conteúdo extra · «A varíola e a Organização Mundial da Saúde» (15 December 2026) ----------
+       The two other animations of this block are not here: they are in variola3d.js, because they
+       happen inside a body and inside a cell, not on the map. */
+    "var-erradicacao": [
+      { cam: "britanha", paises: { GB: "foco" },
+        pecas: { vaca: { tipo: "vaca", em: [-2.6, 51.6], s: 2.2 }, jen: { tipo: "peao", em: [-1.1, 51.0], cor: "creme", s: 1.8 } } },
+      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("VARIOLA67", "vermelho"), { GB: null }),
+        pecas: { vaca: null, jen: null } },
+      { cam: "mundo", semnomes: true, pecas: { oms: { tipo: "sede", em: "genebra", s: 0.85, cor: "creme" } },
+        rotas: varios("v", ["lagos", "deli", "saopaulo", "cartum", "nairobi", "daca"], (em, i) => ({ de: "genebra", para: em, tipo: "ajuda", n: 4, t: 0.5 + i * 0.25, linha: 0.45 })) },
+      { cam: "atlantico", pecas: { fr: { tipo: "frasco", em: [-56, 8], s: 6.5 }, ag: { tipo: "agulha", em: [-32, 4], s: 5.5 } },
+        rotas: varios("v", [0, 1, 2, 3, 4, 5], () => null) },
+      { cam: "oesteafrica", k: 0.75, pecas: Object.assign({ fr: null, ag: null, caso: { tipo: "peao", em: [4, 11], cor: "vermelho", s: 0.8 } },
+        varios("a", [[2.2, 12.4], [5.8, 12.4], [1.6, 10.2], [6.4, 10.2], [4, 13.6], [4, 8.9]], (em, i) => ({ tipo: "pessoas", em, n: 3, cor: "ceu", s: 0.6, t: 0.6 + i * 0.3 }))),
+        onda: { em: [4, 11], cor: "ceu", raio: 3.4 } },
+      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("VARIOLA_AMERICAS", "ceu"), grupo("VARIOLA_ASIA", "ceu")),
+        pecas: Object.assign({ caso: null }, varios("a", [0, 1, 2, 3, 4, 5], () => null)) },
+      { cam: "mundo", paises: Object.assign(grupo("VARIOLA_AFRICA", "ceu"), { SO: "foco" }), onda: { em: [46, 5], cor: "foco", raio: 8 } },
     ],
     /* ---------- Conteúdo extra (opened lesson 1 until 14 December 2026) ---------- */
     ordem: [

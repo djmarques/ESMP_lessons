@@ -1,0 +1,19 @@
+/* ==========================================================================
+   The two 3D slides of the extra block «A varíola» (drawn by variola3d.js).
+   They carry the classes "cine tabuleiro v3d", so most of the look comes from
+   filme.css; only what differs from the world board is here.
+   ========================================================================== */
+
+/* The title must stay readable over the picture, as on the board slides. */
+.v3d .palco:not(.sem-3d)::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 9rem; pointer-events: none; background: linear-gradient(var(--escuro), rgba(18, 25, 31, .7) 45%, transparent); }
+.v3d .cine-corpo { justify-content: space-between; padding: 3.4rem 2.5rem 1.2rem; }
+.v3d h2 { font-size: 1.7rem; max-width: 44rem; text-shadow: 0 2px 14px var(--escuro); }
+
+/* A scale warning, for the slides where the drawing is not to scale. */
+.v3d .escala { position: absolute; right: 1.4rem; bottom: 3.6rem; z-index: 2; max-width: 13rem; margin: 0; font: 400 .82rem/1.25 var(--sans); color: var(--sand); opacity: .75; text-align: right; }
+
+@media (max-width: 900px) {
+  .v3d .cine-corpo { box-sizing: border-box; min-height: 100%; padding: 3.9rem 1rem 7.5rem; }
+  .v3d h2 { font-size: 1.25rem; }
+  .v3d .escala { display: none; }
+}

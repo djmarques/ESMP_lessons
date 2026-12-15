@@ -17,10 +17,13 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 | `filme.css`, `filme.js` | The dark «film» slides: chapter bar, Reproduzir button, the words of the 3D board. Same files as «Cultura global», plus section 8 of the stylesheet (quotations from the Universal Declaration, the button of a phone activity) |
 | `mundo3d.js` | The 3D board, for every slide with the classes `cine tabuleiro m3d`. The engine is the one of «Cultura global»; the countries (every country of the map), the groups of countries (`GRUPOS`), the pieces and the chapters (`CAPITULOS`) are this theme's |
 | `crise2008.js`, `crise2008.css` | The nine 2008 crisis animations of lesson 2 (`c08-acao` to `c08-bolha`), copied from `../../clc6/` (see «The 2008 crisis» below) |
+| `variola3d.js`, `variola3d.css` | The two 3D scenes of the extra block «A varíola»: one person (`corpo`) and one cell (`celula`). Its own small engine, same shape as `mundo3d.js` |
+| `corpo-malha.js` | The body used by `variola3d.js`: the real anatomy, see «The smallpox block» below |
 | `mundo-mapa.js` | The outlines of the countries: Natural Earth 1:50m (public domain), Equal Earth projection. Made by `tools/build_mundo.js` |
 | `atividades.js` | The phone activities that are not multiple-choice games: a word cloud, two estimates with a slider, a vote and a written answer |
 | `assets/vendor/three.min.js` | three.js (release 160, MIT licence), kept in the repository so the animations also work without internet |
 | `notes.js` | Teacher notes (key N), one entry per slide, written by hand: timings, how to read each animation, sources, what was added to the textbook and what to confirm before teaching |
+| `tools/corpo_build.py` | Rebuilds `corpo-malha.js` from the Human Reference Atlas file (see «The smallpox block») |
 | `tools/check_capitulos.js` | Checks that the words and the movement agree (see below) |
 
 One game lives outside this folder, because every lesson site can open it: «O fundo comum» (`fundo`), in
@@ -72,6 +75,56 @@ labels, notes and sources grew, body text on light slides is 1.1rem and the side
 section 7: larger sentence, notes, definition cards and country names. Slides that became too tall were made more
 compact (reviews, sources, lesson openings) and a slide that is still taller than the screen now starts at the top
 (`justify-content: safe center`) and scrolls. The previous files are in `archive/`, dated 2026-12-14.
+
+## The smallpox block (extra content, 15 December 2026)
+
+A group of about 25 minutes, after the other extra group: why no country could end smallpox alone, and how
+the World Health Organization did it. It is not one of the eleven lessons; it is there for when there is time,
+and it is the worked example behind «Um problema de todos» in lesson 1 and behind lesson 8.
+
+| Slide | What it is |
+|---|---|
+| `var-abertura` | opening, with the three chapters |
+| `var-corpo` | 3D: what the virus does inside one person, day by day (eight builds) |
+| `var-celula` | 3D: what it does inside one cell (seven builds) |
+| `var-jogo-1` | lightning game, four cards |
+| `var-erradicacao` | the eradication campaign, on the world board of `mundo3d.js` (seven builds) |
+| `var-jogo-2`, `var-revisao` | final game of five questions, and the review for home |
+
+**The body is real anatomy.** `corpo-malha.js` holds the Human Reference Atlas 3D reference organ
+**«Skin, Male» v1.4**, segmented from the Visible Human Male, **licensed Creative Commons Attribution 4.0**
+(https://humanatlas.io/3d-reference-library). The attribution must stay wherever this site is published; it is
+on the slide «Fontes» and at the top of `corpo-malha.js`. The original is 829 184 triangles and 20 MB; the file
+here is the same mesh simplified to about 11 000 triangles and rewritten as base64 inside a script, so that the
+page still works when `index.html` is opened straight from disk (`fetch` does not, from `file://`). To rebuild it:
+
+```
+pip install fast-simplification numpy
+curl -o skin-male.glb https://cdn.humanatlas.io/digital-objects/ref-organ/skin-male/v1.4/assets/3d-vh-m-skin.glb
+python3 -I tools/corpo_build.py skin-male.glb corpo-malha.js 11000
+```
+
+`tools/corpo_build.py` welds the vertices, simplifies, turns the body so that it stands on y = 0 and is 5,84
+units tall, and prints the bounding box it measured. The reference body is nude, so `variola3d.js` draws a pair
+of shorts (`calcoes()`) over every figure on the slide.
+
+**How a scene of `variola3d.js` is written.** Exactly as in `mundo3d.js`: the words are the `<div class="cena">`
+blocks in `index.html`, one per build, with `.fala` for the sentence and `.nota` for a note inside the picture.
+`data-em` names an anchor of the scene instead of a place on the map: `boca`, `garganta`, `ganglios`, `sangue`,
+`baco`, `medula`, `pele`, `doente`, `vizinho` for the body; `virus`, `nucleo`, `membrana`, `adn`, `enzimas`,
+`fabrica`, `novos`, `celula` for the cell; or a free corner (`@esq`, `@dir`, `@centro`). What moves is in the
+`anima()` of each scene, and where the camera stands is in its `CAM` table: `at` is the middle of what the shot is
+about, `alto` is the height of it, and the engine pushes the subject into the band that the title and the sentence
+leave free, so a head never ends up behind the title.
+
+**The eradication chapter** is not in `variola3d.js`: it is the chapter `"var-erradicacao"` of `CAPITULOS`, in
+`mundo3d.js`, because it happens on the map. It uses three pieces made for it (`vaca`, `frasco`, `agulha`) and the
+country groups `VARIOLA67`, `VARIOLA_AMERICAS`, `VARIOLA_ASIA` and `VARIOLA_AFRICA`. Those groups are the
+**regions** where smallpox was common in 1967, not the certified list of the 31 countries; the teacher note says so.
+
+**Figures to check before teaching:** 31 endemic countries and 10 to 15 million cases a year in 1967; a quarter of
+the vaccine for the bifurcated needle; the last natural case on 26 October 1977; the declaration of 8 May 1980.
+Sources are in the teacher notes of each slide.
 
 ## The 2008 crisis (lesson 2)
 
@@ -146,5 +199,6 @@ and in the teacher notes, which also list what was added to the textbook and whe
 
 ## Licences
 
+Body: Human Reference Atlas «Skin, Male» v1.4, from the Visible Human Male, Creative Commons Attribution 4.0.
 Map: Natural Earth (public domain), via the world-atlas package (ISC). three.js: MIT. Icons: Font Awesome Free.
 Fonts: Caladea and Carlito (Google Fonts), used where Cambria and Calibri are not installed.
