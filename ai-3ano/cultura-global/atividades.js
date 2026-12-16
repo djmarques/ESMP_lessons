@@ -1,5 +1,6 @@
 /* atividades.js — as atividades de telemóvel deste tema que não são jogos de escolha múltipla:
-   uma nuvem de palavras, duas estimativas com cursor e uma votação (aula 1).
+   uma nuvem de palavras, duas estimativas com cursor e uma votação. Desde 16 de dezembro de 2026 são
+   conteúdo extra (grupo «Aula 1 · Jogos de aquecimento», no fim do menu): já não fazem parte da aula 1.
    (Os jogos e os questionários estão no index.html: o telemóvel lê-os diretamente dos slides.)
    Endereço de cada uma:  respostas/?f=ai-3ano/cultura-global&a=<nome>
    Nos slides aparecem com <div class="esmp-ao-vivo" data-path="…&a=<nome>"></div> (código QR e

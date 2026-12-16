@@ -63,9 +63,8 @@
 .dg svg .peao path, .dg svg .peao circle { fill: #F0A673; stroke: #12191F; stroke-width: 3; }
 .dg svg .peao.ana { transition: transform 1.4s var(--ease); }
 
-/* a box of a chain or of the thread: today's is lit, the ones still to come are dim */
+/* a box of a chain or of the thread: today's is lit, the ones already answered are green */
 .dg svg .no.hoje > .placa { stroke: #F0A673; stroke-width: 4; fill: #2a3742; }
-.dg svg .no.depois { opacity: .38; }
 .dg svg .no.feito > .placa { stroke: #8CC084; }
 .dg svg .no.feito .bola { fill: #8CC084; }
 
@@ -113,3 +112,15 @@
 .definicao b { font: 700 1.8rem var(--serif); color: var(--apricot); }
 .definicao i { font-style: normal; font-weight: 700; color: var(--apricot); }
 .definicao span { padding: .15rem .7rem; border-radius: 6px; background: rgba(255, 255, 255, .12); }
+
+/* ---------- Extra content (as in «Cidadania europeia», aula5.css) ----------
+   A <section class="lesson extra"> holds material that is not part of the lessons as taught:
+   every slide in it carries the badge «Conteúdo extra» before its kicker, and its group in the
+   sidebar is set apart (app.js copies the class "extra" to the sidebar group). */
+.lesson.extra .kicker::before { content: "Conteúdo extra"; display: inline-block; margin-right: .7em; padding: .12em .7em; border-radius: 99px; background: var(--navy); color: var(--paper); letter-spacing: .1em; }
+.lesson.extra .divider .kicker::before, .lesson.extra .cine .kicker::before { background: var(--paper); color: var(--navy); }
+.toc-group.extra { display: flex; align-items: baseline; gap: .45rem; margin-top: 1.3rem; font-weight: 400; font-style: italic; color: var(--slate); }
+.toc-group.extra::before { content: "extra"; flex: none; padding: .05rem .45rem; border-radius: 99px; background: var(--sand); font: 700 .62rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+#toc ol.extra a { color: var(--grey); }
+#toc ol.extra a[aria-current] { color: var(--paper); }
+.toc-group.extra.primeiro { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--sand); }

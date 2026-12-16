@@ -8,39 +8,45 @@ window.NOTES = {
  "Para mudar um texto: procura a frase no index.html (cada momento é um <div class=\"cena\">). Para mudar o que se mexe: tabela CAPITULOS, no princípio do mundo3d.js, pelo id do diapositivo."
 ],
 "tema": [
- "O tema-problema em nove perguntas, uma por aula. Cada clique mostra uma fila: o que é e como funciona; como chegámos aqui; o que muda nas nossas vidas. Este diagrama volta no início de cada aula, já com as respostas das aulas dadas. Está agora dentro da aula 1, a seguir à definição de globalização.",
- "O plano segue os teus diapositivos e o manual: as aulas 1 a 5 tratam das dimensões económica e financeira (definição de globalização, cadeias de abastecimento e as três fases do capitalismo); as aulas 6 a 8, da dimensão cultural (fatores, aldeia global, migrações, homogeneização e hibridismo). A pergunta do tema é respondida na aula 8, no diagrama «Mais parecidos ou mais misturados?», e a aula 9 aplica tudo a um caso prático."
+ "A pergunta do tema-problema, no título, e por baixo só a primeira pergunta do percurso: «O que é a globalização?». Um clique mostra a frase que lança a aula. As perguntas das aulas seguintes já não aparecem aqui (16 de dezembro de 2026): o plano vai-se ajustando de aula para aula, e cada pergunta só é mostrada no dia em que é tratada.",
+ "Como usar (2 minutos): ler a pergunta do título e deixar dois ou três alunos arriscar uma resposta, sem corrigir. Depois dizer que, para responder, é preciso primeiro saber o que é a globalização, e perguntar: de onde veio o telemóvel que têm no bolso? A animação seguinte responde.",
+ "O plano completo (para ti, não para a turma): as aulas 1 a 5 tratam das dimensões económica e financeira (definição de globalização, cadeias de abastecimento e as três fases do capitalismo); as aulas 6 a 8, da dimensão cultural (fatores, aldeia global, migrações, homogeneização e hibridismo). A pergunta do tema é respondida na aula 8, no diagrama «Mais parecidos ou mais misturados?», e a aula 9 aplica tudo a um caso prático."
 ],
 "a1": [
- "Aula de entrada no tema, feita de jogos (refeita a 11 de dezembro de 2026; a atividade das etiquetas «Made in…» saiu, porque os alunos não iam procurar as etiquetas). Plano (cerca de 50 minutos): nuvem de palavras, 3 minutos; «Português ou veio de fora?», 5; duas estimativas e a resposta, 5; «Verdade ou mito?», 5; votação, 2; a definição de globalização, 4; o fio do tema (as nove perguntas), 4; a viagem do telemóvel, 14; jogo final, 6.",
- "Assim, «Porquê tão longe?» e «E se um elo falha?» já não cabem nesta aula. O diagrama «Porquê tão longe?» (6 minutos) pode abrir a aula 2; «E se um elo falha?» era já o primeiro corte do tema (o estreito de Ormuz faz o mesmo trabalho). A última pergunta do jogo final fala do canal do Suez, mas o enunciado conta o caso: percebe-se sem a animação.",
- "Cada jogo anuncia aulas do tema: as cartas de «Português ou veio de fora?» voltam na aula 3 (o que os navios trouxeram) e na aula 8 (culturas que se misturam); as frases de «Verdade ou mito?» dizem, na resposta, em que aula se estuda cada uma. Vale a pena lê-las em voz alta.",
+ "Aula refeita a 16 de dezembro de 2026: uma só história, sem telemóveis até ao jogo final. Os cinco jogos e atividades de aquecimento (nuvem de palavras, «Português ou veio de fora?», as duas estimativas, «Verdade ou mito?» e a votação) passaram para o conteúdo extra, no fim do menu: cada um custava um código QR e vários minutos. O diapositivo só com números («80 em 100», «44 dias», «10 horas») foi substituído pelo diagrama «Sempre foi assim?», que conta os mesmos factos como uma sequência.",
+ "Cada diapositivo responde à pergunta que o anterior deixou: a pergunta do tema (não sabemos responder; primeiro, o que é a globalização?) → a viagem do telemóvel (por onde andou?) → porquê tão longe? → e se um elo falha? → sempre foi assim? → então, o que é a globalização? Vale a pena fazer a pergunta seguinte em voz alta antes de mudar de diapositivo.",
+ "Plano (cerca de 50 minutos): abertura e pergunta do tema, 4 minutos; a viagem do telemóvel, 14; «Porquê tão longe?», 6; «E se um elo falha?», 7; «Sempre foi assim?», 5; a definição, 4; jogo final, 6. Se faltar tempo, sai «E se um elo falha?» (o estreito de Ormuz, na aula 2, faz o mesmo trabalho): a última pergunta do jogo conta o caso do Suez no enunciado.",
  "O telemóvel continua a ser o fio condutor do tema: volta na aula 5 (deslocalização) e na aula 8 (o que vemos e ouvimos nele)."
 ],
 "a1-palavra": [
+ "Conteúdo extra desde 16 de dezembro de 2026: saiu da aula 1 para poupar o tempo dos códigos QR. Pode ser usado como aquecimento noutra aula ou ficar para os alunos jogarem em casa.",
  "Aquecimento. O código QR e a nuvem aparecem no próprio diapositivo (o código só aparece com o site publicado no GitHub Pages). Não corrigir nada: a nuvem serve para ver o que a turma já associa à palavra (internet, comércio, viagens, marcas…). Voltar a ela no diapositivo da definição: que palavras da nuvem são mercadorias, quais são dinheiro, quais são pessoas e culturas?"
 ],
 "a1-fora": [
+ "Conteúdo extra desde 16 de dezembro de 2026: saiu da aula 1 para poupar o tempo dos códigos QR. Pode ser usado como aquecimento noutra aula ou ficar para os alunos jogarem em casa.",
  "Jogo relâmpago, melhor em «Jogar ao vivo»: a turma responde ao mesmo tempo e podes comentar cada carta. Ideia: muito do que achamos «nosso» veio de fora, e coisas nossas andam pelo mundo. Isso é globalização, e já acontecia há séculos.",
  "Factos: a batata vem dos Andes e chegou à Europa no século XVI; o fado nasceu em Lisboa no século XIX (Património Cultural Imaterial da Humanidade, UNESCO, 2011); o bacalhau (Gadus morhua) é um peixe do Atlântico Norte, importado sobretudo através da Noruega e da Islândia; as regras do futebol são da Football Association, Londres, 1863; as calças de ganga com rebites foram patenteadas em 1873 nos Estados Unidos (Levi Strauss e Jacob Davis); «chá» vem do chinês (cantonês «cha»), pela via de Macau, enquanto o inglês «tea» veio por outra rota.",
  "A carta da tempura é a mais discutível, e por isso a resposta diz «pensa-se que»: a explicação mais aceite é que a técnica de fritar com polme foi levada para Nagasáqui por missionários e mercadores portugueses no século XVI, e o prato português mais parecido são os peixinhos da horta. A origem exata não está documentada."
 ],
 "a1-quanto": [
+ "Conteúdo extra desde 16 de dezembro de 2026: saiu da aula 1 para poupar o tempo dos códigos QR. Pode ser usado como aquecimento noutra aula ou ficar para os alunos jogarem em casa.",
  "Duas estimativas com cursor; o histograma da turma aparece ao lado do código QR. Só depois de todos responderem, avançar para o diapositivo seguinte, com as respostas.",
  "Cerca de 80% do volume do comércio internacional de mercadorias viaja por mar (Conferência das Nações Unidas sobre Comércio e Desenvolvimento). A armada de Cabral saiu de Lisboa a 9 de março de 1500 e avistou terra a 22 de abril: 44 dias (é o capítulo «corrida», na aula 6). Um voo direto de Lisboa para o Brasil demora entre 7 e 10 horas, conforme a cidade.",
  "A frase final é a ideia que liga a aula: transportes e comunicações rápidos e baratos são o que permite a tudo o resto circular."
 ],
 "a1-mito": [
+ "Conteúdo extra desde 16 de dezembro de 2026: saiu da aula 1 para poupar o tempo dos códigos QR. Pode ser usado como aquecimento noutra aula ou ficar para os alunos jogarem em casa.",
  "Jogo relâmpago com seis frases; cada resposta diz em que aula o assunto vai ser estudado. É o «índice» do tema em forma de jogo.",
  "Números: 304 milhões de migrantes internacionais em 2024, cerca de 3,7% da população mundial (Nações Unidas, International Migrant Stock 2024). A primeira frase depende do que se chama globalização: o manual faz começar a história no capitalismo comercial dos séculos XV e XVI (aula 3); a internet acelerou um processo que já existia."
 ],
 "a1-voto": [
+ "Conteúdo extra desde 16 de dezembro de 2026: saiu da aula 1 para poupar o tempo dos códigos QR. Pode ser usado como aquecimento noutra aula ou ficar para os alunos jogarem em casa.",
  "A pergunta do tema, antes de a estudar. Não há resposta certa nesta altura; não comentar muito. O resultado fica guardado na folha «Avaliação contínua»: na aula 8, depois do diagrama «Mais parecidos ou mais misturados?», pode repetir-se a votação e comparar."
 ],
 "a1-definicao": [
- "A definição é a do manual, escrita em cadeia: processo através do qual fenómenos técnicos, socioeconómicos e culturais se relacionam e se difundem à escala planetária. É a mesma que aparece no fim da animação do telemóvel e na primeira pergunta do jogo final.",
- "Os três cartões arrumam os exemplos dos jogos e anunciam, sem lhes dar ainda o nome, as três dimensões da aula 2 (económica, financeira e cultural). Sublinhar a palavra «processo»: não é um acontecimento com data.",
- "A seguir vem o fio do tema: as nove perguntas, uma por aula. É aí que a turma fica a saber o que vai estar em discussão."
+ "A definição é a do manual, escrita em cadeia e construída termo a termo (três cliques): processo através do qual fenómenos técnicos, socioeconómicos e culturais se relacionam e se difundem à escala planetária. É a mesma que aparece no fim da animação do telemóvel e na primeira pergunta do jogo final.",
+ "Os três cartões arrumam o que apareceu na história (o telemóvel, a t-shirt, a batata) e anunciam, sem lhes dar ainda o nome, as três dimensões da aula 2 (económica, financeira e cultural). Sublinhar a palavra «processo»: não é um acontecimento com data.",
+ "A última frase deixa a pergunta da aula 2: como é que esta ligação funciona, na prática?"
 ],
 "a1-viagem": [
  "O exemplo é simplificado mas realista para um telemóvel de gama alta: projeto nos Estados Unidos, processador fabricado em Taiwan, ecrã na Coreia do Sul, montagem na China. Um aparelho real tem peças de dezenas de países.",
@@ -203,14 +209,19 @@ window.NOTES = {
  "Jogo para a turma: o botão «Jogar» abre o código QR, o jogo neste dispositivo e o jogo ao vivo; as respostas ficam na folha «Avaliação contínua» (AI 12.º). «Só neste ecrã» serve para quando não há telemóveis: ler a pergunta em voz alta, pedir respostas de braço no ar e clicar na mais votada (teclas 1 a 4; Enter passa à seguinte). A revisão que se segue fica para estudar em casa."
 ],
 "fio": [
- "O mesmo diagrama abre todas as aulas: nove perguntas, uma por aula. As caixas com contorno verde são as aulas já dadas (com a resposta), a caixa laranja é a de hoje, as apagadas ainda vêm. Um clique mostra a frase que liga a aula anterior à de hoje.",
- "Como usar (2 minutos): pedir a um aluno que leia a resposta da última aula e a outro que tente responder à pergunta de hoje antes de começar. O objetivo é que vejam o tema como uma sequência de perguntas em que cada resposta levanta a seguinte, e não como uma lista de matéria.",
- "Para mudar as perguntas e as respostas: tabela PERCURSO, no princípio do diagrama «mapa», em diagramas.js; as frases de ligação estão em LIGA, logo abaixo."
+ "O mesmo diagrama abre todas as aulas, mas só mostra o caminho já feito: as caixas com contorno verde são as aulas dadas (com a resposta). As aulas que ainda vêm não aparecem, porque o plano se vai ajustando.",
+ "Dois cliques: o primeiro mostra a seta e a frase que liga a aula anterior à de hoje; o segundo, a pergunta de hoje (caixa laranja). Como usar (2 minutos): pedir a um aluno que leia a resposta da última aula; ler a frase de ligação e deixar a turma adivinhar a pergunta de hoje antes do segundo clique. O objetivo é que vejam o tema como uma sequência de perguntas em que cada resposta levanta a seguinte, e não como uma lista de matéria.",
+ "Para mudar as perguntas e as respostas: tabela PERCURSO, no princípio do diagrama «mapa», em diagramas.js; as frases de ligação estão em LIGA, logo abaixo. O caminho faz uma serpente (a segunda fila lê-se da direita para a esquerda), para que todas as caixas fiquem ligadas por setas."
 ],
 "a1-porque": [
  "Seis caixas, uma por clique. As três primeiras são as condições (transportes baratos, comunicações rápidas, salários diferentes); as três seguintes, as consequências. A palavra no cimo de cada caixa («por isso», «então», «logo») diz como ela resulta da anterior: antes de cada clique, perguntar «e então, o que faz a empresa?».",
  "No fim aparece a globalização como interdependência. O capítulo seguinte (canal do Suez) é o exemplo do último passo: um elo que falha.",
  "Rigor: o custo de transporte por peça depende da rota e do ano; «poucos cêntimos» é a ordem de grandeza para uma t-shirt num contentor cheio. A diferença de salários não é a única razão para produzir longe: também contam as matérias-primas, a proximidade entre fornecedores e leis menos exigentes."
+],
+"a1-antes": [
+ "Substitui o diapositivo «O mundo ficou mais pequeno», que mostrava três números soltos. Os factos são os mesmos, mas em sequência, uma caixa por clique: já havia trocas há 500 anos (a batata), mas viajar era lento (44 dias); hoje é rápido (10 horas) e comunicar é imediato; por isso tudo circula; logo, a globalização é um processo. Antes do primeiro clique, perguntar: «isto só existe desde que há internet?».",
+ "Factos: a batata vem dos Andes e chegou à Europa no século XVI. A armada de Cabral saiu de Lisboa a 9 de março de 1500 e avistou terra a 22 de abril: 44 dias (é o capítulo «corrida», na aula 6). Um voo direto de Lisboa para o Brasil demora entre 7 e 10 horas, conforme a cidade.",
+ "A frase final é a ideia que liga a aula: transportes e comunicações rápidos e baratos são o que permite a tudo o resto circular. O diapositivo seguinte dá o nome ao que circula e chega à definição."
 ],
 "a2-preco": [
  "Adaptado da aula de procura e oferta de Cultura, Língua e Comunicação 6. Três barras: a procura (o que o mundo quer gastar, que não muda de um dia para o outro), a oferta (o que chega ao mercado) e o preço. O cursor em baixo é o petróleo que passa em Ormuz: podes arrastá-lo à mão ou deixar os cliques fazê-lo.",

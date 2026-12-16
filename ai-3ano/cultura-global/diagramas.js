@@ -20,7 +20,7 @@
    its builds by itself.
 
    Diagrams:  mapa     the thread of the theme: nine questions, one per lesson
-              cadeia   a chain of causes (data-cadeia="porque | comercial | industrial | crise")
+              cadeia   a chain of causes (data-cadeia="porque | antes | comercial | industrial | crise")
               preco    the strait of Hormuz, supply, demand and the price of oil
               marcas   six real companies: where is each one from?
               colunas  sort cases into columns (data-colunas="fases | cultura")
@@ -106,9 +106,14 @@
 
   /* ==========================================================================
      mapa: the thread of the theme. One question per lesson; each answer raises
-     the next question. data-aqui="0"   the whole path, row by row (slide «tema»)
-                        data-aqui="1…9" «you are here», at the start of lesson n
-                        data-aqui="10"  the answers come back one by one (revision)
+     the next question. The path snakes (row 1 left to right, row 2 right to left,
+     row 3 left to right), so that every box is tied to the next one by an arrow.
+     Lessons still to come are never drawn before their day: the plan may change.
+       data-aqui="1…9" «you are here», at the start of lesson n: first the answers
+                       already given, then the arrow and the sentence that raises
+                       today's question, and only then today's question
+       data-aqui="10"  the answers come back one by one (revision)
+       data-aqui="0"   the whole path, one box per build (not used in the lessons)
      ========================================================================== */
   DIAGRAMAS.mapa = function (api) {
     const PERCURSO = [
@@ -126,7 +131,7 @@
     // the sentence that ties the previous lesson to today's
     const LIGA = {
       0: "Aula 10: teste. A pergunta do tema fica respondida na aula 8.",
-      1: "Começamos por um objeto que todos temos no bolso.",
+      1: "Antes de responder, é preciso perceber *o que é* a globalização. Começamos por um objeto que todos temos no bolso.",
       2: "O mundo está ligado. Mas *como* é que essa ligação funciona, na prática?",
       3: "Quem organiza tudo isto são empresas à procura de lucro. *Quando* é que isto começou?",
       4: "O comércio enriqueceu a burguesia. *O que fez* ela com esse dinheiro?",
@@ -138,9 +143,19 @@
       10: "A globalização atua nos dois sentidos. O que fazemos com ela também depende de nós.",
     };
     const aqui = Number(api.palco.dataset.aqui || 0);
+    const todo = aqui === 0, revisao = aqui === 10;
     const X = [30, 420, 810], Y = [78, 263, 448], W = 360, H = 150;
+    const pos = (i) => { const f = Math.floor(i / 3), c = i % 3; return { x: X[f % 2 ? 2 - c : c], y: Y[f] }; };
     const nos = PERCURSO.map((c, i) => {
-      const x = X[i % 3], y = Y[Math.floor(i / 3)];
+      const { x, y } = pos(i);
+      // the arrow that arrives at this box is a piece of its own: it can appear before the box does
+      let chega = null;
+      if (i > 0) {
+        const a = pos(i - 1);
+        chega = i % 3 === 0 ? seta(x + W / 2, a.y + H + 4, x + W / 2, y - 4)
+          : a.x < x ? seta(a.x + W + 3, y + H / 2, x - 3, y + H / 2) : seta(a.x - 3, y + H / 2, x + W + 3, y + H / 2);
+        api.svg.append(chega);
+      }
       const g = el("g", { class: "no" }, [
         caixa(x, y, W, H),
         el("circle", { cx: x + 36, cy: y + 38, r: 23, class: "bola" }), texto(x + 36, y + 39, String(i + 1), "t2 b meio num"),
@@ -148,26 +163,28 @@
       ]);
       const resp = texto(x + 22, y + 108, quebra(c.r, 30), "t1 resp");
       g.append(resp);
-      if (i % 3 < 2) g.append(seta(x + W + 3, y + H / 2, x + W + 27, y + H / 2));
       api.svg.append(g);
-      return { g, resp };
+      return { g, resp, chega };
     });
-    const filas = FILAS.map((f, i) => api.svg.appendChild(texto(X[0] + 4, Y[i] - 17, f.toUpperCase(), "t1 fila")));
-    const frase = api.svg.appendChild(texto(600, 652, "", "t2 meio"));
+    const filas = FILAS.map((f, i) => api.svg.appendChild(texto(600, Y[i] - 17, f.toUpperCase(), "t1 fila meio")));
+    // the linking sentence sits right under the last row on the screen
+    const linha = todo || revisao ? 2 : Math.floor((aqui - 1) / 3);
+    const frase = api.svg.appendChild(texto(600, Math.min(652, Y[linha] + H + 62), "", "t2 meio"));
     return {
-      passos: aqui === 0 ? 3 : aqui === 10 ? 9 : 1,
+      passos: todo || revisao ? 9 : aqui === 1 ? 1 : 2,
       pinta(p) {
-        const visiveis = aqui === 0 ? Math.min(9, (p + 1) * 3) : 9;
-        const feitos = aqui === 0 ? 0 : aqui === 10 ? p : aqui - 1;
-        const hoje = aqui === 0 ? 0 : aqui === 10 ? p + 1 : aqui;
+        const feitos = todo ? 0 : revisao ? p : aqui - 1;
+        const hoje = todo ? Math.min(p, 8) + 1 : revisao ? p + 1 : aqui;
+        // is box i on the screen? and the arrow that arrives at it? (the arrow comes one build earlier)
+        const caixaVista = (i) => todo ? i <= p : revisao || i < aqui - 1 || (i === aqui - 1 && (aqui === 1 || p >= 2));
+        const setaVista = (i) => todo ? i <= p : revisao || i < aqui - 1 || (i === aqui - 1 && p >= 1);
         nos.forEach((n, i) => {
-          ver(n.g, i < visiveis);
-          marca(n.g, "feito", i < feitos); marca(n.g, "hoje", i + 1 === hoje); marca(n.g, "depois", aqui !== 0 && i + 1 > hoje);
+          ver(n.g, caixaVista(i)); if (n.chega) ver(n.chega, setaVista(i));
+          marca(n.g, "feito", i < feitos); marca(n.g, "hoje", i + 1 === hoje && !(todo && p >= 9));
           ver(n.resp, i < feitos);
         });
-        filas.forEach((f, i) => ver(f, i * 3 < visiveis));
-        const fim = aqui === 0 ? p >= 3 : aqui === 10 ? p >= 9 : p >= 1;
-        frase.escreve(quebra(LIGA[aqui] || "", 76)); ver(frase, fim);
+        filas.forEach((f, i) => ver(f, caixaVista(i * 3)));
+        frase.escreve(quebra(LIGA[aqui] || "", 76)); ver(frase, todo || revisao ? p >= 9 : p >= 1);
       },
     };
   };
@@ -186,6 +203,15 @@
         ["Por isso", "Produzir longe", "As empresas fabricam onde sai mais barato."],
         ["Então", "Cadeias longas", "Cada produto passa por vários países antes de chegar à loja."],
         ["Logo", "Interdependência", "Se um elo da cadeia falha, o produto falta em todo o lado."],
+      ] },
+      // Aula 1: has the world always been this connected? The potato, the sailing ship and the plane
+      antes: { regra: "Quando viajar e comunicar fica rápido e barato, tudo começa a circular.", nos: [
+        ["Há 500 anos", "Já havia trocas", "A batata nasceu nos Andes. Chegou à Europa de navio, no século XVI."],
+        ["Mas", "Viajar era lento", "Em 1500, a armada de Cabral demorou 44 dias de Lisboa ao Brasil, à vela."],
+        ["Hoje", "Viajar é rápido", "A mesma viagem, de avião, faz-se em cerca de 10 horas."],
+        ["E", "Comunicar é imediato", "Uma mensagem chega ao outro lado do mundo em menos de um segundo."],
+        ["Por isso", "Tudo circula", "Mercadorias, dinheiro, pessoas e ideias atravessam fronteiras todos os dias."],
+        ["Logo", "É um processo", "A globalização não tem data: começou há séculos e continua a acontecer."],
       ] },
       // Aula 3: the cycle of commercial capitalism
       comercial: { ciclo: true, regra: "Capitalismo comercial: o lucro vem do comércio.", nos: [

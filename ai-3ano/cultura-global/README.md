@@ -18,19 +18,21 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 | `mundo3d.js` | The 3D board of the world, for every slide with the classes `cine tabuleiro m3d`. One canvas moves from chapter to chapter and the camera glides, so there is no cut |
 | `mundo-mapa.js` | The outlines of the countries: Natural Earth 1:50m (public domain), Equal Earth projection (keeps areas honest). Made by `tools/build_mundo.js` (`npm i world-atlas@2 topojson-client@3`, then `node tools/build_mundo.js mundo-mapa.js`) |
 | `assets/vendor/three.min.js` | three.js (release 160, MIT licence), the library that draws the board. Kept in the repository so the animations also work without internet |
-| `atividades.js` | The phone activities of lesson 1 that are not multiple-choice games: a word cloud, two estimates with a slider and a vote. Shown inside a slide with `<div class="esmp-ao-vivo" data-path="../../respostas/?f=ai-3ano/cultura-global&a=NAME"></div>` |
+| `atividades.js` | The phone activities of the extra group «Aula 1 · Jogos de aquecimento» that are not multiple-choice games: a word cloud, two estimates with a slider and a vote. Shown inside a slide with `<div class="esmp-ao-vivo" data-path="../../respostas/?f=ai-3ano/cultura-global&a=NAME"></div>` |
 | `notes.js` | Teacher notes (key N), one entry per slide, written by hand: timings, how to read each animation, sources, and what to confirm before teaching |
 | `diagramas.js`, `diagramas.css` | The 2D diagrams that show the logic of the theme, for every slide with the classes `cine dg`: the thread of the theme, chains of causes, cases to sort, the price of oil, the companies, the case study. Every sentence the students read is in a table at the top of its diagram |
 | `assets/logos/` | Empty by default: company logos are not kept in the repository. To show one on the slide `marcas`, save the image here and write its file name in the `logo` field of the table `CASOS` (diagram `marcas`, in `diagramas.js`) |
 
 ## The lessons
 
-Ten lessons of about 50 minutes: eight of content, one case study with review, and the test (which has no slides). Every lesson from the second on opens with the slide `fio-N`: the thread of the theme, with the questions already answered and the question of the day.
+Ten lessons of about 50 minutes: eight of content, one case study with review, and the test (which has no slides). Every lesson from the second on opens with the slide `fio-N`: the thread of the theme, with the questions already answered and the question of the day (the lessons still to come are not shown, because the plan changes as the lessons go).
+
+Rules for every lesson (16 December 2026): a lesson is one story, in which each slide answers the question the previous one raised; no slide of bare figures (a figure enters as a step of a chain or as a note inside an animation); in a diagram with arrows, a box appears, then the arrow, then the box it leads to; phone activities cost several minutes each, so a lesson has one game, at the end. A `<section class="lesson extra">` (styled at the end of `diagramas.css`) holds what was taken out of a lesson without deleting it.
 The first note of the site (key N on the title slide) says what to cut, and in which order, if a lesson is lost.
 
 | Lesson | Animated chapters (slide ids) and other slides |
 |---|---|
-| 1 · O que é a globalização? | An opening lesson made of games: `palavra` (word cloud), `fora` (lightning game: Portuguese or from abroad?), `quanto` and `quanto-resposta` (two estimates), `mito` (lightning game: truth or myth? each answer names the lesson that studies it), `voto` (the question of the theme, before studying it), `definicao` (the definition of globalisation, as a chain), `tema` (the thread of the theme: nine questions), `viagem` (the journey of a phone and its supply chain); if time allows, **`porque`** (diagram: why so far away?) and `elo` (the ship that blocked the Suez Canal) |
+| 1 · O que é a globalização? | One story, with no phones until the final game: `tema` (the theme question and the first question of the path), `viagem` (the journey of a phone and its supply chain), **`porque`** (diagram: why so far away?), `elo` (the ship that blocked the Suez Canal), **`antes`** (diagram: was it always like this? the potato, 44 days under sail, 10 hours by plane), `definicao` (the definition of globalisation, built term by term). The warm-up activities that opened this lesson until 16 December 2026 (`palavra`, `fora`, `quanto`, `quanto-resposta`, `mito`, `voto`) are extra content, in the last group of the sidebar |
 | 2 · Um estreito e três dimensões | `ormuz` (the oil supply chain and the 2026 closure of the Strait of Hormuz), **`preco`** (diagram: supply, demand and price, with a slider), `dimensoes`, `multinacionais`, **`marcas`** (six real companies: where is each one from?) |
 | 3 · Capitalismo comercial | `especiarias`, **`ciclo`** (diagram: the cycle of profit), `triangulo`, `burguesia` (a seesaw: land against trade) |
 | 4 · Capitalismo industrial | `revolucoes`, `vapor` (the steam engine, part by part), `mercados`, `oligopolio`, **`cadeia-industrial`** (diagram: the lesson in six steps) |
@@ -91,8 +93,8 @@ Slides in bold in the table above are 2D diagrams drawn by `diagramas.js`:
 
 | `data-dg` | What it draws | Where its texts are (in `diagramas.js`) |
 |---|---|---|
-| `mapa` | the thread of the theme; `data-aqui="0"` whole path, `"1"` to `"9"` «you are here», `"10"` revision | `PERCURSO` (questions and answers), `LIGA` (linking sentences) |
-| `cadeia` | six boxes joined by arrows; `data-cadeia="porque"`, `"comercial"`, `"industrial"` or `"crise"` | `CADEIAS`: each box is [linking word, title, sentence] |
+| `mapa` | the thread of the theme, as a path that snakes; `"1"` to `"9"` «you are here» (only the lessons already given and today's are drawn: first the answers, then the arrow and the linking sentence, then today's question), `"10"` revision, `data-aqui="0"` whole path, one box per build (not used) | `PERCURSO` (questions and answers), `LIGA` (linking sentences) |
+| `cadeia` | six boxes joined by arrows; `data-cadeia="porque"`, `"antes"`, `"comercial"`, `"industrial"` or `"crise"` | `CADEIAS`: each box is [linking word, title, sentence] |
 | `colunas` | cases to sort into columns; `data-colunas="fases"` or `"cultura"` | `TABELAS` |
 | `preco` | supply, demand and price, with a slider | `T` |
 | `marcas` | six companies: where is each one from? | `CASOS` (also the `logo` field) |
