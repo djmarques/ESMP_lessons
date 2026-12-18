@@ -12,7 +12,7 @@ Os blocos estão orientados para a prática e para o mundo do trabalho: cada exe
 
 ## Fecho: «Onde mora o eu?» (18 de dezembro de 2026)
 
-Treze slides novos no fim do site (ids `e-…`, grupo «Fecho · Onde mora o eu?»), para a última aula da unidade: cerca de 50 minutos, 60 com os dois jogos de turma. A aula segue um só fio: as duas pistas que a turma já tem (o navio de Teseu e Phineas Gage) levam ao cérebro; o cérebro, ao neurónio; o neurónio, às ligações; as ligações, à identidade; e a mesma ideia (peças simples, ligadas, com pesos) explica o que faz um modelo de linguagem.
+Treze slides novos no fim do site (ids `e-…`, grupo «Fecho · Onde mora o eu?»), para a última aula da unidade: cerca de 50 minutos, 60 com os dois jogos de turma (um terceiro, o de «Um neurónio que faz contas», é opcional). A aula segue um só fio: as duas pistas que a turma já tem (o navio de Teseu e Phineas Gage) levam ao cérebro; o cérebro, ao neurónio; o neurónio, às ligações; as ligações, à identidade; e a mesma ideia (peças simples, ligadas, com pesos) explica o que faz um modelo de linguagem.
 
 | Slide | O que é | De onde vem |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Treze slides novos no fim do site (ids `e-…`, grupo «Fecho · Onde mora o eu?
 | `e-jogo-neuronio` | Jogo de turma «Sê um neurónio» | Psicologia |
 | `e-ligar` | 3D: aprender um caminho reforça as ligações (plasticidade) | Psicologia (cena `hebb`) |
 | `e-identidade` | 3D, feixes reais: história, emoções, decisões; a identidade como padrão de ligações; a resposta a Teseu | novo (cena `identidade`) |
-| `e-contas` | Um neurónio artificial em que se toca: entradas, pesos, limiar | Psicologia |
+| `e-contas` | Um neurónio artificial em que se toca: entradas, pesos, limiar; jogo de turma «Um neurónio que faz contas» (`perceptrao`), opcional | Psicologia |
 | `e-rede` | Jogo de turma «A turma é uma rede», na versão simplificada | Psicologia, jogo refeito |
 | `e-par` | Neurónio real e neurónio artificial, lado a lado | Psicologia |
 | `e-llm` | 3D: o que faz um modelo de linguagem, em cinco passos | novo (cena `llm`) |
