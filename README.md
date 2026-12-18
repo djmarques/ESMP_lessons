@@ -36,3 +36,4 @@ Cada tema é um site independente na sua pasta (ver o README dentro de `clc6/` p
 Um tema sem `pasta` aparece na página inicial como «Em preparação».
 
 Usa só letras minúsculas, números e hífenes nos nomes das pastas (sem espaços nem acentos): os endereços ficam mais simples e não há problemas no GitHub.
+
