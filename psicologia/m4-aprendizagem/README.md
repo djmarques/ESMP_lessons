@@ -153,6 +153,19 @@ Quatro slides novos, a seguir à aula de jogos e antes do Degrau 1. A ideia: cad
 
 **Limites.** Os dois jogos não gravam na folha «Avaliação contínua». No jogo da rede, cada passo espera pelas respostas (até 20 segundos para os sensores e 40 para os algarismos); os telemóveis leem o estado da sala de 2 em 2 segundos, por isso uma ronda demora perto de meio minuto. Foram testados com telemóveis simulados, não com uma turma. A rede é um exemplo com pesos escolhidos à mão: não aprende.
 
+## O jogo da rede simplificado e cenas usadas em CP 4 (18 de dezembro de 2026)
+
+O jogo «A turma é uma rede» era difícil de jogar: os alunos não percebiam em que sítio da rede estavam. Mudou assim (em `comum/jogos.js`, secção 7, `comum/aovivo.js`, secção 3d, e `respostas/vivo.js`):
+
+- o telemóvel mostra, em cima, o mapa da rede com o neurónio do aluno em grande e a palavra «TU», e o título diz a camada («1.ª camada · sensor do traço…» ou «2.ª camada · neurónio do algarismo…»); no projetor, o nome de cada aluno aparece a amarelo ao lado do mesmo neurónio;
+- cada ronda começa com uns segundos só para cada um encontrar o seu lugar;
+- na 2.ª camada, o telemóvel mostra a conta já feita (fichas +1 e −1, a soma, uma barra com a linha do limiar): o aluno só decide se a barra chega à linha;
+- os papéis ficam os mesmos de ronda para ronda; o botão «Trocar os papéis» muda-os.
+
+A aula de fecho de CP 4 («Onde mora o eu?», `../../cp4/`) usa as cenas `piramidal` e `hebb` e os jogos desta pasta, e junta três cenas suas ao motor 3D através de `window.NEURO3D_CENAS` (secção 26b de `neuro3d.js`). Ao mudar `neuro3d.js`, `neuro3d.css`, `jogos-cerebro.*` ou `neuronio-ia.*`, convém abrir também essa aula.
+
+As versões anteriores estão em `archive/`, com a data de 18 de dezembro.
+
 ## Texto de apoio
 
 Cada slide tem, por baixo do título, um parágrafo curto de contexto (a classe `lede`), útil na aula e para quem estuda em casa. As notas do professor (tecla `N`) começam por um guião, «COMO CONDUZIR»: objetivo, o que dizer, o que perguntar e o que mostra cada clique. Os textos estão no ficheiro `leads.js` do gerador; no site, ficam diretamente no `index.html` e no `notes.js`.

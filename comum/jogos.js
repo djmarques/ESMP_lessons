@@ -888,8 +888,8 @@
   D.dispara = (alg, s) => (D.soma(alg, s) >= D.limiar(alg) ? 1 : 0);
   /** Que algarismo é este desenho? -1 se não for nenhum. */
   D.qual = s => D.ALG.findIndex((_, alg) => D.bits(alg).every((v, k) => v === s[k]));
-  /** Distribui os papéis pelos telemóveis: { u: papel }. A cada ronda os papéis rodam. */
-  D.distribuir = function (us, ronda) { const out = {}; us.forEach((u, i) => { out[u] = D.ORDEM[(i + ronda * 5) % D.ORDEM.length]; }); return out; };
+  /** Distribui os papéis pelos telemóveis: { u: papel }. Os papéis só rodam quando o `turno` muda (botão «Trocar os papéis»). */
+  D.distribuir = function (us, turno) { const out = {}; us.forEach((u, i) => { out[u] = D.ORDEM[(i + (turno || 0) * 5) % D.ORDEM.length]; }); return out; };
   /**
    * Um mostrador de sete segmentos dentro de um SVG. Devolve { g, seg: { a: rect, … }, por(bits, corAceso, corApagado), etiqueta(k, txt, cor) }.
    */
@@ -907,41 +907,104 @@
     };
   };
   /**
-   * Telemóvel: o que este neurónio tem de fazer agora.
+   * O mapa da rede em ponto pequeno, para o telemóvel: sete sensores à esquerda, dez algarismos à direita,
+   * e o neurónio deste aluno em grande, a laranja, com a palavra «TU». Responde à pergunta «onde é que eu estou?».
+   *   o.papel o papel do aluno · o.s (passo 2) os sinais que os sensores enviaram
+   */
+  D.mapa = function (svg, x, y, w, h, o) {
+    const g = svgEl('g', { transform: 'translate(' + x + ',' + y + ')' }, svg);
+    const sensor = o.papel[0] === 's', quem = o.papel.slice(1), meuS = sensor ? D.SEG.indexOf(quem) : -1, meuA = sensor ? -1 : +quem;
+    const xS = w * 0.3, xA = w * 0.7, yS = k => 62 + k * (h - 84) / 6, yA = a => 56 + a * (h - 72) / 9;
+    svgEl('rect', { width: w, height: h, rx: 18, fill: '#0F171D' }, g);
+    texto(g, xS, 26, '1.ª camada', { 'font-size': 19, 'text-anchor': 'middle', 'font-weight': 700, fill: sensor ? '#FFE28A' : '#8FC4E8' });
+    texto(g, xS, 46, 'sensores', { 'font-size': 16, 'text-anchor': 'middle', opacity: 0.8 });
+    texto(g, xA, 26, '2.ª camada', { 'font-size': 19, 'text-anchor': 'middle', 'font-weight': 700, fill: sensor ? '#8FC4E8' : '#FFE28A' });
+    texto(g, xA, 46, 'algarismos', { 'font-size': 16, 'text-anchor': 'middle', opacity: 0.8 });
+    // as ligações: muito ténues, menos as que tocam no neurónio do aluno
+    D.SEG.split('').forEach((_, k) => D.ALG.forEach((_, a) => {
+      const minha = k === meuS || a === meuA, chegou = o.s ? o.s[k] : 0;
+      let cor = '#5E7385', op = minha ? 0.5 : 0.13, sw = minha ? 2 : 1;
+      if (o.s && a === meuA && chegou) { cor = D.peso(a, k) > 0 ? '#F0A673' : '#5BA4E0'; op = 0.95; sw = 3; }
+      else if (o.s && a === meuA) op = 0.15;
+      svgEl('line', { x1: xS + 9, y1: yS(k), x2: xA - 9, y2: yA(a), stroke: cor, 'stroke-width': sw, opacity: op }, g);
+    }));
+    D.SEG.split('').forEach((_, k) => { if (k !== meuS) svgEl('circle', { cx: xS, cy: yS(k), r: 8, fill: o.s && o.s[k] ? '#F0A673' : '#26333E', stroke: '#8FC4E8', 'stroke-width': 2 }, g); });
+    D.ALG.forEach((_, a) => { if (a !== meuA) { svgEl('circle', { cx: xA, cy: yA(a), r: 8, fill: '#26333E', stroke: '#8FC4E8', 'stroke-width': 2 }, g); texto(g, xA + 18, yA(a) + 5, String(a), { 'font-size': 14, opacity: 0.6 }); } });
+    // o aluno: um círculo grande, com um halo que pulsa e a palavra «TU» ao lado (do lado de fora da rede)
+    const mx = sensor ? xS : xA, my = sensor ? yS(meuS) : yA(meuA), lado = sensor ? -1 : 1;
+    const halo = svgEl('circle', { cx: mx, cy: my, r: 22, fill: 'none', stroke: '#FFE28A', 'stroke-width': 3, opacity: 0.8 }, g);
+    try { halo.animate([{ r: 16, opacity: 0.9 }, { r: 30, opacity: 0 }], { duration: 1400, iterations: Infinity }); } catch (e) { /* sem animação: o halo fica parado */ }
+    svgEl('circle', { cx: mx, cy: my, r: 15, fill: '#F0A673', stroke: '#FFE28A', 'stroke-width': 3 }, g);
+    if (!sensor) texto(g, mx, my + 6, String(meuA), { 'font-size': 18, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' });
+    const tx = mx + lado * 86;
+    svgEl('path', { d: 'M' + (tx - lado * 34) + ' ' + my + ' L' + (mx + lado * 24) + ' ' + my, stroke: '#FFE28A', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+    svgEl('path', { d: 'M' + (mx + lado * 22) + ' ' + my + ' l' + (lado * 12) + ' -8 v16 z', fill: '#FFE28A' }, g);
+    svgEl('rect', { x: tx - 32, y: my - 22, width: 64, height: 44, rx: 12, fill: '#FFE28A' }, g);
+    texto(g, tx, my + 9, 'TU', { 'font-size': 27, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' });
+    return g;
+  };
+  /**
+   * Telemóvel: o que este neurónio tem de fazer agora. Em cima, o mapa da rede com o lugar do aluno;
+   * por baixo, só aquilo que este neurónio «vê»; em baixo, dois botões.
    *   o.papel 'sa'…'sg' (sensor de um segmento) ou 'd0'…'d9' (neurónio de um algarismo)
-   *   o.passo 1 (os sensores olham) ou 2 (os algarismos somam) · o.s sinais dos sensores (passo 2)
-   *   o.feito resposta já enviada (0 ou 1) ou undefined · o.aoResponder(v)
+   *   o.passo 0 (apresentação: cada um procura o seu lugar), 1 (os sensores olham) ou 2 (os algarismos somam)
+   *   o.s sinais dos sensores (passo 2) · o.feito resposta já enviada (0 ou 1) ou undefined · o.aoResponder(v)
    */
   D.telefone = function (host, o) {
     const sensor = o.papel[0] === 's', quem = o.papel.slice(1), alg = sensor ? -1 : +quem, meu = sensor ? D.SEG.indexOf(quem) : -1;
     const age = (sensor && o.passo === 1) || (!sensor && o.passo === 2);
-    const titulo = sensor ? 'Tu és um neurónio sensor' : 'Tu és o neurónio do algarismo ' + alg;
+    const titulo = sensor ? '1.ª camada · sensor do traço «' + D.NOMES[quem] + '»' : '2.ª camada · neurónio do algarismo ' + alg;
+    const s = !sensor && o.passo === 2 ? (o.s || []) : null, soma = s ? D.soma(alg, s) : 0, L = sensor ? 0 : D.limiar(alg);
     let msg;
-    if (sensor) msg = o.passo === 1 ? 'Vigias só este segmento: <b>' + D.NOMES[quem] + '</b>. Olha para o ecrã da sala: está aceso?' : 'O teu sinal já seguiu. Agora os neurónios dos algarismos fazem as contas: olha para o ecrã da sala.';
-    else msg = o.passo === 1 ? 'Os teus segmentos valem <b>+1</b>; os outros valem <b>−1</b>. O teu limiar é <b>' + D.limiar(alg) + '</b>. Espera pelos sinais dos sensores.' : 'Chegaram os sinais dos sensores. <b>Soma os números</b> que vês no desenho. A soma chega ao teu limiar, <b>' + D.limiar(alg) + '</b>?';
-    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">' + titulo + '</b></div><svg class="jg-quadro" viewBox="0 0 600 640" role="img" aria-label="' + titulo + '"></svg><p class="jg-msg">' + msg + '</p>';
+    if (o.passo === 0) msg = 'Este é o teu lugar na rede. <b>Procura o teu nome no ecrã da sala</b>: está ao lado do mesmo neurónio.';
+    else if (sensor) msg = o.passo === 1 ? 'Olha para o algarismo no ecrã da sala. O <b>teu traço</b> (' + D.NOMES[quem] + ') está aceso?' : 'O teu sinal já seguiu para a 2.ª camada. Olha para o ecrã da sala.';
+    else msg = o.passo === 1 ? 'Ainda não é a tua vez: primeiro respondem os sensores. Os sinais deles vão chegar-te a seguir.' : 'Chegaram os sinais dos sensores. A <b>barra da soma</b> chega à <b>linha do limiar</b>?';
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">' + titulo + '</b></div><svg class="jg-quadro" viewBox="0 0 600 770" role="img" aria-label="' + titulo + '"></svg><p class="jg-msg">' + msg + '</p>';
     const svg = host.querySelector('svg'); svg.style.touchAction = 'none';
-    svgEl('rect', { width: 600, height: 640, rx: 22, fill: '#18222B' }, svg);
-    const m = D.sete(svg, 185, 24, 2.3);
-    if (sensor) { m.por(D.SEG.split('').map((s, i) => (i === meu ? 1 : 0)), '#F0A673', '#26333E'); if (o.passo === 1) m.seg[quem].animate([{ opacity: 1 }, { opacity: 0.45 }, { opacity: 1 }], { duration: 1100, iterations: Infinity }); }
-    else {
-      const s = o.passo === 2 ? (o.s || []) : null;
+    svgEl('rect', { width: 600, height: 770, rx: 22, fill: '#18222B' }, svg);
+    D.mapa(svg, 16, 14, 568, 230, { papel: o.papel, s: s });
+    const m = D.sete(svg, 44, 268, 1.5);
+    if (sensor) {
+      m.por(D.SEG.split('').map((x, i) => (i === meu ? 1 : 0)), '#F0A673', '#26333E');
+      if (o.passo === 1) { try { m.seg[quem].animate([{ opacity: 1 }, { opacity: 0.45 }, { opacity: 1 }], { duration: 1100, iterations: Infinity }); } catch (e) { /* sem animação */ } }
+      texto(svg, 400, 330, 'Vigias só', { 'font-size': 30, 'text-anchor': 'middle' }); texto(svg, 400, 372, 'este traço', { 'font-size': 30, 'text-anchor': 'middle' });
+      texto(svg, 400, 440, 'aceso → 1', { 'font-size': 30, 'text-anchor': 'middle', 'font-weight': 700, fill: '#F0A673' }); texto(svg, 400, 484, 'apagado → 0', { 'font-size': 30, 'text-anchor': 'middle', 'font-weight': 700, fill: '#8FA9BD' });
+    } else {
       D.SEG.split('').forEach((seg, i) => {
         const p = D.peso(alg, i), chegou = s ? s[i] : 1;
         m.seg[seg].setAttribute('fill', !chegou ? '#26333E' : p > 0 ? '#F0A673' : '#5BA4E0');
         if (chegou) m.etiqueta(seg, sinal(p), '#12191F');
       });
-      texto(svg, 500, 120, 'limiar', { 'font-size': 26, 'text-anchor': 'middle' }); texto(svg, 500, 190, String(D.limiar(alg)), { 'font-size': 76, 'text-anchor': 'middle', 'font-weight': 700, fill: '#FFE28A' });
-      if (s) texto(svg, 96, 150, s.filter(Boolean).length + (s.filter(Boolean).length === 1 ? ' sinal' : ' sinais'), { 'font-size': 26, 'text-anchor': 'middle' });
+      if (!s) {
+        texto(svg, 400, 320, 'Os traços do ' + alg, { 'font-size': 27, 'text-anchor': 'middle' }); texto(svg, 400, 356, 'valem +1', { 'font-size': 29, 'text-anchor': 'middle', 'font-weight': 700, fill: '#F0A673' });
+        texto(svg, 400, 410, 'Os outros', { 'font-size': 27, 'text-anchor': 'middle' }); texto(svg, 400, 446, 'valem −1', { 'font-size': 29, 'text-anchor': 'middle', 'font-weight': 700, fill: '#5BA4E0' });
+        texto(svg, 400, 510, 'Disparas se a soma', { 'font-size': 24, 'text-anchor': 'middle', opacity: 0.85 }); texto(svg, 400, 540, 'chegar a ' + L, { 'font-size': 26, 'text-anchor': 'middle', 'font-weight': 700, fill: '#FFE28A' });
+      } else {
+        // a conta feita à vista: uma ficha por sinal que chegou, a soma, e uma barra com a linha do limiar
+        const fichas = []; s.forEach((v, i) => { if (v) fichas.push(D.peso(alg, i)); }); fichas.sort((a, b) => b - a);
+        texto(svg, 236, 292, fichas.length ? 'Sinais que chegaram' : 'Não chegou nenhum sinal', { 'font-size': 23, opacity: 0.85 });
+        fichas.forEach((p, i) => {
+          const fx = 236 + (i % 4) * 86, fy = 306 + Math.floor(i / 4) * 54;
+          svgEl('rect', { x: fx, y: fy, width: 76, height: 44, rx: 12, fill: p > 0 ? '#F0A673' : '#5BA4E0' }, svg);
+          texto(svg, fx + 38, fy + 32, sinal(p), { 'font-size': 29, 'text-anchor': 'middle', 'font-weight': 700, fill: '#12191F' });
+        });
+        texto(svg, 236, 452, 'soma', { 'font-size': 24, opacity: 0.85 });
+        texto(svg, 306, 458, String(soma).replace('-', '−'), { 'font-size': 52, 'font-weight': 700, fill: '#FFE28A' });
+        const bx = 236, bw = 330, by = 478, passo7 = bw / 7, cheio = Math.max(0, soma) * passo7, lx = bx + L * passo7;
+        svgEl('rect', { x: bx, y: by, width: bw, height: 30, rx: 9, fill: '#26333E' }, svg);
+        if (cheio > 0) svgEl('rect', { x: bx, y: by, width: cheio, height: 30, rx: 9, fill: '#FFE28A' }, svg);
+        svgEl('line', { x1: lx, y1: by - 10, x2: lx, y2: by + 40, stroke: '#FF9C8A', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+        texto(svg, Math.min(lx, bx + bw - 50), by + 66, 'limiar ' + L, { 'font-size': 24, 'text-anchor': 'middle', 'font-weight': 700, fill: '#FF9C8A' });
+      }
     }
     if (!age) return;
     const nomes = sensor ? ['APAGADO', 'ACESO'] : ['NÃO DISPARO', 'DISPARO'];
     const botoes = nomes.map((n, v) => {
-      const g = svgEl('g', {}, svg), x = v ? 310 : 20; const r = svgEl('rect', { x: x, y: 470, width: 270, height: 150, rx: 26, fill: v ? '#F0A673' : '#5E7F99' }, g);
-      texto(g, x + 135, 532, n, { 'font-size': 34, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' }); texto(g, x + 135, 596, String(v), { 'font-size': 56, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' });
+      const g = svgEl('g', {}, svg), x = v ? 310 : 20; const r = svgEl('rect', { x: x, y: 606, width: 270, height: 150, rx: 26, fill: v ? '#F0A673' : '#5E7F99' }, g);
+      texto(g, x + 135, 668, n, { 'font-size': 34, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' }); texto(g, x + 135, 732, String(v), { 'font-size': 56, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' });
       g.style.cursor = 'pointer'; return { g: g, r: r };
     });
-    function marcar(v) { botoes.forEach((b, k) => { b.g.setAttribute('opacity', k === v ? 1 : 0.25); b.g.style.pointerEvents = 'none'; }); host.querySelector('.jg-msg').innerHTML = 'Enviaste <b>' + v + '</b>. ' + (sensor ? 'O teu sinal segue para os neurónios dos algarismos.' : 'Olha para o ecrã da sala: o que respondeu a rede?'); }
+    function marcar(v) { botoes.forEach((b, k) => { b.g.setAttribute('opacity', k === v ? 1 : 0.25); b.g.style.pointerEvents = 'none'; }); host.querySelector('.jg-msg').innerHTML = 'Enviaste <b>' + v + '</b>. ' + (sensor ? 'O teu sinal segue para os dez neurónios da 2.ª camada.' : 'Olha para o ecrã da sala: o que respondeu a rede?'); }
     if (o.feito === 0 || o.feito === 1) return marcar(o.feito);
     botoes.forEach((b, v) => b.g.addEventListener('pointerdown', ev => { ev.preventDefault(); som(v ? 990 : 440, 0.1, 0.09); vibrar(20); marcar(v); if (o.aoResponder) o.aoResponder(v); }));
   };
@@ -954,34 +1017,34 @@
    */
   D.painel = function (host, o) {
     const comNomes = !(o && o.nomes === false);
-    const W = 1200, H = 560, XS = 440, XD = 870, yS = k => 70 + k * 72, yD = a => 56 + a * 52;
+    const W = 1200, H = 560, XS = 500, XD = 900, yS = k => 70 + k * 72, yD = a => 56 + a * 52;
     host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Uma rede de neurónios que reconhece um algarismo: sete sensores e dez neurónios, um por algarismo"></svg>';
     const svg = host.querySelector('svg');
     svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
     texto(svg, 140, 30, 'o que a rede vê', { 'font-size': 24, 'text-anchor': 'middle', opacity: 0.85 });
     const gFios = svgEl('g', {}, svg), mostr = D.sete(svg, 65, 50, 1.5);
-    texto(svg, XS, 24, 'sensores', { 'font-size': 23, 'text-anchor': 'middle', fill: '#8FC4E8', 'font-weight': 700 }); texto(svg, XD, 24, 'algarismos', { 'font-size': 23, 'text-anchor': 'middle', fill: '#8FC4E8', 'font-weight': 700 });
+    texto(svg, XS, 24, '1.ª camada · sensores', { 'font-size': 23, 'text-anchor': 'middle', fill: '#8FC4E8', 'font-weight': 700 }); texto(svg, XD + 60, 24, '2.ª camada · algarismos', { 'font-size': 23, 'text-anchor': 'middle', fill: '#8FC4E8', 'font-weight': 700 });
     const S = D.SEG.split('').map((s, k) => {
       const y = yS(k);
       // à esquerda de cada sensor, um mostrador pequeno só com o segmento que ele vigia
       D.sete(svg, XS - 86, y - 30, 0.33).por(D.SEG.split('').map(x => (x === s ? 1 : 0)), '#F0A673', '#5E7385');
       const c = svgEl('circle', { cx: XS, cy: y, r: 28, fill: '#0F171D', stroke: '#8FC4E8', 'stroke-width': 4 }, svg);
       const v = texto(svg, XS, y + 12, '', { 'font-size': 34, 'text-anchor': 'middle', 'font-weight': 700 });
-      const q = texto(svg, XS - 100, y + 7, '', { 'font-size': 19, 'text-anchor': 'end', opacity: 0.8 });
+      const q = texto(svg, XS - 100, y + 8, '', { 'font-size': 22, 'text-anchor': 'end', 'font-weight': 700, fill: '#FFE28A' });
       return { c: c, v: v, q: q };
     });
     const A = D.ALG.map((_, a) => {
       const y = yD(a), c = svgEl('circle', { cx: XD, cy: y, r: 22, fill: '#0F171D', stroke: '#8FC4E8', 'stroke-width': 4 }, svg);
       texto(svg, XD, y + 10, String(a), { 'font-size': 28, 'text-anchor': 'middle', 'font-weight': 700 });
-      const conta = texto(svg, XD + 38, y + (comNomes ? 0 : 8), 'limiar ' + D.limiar(a), { 'font-size': 23, opacity: 0.85 });
-      const q = texto(svg, XD + 38, y + 19, '', { 'font-size': 16, opacity: 0.75 });
+      const conta = texto(svg, XD + 38, y + (comNomes ? -2 : 8), 'limiar ' + D.limiar(a), { 'font-size': 22, opacity: 0.85 });
+      const q = texto(svg, XD + 38, y + 20, '', { 'font-size': 20, 'font-weight': 700, fill: '#FFE28A' });
       return { c: c, conta: conta, q: q };
     });
     texto(svg, 140, 372, 'a rede responde', { 'font-size': 24, 'text-anchor': 'middle', opacity: 0.85 });
     const resp = texto(svg, 140, 492, '', { 'font-size': 124, 'text-anchor': 'middle', 'font-weight': 700, fill: '#FFE28A' });
     const resp2 = texto(svg, 140, 532, '', { 'font-size': 21, 'text-anchor': 'middle' });
     texto(svg, (XS + XD) / 2, 550, 'ligação laranja: +1 · ligação azul: −1', { 'font-size': 21, 'text-anchor': 'middle', opacity: 0.75 });
-    const curto = l => (l && l.length ? (l.length > 2 ? l.slice(0, 2).join(', ') + ' +' + (l.length - 2) : l.join(', ')) : 'automático');
+    const curto = l => (l && l.length ? (l.length > 2 ? l.slice(0, 2).join(', ') + ' +' + (l.length - 2) : l.join(', ')) : '');   // sem ninguém: o computador faz de neurónio, e não se escreve nada
     return {
       desenho: function (bits, aoClicar) {
         mostr.por(bits);

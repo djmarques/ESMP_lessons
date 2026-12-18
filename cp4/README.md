@@ -1,6 +1,6 @@
 # CP 4 · Processos identitários
 
-Site interativo da unidade Cidadania e Profissionalidade 4 (formação de adultos), para projetar na sala. Tem 186 slides: o programa e os blocos dos quatro Domínios de Referência (DR), mais o projeto de grupo.
+Site interativo da unidade Cidadania e Profissionalidade 4 (formação de adultos), para projetar na sala. Tem o programa, os blocos dos quatro Domínios de Referência (DR), o projeto de grupo e, no fim, a aula de fecho «Onde mora o eu?».
 
 - **DR1 · Da identidade à alteridade**: 1. o nome e o reconhecimento; 2. o navio de Teseu; 3. Phineas Gage e o outro; 4. identidade pessoal e social; 5. como tratar o outro (empatia, igualdade e equidade, diversidade, intolerância).
 - **DR2 · Deontologia na construção da cultura organizacional**: 1. ética do dever e das consequências (Kant e Mill); 2. organizações verticais e horizontais; 3. códigos de conduta, pertença e lealdade, equipas multiculturais; 4. motivação (Maslow, Herzberg), convergência de objetivos, metas SMART.
@@ -9,6 +9,43 @@ Site interativo da unidade Cidadania e Profissionalidade 4 (formação de adulto
 - **Projeto de grupo**: quatro oficinas, uma por DR, e as apresentações finais. Substitui a apresentação oral no fim de cada DR (o slide da apresentação do DR1 foi mantido e adaptado, na oficina do DR1).
 
 Os blocos estão orientados para a prática e para o mundo do trabalho: cada exercício tem uma etiqueta que diz como se faz (folha em branco, computador ou telemóvel, em pares, em grupos), e cada bloco fecha com um slide «Para que serve?». As versões anteriores estão em `archive/`.
+
+## Fecho: «Onde mora o eu?» (18 de dezembro de 2026)
+
+Treze slides novos no fim do site (ids `e-…`, grupo «Fecho · Onde mora o eu?»), para a última aula da unidade: cerca de 50 minutos, 60 com os dois jogos de turma. A aula segue um só fio: as duas pistas que a turma já tem (o navio de Teseu e Phineas Gage) levam ao cérebro; o cérebro, ao neurónio; o neurónio, às ligações; as ligações, à identidade; e a mesma ideia (peças simples, ligadas, com pesos) explica o que faz um modelo de linguagem.
+
+| Slide | O que é | De onde vem |
+| --- | --- | --- |
+| `e-abertura` | A pergunta da aula | novo |
+| `e-onde` | 3D, anatomia real: o crânio com a barra de Gage, o cérebro, os neurónios como pontos de luz | novo (cena `eu`) |
+| `e-neuronio` | 3D: dois neurónios; somar, limiar, tudo ou nada | Psicologia (cena `piramidal`) |
+| `e-jogo-neuronio` | Jogo de turma «Sê um neurónio» | Psicologia |
+| `e-ligar` | 3D: aprender um caminho reforça as ligações (plasticidade) | Psicologia (cena `hebb`) |
+| `e-identidade` | 3D, feixes reais: história, emoções, decisões; a identidade como padrão de ligações; a resposta a Teseu | novo (cena `identidade`) |
+| `e-contas` | Um neurónio artificial em que se toca: entradas, pesos, limiar | Psicologia |
+| `e-rede` | Jogo de turma «A turma é uma rede», na versão simplificada | Psicologia, jogo refeito |
+| `e-par` | Neurónio real e neurónio artificial, lado a lado | Psicologia |
+| `e-llm` | 3D: o que faz um modelo de linguagem, em cinco passos | novo (cena `llm`) |
+| `e-llm-jogo` | «Sê tu o modelo»: escolher a palavra seguinte, uma de cada vez | novo |
+| `e-comparar` | Tu e um modelo de linguagem: o que nos distingue | novo |
+| `e-quiz` | Jogo final, 6 perguntas | novo |
+
+**Ficheiros novos nesta pasta:** `eu3d.js` (as três cenas 3D novas), `eu.js` (o modelo de linguagem de brincar; as palavras e as probabilidades estão na tabela `MODELO`) e `eu.css`. O resto vem de `../psicologia/m4-aprendizagem/` (`neuro3d.js`, `neuro3d.css`, `neuro-feixes.js`, `jogos-cerebro.js`, `jogos-cerebro.css`, `neuronio-ia.js`, `neuronio-ia.css`) e de `../comum/` (os jogos de turma). Se a pasta de Psicologia mudar de sítio, é preciso corrigir esses caminhos no cimo e no fim do `index.html`.
+
+**Como se acrescenta uma cena 3D:** `eu3d.js` é carregado antes de `neuro3d.js` e junta as suas cenas às de Psicologia através de `window.NEURO3D_CENAS` (secção 26b de `neuro3d.js`). Uma cena usa-se com `<div class="palco3d" data-cena="nome">` dentro de um slide com a classe `n3d`.
+
+**O jogo da rede, simplificado** (vale também para Psicologia; código em `../comum/jogos.js`, secção 7, e `../comum/aovivo.js`, secção 3d):
+
+- o telemóvel mostra, em cima, o mapa da rede com o neurónio do formando em grande e a palavra «TU», e diz de que camada é; no ecrã da sala, o nome de cada um aparece a amarelo ao lado do mesmo neurónio;
+- antes de cada ronda há uns segundos só para cada um encontrar o seu lugar (8 na primeira ronda e depois de trocar os papéis, 3 nas outras);
+- na 2.ª camada, o telemóvel já mostra a conta feita (uma ficha +1 ou −1 por sinal, a soma e uma barra com a linha do limiar): só é preciso decidir se a barra chega à linha;
+- os papéis ficam os mesmos de ronda para ronda; o botão «Trocar os papéis» muda-os.
+
+**O que é real e o que é modelo:** crânio, córtex, estruturas profundas e feixes de fibras são anatomia real (as mesmas fontes do bloco DR1.3). Os pontos de luz representam neurónios (cada um, milhões), o seu piscar é ao acaso e as zonas iluminadas são aproximadas. A cena do modelo de linguagem é um esquema: um modelo verdadeiro corta o texto em pedaços mais pequenos do que palavras, tem dezenas de camadas, e as percentagens mostradas são inventadas. «A identidade é o padrão das ligações» é uma hipótese das neurociências, e o slide diz isso.
+
+**Não testado com uma turma:** os jogos de turma precisam do site publicado e de telemóveis; o jogo da rede foi verificado só com os ecrãs desenhados no computador. Convém uma ronda de ensaio antes da aula.
+
+As versões anteriores estão em `archive/`, com a data de 18 de dezembro.
 
 ## Etiquetas DR
 

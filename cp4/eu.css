@@ -1,0 +1,80 @@
+/* =====================================================================
+   eu.css — o fecho da unidade, «Onde mora o eu?» (slides e-…)
+   ---------------------------------------------------------------------
+   O palco 3D, os jogos e a rede usam as regras de Psicologia, Módulo 4
+   (../psicologia/m4-aprendizagem/neuro3d.css, jogos-cerebro.css e
+   neuronio-ia.css). Aqui ficam só as regras próprias desta aula:
+   1. Acertos dos slides importados ao estilo de CP 4.
+   2. A cena «llm»: as palavras da frase, as barras e as percentagens.
+   3. «Sê tu o modelo»: o modelo de linguagem de brincar (eu.js).
+   4. O quadro «tu / um modelo de linguagem».
+   ===================================================================== */
+
+/* ---------- 1. Acertos ---------- */
+.slide.eu h2, .slide.jc h2 { margin-bottom: 14px; font-size: 38px; }
+.lede { font-size: 22px; margin: 0 0 14px; }
+.slide.eu .leg3d > p { font-size: 21px; }                       /* letra maior nas legendas: a sala tem um ecrã pequeno */
+.slide.eu .et3d { font-size: 17px; } .slide.eu .et3d b { font-size: 20px; } .slide.eu .et3d.conceito { font-size: 18px; } .slide.eu .et3d.conceito b { font-size: 24px; }
+.slide.eu .et3d.peq { font-size: 16px; }
+#e-abertura .sub { max-width: 30em; line-height: 1.35; }
+.eu-passos { list-style: none; counter-reset: p; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 0; padding: 0; }
+.eu-passos li { counter-increment: p; display: grid; grid-template-columns: 38px 1fr; column-gap: 10px; align-items: center; font-size: 17px; line-height: 1.2; padding: 5px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.eu-passos li::before { content: counter(p); grid-row: span 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font: 700 20px var(--head); }
+.eu-passos li b { font: 700 20px var(--head); color: var(--navy); }
+#e-rede .ia-rede svg { max-height: calc(100vh - 400px); }
+#e-rede .ask { margin-top: 8px; max-width: none; }
+
+/* ---------- 2. A cena «llm» ---------- */
+/* O esquema é largo e baixo: a legenda fica por baixo do palco (.leg3d.fora), e o palco ocupa a altura que sobra no ecrã. */
+.palco3d.llm { height: clamp(300px, calc(100vh - 372px), 540px); min-height: 0; }
+#e-llm .leg3d.fora > p { font-size: 22px; }
+.palco3d.llm .et3d.ficha { padding: 2px 14px; border-radius: 9px; background: var(--cream); color: var(--navy); font: 700 21px var(--head); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.palco3d.llm .et3d.ficha.nova { background: #FFE28A; }
+.palco3d.llm .et3d.ficha.vazia { background: none; border: 2px dashed var(--accent); color: var(--accent); box-shadow: none; }
+.palco3d.llm .et3d.barra { background: none; padding: 0; color: var(--cream); font: 700 20px var(--body); translate: -50% 50%; }
+.palco3d.llm .et3d.pct { background: none; padding: 0; color: #FFE28A; font: 700 19px var(--body); translate: 50% 50%; }
+
+/* ---------- 3. Sê tu o modelo ---------- */
+.llm-jogo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: stretch; }
+.llm-frase { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 20px 24px; border-radius: 16px; background: var(--navy); color: var(--cream); min-height: 250px; }
+.llm-frase .k, .llm-apostas .k { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.llm-apostas .k { color: var(--orange); }
+.llm-texto { margin: 0; font: 700 38px/1.3 var(--head); color: #fff; }
+.llm-texto span { display: inline-block; margin-right: .28em; }
+.llm-texto span.nova { color: #FFE28A; animation: llm-cai .5s var(--ease); }
+.llm-texto i { display: inline-block; width: 2.6em; height: 1em; border-bottom: 4px solid var(--accent); animation: llm-pisca 1.1s steps(2) infinite; vertical-align: -4px; }
+@keyframes llm-cai { from { opacity: 0; transform: translateY(-16px); } }
+@keyframes llm-pisca { 50% { opacity: .25; } }
+.llm-nota { margin: 0; font-size: 19px; line-height: 1.3; color: var(--peach); min-height: 2.6em; }
+.llm-apostas { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.llm-lista { display: grid; gap: 7px; margin: 2px 0 6px; }
+.llm-lista button { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 9px 14px; border: 2px solid var(--line); border-radius: 12px; background: none; overflow: hidden; cursor: pointer; text-align: left; font: 700 24px var(--head); color: var(--navy); }
+.llm-lista button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: var(--orange-light); transition: width .6s var(--ease); }
+.llm-lista button > * { position: relative; }
+.llm-lista button b { font: 700 20px var(--body); color: var(--orange); }
+.llm-lista.fechada button::before { width: 0; } .llm-lista.fechada button b { visibility: hidden; }
+.llm-lista button.eleita { border-color: var(--orange); }
+.llm-lista button:disabled { cursor: default; }
+.llm-botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; } .llm-botoes .btn { font-size: 18px; }
+#e-llm-jogo .jc-fecho { margin-top: 12px; }
+
+/* ---------- 4. Tu / um modelo de linguagem ---------- */
+.eu-comp { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 8px 12px; align-items: stretch; }
+.eu-cab { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 12px; font: 700 26px var(--head); }
+.eu-cab svg { width: 42px; height: 42px; flex: none; }
+.eu-cab.tu { background: var(--orange); color: #fff; } .eu-cab.ia { background: var(--navy); color: #fff; }
+.eu-lin { display: contents; }
+.eu-lin > p { margin: 0; padding: 12px 16px; border-radius: 12px; font-size: 22px; line-height: 1.25; }
+.eu-lin .eu-q { display: flex; align-items: center; padding-left: 4px; font: 700 15px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.eu-lin .tu { background: var(--orange-light); } .eu-lin .ia { background: var(--blue-light); }
+.eu-lin b { color: var(--navy); }
+/* cada linha aparece no seu clique (o app.js põe .on no elemento com data-step; com display: contents, a regra passa para os filhos) */
+.eu-lin[data-step] { opacity: 1; visibility: visible; } .eu-lin[data-step] > p { opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.eu-lin[data-step].on > p { opacity: 1; transform: none; }
+#e-comparar .ask { margin-top: 18px; font-size: 26px; }
+
+@media (max-width: 900px) {
+  .llm-jogo { grid-template-columns: 1fr; } .llm-texto { font-size: 28px; }
+  .eu-comp { grid-template-columns: 1fr 1fr; } .eu-cab:first-child { display: none; } .eu-lin .eu-q { grid-column: 1 / -1; padding-top: 6px; }
+  .eu-passos { grid-template-columns: 1fr; }
+}

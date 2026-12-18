@@ -201,7 +201,7 @@
       const papel = (e.papeis || {})[U];
       if (!papel) return aviso('Entraste a meio de uma ronda', 'Na próxima já és um neurónio. Olha para o ecrã da sala.');
       const rr = 'k' + e.ronda + (e.passo === 1 ? 'a' : 'b');
-      return J.rede.telefone(ecra, { papel: papel, passo: e.passo, s: e.s, feito: respondi[rr], aoResponder: v => { respondi[rr] = v; sala.enviar(S, U, rr, { v: v }).catch(() => sala.enviar(S, U, rr, { v: v }).catch(() => {})); } });
+      return J.rede.telefone(ecra, { papel: papel, passo: e.passo, s: e.s, feito: e.passo ? respondi[rr] : undefined, aoResponder: v => { respondi[rr] = v; sala.enviar(S, U, rr, { v: v }).catch(() => sala.enviar(S, U, rr, { v: v }).catch(() => {})); } });
     }
     const LETRA = { mariposas: 'm', fabrica: 'f', neuronio: 'n', reflexo: 'r', treino: 't', perceptrao: 'p', fundo: 'c' };
     if (!LETRA[e.jogo] || !J[e.jogo]) return aviso('Jogo novo', 'Fecha esta página e lê outra vez o código QR, para ires buscar a versão mais recente.');

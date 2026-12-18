@@ -36,6 +36,8 @@
    Buttons and sliders are plain HTML in the slide (data-act, data-ctl); captions are the
    <p data-step> inside .leg3d (over the stage) or .leg3d.fora (under it, when a panel sits beside the stage).
 
+   Other lessons reuse these scenes and add their own (section 26b): cp4/index.html loads this file for its closing lesson.
+
    Code comments in English; every text students read is in European Portuguese.
    ===================================================================== */
 (function () {
@@ -1939,6 +1941,14 @@
     stage.label('cada volta melhora a seguinte', spot(world, 0, 0.9, 0), st => st === 5, 'peq');
     stage.label('<b>quatro momentos</b>um clique para cada um', spot(world, 0, 1.1, 0), st => st === 0);
   };
+
+  /* ---------- 26b. Scenes written in other files ----------
+     Another lesson can add its own scenes without copying this file: before loading neuro3d.js it pushes a function
+     to window.NEURO3D_CENAS, and that function receives the list of scenes and the building blocks of this file.
+     Used by cp4/eu3d.js (the closing lesson of «Processos identitários»). */
+  const API = { T, D, FX, S, W, COR, calm, clamp, lerp, ease, toward, mat, rgb, geometry, centre, onMesh, buildHead, paint, fade, makeStage, director, shotsMm, tone,
+    makeSparks, V, tube, ball, lcg, burst, makeFibres, makeBundle, makePath, meshPoints, makeCloud, brainCloud, DEEP, ghost };
+  (window.NEURO3D_CENAS || []).forEach(add => add(SCENES, API));
 
   /* ---------- 27. Start every scene present in the page ---------- */
   for (const box of boxes) { const make = SCENES[box.dataset.cena]; if (make) make(box); }

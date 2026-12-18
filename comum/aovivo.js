@@ -489,17 +489,18 @@
     const D = J.rede;
     const ctx = await abrirSala('A turma é uma rede: reconhecer um algarismo', 'jogo de turma');
     if (!ctx) return;
-    const historia = []; let ronda = 0, bits = D.bits(4);
+    const historia = []; let ronda = 0, turno = 0, turnoVisto = -1, bits = D.bits(4);
     const mini = () => '<div class="ev-rede-escolha"><p class="ev-k">O que a rede vai ver</p><div class="ev-rede-num">' + D.ALG.map((_, a) => '<button type="button" data-a="' + a + '"' + (D.qual(bits) === a ? ' class="sel"' : '') + '>' + a + '</button>').join('') +
-      '</div><button type="button" class="ev-rede-falha">Apagar um segmento ao acaso</button></div><button type="button" class="ev-ir">Mostrar à rede</button>';
+      '</div><button type="button" class="ev-rede-falha">Apagar um segmento ao acaso</button><button type="button" class="ev-rede-falha ev-rede-troca">Trocar os papéis</button></div><button type="button" class="ev-ir">Mostrar à rede</button>';
     function ligar(c, aoMudar) {
       const mudar = () => { c.querySelectorAll('[data-a]').forEach(b => b.classList.toggle('sel', D.qual(bits) === +b.dataset.a)); if (aoMudar) aoMudar(); };
       c.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { bits = D.bits(+b.dataset.a); mudar(); }));
-      c.querySelector('.ev-rede-falha').addEventListener('click', () => { const on = bits.map((v, k) => (v ? k : -1)).filter(k => k >= 0); if (on.length > 1) { bits[on[Math.floor(Math.random() * on.length)]] = 0; mudar(); } });
+      c.querySelector('.ev-rede-falha:not(.ev-rede-troca)').addEventListener('click', () => { const on = bits.map((v, k) => (v ? k : -1)).filter(k => k >= 0); if (on.length > 1) { bits[on[Math.floor(Math.random() * on.length)]] = 0; mudar(); } });
+      c.querySelector('.ev-rede-troca').addEventListener('click', e => { turno++; e.currentTarget.textContent = 'Papéis trocados: valem na próxima ronda'; });
       c.querySelector('.ev-ir').addEventListener('click', jogar);
     }
     const tabelaRondas = () => historia.length ? '<table class="ev-turnos"><thead><tr><th>Ronda</th><th>Desenho</th><th>A rede respondeu</th><th>Neurónios que se enganaram</th></tr></thead><tbody>' + historia.map((h, k) => '<tr><td>' + (k + 1) + '</td><td>' + h[0] + '</td><td><b>' + h[1] + '</b></td><td><b>' + h[2] + '</b></td></tr>').join('') + '</tbody></table>' : '';
-    ligar(espera(ctx, '<p class="ev-info">Cada telemóvel é um neurónio. Sete <b>sensores</b> vigiam um segmento cada um; dez neurónios, um por <b>algarismo</b>, somam os sinais que chegam (+1 dos seus segmentos, −1 dos outros) e disparam se a soma chegar ao limiar. Nenhum neurónio vê o algarismo inteiro. Com menos de 17 alunos, o computador faz dos neurónios que faltam.</p>' + mini()));
+    ligar(espera(ctx, '<p class="ev-info">Cada telemóvel é um neurónio. Sete <b>sensores</b> vigiam um segmento cada um; dez neurónios, um por <b>algarismo</b>, somam os sinais que chegam (+1 dos seus segmentos, −1 dos outros) e disparam se a soma chegar ao limiar. Nenhum neurónio vê o algarismo inteiro. Cada telemóvel mostra <b>o lugar do seu neurónio na rede</b>, e o nome de cada um aparece aqui, ao lado do mesmo neurónio. Os papéis mantêm-se de ronda para ronda. Com menos de 17 alunos, o computador faz dos neurónios que faltam.</p>' + mini()));
     ctx.publicar({ fase: 'espera', titulo: 'Estás dentro!', msg: 'Vais ser um neurónio de uma rede. Olha para o ecrã da sala.' });
 
     /** Espera pelas respostas de um passo: até todos os `us` responderem ou o tempo acabar. Devolve { u: 0 | 1 }. */
@@ -530,15 +531,20 @@
       const us = ctx.presentes();
       if (!us.length) return alert('Ainda ninguém entrou na sala.');
       ctx.aMeio = true; ctx.aoEntrar = null; ronda++;
-      const papeis = D.distribuir(us, ronda), quem = {}, desenho = bits.slice(), SEGS = D.SEG.split(''), ALGS = D.ALG.map((_, a) => String(a));
+      const papeis = D.distribuir(us, turno), quem = {}, desenho = bits.slice(), SEGS = D.SEG.split(''), ALGS = D.ALG.map((_, a) => String(a));
       us.forEach(u => { (quem[papeis[u]] = quem[papeis[u]] || []).push(primeiro(ctx.lista[u] || '?')); });
       ctx.corpo.innerHTML = '<div class="ev-jogo ev-turma"><div class="ev-palco"><div class="ev-quadro"></div></div><div class="ev-lado2"><p class="ev-k">Ronda ' + ronda + '</p><p class="ev-estado"></p><div class="ev-tempo"><span></span></div><div class="ev-controlos"></div></div><div class="ev-hist">' + tabelaRondas() + '</div></div>';
       const painel = D.painel(ctx.corpo.querySelector('.ev-quadro')), estado = ctx.corpo.querySelector('.ev-estado'), barra = ctx.corpo.querySelector('.ev-tempo span');
       painel.desenho(desenho); painel.papeis(quem); painel.sensores(null); painel.algarismos(null);
       S.musica.parar(); S.fx.contagem(0);
+      // passo 0: cada um encontra o seu lugar (o telemóvel mostra o mapa da rede com «TU»; aqui, o nome está ao lado do neurónio)
+      ctx.publicar({ fase: 'jogo', jogo: 'rede', ronda: ronda, passo: 0, papeis: papeis });
+      for (let t = (turno !== turnoVisto ? 8 : 3); t > 0 && ctx.vivo; t--) { estado.innerHTML = 'Cada um procura <b>o seu nome</b> na rede: é o mesmo neurónio que o telemóvel mostra com «TU».<br>Começamos em <b>' + t + '</b>…'; barra.style.width = '100%'; await esperar(1000); }
+      turnoVisto = turno;
+      if (!ctx.vivo) return;
       // passo 1: os sensores
       ctx.publicar({ fase: 'jogo', jogo: 'rede', ronda: ronda, passo: 1, papeis: papeis });
-      const r1 = await passo('k' + ronda + 'a', us.filter(u => papeis[u][0] === 's'), 20000, estado, barra, 'Passo 1 · os <b>sensores</b> olham para o desenho: o seu segmento está aceso?');
+      const r1 = await passo('k' + ronda + 'a', us.filter(u => papeis[u][0] === 's'), 20000, estado, barra, 'Passo 1 · a <b>1.ª camada</b> (sensores) olha para o desenho: o seu traço está aceso?');
       if (!ctx.vivo) return;
       const c1 = camada(papeis, 's', SEGS, r1, desenho);
       painel.sensores(c1.vals, c1.erros); S.fx.fim(true);
@@ -546,7 +552,7 @@
       if (!ctx.vivo) return;
       // passo 2: os neurónios dos algarismos, com os sinais que os sensores enviaram (certos ou não)
       ctx.publicar({ fase: 'jogo', jogo: 'rede', ronda: ronda, passo: 2, papeis: papeis, s: c1.vals });
-      const r2 = await passo('k' + ronda + 'b', us.filter(u => papeis[u][0] === 'd'), 40000, estado, barra, 'Passo 2 · os neurónios dos <b>algarismos</b> somam os sinais: a soma chega ao limiar?');
+      const r2 = await passo('k' + ronda + 'b', us.filter(u => papeis[u][0] === 'd'), 40000, estado, barra, 'Passo 2 · a <b>2.ª camada</b> (algarismos) recebe os sinais: a soma chega ao limiar?');
       if (!ctx.vivo) return;
       const certo2 = D.ALG.map((_, a) => D.dispara(a, c1.vals)), c2 = camada(papeis, 'd', ALGS, r2, certo2);
       const quais = painel.algarismos(c2.vals, c1.vals, c2.erros), era = D.qual(desenho), enganos = c1.enganos + c2.enganos;
@@ -555,7 +561,7 @@
       estado.innerHTML = 'Desenho: <b>' + (era >= 0 ? era : 'um algarismo com falhas') + '</b>. A rede respondeu: <b>' + dito + '</b>. ' + (enganos ? '<b>' + enganos + '</b> ' + (enganos === 1 ? 'neurónio enganou-se' : 'neurónios enganaram-se') + (c1.erros.concat(c2.erros).some(Boolean) ? ' (a tracejado, onde o engano passou).' : ', mas a maioria corrigiu.') : 'Todos os neurónios acertaram.');
       historia.push([era >= 0 ? String(era) : 'com falhas', dito, enganos]);
       ctx.aMeio = false;
-      ctx.publicar({ fase: 'espera', titulo: 'A rede respondeu: ' + dito, msg: 'Olha para o ecrã da sala. Na próxima ronda mudas de neurónio.' });
+      ctx.publicar({ fase: 'espera', titulo: 'A rede respondeu: ' + dito, msg: 'Olha para o ecrã da sala. Na próxima ronda ficas no mesmo neurónio.' });
       ctx.corpo.querySelector('.ev-hist').innerHTML = tabelaRondas();
       const c = ctx.corpo.querySelector('.ev-controlos'); c.innerHTML = mini(); ligar(c);
     }

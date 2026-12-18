@@ -1,0 +1,1130 @@
+/* =====================================================================
+   comum/jogos.js — os jogos de turma (desenho e regras), usados pelo
+   projetor (comum/aovivo.js) e pelo telemóvel (respostas/vivo.js).
+   ---------------------------------------------------------------------
+   ESMP.jogos.mariposas   «Sê o pássaro», com a turma toda: cada telemóvel tem
+                          um tronco com 12 mariposas claras e 12 escuras e 10
+                          segundos. O projetor junta as caçadas de todos e
+                          repete-as num só tronco.
+   ESMP.jogos.fabrica     A fábrica de sapatos: artesãos (cada um faz o sapato
+                          inteiro, quatro tarefas) contra a linha de montagem
+                          (cada um repete uma só tarefa). A produção da linha
+                          é a do posto mais lento.
+   ESMP.jogos.neuronio    «Sê um neurónio»: cada telemóvel soma os sinais que
+                          chegam e dispara quando a carga passa o limiar. O
+                          projetor desenha uma linha por aluno, com um traço
+                          em cada disparo.
+   ESMP.jogos.reflexo     «Reagir e decidir»: seis tentativas de tempo de
+                          reação, simples ou com escolha de cor. O projetor
+                          mostra um ponto por aluno numa régua de tempo.
+   ESMP.jogos.treino      «Treinar ao espelho»: levar uma bola a oito alvos com
+                          o comando trocado. O projetor desenha a curva de
+                          aprendizagem da turma.
+   ESMP.jogos.perceptrao  «Um neurónio que faz contas»: duas entradas (0 ou 1),
+                          dois pesos e um limiar. O projetor mostra, para cada
+                          combinação, que parte da turma disparou.
+   ESMP.jogos.rede        «A turma é uma rede»: sete neurónios sensores e dez
+                          neurónios de algarismos reconhecem um algarismo de
+                          sete segmentos, em dois passos. Tem a sua própria
+                          forma: telefone(host, o) e painel(host).
+   ESMP.jogos.fundo       «O fundo comum»: cada telemóvel é um país com 10 moedas
+                          e decide quantas põe num fundo que duplica e é
+                          dividido por todos. O projetor mostra o que a turma
+                          decidiu e com quanto ficou cada grupo (cooperação,
+                          tratados, organizações internacionais).
+   Os quatro primeiros têm a mesma forma: jogar(host, { modo, semente, dur, espera })
+   no telemóvel e painel(host, { modo, semente, memoria }) no projetor.
+   Os desenhos são feitos aqui, com as cores escritas no próprio SVG, para
+   ficarem iguais em qualquer site de aula e no telemóvel.
+   ===================================================================== */
+(function () {
+  'use strict';
+  const E = window.ESMP = window.ESMP || {};
+  const J = E.jogos = {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  /** Números ao acaso que se repetem com a mesma semente (o tronco fica igual em todos os ecrãs). */
+  function sorte(semente) { let a = semente >>> 0 || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  let audio = null;
+  function som(freq, dur, vol) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+      o.frequency.value = freq; o.type = 'triangle'; g.gain.setValueAtTime(vol || 0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.12));
+      o.connect(g).connect(audio.destination); o.start(); o.stop(t + (dur || 0.12) + 0.02);
+    } catch (e) { /* sem som: o jogo funciona na mesma */ }
+  }
+  J.som = som;
+
+  /* ================= 1. Mariposas ================= */
+  const ASA = 'M0,-13 C-7,-15 -24,-9 -35,11 C-26,17 -9,15 0,10 C9,15 26,17 35,11 C24,-9 7,-15 0,-13 Z';
+  const TONS = {
+    limpo: { base: '#CFCBBB', racha: '#8E8A79', manchas: ['#E4E6D6', '#D9DEC4', '#EEEBDD', '#C9CCB8'], pontos: '#5E5C52' },
+    fuligem: { base: '#3B3935', racha: '#1C1B19', manchas: ['#45423D', '#33312E', '#4A4741', '#2A2927'], pontos: '#565249' }
+  };
+  const COR = { c: { asa: '#DEDDCC', orla: '#C2BFAE', pinta: '#5E5C52', corpo: '#CFCCBA' }, e: { asa: '#2F2E2B', orla: '#262523', pinta: '#4A4741', corpo: '#262523' } };
+  const M = J.mariposas = { POR_TIPO: 12, DUR: 10000, NOMES: { limpo: 'Tronco limpo · cerca de 1800', fuligem: 'Tronco com fuligem · cerca de 1890' } };
+
+  M.tronco = function (g, tipo, W, H, rnd) {
+    const tn = TONS[tipo], r = (a, b) => a + rnd() * (b - a);
+    g.replaceChildren();
+    svgEl('rect', { width: W, height: H, fill: tn.base }, g);
+    const nR = Math.round(W / 56);
+    for (let i = 0; i < nR; i++) {
+      const x = (i + r(0.2, 0.8)) * W / nR; let d = 'M' + x.toFixed(0) + ',0';
+      for (let y = 60; y <= H + 30; y += 60) d += ' Q' + (x + r(-16, 16)).toFixed(0) + ',' + (y - 30) + ' ' + (x + r(-8, 8)).toFixed(0) + ',' + y;
+      svgEl('path', { d: d, fill: 'none', stroke: tn.racha, 'stroke-width': r(2, 6).toFixed(1), opacity: 0.45 }, g);
+    }
+    const area = W * H / 387000;
+    for (let i = 0; i < 110 * area; i++) svgEl('ellipse', { cx: r(0, W).toFixed(0), cy: r(0, H).toFixed(0), rx: r(10, 42).toFixed(0), ry: r(8, 26).toFixed(0), fill: tn.manchas[i % 4], opacity: r(0.45, 0.9).toFixed(2), transform: 'rotate(' + r(0, 180).toFixed(0) + ' ' + r(0, W).toFixed(0) + ' ' + r(0, H).toFixed(0) + ')' }, g);
+    for (let i = 0; i < 420 * area; i++) svgEl('circle', { cx: r(0, W).toFixed(0), cy: r(0, H).toFixed(0), r: r(0.8, 2.2).toFixed(1), fill: tn.pontos, opacity: 0.7 }, g);
+  };
+  M.mariposa = function (parent, tipo, rnd) {
+    const c = COR[tipo], g = svgEl('g', { 'data-tipo': tipo }, parent);
+    svgEl('path', { d: ASA, fill: c.asa, stroke: c.orla, 'stroke-width': 1 }, g);
+    for (let i = 0; i < (tipo === 'c' ? 16 : 7); i++) {
+      const y = -8 + rnd() * 19, x = (rnd() * 2 - 1) * (y + 14) * 1.25;
+      svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (0.9 + rnd() * 1.1).toFixed(1), fill: c.pinta }, g);
+    }
+    svgEl('ellipse', { cx: 0, cy: 0, rx: 3.4, ry: 12, fill: c.corpo }, g);
+    return g;
+  };
+  /** Espalha n pontos sem ficarem em cima uns dos outros. */
+  function espalhar(n, W, H, margem, dist, rnd) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      let x, y, t = 0;
+      do { x = margem + rnd() * (W - 2 * margem); y = margem + rnd() * (H - 2 * margem); t++; } while (t < 120 && pts.some(p => Math.hypot(p[0] - x, p[1] - y) < dist));
+      pts.push([x, y]);
+    }
+    return pts;
+  }
+
+  /**
+   * Telemóvel: uma caçada. Devolve uma promessa com { c, e, t: [[ms, 'c'|'e'], …] }.
+   *   o.tronco 'limpo' | 'fuligem' · o.dur ms · o.espera ms até começar (contagem 3, 2, 1)
+   */
+  M.jogar = function (host, o) {
+    const W = 600, H = 700, rnd = sorte((Math.random() * 1e9) | 0);
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-tronco" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A casca de um tronco com mariposas pousadas"></svg><p class="jg-msg">Tu és o pássaro: quando começar, toca nas mariposas que vires.</p>';
+    const svg = host.querySelector('svg'), gB = svgEl('g', {}, svg), gM = svgEl('g', {}, svg);
+    const conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span');
+    M.tronco(gB, o.tronco, W, H, rnd);
+    svg.style.touchAction = 'none';
+    return new Promise(resolve => {
+      const res = { c: 0, e: 0, t: [] };
+      let t0 = 0, vivo = false;
+      const tipos = []; for (let i = 0; i < M.POR_TIPO; i++) tipos.push('c', 'e');
+      tipos.sort(() => rnd() - 0.5);
+      const pts = espalhar(tipos.length, W, H, 52, 96, rnd);
+      function largar() {
+        tipos.forEach((tp, i) => {
+          const m = M.mariposa(gM, tp, rnd);
+          m.setAttribute('transform', 'translate(' + pts[i][0].toFixed(0) + ',' + pts[i][1].toFixed(0) + ') rotate(' + (rnd() * 140 - 70).toFixed(0) + ') scale(1.25)');
+          svgEl('circle', { r: 40, fill: 'transparent' }, m);           // área de toque maior do que a mariposa
+          m.style.cursor = 'pointer';
+          m.addEventListener('pointerdown', ev => {
+            ev.preventDefault();
+            if (!vivo || m.dataset.fora) return;
+            m.dataset.fora = '1'; m.style.transition = 'opacity .18s'; m.style.opacity = '0';
+            res[tp]++; res.t.push([Math.round(performance.now() - t0), tp]); som(tp === 'c' ? 880 : 660);
+            conta.textContent = 'Apanhadas: ' + (res.c + res.e);
+            if (res.c + res.e === tipos.length) fim();
+          });
+        });
+      }
+      function fim() {
+        if (!vivo) return; vivo = false;
+        barra.style.width = '0%';
+        gM.querySelectorAll('g').forEach(m => { if (!m.dataset.fora) svgEl('circle', { r: 40, fill: 'none', stroke: '#F0A673', 'stroke-width': 4, 'stroke-dasharray': '9 7' }, m); });
+        conta.textContent = 'Apanhaste ' + res.c + ' claras e ' + res.e + ' escuras';
+        host.querySelector('.jg-msg').textContent = 'As do círculo escaparam-te. Agora olha para o ecrã da sala.';
+        resolve(res);
+      }
+      const ate = performance.now() + Math.max(0, o.espera || 0);
+      (function antes() {
+        const falta = ate - performance.now();
+        if (falta > 0) { conta.textContent = falta > 3200 ? 'Prepara-te…' : String(Math.ceil(falta / 1000)); return requestAnimationFrame(antes); }
+        largar(); vivo = true; t0 = performance.now(); conta.textContent = 'Já!'; som(1040, 0.2, 0.1);
+        (function tic() {
+          if (!vivo) return;
+          const resto = o.dur - (performance.now() - t0);
+          barra.style.width = Math.max(0, resto / o.dur * 100) + '%';
+          if (resto <= 0) return fim();
+          requestAnimationFrame(tic);
+        })();
+      })();
+    });
+  };
+
+  /**
+   * Projetor: um tronco grande com as mariposas de toda a turma.
+   *   palco.preparar(tronco, n)   desenha 24 × n mariposas
+   *   palco.repetir(resultados, dur, aoContar)   repete as caçadas de todos, ao mesmo tempo
+   */
+  M.palco = function (host) {
+    const W = 1200, H = 520;
+    host.innerHTML = '<svg class="jg-tronco" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="O tronco da turma"></svg>';
+    const svg = host.querySelector('svg'), gB = svgEl('g', {}, svg), gM = svgEl('g', {}, svg);
+    let pecas = [];
+    return {
+      preparar: function (tronco, n) {
+        const rnd = sorte(n * 7919 + (tronco === 'limpo' ? 1 : 2) + ((Math.random() * 1e6) | 0));
+        M.tronco(gB, tronco, W, H, rnd); gM.replaceChildren(); pecas = [];
+        const total = 2 * M.POR_TIPO * Math.max(1, n);
+        // tamanho de cada mariposa conforme o espaço que lhe cabe: 24 mariposas grandes, 600 pequenas
+        const esc = Math.max(0.22, Math.min(1.1, 0.55 * Math.sqrt(W * H / total) / 70));
+        const pts = espalhar(total, W, H, 30, 66 * esc, rnd);
+        for (let j = 0; j < Math.max(1, n); j++) for (let i = 0; i < 2 * M.POR_TIPO; i++) {
+          const tp = i % 2 ? 'e' : 'c', k = j * 2 * M.POR_TIPO + i;
+          const m = M.mariposa(gM, tp, rnd);
+          m.setAttribute('transform', 'translate(' + pts[k][0].toFixed(0) + ',' + pts[k][1].toFixed(0) + ') rotate(' + (rnd() * 140 - 70).toFixed(0) + ') scale(' + esc.toFixed(2) + ')');
+          pecas.push({ el: m, tipo: tp, dono: j });
+        }
+      },
+      /** resultados: [{ c, e, t }] por telemóvel. Devolve uma promessa que acaba com a repetição. */
+      repetir: function (resultados, dur, aoContar) {
+        const fila = [];
+        resultados.forEach((r, j) => {
+          const livres = { c: pecas.filter(p => p.dono === j && p.tipo === 'c'), e: pecas.filter(p => p.dono === j && p.tipo === 'e') };
+          (r.t || []).forEach(x => { const p = livres[x[1]] && livres[x[1]].pop(); if (p) fila.push({ ms: Math.min(dur, Math.max(0, x[0])), p: p }); });
+        });
+        fila.sort((a, b) => a.ms - b.ms);
+        const conta = { c: 0, e: 0 };
+        return new Promise(resolve => {
+          const t0 = performance.now(); let k = 0, ultimoSom = 0;
+          (function tic() {
+            const t = performance.now() - t0;
+            while (k < fila.length && fila[k].ms <= t) {
+              const p = fila[k++].p; p.el.style.transition = 'opacity .25s'; p.el.style.opacity = '0'; p.fora = true; conta[p.tipo]++;
+              if (t - ultimoSom > 45) { som(p.tipo === 'c' ? 880 : 660, 0.08, 0.04); ultimoSom = t; }
+            }
+            if (aoContar) aoContar(conta, Math.min(1, t / dur));
+            if (t < dur) return requestAnimationFrame(tic);
+            pecas.forEach(p => { if (!p.fora) svgEl('circle', { r: 40, fill: 'none', stroke: '#F0A673', 'stroke-width': 5, 'stroke-dasharray': '9 7' }, p.el); });
+            resolve(conta);
+          })();
+        });
+      }
+    };
+  };
+
+  /* ================= 2. A fábrica de sapatos ================= */
+  const F = J.fabrica = {
+    DUR: 45000,
+    TAREFAS: [
+      { nome: 'Cortar a sola', verbo: 'corta', pts: [[45, 156], [100, 160], [160, 160], [220, 160], [266, 153]] },
+      { nome: 'Coser a gáspea', verbo: 'cose', pts: [[50, 134], [50, 96], [100, 86], [150, 112], [232, 124]] },
+      { nome: 'Pôr os atacadores', verbo: 'enfia', pts: [[106, 98], [136, 82], [140, 114], [170, 98], [174, 130]] },
+      { nome: 'Engraxar', verbo: 'engraxa', pts: [[66, 116], [112, 128], [158, 134], [204, 138], [250, 142]] }
+    ],
+    // As quatro tarefas têm o mesmo número de pontos: a diferença entre artesãos e linha vem de TROCAR
+    // de ferramenta. O artesão perde tempo entre tarefas (Adam Smith: «o tempo que se perde ao passar de
+    // um trabalho para outro»); quem está na linha repete a mesma tarefa sem parar.
+    TROCA: 1200, FERRAMENTAS: ['a faca', 'a agulha', 'os atacadores', 'a escova']
+  };
+  /** Desenha o sapato até à tarefa `ate` (0 nada … 4 pronto). */
+  F.sapato = function (g, ate, cor) {
+    g.replaceChildren();
+    svgEl('path', { d: 'M40,145 L40,95 Q40,80 60,80 L110,80 L150,110 L235,120 Q272,125 275,145 Z', fill: ate >= 2 ? (cor || '#7A4A2A') : 'none', stroke: '#B9B2A6', 'stroke-width': 2, 'stroke-dasharray': ate >= 2 ? '0' : '5 5' }, g);
+    svgEl('path', { d: 'M30,145 L275,145 L275,150 Q275,166 250,166 L50,166 Q30,166 30,150 Z', fill: ate >= 1 ? '#1E2A33' : 'none', stroke: '#B9B2A6', 'stroke-width': 2, 'stroke-dasharray': ate >= 1 ? '0' : '5 5' }, g);
+    if (ate >= 2) svgEl('path', { d: 'M50,134 L50,96 Q50,88 60,87 L100,86', fill: 'none', stroke: '#F6F3EC', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, g);
+    if (ate >= 3) [[110, 94, 130, 84], [128, 108, 150, 98], [148, 122, 170, 112], [130, 84, 128, 108], [150, 98, 148, 122]].forEach(l => svgEl('line', { x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#F6F3EC', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g));
+    if (ate >= 4) { svgEl('path', { d: 'M70,112 Q150,128 255,136', fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.55 }, g); [[262, 100], [286, 122], [248, 84]].forEach(p => svgEl('path', { d: 'M' + p[0] + ',' + (p[1] - 9) + ' L' + (p[0] + 3) + ',' + (p[1] - 3) + ' L' + (p[0] + 9) + ',' + p[1] + ' L' + (p[0] + 3) + ',' + (p[1] + 3) + ' L' + p[0] + ',' + (p[1] + 9) + ' L' + (p[0] - 3) + ',' + (p[1] + 3) + ' L' + (p[0] - 9) + ',' + p[1] + ' L' + (p[0] - 3) + ',' + (p[1] - 3) + ' Z', fill: '#F0A673' }, g)); }
+  };
+  /** Reparte os telemóveis pelos papéis. modo: 'artesaos' | 'linha' | 'metade'.
+      Devolve { id: 'A' } para artesãos ou { id: [postos] } para a linha (um posto, ou vários se forem poucos). */
+  F.repartir = function (ids, modo) {
+    const l = ids.slice().sort(() => Math.random() - 0.5), papeis = {};
+    let linha = modo === 'linha' ? l : (modo === 'artesaos' ? [] : l.slice(0, Math.max(Math.min(4, l.length - 1), Math.floor(l.length / 2))));
+    if (modo === 'metade' && l.length < 2) linha = [];
+    l.forEach(u => { if (linha.indexOf(u) < 0) papeis[u] = 'A'; });
+    const L = linha.length;
+    linha.forEach((u, i) => { papeis[u] = L >= 4 ? [i % 4] : [0, 1, 2, 3].filter(k => k % L === i); });
+    return papeis;
+  };
+  /** Produção: artesãos = soma dos sapatos; linha = o posto que fez menos peças. */
+  F.contas = function (papeis, msgs) {
+    const r = { artesaos: 0, nA: 0, postos: [0, 0, 0, 0], nL: 0, linha: 0, gargalo: -1 };
+    Object.keys(papeis).forEach(u => {
+      const m = msgs[u] || {};
+      if (papeis[u] === 'A') { r.nA++; r.artesaos += Number(m.sapatos) || 0; }
+      else { r.nL++; (m.pecas || []).forEach((n, k) => { r.postos[k] += Number(n) || 0; }); }
+    });
+    if (r.nL) { r.linha = Math.min.apply(null, r.postos); r.gargalo = r.postos.indexOf(r.linha); }
+    return r;
+  };
+  /**
+   * Telemóvel: um turno de trabalho.
+   *   o.papel 'A' (artesão) ou [postos] · o.dur · o.espera · o.aoProgredir(estado)
+   * Devolve uma promessa com { sapatos } ou { pecas: [n0, n1, n2, n3] }.
+   */
+  F.jogar = function (host, o) {
+    const artesao = o.papel === 'A', postos = artesao ? [0, 1, 2, 3] : o.papel;
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div>' +
+      '<p class="jg-papel">' + (artesao ? '<b>És artesão.</b> Fazes o sapato inteiro: quatro tarefas, e trocas de ferramenta entre cada uma.' : '<b>Estás na linha de montagem.</b> O teu posto: ' + postos.map(k => F.TAREFAS[k].nome.toLowerCase()).join(' e ') + '. Sempre a mesma tarefa.') + '</p>' +
+      '<svg class="jg-sapato" viewBox="0 0 300 200" role="img" aria-label="Um sapato em construção"></svg><p class="jg-msg">Quando começar, toca nos pontos pela ordem dos números.</p>';
+    const svg = host.querySelector('svg'), gS = svgEl('g', {}, svg), gP = svgEl('g', {}, svg);
+    const conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span'), msg = host.querySelector('.jg-msg');
+    svg.style.touchAction = 'none';
+    const res = artesao ? { sapatos: 0 } : { pecas: [0, 0, 0, 0] };
+    const CORES = ['#7A4A2A', '#2F6E9E', '#5E7A3A', '#8A2F2F', '#444'];
+    return new Promise(resolve => {
+      let vivo = false, t0 = 0, vez = 0, proximo = 0, feitos = 0;
+      function tarefa() {
+        const k = postos[vez % postos.length], T = F.TAREFAS[k];
+        F.sapato(gS, artesao ? k : k, CORES[feitos % CORES.length]);          // o que já está feito quando a peça chega a este posto
+        gP.replaceChildren(); proximo = 0;
+        msg.innerHTML = '<b>' + T.nome + '</b>: toca nos pontos, do 1 ao ' + T.pts.length + '.';
+        T.pts.forEach((p, i) => {
+          const g = svgEl('g', { transform: 'translate(' + p[0] + ',' + p[1] + ')' }, gP);
+          svgEl('circle', { r: 26, fill: 'transparent' }, g);
+          const c = svgEl('circle', { r: 13, fill: i === 0 ? '#A44A16' : '#fff', stroke: '#A44A16', 'stroke-width': 3 }, g);
+          const tx = svgEl('text', { y: 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, 'font-family': 'Arial, sans-serif', fill: i === 0 ? '#fff' : '#A44A16', 'pointer-events': 'none' }, g); tx.textContent = i + 1;
+          g.addEventListener('pointerdown', ev => {
+            ev.preventDefault();
+            if (!vivo || i !== proximo) return;
+            proximo++; g.style.opacity = '0.15'; som(520 + 60 * i, 0.07, 0.05);
+            const nx = gP.children[proximo];
+            if (nx) { nx.children[1].setAttribute('fill', '#A44A16'); nx.children[2].setAttribute('fill', '#fff'); }
+            else pronta(k);
+          });
+          void c;
+        });
+      }
+      function pronta(k) {
+        if (artesao) {
+          if (k === 3) { res.sapatos++; feitos++; F.sapato(gS, 4, CORES[(feitos - 1) % CORES.length]); som(1040, 0.18, 0.09); }
+          conta.textContent = 'Sapatos prontos: ' + res.sapatos;
+        } else { res.pecas[k]++; feitos++; conta.textContent = 'Peças feitas: ' + res.pecas.reduce((a, b) => a + b, 0); F.sapato(gS, k + 1, CORES[(feitos - 1) % CORES.length]); }
+        vez++; gP.replaceChildren();
+        if (o.aoProgredir) o.aoProgredir(res);
+        if (artesao) msg.innerHTML = 'A trocar de ferramenta: pousas ' + F.FERRAMENTAS[k] + ', pegas n' + F.FERRAMENTAS[(k + 1) % 4] + '…';
+        setTimeout(() => { if (vivo) tarefa(); }, artesao ? F.TROCA : 160);
+      }
+      function fim() {
+        if (!vivo) return; vivo = false; barra.style.width = '0%'; gP.replaceChildren();
+        conta.textContent = artesao ? 'Fizeste ' + res.sapatos + (res.sapatos === 1 ? ' sapato' : ' sapatos') : 'Fizeste ' + res.pecas.reduce((a, b) => a + b, 0) + ' peças';
+        msg.textContent = 'Acabou o turno. Olha para o ecrã da sala.';
+        resolve(res);
+      }
+      const ate = performance.now() + Math.max(0, o.espera || 0);
+      (function antes() {
+        const falta = ate - performance.now();
+        if (falta > 0) { conta.textContent = falta > 3200 ? 'Prepara-te…' : String(Math.ceil(falta / 1000)); F.sapato(gS, 0); return requestAnimationFrame(antes); }
+        vivo = true; t0 = performance.now(); conta.textContent = artesao ? 'Sapatos prontos: 0' : 'Peças feitas: 0'; som(1040, 0.2, 0.1); tarefa();
+        (function tic() {
+          if (!vivo) return;
+          const resto = o.dur - (performance.now() - t0);
+          barra.style.width = Math.max(0, resto / o.dur * 100) + '%';
+          if (resto <= 0) return fim();
+          requestAnimationFrame(tic);
+        })();
+      })();
+    });
+  };
+
+  /* ================= 3. Sê um neurónio ================= */
+  /* Cada telemóvel é um neurónio. Chegam salvas de sinais; a carga sobe e volta a
+     descer. O aluno carrega em «Dispara!» só quando a carga passa o limiar. No
+     projetor, cada aluno é uma linha e cada disparo um traço: o gráfico de
+     disparos do slide «O que acontece quando ouves um som?», feito pela turma. */
+  const N = J.neuronio = { DUR: 20000, LIMIAR: 6, MAX: 10, JANELA: 900, MODOS: { fraco: 'Som fraco', forte: 'Som forte' } };
+  /** Baralha uma lista com a sorte dada (igual em todos os navegadores, ao contrário de sort com números ao acaso). */
+  function baralhar(lista, rnd) { for (let i = lista.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)), x = lista[i]; lista[i] = lista[j]; lista[j] = x; } return lista; }
+  const mediana = v => { const s = v.slice().sort((a, b) => a - b), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : NaN; };
+  const virg = (x, casas) => x.toLocaleString('pt-PT', { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 });
+  const texto = (parent, x, y, s, attrs) => { const t = svgEl('text', Object.assign({ x: x, y: y, 'font-family': 'Carlito, Calibri, sans-serif', fill: '#F6F3EC' }, attrs || {}), parent); t.textContent = s; return t; };
+  const vibrar = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sem vibração */ } };
+  /** Contagem «Prepara-te… 3, 2, 1» antes de um jogo; chama `ir` na hora certa. */
+  function contagem(conta, espera, ir) {
+    const ate = performance.now() + Math.max(0, espera || 0);
+    (function antes() {
+      const falta = ate - performance.now();
+      if (falta > 0) { conta.textContent = falta > 3200 ? 'Prepara-te…' : String(Math.ceil(falta / 1000)); return requestAnimationFrame(antes); }
+      som(1040, 0.2, 0.1); ir();
+    })();
+  }
+  /** As salvas de uma ronda, iguais em todos os aparelhos (mesma semente): [{ t: ms em que chegam, n: quantos sinais }]. */
+  N.salvas = function (modo, semente) {
+    const rnd = sorte(semente), total = 12, fortes = modo === 'forte' ? 9 : 3, out = [];
+    const quais = baralhar(Array.from({ length: total }, (_, i) => i), rnd).slice(0, fortes);
+    for (let i = 0; i < total; i++) out.push({ t: Math.round(1700 + i * 1500 + (rnd() - 0.5) * 420), n: quais.indexOf(i) >= 0 ? 7 + Math.floor(rnd() * 3) : 2 + Math.floor(rnd() * 4) });
+    return out;
+  };
+  /**
+   * Telemóvel: 20 segundos como neurónio. Devolve uma promessa com
+   *   { t: [ms de cada disparo certo], f: [ms de cada disparo em falso], n: salvas fortes }.
+   *   o.modo 'fraco' | 'forte' · o.semente · o.dur ms · o.espera ms até começar · o.cartaz: só o desenho
+   */
+  N.jogar = function (host, o) {
+    const W = 600, H = 640, salvas = N.salvas(o.modo, o.semente), SOMA = [250, 330], Y0 = 560, Y1 = 110, yDe = c => Y0 - (Y0 - Y1) * c / N.MAX;
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-quadro" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Um neurónio: sinais chegam pelas dendrites e a carga sobe"></svg><p class="jg-msg">Tu és o neurónio: carrega em «Dispara!» só quando a carga passar o <b>limiar</b>.</p>';
+    const svg = host.querySelector('svg'), conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span'), msg = host.querySelector('.jg-msg');
+    svg.style.touchAction = 'none';
+    svgEl('rect', { width: W, height: H, rx: 22, fill: '#18222B' }, svg);
+    const ramos = [50, 150, 250, 350, 450].map(x => svgEl('path', { d: 'M' + x + ',26 Q' + (x * 0.55 + 112) + ',170 ' + SOMA[0] + ',' + SOMA[1], fill: 'none', stroke: '#5E93BC', 'stroke-width': 11, 'stroke-linecap': 'round' }, svg));
+    svgEl('path', { d: 'M' + SOMA[0] + ',' + (SOMA[1] + 60) + ' V500', stroke: '#5E93BC', 'stroke-width': 16, fill: 'none' }, svg);
+    const pulso = svgEl('circle', { cx: SOMA[0], cy: SOMA[1] + 70, r: 15, fill: '#FFE28A', opacity: 0 }, svg);
+    const brilho = svgEl('circle', { cx: SOMA[0], cy: SOMA[1], r: 96, fill: '#F0A673', opacity: 0 }, svg);
+    const corpo = svgEl('circle', { cx: SOMA[0], cy: SOMA[1], r: 72, fill: '#2E6189', stroke: '#8FC4E8', 'stroke-width': 5 }, svg);
+    // o medidor da carga, com a linha do limiar
+    texto(svg, 525, 84, 'carga', { 'font-size': 24, 'text-anchor': 'middle', 'font-weight': 700 });
+    svgEl('rect', { x: 496, y: Y1, width: 58, height: Y0 - Y1, rx: 12, fill: '#0F171D', stroke: '#3A4A57', 'stroke-width': 2 }, svg);
+    const nivel = svgEl('rect', { x: 500, y: Y0, width: 50, height: 0, rx: 9, fill: '#5E93BC' }, svg);
+    svgEl('line', { x1: 470, x2: 572, y1: yDe(N.LIMIAR), y2: yDe(N.LIMIAR), stroke: '#F6F3EC', 'stroke-width': 4, 'stroke-dasharray': '10 7' }, svg);
+    texto(svg, 462, yDe(N.LIMIAR) + 8, 'limiar', { 'font-size': 26, 'text-anchor': 'end', 'font-weight': 700 });
+    const gS = svgEl('g', {}, svg);
+    const botao = svgEl('g', {}, svg);
+    const bRect = svgEl('rect', { x: 40, y: 500, width: 420, height: 118, rx: 26, fill: '#F0A673' }, botao);
+    texto(botao, 250, 574, 'DISPARA!', { 'font-size': 46, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' });
+    svgEl('rect', { x: 0, y: 470, width: 480, height: 170, fill: 'transparent' }, botao); botao.style.cursor = 'pointer';
+    const comp = ramos.map(p => p.getTotalLength());
+    if (o.cartaz) return null;                                    // só o desenho, parado (para mostrar num slide)
+    return new Promise(resolve => {
+      const res = { t: [], f: [], n: salvas.filter(s => s.n >= N.LIMIAR).length };
+      const feito = salvas.map(() => false), pontos = [];          // pontos: os sinais a descer as dendrites
+      let t0 = 0, vivo = false, carga = 0, quieto = 0;
+      salvas.forEach((s, k) => { for (let i = 0; i < s.n; i++) pontos.push({ k: k, ramo: (i + k) % ramos.length, sai: s.t - 700 + (i % 3) * 30, el: null }); });
+      function cargaEm(t) {                                       // a carga agora: sobe com a salva, aguenta e cai
+        let c = 0;
+        salvas.forEach((s, k) => { const d = t - s.t; if (d >= 0 && d < N.JANELA + 250 && !feito[k]) c = Math.max(c, d < N.JANELA ? s.n : s.n * (1 - (d - N.JANELA) / 250)); });
+        return c;
+      }
+      botao.addEventListener('pointerdown', ev => {
+        ev.preventDefault(); if (!vivo) return;
+        const t = performance.now() - t0; if (t < quieto) return;
+        const k = salvas.findIndex((s, i) => !feito[i] && t >= s.t && t < s.t + N.JANELA + 250 && cargaEm(t) >= N.LIMIAR);
+        if (k >= 0) {
+          feito[k] = true; res.t.push(Math.round(t)); quieto = t + 350; som(990, 0.14, 0.1); vibrar(30);
+          corpo.setAttribute('fill', '#FFE28A'); setTimeout(() => corpo.setAttribute('fill', '#2E6189'), 160);
+          pulso.setAttribute('opacity', 1); pulso.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(110px)' }], { duration: 260 }).onfinish = () => pulso.setAttribute('opacity', 0);
+          conta.textContent = 'Disparos: ' + res.t.length;
+        } else {
+          res.f.push(Math.round(t)); quieto = t + 250; som(180, 0.16, 0.08);
+          bRect.setAttribute('fill', '#C8553D'); setTimeout(() => bRect.setAttribute('fill', '#F0A673'), 220);
+          msg.innerHTML = 'Abaixo do limiar o neurónio <b>não dispara</b>. Espera pela carga.';
+        }
+      });
+      function fim() {
+        if (!vivo) return; vivo = false; barra.style.width = '0%'; gS.replaceChildren(); nivel.setAttribute('height', 0); brilho.setAttribute('opacity', 0);
+        conta.textContent = res.t.length + ' de ' + res.n + ' disparos certos';
+        msg.innerHTML = (res.f.length ? res.f.length + (res.f.length === 1 ? ' disparo em falso. ' : ' disparos em falso. ') : '') + 'Agora olha para o ecrã da sala: cada linha é um de vocês.';
+        resolve(res);
+      }
+      contagem(conta, o.espera, () => {
+        vivo = true; t0 = performance.now(); conta.textContent = 'Disparos: 0';
+        (function tic() {
+          if (!vivo) return;
+          const t = performance.now() - t0, resto = o.dur - t;
+          barra.style.width = Math.max(0, resto / o.dur * 100) + '%';
+          if (resto <= 0) return fim();
+          pontos.forEach(p => {
+            const f = (t - p.sai) / 640;
+            if (f < 0 || p.fim) return;
+            if (f >= 1) { p.fim = true; if (p.el) p.el.remove(); return; }
+            if (!p.el) p.el = svgEl('circle', { r: 11, fill: '#FFD27A' }, gS);
+            const pt = ramos[p.ramo].getPointAtLength(comp[p.ramo] * f); p.el.setAttribute('cx', pt.x.toFixed(1)); p.el.setAttribute('cy', pt.y.toFixed(1));
+          });
+          const c = cargaEm(t);
+          if (c > carga + 0.5 && c >= 1) som(c >= N.LIMIAR ? 620 : 330, 0.07, 0.05);
+          carga = c;
+          const y = yDe(Math.min(N.MAX, c)); nivel.setAttribute('y', y); nivel.setAttribute('height', Y0 - y); nivel.setAttribute('fill', c >= N.LIMIAR ? '#F0A673' : '#5E93BC');
+          brilho.setAttribute('opacity', (Math.min(1, c / N.MAX) * 0.55).toFixed(2));
+          requestAnimationFrame(tic);
+        })();
+      });
+    });
+  };
+  N.valido = d => d && Array.isArray(d.t);
+  N.COLUNAS = ['Ronda', 'Som', 'Neurónios', 'Disparos por neurónio', 'Salvas fortes apanhadas', 'Disparos em falso'];
+  /**
+   * Projetor: os sinais que chegaram (em cima) e uma linha por aluno, com um traço em cada disparo.
+   *   painel.preparar(nomes) · painel.aoVivo(ms) durante o jogo · painel.repetir(res, dizer) no fim
+   *   res: [{ nome, d }] · devolve uma promessa com { frase, linha } para a tabela das rondas
+   */
+  N.painel = function (host, o) {
+    const W = 1200, H = 600, X0 = 190, X1 = 1180, salvas = N.salvas(o.modo, o.semente), xDe = t => X0 + (X1 - X0) * t / N.DUR, YB = 132;
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Os disparos da turma: uma linha por aluno"></svg>';
+    const svg = host.querySelector('svg'); let gL = null, cursor = null, linhas = [], hL = 30;
+    function base(nomes) {
+      svg.replaceChildren(); svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+      texto(svg, X0 - 14, 60, 'sinais que', { 'font-size': 22, 'text-anchor': 'end', fill: '#FFD27A', 'font-weight': 700 }); texto(svg, X0 - 14, 86, 'chegam', { 'font-size': 22, 'text-anchor': 'end', fill: '#FFD27A', 'font-weight': 700 });
+      const n = Math.max(1, nomes.length); hL = Math.min(58, (H - YB - 62) / n);
+      salvas.forEach(s => {
+        const forte = s.n >= N.LIMIAR;
+        if (forte) svgEl('rect', { x: xDe(s.t), y: YB + 8, width: xDe(N.JANELA + 250) - X0, height: n * hL + 14, fill: '#F0A673', opacity: 0.13 }, svg);
+        svgEl('rect', { x: xDe(s.t) - 2, y: YB - s.n * 10, width: 30, height: s.n * 10, rx: 4, fill: forte ? '#F0A673' : '#5E7F99' }, svg);
+      });
+      svgEl('line', { x1: X0, x2: X1, y1: YB - N.LIMIAR * 10 + 4, y2: YB - N.LIMIAR * 10 + 4, stroke: '#F6F3EC', 'stroke-width': 3, 'stroke-dasharray': '9 7' }, svg);
+      texto(svg, X1, YB - N.LIMIAR * 10 - 6, 'limiar', { 'font-size': 22, 'text-anchor': 'end', 'font-weight': 700 });
+      svgEl('line', { x1: X0, x2: X1, y1: YB, y2: YB, stroke: '#3A4A57', 'stroke-width': 2 }, svg);
+      gL = svgEl('g', {}, svg); linhas = [];
+      for (let seg = 5; seg <= 20; seg += 5) texto(svg, xDe(seg * 1000), H - 14, seg + (seg === 20 ? ' segundos' : ''), { 'font-size': 20, 'text-anchor': seg === 20 ? 'end' : 'middle', opacity: 0.75 });
+      nomes.forEach((nome, i) => {
+        const y = YB + 16 + i * hL;
+        svgEl('rect', { x: X0, y: y + hL * 0.12, width: X1 - X0, height: hL * 0.76, fill: '#F6F3EC', opacity: 0.05 }, gL);
+        texto(gL, X0 - 14, y + hL * 0.5 + Math.min(20, hL * 0.7) * 0.35, nome, { 'font-size': Math.min(20, hL * 0.7).toFixed(0), 'text-anchor': 'end' });
+        linhas.push(y);
+      });
+      cursor = svgEl('line', { x1: X0, x2: X0, y1: 20, y2: YB + 22 + n * hL, stroke: '#FFE28A', 'stroke-width': 3, opacity: 0 }, svg);
+    }
+    const mover = t => { const x = xDe(Math.max(0, Math.min(N.DUR, t))); cursor.setAttribute('x1', x); cursor.setAttribute('x2', x); cursor.setAttribute('opacity', 1); };
+    return {
+      preparar: base,
+      aoVivo: mover,
+      repetir: function (res, dizer) {
+        base(res.map(r => r.nome));
+        const fila = [];
+        res.forEach((r, i) => { (r.d.t || []).forEach(ms => fila.push({ ms: ms, i: i, ok: true })); (r.d.f || []).forEach(ms => fila.push({ ms: ms, i: i, ok: false })); });
+        fila.sort((a, b) => a.ms - b.ms);
+        const fortes = salvas.filter(s => s.n >= N.LIMIAR).length * res.length, DURA = 7000;
+        let ok = 0, falsos = 0;
+        return new Promise(resolve => {
+          const t0 = performance.now(); let k = 0, ultimo = 0;
+          (function tic() {
+            const p = Math.min(1, (performance.now() - t0) / DURA), t = p * N.DUR; mover(t);
+            while (k < fila.length && fila[k].ms <= t) {
+              const e = fila[k++], y = linhas[e.i];
+              if (e.ok) { ok++; svgEl('rect', { x: xDe(e.ms) - 3, y: y + hL * 0.14, width: 6, height: hL * 0.72, rx: 2, fill: '#F6F3EC' }, gL); }
+              else { falsos++; svgEl('rect', { x: xDe(e.ms) - 2, y: y + hL * 0.32, width: 4, height: hL * 0.36, fill: '#E0604A' }, gL); }
+              if (performance.now() - ultimo > 40) { som(e.ok ? 1200 : 200, 0.05, 0.04); ultimo = performance.now(); }
+            }
+            if (dizer) dizer('Repetição · disparos certos <b>' + ok + '</b> de ' + fortes + ' · em falso <b>' + falsos + '</b>');
+            if (p < 1) return requestAnimationFrame(tic);
+            cursor.setAttribute('opacity', 0);
+            const pct = fortes ? Math.round(ok / fortes * 100) : 0, porN = ok / res.length;
+            resolve({ frase: 'Salvas fortes: a turma disparou em <b>' + pct + ' %</b>. Cada neurónio disparou, em média, <b>' + virg(porN, 1) + '</b> vezes' + (falsos ? '; disparos em falso: <b>' + falsos + '</b>.' : '.'),
+              linha: [N.MODOS[o.modo], res.length, virg(porN, 1), pct + ' %', falsos] });
+          })();
+        });
+      }
+    };
+  };
+
+  /* ================= 4. Reagir e decidir ================= */
+  /* Seis tentativas. «Reagir»: tocar mal o círculo acenda. «Decidir»: o círculo
+     acende a laranja ou a azul e é preciso carregar no botão da mesma cor. O
+     projetor mostra um ponto por aluno (a mediana dos seus tempos). Decidir
+     demora mais: o sinal passa por mais estações antes de chegar ao dedo. */
+  const R = J.reflexo = { N: 6, FATIA: 3300, DUR: 21000, MODOS: { simples: 'Reagir', escolha: 'Decidir' } };
+  /** As tentativas de uma ronda (iguais em todos os aparelhos): [{ t: ms em que o círculo acende, cor: 'l' | 'a' }]. */
+  R.tentativas = function (modo, semente) {
+    const rnd = sorte(semente), cores = baralhar(['l', 'l', 'l', 'a', 'a', 'a'], rnd);
+    return Array.from({ length: R.N }, (_, i) => ({ t: Math.round(600 + i * R.FATIA + 900 + rnd() * 1200), cor: modo === 'escolha' ? cores[i] : 'l' }));
+  };
+  /** Telemóvel. Devolve uma promessa com { rt: [ms de cada tentativa, 0 se falhou], e: cores erradas, c: toques cedo demais }. */
+  R.jogar = function (host, o) {
+    const W = 600, H = 640, tent = R.tentativas(o.modo, o.semente), escolha = o.modo === 'escolha', COR = { l: '#F0A673', a: '#5BA4E0' }, CINZA = '#3A4A57';
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-quadro" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Um círculo que acende"></svg><p class="jg-msg">' +
+      (escolha ? 'O círculo acende a <b>laranja</b> ou a <b>azul</b>: carrega no botão da mesma cor, o mais depressa que conseguires.' : 'Quando o círculo <b>acender</b>, toca-lhe o mais depressa que conseguires.') + '</p>';
+    const svg = host.querySelector('svg'), conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span');
+    svg.style.touchAction = 'none';
+    svgEl('rect', { width: W, height: H, rx: 22, fill: '#18222B' }, svg);
+    const cy = escolha ? 230 : 300, raio = escolha ? 170 : 220;
+    const bola = svgEl('circle', { cx: 300, cy: cy, r: raio, fill: CINZA }, svg);
+    const num = texto(svg, 300, cy + 26, 'espera…', { 'font-size': 54, 'text-anchor': 'middle', 'font-weight': 700 });
+    const sub = texto(svg, 300, cy + 74, '', { 'font-size': 26, 'text-anchor': 'middle' });
+    const botoes = {};
+    if (escolha) [['l', 20, 'LARANJA'], ['a', 310, 'AZUL']].forEach(b => {
+      const g = svgEl('g', { 'data-c': b[0] }, svg); svgEl('rect', { x: b[1], y: 450, width: 270, height: 170, rx: 26, fill: COR[b[0]] }, g);
+      texto(g, b[1] + 135, 548, b[2], { 'font-size': 40, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' }); g.style.cursor = 'pointer'; botoes[b[0]] = g;
+    });
+    if (o.cartaz) return null;
+    return new Promise(resolve => {
+      const res = { rt: tent.map(() => 0), e: 0, c: 0 };
+      let t0 = 0, vivo = false, k = -1, estado = 'pausa', aceso = 0;      // estado: pausa → espera → aceso → feito
+      const dizer = (a, b, cor) => { num.textContent = a; sub.textContent = b || ''; if (cor) bola.setAttribute('fill', cor); };
+      function toque(c) {
+        if (!vivo) return;
+        if (estado === 'espera') { estado = 'feito'; res.c++; som(180, 0.16, 0.08); return dizer('Cedo demais!', 'espera que acenda', CINZA); }
+        if (estado !== 'aceso') return;
+        const ms = Math.round(performance.now() - aceso); estado = 'feito';
+        if (escolha && c !== tent[k].cor) { res.e++; som(180, 0.16, 0.08); return dizer('Cor errada', '', CINZA); }
+        res.rt[k] = ms; som(990, 0.1, 0.09); vibrar(20); dizer(String(ms), 'milésimos de segundo', CINZA);
+      }
+      if (escolha) Object.keys(botoes).forEach(c => botoes[c].addEventListener('pointerdown', ev => { ev.preventDefault(); toque(c); }));
+      else svg.addEventListener('pointerdown', ev => { ev.preventDefault(); toque('l'); });
+      function fim() {
+        if (!vivo) return; vivo = false; barra.style.width = '0%';
+        const bons = res.rt.filter(x => x > 0);
+        dizer(bons.length ? String(Math.round(mediana(bons))) : '–', bons.length ? 'a tua mediana, em milésimos de segundo' : 'sem tentativas válidas', CINZA);
+        conta.textContent = bons.length + ' de ' + R.N + ' tentativas válidas';
+        host.querySelector('.jg-msg').textContent = 'Agora olha para o ecrã da sala: cada ponto é um de vocês.';
+        resolve(res);
+      }
+      contagem(conta, o.espera, () => {
+        vivo = true; t0 = performance.now();
+        (function tic() {
+          if (!vivo) return;
+          const t = performance.now() - t0, resto = o.dur - t;
+          barra.style.width = Math.max(0, resto / o.dur * 100) + '%';
+          if (resto <= 0) return fim();
+          const i = Math.min(R.N - 1, Math.floor(Math.max(0, t - 600) / R.FATIA));
+          if (t >= 600 && i !== k && t < 600 + R.N * R.FATIA) { k = i; estado = 'espera'; conta.textContent = 'Tentativa ' + (k + 1) + ' de ' + R.N; dizer('espera…', '', CINZA); }
+          if (k >= 0 && estado === 'espera' && t >= tent[k].t) { estado = 'aceso'; aceso = performance.now(); dizer(escolha ? '' : 'JÁ!', '', COR[tent[k].cor]); }
+          if (k >= 0 && estado === 'aceso' && t >= tent[k].t + 1300) { estado = 'feito'; dizer('Tarde demais', '', CINZA); }
+          requestAnimationFrame(tic);
+        })();
+      });
+    });
+  };
+  R.valido = d => d && Array.isArray(d.rt);
+  R.COLUNAS = ['Ronda', 'O que se pede', 'Alunos', 'Mediana da turma', 'Mais rápido'];
+  /** Projetor: um ponto por aluno, numa régua de tempo; uma faixa para «Reagir» e outra para «Decidir». */
+  R.painel = function (host, o) {
+    const W = 1200, H = 600, X0 = 70, X1 = 1170, MAXMS = 900, xDe = ms => X0 + (X1 - X0) * Math.min(MAXMS, Math.max(0, ms)) / MAXMS, mem = o.memoria;
+    const FAIXA = { simples: { y: 215, cor: '#F0A673' }, escolha: { y: 420, cor: '#5BA4E0' } };
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Os tempos da turma: um ponto por aluno"></svg>';
+    const svg = host.querySelector('svg'); let gP = null;
+    function pontos(modo, lista, animar) {                        // lista: [{ nome, ms }] · devolve uma promessa
+      const f = FAIXA[modo], r = Math.max(7, Math.min(15, 150 / Math.sqrt(lista.length || 1))), pilha = {};
+      const ordem = lista.slice().sort((a, b) => b.ms - a.ms);
+      const por = (p, k) => {
+        const col = Math.round(xDe(p.ms) / (r * 1.7)), n = pilha[col] = (pilha[col] || 0) + 1, dy = (n >> 1) * (n % 2 ? -1 : 1) * r * 2.05;
+        svgEl('circle', { cx: xDe(p.ms), cy: f.y + dy, r: r, fill: f.cor, stroke: '#18222B', 'stroke-width': 2 }, gP);
+        if (animar) som(500 + 700 * (1 - Math.min(MAXMS, p.ms) / MAXMS), 0.06, 0.05);
+      };
+      const fecho = () => {
+        const m = mediana(lista.map(p => p.ms)); if (!isFinite(m)) return;
+        svgEl('line', { x1: xDe(m), x2: xDe(m), y1: f.y - 92, y2: f.y + 92, stroke: '#F6F3EC', 'stroke-width': 4, 'stroke-dasharray': '10 7' }, gP);
+        texto(gP, xDe(m) + 12, f.y - 72, 'mediana: ' + Math.round(m), { 'font-size': 26, 'font-weight': 700 });
+      };
+      if (!animar) { ordem.forEach(por); fecho(); return Promise.resolve(); }
+      return new Promise(resolve => { let k = 0; (function mais() { if (k < ordem.length) { por(ordem[k], k++); return setTimeout(mais, Math.min(260, 4200 / ordem.length)); } fecho(); resolve(); })(); });
+    }
+    function base() {
+      svg.replaceChildren(); svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+      for (let ms = 0; ms <= MAXMS; ms += 100) { svgEl('line', { x1: xDe(ms), x2: xDe(ms), y1: 96, y2: 530, stroke: '#F6F3EC', opacity: ms % 500 ? 0.08 : 0.2, 'stroke-width': 2 }, svg); texto(svg, xDe(ms), 562, String(ms), { 'font-size': 22, 'text-anchor': 'middle' }); }
+      texto(svg, (X0 + X1) / 2, 590, 'milésimos de segundo entre o círculo acender e o dedo tocar', { 'font-size': 20, 'text-anchor': 'middle', opacity: 0.8 });
+      svgEl('line', { x1: xDe(13), x2: xDe(13), y1: 62, y2: 530, stroke: '#FFE28A', 'stroke-width': 3 }, svg);
+      texto(svg, xDe(13) + 10, 56, '13: um som já chegou ao córtex', { 'font-size': 22, fill: '#FFE28A', 'font-weight': 700 });
+      Object.keys(FAIXA).forEach(m => texto(svg, X1, FAIXA[m].y - 78, R.MODOS[m], { 'font-size': 30, 'text-anchor': 'end', 'font-weight': 700, fill: FAIXA[m].cor }));
+      gP = svgEl('g', {}, svg);
+      Object.keys(FAIXA).forEach(m => { if (mem[m] && m !== o.modo) pontos(m, mem[m], false); });
+    }
+    return {
+      preparar: base,
+      aoVivo: null,
+      repetir: async function (res, dizer) {
+        base();
+        const lista = res.map(r => ({ nome: r.nome, ms: mediana(r.d.rt.filter(x => x > 0)) })).filter(p => isFinite(p.ms));
+        if (dizer) dizer('Um ponto por aluno: a mediana das suas tentativas…');
+        await pontos(o.modo, lista, true); mem[o.modo] = lista;
+        const m = mediana(lista.map(p => p.ms)), podio = lista.slice().sort((a, b) => a.ms - b.ms).slice(0, 3);
+        let frase = 'Mediana da turma a ' + R.MODOS[o.modo].toLowerCase() + ': <b>' + (isFinite(m) ? Math.round(m) : '–') + '</b> milésimos de segundo.';
+        if (mem.simples && mem.escolha) { const d = Math.round(mediana(mem.escolha.map(p => p.ms)) - mediana(mem.simples.map(p => p.ms))); frase += d > 0 ? ' Decidir demorou mais <b>' + d + '</b> do que reagir.' : ' Desta vez, decidir não demorou mais do que reagir.'; }
+        if (podio.length) frase += ' Mais rápidos: ' + podio.map(p => p.nome + ' (' + Math.round(p.ms) + ')').join(', ') + '.';
+        return { frase: frase, linha: [R.MODOS[o.modo], lista.length, isFinite(m) ? Math.round(m) : '–', podio.length ? podio[0].nome + ' · ' + Math.round(podio[0].ms) : '–'] };
+      }
+    };
+  };
+
+  /* ================= 5. Treinar ao espelho ================= */
+  /* Levar a bola a oito alvos, com o dedo. Com o espelho ligado, a bola vai para
+     o lado contrário ao do dedo. O projetor desenha o tempo de cada alvo: a
+     curva de aprendizagem da turma, feita em meio minuto. */
+  const T = J.treino = { ALVOS: 8, DUR: 32000, MODOS: { espelho: 'Com espelho', normal: 'Sem espelho' } };
+  /** Os alvos de uma ronda (iguais em todos os aparelhos), cada um longe do anterior. */
+  T.alvos = function (semente) {
+    const rnd = sorte(semente), out = []; let ant = [300, 300];
+    while (out.length < T.ALVOS) { const p = [80 + rnd() * 440, 80 + rnd() * 440]; if (Math.hypot(p[0] - ant[0], p[1] - ant[1]) > 230) { out.push(p); ant = p; } }
+    return out;
+  };
+  /** Telemóvel. Devolve uma promessa com { t: [ms que demorou cada alvo alcançado] }. */
+  T.jogar = function (host, o) {
+    const W = 600, H = 600, alvos = T.alvos(o.semente), espelho = o.modo === 'espelho';
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-quadro" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Uma bola para levar até ao alvo"></svg><p class="jg-msg">' +
+      (espelho ? 'Arrasta o dedo para levar a bola ao alvo. Atenção: está ao <b>espelho</b>. Dedo para a direita, bola para a esquerda.' : 'Arrasta o dedo para levar a bola ao alvo. Desta vez <b>sem espelho</b>.') + '</p>';
+    const svg = host.querySelector('svg'), conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span');
+    svg.style.touchAction = 'none';
+    svgEl('rect', { width: W, height: H, rx: 22, fill: '#18222B' }, svg);
+    if (espelho) { svgEl('line', { x1: 300, x2: 300, y1: 14, y2: 586, stroke: '#8FC4E8', 'stroke-width': 3, 'stroke-dasharray': '4 12', opacity: 0.5 }, svg); texto(svg, 300, 40, 'espelho', { 'font-size': 22, 'text-anchor': 'middle', fill: '#8FC4E8' }); }
+    const alvo = svgEl('circle', { r: 46, fill: 'none', stroke: '#F6F3EC', 'stroke-width': 8, opacity: 0 }, svg), miolo = svgEl('circle', { r: 10, fill: '#F6F3EC', opacity: 0 }, svg);
+    const bola = svgEl('circle', { cx: 300, cy: 300, r: 24, fill: '#F0A673', stroke: '#FFE28A', 'stroke-width': 4 }, svg);
+    if (o.cartaz) { alvo.setAttribute('cx', alvos[0][0]); alvo.setAttribute('cy', alvos[0][1]); miolo.setAttribute('cx', alvos[0][0]); miolo.setAttribute('cy', alvos[0][1]); alvo.setAttribute('opacity', 1); miolo.setAttribute('opacity', 1); return null; }
+    return new Promise(resolve => {
+      const res = { t: [] }; let t0 = 0, vivo = false, k = 0, tAlvo = 0, pos = [300, 300], dedo = null;
+      const por = () => { alvo.setAttribute('cx', alvos[k][0]); alvo.setAttribute('cy', alvos[k][1]); miolo.setAttribute('cx', alvos[k][0]); miolo.setAttribute('cy', alvos[k][1]); alvo.setAttribute('opacity', 1); miolo.setAttribute('opacity', 1); conta.textContent = 'Alvo ' + (k + 1) + ' de ' + T.ALVOS; tAlvo = performance.now(); };
+      svg.addEventListener('pointerdown', ev => { ev.preventDefault(); dedo = [ev.clientX, ev.clientY]; try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* sem captura */ } });
+      svg.addEventListener('pointerup', () => { dedo = null; });
+      svg.addEventListener('pointermove', ev => {
+        if (!vivo || !dedo) return;
+        const f = W / (svg.clientWidth || W) * 1.25, dx = (ev.clientX - dedo[0]) * f, dy = (ev.clientY - dedo[1]) * f; dedo = [ev.clientX, ev.clientY];
+        pos = [Math.max(24, Math.min(W - 24, pos[0] + (espelho ? -dx : dx))), Math.max(24, Math.min(H - 24, pos[1] + dy))];
+        bola.setAttribute('cx', pos[0].toFixed(1)); bola.setAttribute('cy', pos[1].toFixed(1));
+        if (Math.hypot(pos[0] - alvos[k][0], pos[1] - alvos[k][1]) < 44) {
+          res.t.push(Math.round(performance.now() - tAlvo)); som(700 + k * 70, 0.12, 0.09); vibrar(20); k++;
+          if (k >= T.ALVOS) return fim();
+          por();
+        }
+      });
+      function fim() {
+        if (!vivo) return; vivo = false; barra.style.width = '0%'; alvo.setAttribute('opacity', 0); miolo.setAttribute('opacity', 0);
+        conta.textContent = res.t.length + ' de ' + T.ALVOS + ' alvos';
+        host.querySelector('.jg-msg').textContent = 'Agora olha para o ecrã da sala: a curva de aprendizagem da turma.';
+        resolve(res);
+      }
+      contagem(conta, o.espera, () => {
+        vivo = true; t0 = performance.now(); por();
+        (function tic() { if (!vivo) return; const resto = o.dur - (performance.now() - t0); barra.style.width = Math.max(0, resto / o.dur * 100) + '%'; if (resto <= 0) return fim(); requestAnimationFrame(tic); })();
+      });
+    });
+  };
+  T.valido = d => d && Array.isArray(d.t);
+  T.COLUNAS = ['Ronda', 'Como', 'Alunos', '1.º alvo (segundos)', 'Último alvo (segundos)'];
+  /** Projetor: o tempo de cada alvo, do 1.º ao 8.º. Linhas finas: cada aluno. Linha grossa: a mediana da turma. */
+  T.painel = function (host, o) {
+    const W = 1200, H = 600, X0 = 120, X1 = 1140, Y0 = 520, Y1 = 60, mem = o.memoria; mem.rondas = mem.rondas || [];
+    const CORES = ['#F0A673', '#FFD27A', '#E98B8B', '#C9A0E8'], xDe = k => X0 + (X1 - X0) * k / (T.ALVOS - 1);
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A curva de aprendizagem da turma"></svg>';
+    const svg = host.querySelector('svg'); let teto = 6, gC = null;
+    const yDe = s => Y0 - (Y0 - Y1) * Math.min(teto, s) / teto;
+    const medianas = res => Array.from({ length: T.ALVOS }, (_, k) => { const v = res.map(r => r.d.t[k]).filter(x => x > 0); return v.length >= Math.max(1, res.length / 2) ? mediana(v) / 1000 : NaN; });
+    function base() {
+      svg.replaceChildren(); svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+      for (let s = 0; s <= teto; s += teto > 8 ? 2 : 1) { svgEl('line', { x1: X0, x2: X1, y1: yDe(s), y2: yDe(s), stroke: '#F6F3EC', opacity: s ? 0.1 : 0.5, 'stroke-width': 2 }, svg); texto(svg, X0 - 16, yDe(s) + 8, String(s), { 'font-size': 24, 'text-anchor': 'end' }); }
+      texto(svg, 26, 34, 'segundos para chegar ao alvo', { 'font-size': 22, opacity: 0.85 });
+      for (let k = 0; k < T.ALVOS; k++) texto(svg, xDe(k), Y0 + 36, (k + 1) + '.º', { 'font-size': 24, 'text-anchor': 'middle' });
+      texto(svg, (X0 + X1) / 2, H - 10, 'alvos, por ordem', { 'font-size': 20, 'text-anchor': 'middle', opacity: 0.8 });
+      gC = svgEl('g', {}, svg);
+      mem.rondas.forEach(r => curva(r.m, r.cor, 0.5));
+      legenda(mem.rondas);
+    }
+    function curva(m, cor, opac) {
+      const pts = m.map((s, k) => isFinite(s) ? [xDe(k), yDe(s)] : null).filter(Boolean); if (!pts.length) return;
+      svgEl('polyline', { points: pts.map(p => p[0].toFixed(0) + ',' + p[1].toFixed(0)).join(' '), fill: 'none', stroke: cor, 'stroke-width': 7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: opac }, gC);
+    }
+    /** A legenda, em cima à direita: uma linha por ronda, com a sua cor. */
+    function legenda(lista) {
+      lista.forEach((r, i) => { const y = 34 + i * 30; svgEl('line', { x1: X1 - 44, x2: X1, y1: y - 7, y2: y - 7, stroke: r.cor, 'stroke-width': 7, 'stroke-linecap': 'round' }, gC); texto(gC, X1 - 56, y, r.nome, { 'font-size': 23, 'text-anchor': 'end', fill: r.cor, 'font-weight': 700 }); });
+    }
+    return {
+      preparar: base,
+      aoVivo: null,
+      repetir: function (res, dizer) {
+        const m = medianas(res), vistos = m.filter(isFinite);
+        teto = Math.max(4, Math.min(12, Math.ceil(Math.max.apply(null, vistos.concat(mem.rondas.map(r => Math.max.apply(null, r.m.filter(isFinite))), [3])) * 1.2)));
+        base();
+        res.forEach(r => { const pts = r.d.t.slice(0, T.ALVOS).map((ms, k) => xDe(k).toFixed(0) + ',' + yDe(ms / 1000).toFixed(0)); if (pts.length > 1) svgEl('polyline', { points: pts.join(' '), fill: 'none', stroke: '#8FC4E8', 'stroke-width': 2, opacity: 0.28 }, gC); });
+        const nEsp = mem.rondas.filter(r => r.modo === 'espelho').length, cor = o.modo === 'normal' ? '#5BA4E0' : CORES[nEsp % CORES.length];
+        const nome = o.modo === 'normal' ? 'sem espelho' : 'espelho, ' + (nEsp + 1) + '.ª vez';
+        legenda(mem.rondas.concat([{ cor: cor, nome: nome }]));
+        if (dizer) dizer('Linhas finas: cada um de vocês. Linha grossa: a mediana da turma…');
+        return new Promise(resolve => {
+          let k = 0; const feitos = [];
+          (function mais() {
+            if (k < T.ALVOS && isFinite(m[k])) {
+              feitos.push(m[k]); const g = svgEl('g', {}, gC);
+              if (feitos.length > 1) svgEl('line', { x1: xDe(k - 1), y1: yDe(m[k - 1]), x2: xDe(k), y2: yDe(m[k]), stroke: cor, 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+              svgEl('circle', { cx: xDe(k), cy: yDe(m[k]), r: 11, fill: cor }, g);
+              if (k === 0 || k === T.ALVOS - 1 || !isFinite(m[k + 1])) texto(g, xDe(k) + (k ? -14 : 14), yDe(m[k]) - 18, virg(m[k], 1), { 'font-size': 30, 'font-weight': 700, 'text-anchor': k ? 'end' : 'start' });
+              som(300 + 900 / (1 + m[k]), 0.16, 0.07); k++; return setTimeout(mais, 520);
+            }
+            if (!feitos.length) return resolve({ frase: 'Poucos alunos chegaram aos alvos: joguem outra vez.', linha: null });
+            mem.rondas.push({ m: m, cor: cor, nome: nome, modo: o.modo });
+            const a = feitos[0], b = feitos[feitos.length - 1];
+            resolve({ frase: 'Mediana da turma (' + nome + '): <b>' + virg(a, 1) + '</b> segundos no 1.º alvo, <b>' + virg(b, 1) + '</b> no ' + feitos.length + '.º.', linha: [nome[0].toUpperCase() + nome.slice(1), res.length, virg(a, 1), virg(b, 1)] });
+          })();
+        });
+      }
+    };
+  };
+
+  /* ================= 6. Um neurónio que faz contas (perceptrão) ================= */
+  /* Um neurónio simplificado: cada entrada vale 0 ou 1 e tem um peso; o neurónio
+     soma os pesos das entradas ligadas e dispara (1) se a soma chegar ao limiar.
+     Com os mesmos pesos, mudar o limiar muda a operação: limiar 1 faz «OU»,
+     limiar 2 faz «E». Um peso negativo trava o neurónio. Cada aluno decide oito
+     casos; o projetor mostra, para cada combinação, que parte da turma disparou. */
+  const P = J.perceptrao = { DUR: 45000, CASOS: 8, MODOS: { ou: 'Limiar 1', e: 'Limiar 2', nao: 'Um peso negativo' },
+    REGRA: { ou: { w: [1, 1], L: 1, nome: '«OU»', porque: 'basta uma das entradas' },
+             e: { w: [1, 1], L: 2, nome: '«E»', porque: 'são precisas as duas entradas' },
+             nao: { w: [1, -1], L: 1, nome: '«A, mas não B»', porque: 'a entrada B trava o neurónio' } } };
+  const sinal = w => (w > 0 ? '+' : '−') + Math.abs(w);
+  P.soma = (modo, a, b) => P.REGRA[modo].w[0] * a + P.REGRA[modo].w[1] * b;
+  P.saida = (modo, a, b) => (P.soma(modo, a, b) >= P.REGRA[modo].L ? 1 : 0);
+  /** Os casos de uma ronda: as quatro combinações de entradas, duas vezes cada, baralhadas. Cada caso é a * 2 + b. */
+  P.casos = semente => baralhar([0, 1, 2, 3, 0, 1, 2, 3], sorte(semente));
+  /**
+   * O desenho do neurónio (usado no telemóvel e no slide): duas entradas, os pesos, o corpo com o limiar e a saída.
+   * Devolve { por(a, b), conta(txt, cor), saida(v), A, B, corpo }.
+   */
+  P.cena = function (svg, modo) {
+    const R = P.REGRA[modo], Y = [130, 330], CX = 400, CY = 230;
+    svgEl('rect', { width: 600, height: 640, rx: 22, fill: '#18222B' }, svg);
+    const ent = Y.map((y, i) => {
+      svgEl('line', { x1: 150, y1: y, x2: CX - 80, y2: CY + (i ? 30 : -30), stroke: R.w[i] > 0 ? '#F0A673' : '#5BA4E0', 'stroke-width': 9, 'stroke-linecap': 'round' }, svg);
+      const mx = 235, my = (y + CY + (i ? 30 : -30)) / 2 + (i ? 34 : -22);
+      texto(svg, mx, my, 'peso ' + sinal(R.w[i]), { 'font-size': 28, 'text-anchor': 'middle', 'font-weight': 700, fill: R.w[i] > 0 ? '#F0A673' : '#5BA4E0' });
+      const g = svgEl('g', {}, svg), c = svgEl('circle', { cx: 92, cy: y, r: 62, fill: '#0F171D', stroke: '#8FC4E8', 'stroke-width': 5 }, g);
+      const t = texto(g, 92, y + 24, '0', { 'font-size': 70, 'text-anchor': 'middle', 'font-weight': 700 });
+      texto(svg, 92, y - 76, 'entrada ' + 'AB'[i], { 'font-size': 24, 'text-anchor': 'middle', opacity: 0.85 });
+      return { g: g, c: c, t: t };
+    });
+    svgEl('line', { x1: CX + 92, y1: CY, x2: 584, y2: CY, stroke: '#5E93BC', 'stroke-width': 12, 'stroke-linecap': 'round' }, svg);
+    const corpo = svgEl('circle', { cx: CX, cy: CY, r: 96, fill: '#2E6189', stroke: '#8FC4E8', 'stroke-width': 5 }, svg);
+    texto(svg, CX, CY - 28, 'limiar', { 'font-size': 26, 'text-anchor': 'middle' });
+    const lim = texto(svg, CX, CY + 44, String(R.L), { 'font-size': 76, 'text-anchor': 'middle', 'font-weight': 700 });
+    const conta = texto(svg, 300, 432, '', { 'font-size': 34, 'text-anchor': 'middle', 'font-weight': 700 });
+    const sai = texto(svg, 548, CY - 22, '', { 'font-size': 54, 'text-anchor': 'middle', 'font-weight': 700, fill: '#FFE28A' });
+    return {
+      A: ent[0].g, B: ent[1].g, corpo: corpo, lim: lim,
+      por: function (a, b) { [a, b].forEach((v, i) => { ent[i].t.textContent = v; ent[i].c.setAttribute('fill', v ? '#F0A673' : '#0F171D'); ent[i].t.setAttribute('fill', v ? '#1E2A33' : '#F6F3EC'); }); },
+      conta: function (txt, cor) { conta.textContent = txt; conta.setAttribute('fill', cor || '#F6F3EC'); },
+      saida: function (v) { sai.textContent = v === null ? '' : String(v); corpo.setAttribute('fill', v ? '#C8763A' : '#2E6189'); }
+    };
+  };
+  /** A conta escrita por extenso: «1 − 1 = 0: não chega a 1». */
+  P.porExtenso = function (modo, a, b) {
+    const R = P.REGRA[modo], s = P.soma(modo, a, b), partes = [a ? sinal(R.w[0]).replace('+', '') : '0', b ? sinal(R.w[1]) : '+0'];
+    return partes[0] + ' ' + partes[1][0] + ' ' + partes[1].slice(1) + ' = ' + String(s).replace('-', '−') + (s >= R.L ? ': chega a ' : ': não chega a ') + R.L;
+  };
+  /** Telemóvel: oito casos. Devolve uma promessa com { r: [[caso, resposta 0 ou 1], …] }. o.cartaz: só o desenho. */
+  P.jogar = function (host, o) {
+    const casos = P.casos(o.semente || 1);
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-quadro" viewBox="0 0 600 640" role="img" aria-label="Um neurónio com duas entradas, dois pesos e um limiar"></svg><p class="jg-msg">Soma os pesos das entradas que estão a <b>1</b>. Se a soma chegar ao <b>limiar</b>, o neurónio dispara.</p>';
+    const svg = host.querySelector('svg'), conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span'), cena = P.cena(svg, o.modo);
+    svg.style.touchAction = 'none';
+    const botoes = [['NÃO DISPARA', '0', 20, '#5E7F99'], ['DISPARA', '1', 310, '#F0A673']].map((b, v) => {
+      const g = svgEl('g', {}, svg); svgEl('rect', { x: b[2], y: 470, width: 270, height: 150, rx: 26, fill: b[3] }, g);
+      texto(g, b[2] + 135, 532, b[0], { 'font-size': 34, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' }); texto(g, b[2] + 135, 596, b[1], { 'font-size': 56, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' });
+      g.style.cursor = 'pointer'; return g;
+    });
+    cena.por(1, 0);
+    if (o.cartaz) return null;
+    return new Promise(resolve => {
+      const res = { r: [] }; let k = -1, vivo = false, livre = false, t0 = 0, certas = 0;
+      function proximo() {
+        k++; if (k >= casos.length) return fim();
+        cena.por(casos[k] >> 1, casos[k] & 1); cena.conta('a soma chega ao limiar?'); cena.saida(null); conta.textContent = 'Caso ' + (k + 1) + ' de ' + casos.length; livre = true;
+      }
+      botoes.forEach((g, v) => g.addEventListener('pointerdown', ev => {
+        ev.preventDefault(); if (!vivo || !livre) return; livre = false;
+        const a = casos[k] >> 1, b = casos[k] & 1, certo = P.saida(o.modo, a, b); res.r.push([casos[k], v]);
+        if (v === certo) { certas++; som(990, 0.1, 0.09); } else som(180, 0.16, 0.08);
+        vibrar(20); cena.conta(P.porExtenso(o.modo, a, b), v === certo ? '#9BE0A8' : '#FF9C8A'); cena.saida(certo);
+        setTimeout(() => { if (vivo) proximo(); }, v === certo ? 1100 : 2000);
+      }));
+      function fim() {
+        if (!vivo) return; vivo = false; livre = false; barra.style.width = '0%';
+        conta.textContent = certas + ' de ' + res.r.length + ' certas'; cena.conta('');
+        host.querySelector('.jg-msg').textContent = 'Agora olha para o ecrã da sala: o que a turma inteira respondeu.';
+        resolve(res);
+      }
+      contagem(conta, o.espera, () => {
+        vivo = true; t0 = performance.now(); proximo();
+        (function tic() { if (!vivo) return; const resto = o.dur - (performance.now() - t0); barra.style.width = Math.max(0, resto / o.dur * 100) + '%'; if (resto <= 0) return fim(); requestAnimationFrame(tic); })();
+      });
+    });
+  };
+  P.valido = d => d && Array.isArray(d.r);
+  P.COLUNAS = ['Ronda', 'Neurónio', 'Alunos', 'Operação', 'Respostas certas'];
+  /** Projetor: as quatro combinações de entradas, com a conta, a parte da turma que disparou e a resposta certa. */
+  P.painel = function (host, o) {
+    const W = 1200, H = 600, R = P.REGRA[o.modo], LIN = [0, 1, 2, 3], yDe = i => 150 + i * 104;
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A tabela do neurónio: para cada combinação de entradas, que parte da turma disparou"></svg>';
+    const svg = host.querySelector('svg'); let barras = [], certos = [], pcts = [], nomeOp = null;
+    function base() {
+      svg.replaceChildren(); svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+      texto(svg, 40, 52, 'Pesos ' + sinal(R.w[0]) + ' e ' + sinal(R.w[1]) + ' · limiar ' + R.L, { 'font-size': 34, 'font-weight': 700, fill: '#FFD27A' });
+      nomeOp = texto(svg, W - 40, 52, '', { 'font-size': 34, 'font-weight': 700, 'text-anchor': 'end', fill: '#F0A673' });
+      [['A', 80], ['B', 180], ['soma', 330], ['a turma disparou', 720], ['certo', 1140]].forEach(c => texto(svg, c[1], 104, c[0], { 'font-size': 24, 'text-anchor': 'middle', opacity: 0.8 }));
+      barras = []; certos = []; pcts = [];
+      LIN.forEach(i => {
+        const a = i >> 1, b = i & 1, y = yDe(i), s = P.soma(o.modo, a, b);
+        [a, b].forEach((v, k) => { svgEl('circle', { cx: 80 + k * 100, cy: y, r: 34, fill: v ? '#F0A673' : '#0F171D', stroke: '#8FC4E8', 'stroke-width': 3 }, svg); texto(svg, 80 + k * 100, y + 13, String(v), { 'font-size': 38, 'text-anchor': 'middle', 'font-weight': 700, fill: v ? '#1E2A33' : '#F6F3EC' }); });
+        texto(svg, 330, y + 14, String(s).replace('-', '−'), { 'font-size': 44, 'text-anchor': 'middle', 'font-weight': 700 });
+        svgEl('rect', { x: 440, y: y - 26, width: 560, height: 52, rx: 10, fill: '#0F171D' }, svg);
+        barras.push(svgEl('rect', { x: 440, y: y - 26, width: 0, height: 52, rx: 10, fill: '#F0A673' }, svg));
+        pcts.push(texto(svg, 1010, y + 12, '', { 'font-size': 30, 'font-weight': 700 }));
+        const g = svgEl('g', { opacity: 0 }, svg), v = P.saida(o.modo, a, b);
+        svgEl('circle', { cx: 1140, cy: y, r: 34, fill: v ? '#C8763A' : '#2E6189', stroke: '#F6F3EC', 'stroke-width': 3 }, g); texto(g, 1140, y + 13, String(v), { 'font-size': 38, 'text-anchor': 'middle', 'font-weight': 700 });
+        certos.push(g);
+      });
+    }
+    return {
+      preparar: base,
+      aoVivo: null,
+      repetir: function (res, dizer) {
+        base();
+        const disp = [0, 0, 0, 0], tot = [0, 0, 0, 0]; let ok = 0, n = 0;
+        res.forEach(r => r.d.r.forEach(x => { tot[x[0]]++; disp[x[0]] += x[1]; n++; if (x[1] === P.saida(o.modo, x[0] >> 1, x[0] & 1)) ok++; }));
+        if (dizer) dizer('Para cada combinação de entradas: que parte da turma disparou?');
+        return new Promise(resolve => {
+          let i = 0;
+          (function mais() {
+            if (i < 4) {
+              const p = tot[i] ? disp[i] / tot[i] : 0; barras[i].setAttribute('width', (560 * p).toFixed(0)); pcts[i].textContent = tot[i] ? Math.round(p * 100) + ' %' : '–';
+              certos[i].setAttribute('opacity', 1); som(p > 0.5 ? 880 : 330, 0.14, 0.07); i++; return setTimeout(mais, 900);
+            }
+            nomeOp.textContent = 'operação ' + R.nome; const pct = n ? Math.round(ok / n * 100) : 0;
+            resolve({ frase: 'Com estes pesos e limiar ' + R.L + ', o neurónio faz a operação <b>' + R.nome + '</b>: ' + R.porque + '. Respostas certas da turma: <b>' + pct + ' %</b>.', linha: ['Pesos ' + sinal(R.w[0]) + ' e ' + sinal(R.w[1]) + ', limiar ' + R.L, res.length, R.nome, pct + ' %'] });
+          })();
+        });
+      }
+    };
+  };
+
+  /* ================= 7. A turma é uma rede: reconhecer um algarismo ================= */
+  /* Um algarismo de sete segmentos (como num relógio digital). Primeira camada:
+     sete neurónios sensores, um por segmento; cada um só vê o seu e dispara se
+     ele estiver aceso. Segunda camada: dez neurónios, um por algarismo; cada um
+     soma +1 por cada sinal que vem de um segmento seu e −1 por cada sinal que
+     vem de um segmento que não é seu, e dispara se a soma chegar ao seu limiar
+     (o número de segmentos do algarismo). Só o neurónio do algarismo desenhado
+     chega ao limiar. Nenhum neurónio vê o algarismo inteiro. */
+  const D = J.rede = {
+    SEG: 'abcdefg',
+    NOMES: { a: 'cima', b: 'direita, em cima', c: 'direita, em baixo', d: 'baixo', e: 'esquerda, em baixo', f: 'esquerda, em cima', g: 'meio' },
+    ALG: ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'],
+    // a ordem em que os papéis são dados: um sensor, um algarismo, um sensor… (com poucos alunos há sempre gente nas duas camadas)
+    ORDEM: ['sa', 'd0', 'sb', 'd1', 'sc', 'd2', 'sd', 'd3', 'se', 'd4', 'sf', 'd5', 'sg', 'd6', 'd7', 'd8', 'd9']
+  };
+  D.bits = alg => D.SEG.split('').map(s => (D.ALG[alg].indexOf(s) >= 0 ? 1 : 0));
+  D.peso = (alg, k) => (D.ALG[alg].indexOf(D.SEG[k]) >= 0 ? 1 : -1);
+  D.soma = (alg, s) => s.reduce((t, v, k) => t + (v ? D.peso(alg, k) : 0), 0);
+  D.limiar = alg => D.ALG[alg].length;
+  D.dispara = (alg, s) => (D.soma(alg, s) >= D.limiar(alg) ? 1 : 0);
+  /** Que algarismo é este desenho? -1 se não for nenhum. */
+  D.qual = s => D.ALG.findIndex((_, alg) => D.bits(alg).every((v, k) => v === s[k]));
+  /** Distribui os papéis pelos telemóveis: { u: papel }. A cada ronda os papéis rodam. */
+  D.distribuir = function (us, ronda) { const out = {}; us.forEach((u, i) => { out[u] = D.ORDEM[(i + ronda * 5) % D.ORDEM.length]; }); return out; };
+  /**
+   * Um mostrador de sete segmentos dentro de um SVG. Devolve { g, seg: { a: rect, … }, por(bits, corAceso, corApagado), etiqueta(k, txt, cor) }.
+   */
+  D.sete = function (parent, x, y, k) {
+    const g = svgEl('g', { transform: 'translate(' + x + ',' + y + ') scale(' + k + ')' }, parent), seg = {}, rot = {};
+    const FORMA = { a: [20, 0, 60, 18], g: [20, 81, 60, 18], d: [20, 162, 60, 18], f: [0, 20, 18, 59], b: [82, 20, 18, 59], e: [0, 101, 18, 59], c: [82, 101, 18, 59] };
+    Object.keys(FORMA).forEach(s => { const f = FORMA[s]; seg[s] = svgEl('rect', { x: f[0], y: f[1], width: f[2], height: f[3], rx: 8, fill: '#26333E' }, g); });
+    return {
+      g: g, seg: seg,
+      por: function (bits, aceso, apagado) { D.SEG.split('').forEach((s, i) => seg[s].setAttribute('fill', bits[i] ? (aceso || '#F0A673') : (apagado || '#26333E'))); },
+      etiqueta: function (s, txt, cor) {
+        const f = FORMA[s]; if (rot[s]) rot[s].remove();
+        rot[s] = texto(g, f[0] + f[2] / 2, f[1] + f[3] / 2 + 5.5, txt, { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700, fill: cor || '#1E2A33' });
+      }
+    };
+  };
+  /**
+   * Telemóvel: o que este neurónio tem de fazer agora.
+   *   o.papel 'sa'…'sg' (sensor de um segmento) ou 'd0'…'d9' (neurónio de um algarismo)
+   *   o.passo 1 (os sensores olham) ou 2 (os algarismos somam) · o.s sinais dos sensores (passo 2)
+   *   o.feito resposta já enviada (0 ou 1) ou undefined · o.aoResponder(v)
+   */
+  D.telefone = function (host, o) {
+    const sensor = o.papel[0] === 's', quem = o.papel.slice(1), alg = sensor ? -1 : +quem, meu = sensor ? D.SEG.indexOf(quem) : -1;
+    const age = (sensor && o.passo === 1) || (!sensor && o.passo === 2);
+    const titulo = sensor ? 'Tu és um neurónio sensor' : 'Tu és o neurónio do algarismo ' + alg;
+    let msg;
+    if (sensor) msg = o.passo === 1 ? 'Vigias só este segmento: <b>' + D.NOMES[quem] + '</b>. Olha para o ecrã da sala: está aceso?' : 'O teu sinal já seguiu. Agora os neurónios dos algarismos fazem as contas: olha para o ecrã da sala.';
+    else msg = o.passo === 1 ? 'Os teus segmentos valem <b>+1</b>; os outros valem <b>−1</b>. O teu limiar é <b>' + D.limiar(alg) + '</b>. Espera pelos sinais dos sensores.' : 'Chegaram os sinais dos sensores. <b>Soma os números</b> que vês no desenho. A soma chega ao teu limiar, <b>' + D.limiar(alg) + '</b>?';
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">' + titulo + '</b></div><svg class="jg-quadro" viewBox="0 0 600 640" role="img" aria-label="' + titulo + '"></svg><p class="jg-msg">' + msg + '</p>';
+    const svg = host.querySelector('svg'); svg.style.touchAction = 'none';
+    svgEl('rect', { width: 600, height: 640, rx: 22, fill: '#18222B' }, svg);
+    const m = D.sete(svg, 185, 24, 2.3);
+    if (sensor) { m.por(D.SEG.split('').map((s, i) => (i === meu ? 1 : 0)), '#F0A673', '#26333E'); if (o.passo === 1) m.seg[quem].animate([{ opacity: 1 }, { opacity: 0.45 }, { opacity: 1 }], { duration: 1100, iterations: Infinity }); }
+    else {
+      const s = o.passo === 2 ? (o.s || []) : null;
+      D.SEG.split('').forEach((seg, i) => {
+        const p = D.peso(alg, i), chegou = s ? s[i] : 1;
+        m.seg[seg].setAttribute('fill', !chegou ? '#26333E' : p > 0 ? '#F0A673' : '#5BA4E0');
+        if (chegou) m.etiqueta(seg, sinal(p), '#12191F');
+      });
+      texto(svg, 500, 120, 'limiar', { 'font-size': 26, 'text-anchor': 'middle' }); texto(svg, 500, 190, String(D.limiar(alg)), { 'font-size': 76, 'text-anchor': 'middle', 'font-weight': 700, fill: '#FFE28A' });
+      if (s) texto(svg, 96, 150, s.filter(Boolean).length + (s.filter(Boolean).length === 1 ? ' sinal' : ' sinais'), { 'font-size': 26, 'text-anchor': 'middle' });
+    }
+    if (!age) return;
+    const nomes = sensor ? ['APAGADO', 'ACESO'] : ['NÃO DISPARO', 'DISPARO'];
+    const botoes = nomes.map((n, v) => {
+      const g = svgEl('g', {}, svg), x = v ? 310 : 20; const r = svgEl('rect', { x: x, y: 470, width: 270, height: 150, rx: 26, fill: v ? '#F0A673' : '#5E7F99' }, g);
+      texto(g, x + 135, 532, n, { 'font-size': 34, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' }); texto(g, x + 135, 596, String(v), { 'font-size': 56, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1E2A33' });
+      g.style.cursor = 'pointer'; return { g: g, r: r };
+    });
+    function marcar(v) { botoes.forEach((b, k) => { b.g.setAttribute('opacity', k === v ? 1 : 0.25); b.g.style.pointerEvents = 'none'; }); host.querySelector('.jg-msg').innerHTML = 'Enviaste <b>' + v + '</b>. ' + (sensor ? 'O teu sinal segue para os neurónios dos algarismos.' : 'Olha para o ecrã da sala: o que respondeu a rede?'); }
+    if (o.feito === 0 || o.feito === 1) return marcar(o.feito);
+    botoes.forEach((b, v) => b.g.addEventListener('pointerdown', ev => { ev.preventDefault(); som(v ? 990 : 440, 0.1, 0.09); vibrar(20); marcar(v); if (o.aoResponder) o.aoResponder(v); }));
+  };
+  /**
+   * Projetor (e slide): o desenho, os sete sensores, os dez neurónios dos algarismos e a resposta da rede.
+   *   painel.desenho(bits, aoClicar)   o que está «à frente» da rede; com aoClicar(k), os segmentos são botões
+   *   painel.papeis({ papel: [nomes] }) quem faz de cada neurónio (sem ninguém: «automático»)
+   *   painel.sensores(vals | null, erros) e painel.algarismos(vals | null, s, erros): o que cada camada respondeu
+   * o.nomes === false: sem a linha de quem faz de cada neurónio (no slide, onde a rede corre sozinha).
+   */
+  D.painel = function (host, o) {
+    const comNomes = !(o && o.nomes === false);
+    const W = 1200, H = 560, XS = 440, XD = 870, yS = k => 70 + k * 72, yD = a => 56 + a * 52;
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Uma rede de neurónios que reconhece um algarismo: sete sensores e dez neurónios, um por algarismo"></svg>';
+    const svg = host.querySelector('svg');
+    svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+    texto(svg, 140, 30, 'o que a rede vê', { 'font-size': 24, 'text-anchor': 'middle', opacity: 0.85 });
+    const gFios = svgEl('g', {}, svg), mostr = D.sete(svg, 65, 50, 1.5);
+    texto(svg, XS, 24, 'sensores', { 'font-size': 23, 'text-anchor': 'middle', fill: '#8FC4E8', 'font-weight': 700 }); texto(svg, XD, 24, 'algarismos', { 'font-size': 23, 'text-anchor': 'middle', fill: '#8FC4E8', 'font-weight': 700 });
+    const S = D.SEG.split('').map((s, k) => {
+      const y = yS(k);
+      // à esquerda de cada sensor, um mostrador pequeno só com o segmento que ele vigia
+      D.sete(svg, XS - 86, y - 30, 0.33).por(D.SEG.split('').map(x => (x === s ? 1 : 0)), '#F0A673', '#5E7385');
+      const c = svgEl('circle', { cx: XS, cy: y, r: 28, fill: '#0F171D', stroke: '#8FC4E8', 'stroke-width': 4 }, svg);
+      const v = texto(svg, XS, y + 12, '', { 'font-size': 34, 'text-anchor': 'middle', 'font-weight': 700 });
+      const q = texto(svg, XS - 100, y + 7, '', { 'font-size': 19, 'text-anchor': 'end', opacity: 0.8 });
+      return { c: c, v: v, q: q };
+    });
+    const A = D.ALG.map((_, a) => {
+      const y = yD(a), c = svgEl('circle', { cx: XD, cy: y, r: 22, fill: '#0F171D', stroke: '#8FC4E8', 'stroke-width': 4 }, svg);
+      texto(svg, XD, y + 10, String(a), { 'font-size': 28, 'text-anchor': 'middle', 'font-weight': 700 });
+      const conta = texto(svg, XD + 38, y + (comNomes ? 0 : 8), 'limiar ' + D.limiar(a), { 'font-size': 23, opacity: 0.85 });
+      const q = texto(svg, XD + 38, y + 19, '', { 'font-size': 16, opacity: 0.75 });
+      return { c: c, conta: conta, q: q };
+    });
+    texto(svg, 140, 372, 'a rede responde', { 'font-size': 24, 'text-anchor': 'middle', opacity: 0.85 });
+    const resp = texto(svg, 140, 492, '', { 'font-size': 124, 'text-anchor': 'middle', 'font-weight': 700, fill: '#FFE28A' });
+    const resp2 = texto(svg, 140, 532, '', { 'font-size': 21, 'text-anchor': 'middle' });
+    texto(svg, (XS + XD) / 2, 550, 'ligação laranja: +1 · ligação azul: −1', { 'font-size': 21, 'text-anchor': 'middle', opacity: 0.75 });
+    const curto = l => (l && l.length ? (l.length > 2 ? l.slice(0, 2).join(', ') + ' +' + (l.length - 2) : l.join(', ')) : 'automático');
+    return {
+      desenho: function (bits, aoClicar) {
+        mostr.por(bits);
+        D.SEG.split('').forEach((s, k) => { const el = mostr.seg[s]; el.style.cursor = aoClicar ? 'pointer' : ''; el.onclick = aoClicar ? ev => { ev.stopPropagation(); aoClicar(k); } : null; if (aoClicar) { el.setAttribute('stroke', '#5E7F99'); el.setAttribute('stroke-width', 1.5); } else el.removeAttribute('stroke'); });
+      },
+      papeis: function (quem) { if (!comNomes) return; D.SEG.split('').forEach((s, k) => { S[k].q.textContent = curto(quem['s' + s]); }); A.forEach((n, a) => { n.q.textContent = curto(quem['d' + a]); }); },
+      sensores: function (vals, erros) {
+        gFios.replaceChildren();
+        S.forEach((n, k) => {
+          const v = vals ? vals[k] : null;
+          n.v.textContent = v === null ? '' : String(v); n.v.setAttribute('fill', v ? '#1E2A33' : '#F6F3EC'); n.c.setAttribute('fill', v ? '#F0A673' : '#0F171D');
+          n.c.setAttribute('stroke-dasharray', erros && erros[k] ? '7 6' : ''); n.c.setAttribute('stroke', erros && erros[k] ? '#FF9C8A' : '#8FC4E8');
+          if (v) A.forEach((_, a) => svgEl('line', { x1: XS + 29, y1: yS(k), x2: XD - 23, y2: yD(a), stroke: D.peso(a, k) > 0 ? '#F0A673' : '#5BA4E0', 'stroke-width': D.peso(a, k) > 0 ? 3 : 2, opacity: D.peso(a, k) > 0 ? 0.65 : 0.5 }, gFios));
+        });
+      },
+      algarismos: function (vals, s, erros) {
+        const quais = [];
+        A.forEach((n, a) => {
+          const v = vals ? vals[a] : null;
+          n.conta.textContent = v === null ? 'limiar ' + D.limiar(a) : 'soma ' + String(D.soma(a, s)).replace('-', '−') + ' · limiar ' + D.limiar(a);
+          n.c.setAttribute('fill', v ? '#F0A673' : '#0F171D'); n.c.setAttribute('r', v ? 26 : 22);
+          n.c.setAttribute('stroke-dasharray', erros && erros[a] ? '7 6' : ''); n.c.setAttribute('stroke', erros && erros[a] ? '#FF9C8A' : '#8FC4E8');
+          n.conta.setAttribute('fill', v ? '#FFE28A' : '#F6F3EC'); n.conta.setAttribute('font-weight', v ? 700 : 400);
+          if (v) quais.push(a);
+        });
+        resp.textContent = vals === null ? '' : quais.length === 1 ? String(quais[0]) : quais.length ? quais.join(' ') : '?';
+        resp.setAttribute('font-size', quais.length > 2 ? 56 : 124);
+        resp2.textContent = vals === null ? '' : quais.length === 1 ? '' : quais.length ? 'dispararam vários' : 'nenhum disparou';
+        return quais;
+      }
+    };
+  };
+
+  /* ================= 8. O fundo comum (cooperar ou ficar de fora) ================= */
+  /* Um jogo de bens públicos, feito para a Área de Integração (o papel das
+     organizações internacionais). Cada telemóvel é um país com 10 moedas e
+     decide, em segredo, quantas põe no fundo comum: 0, 5 ou 10. O fundo
+     duplica e é dividido por todos, tenham dado ou não. Se todos derem tudo,
+     cada um fica com 20; mas quem não dá nada recebe a sua parte na mesma e
+     fica com mais do que os que deram. «Com tratado», todos se comprometem a
+     dar as 10 moedas e quem der menos paga uma multa de 12: deixa de compensar
+     ficar de fora. O projetor mostra quantos países escolheram cada
+     opção, o fundo a duplicar e com quanto ficou cada grupo.
+     Mostra o mecanismo (porque é que a cooperação precisa de regras); não é
+     uma experiência controlada. */
+  const FC = J.fundo = { DUR: 15000, MOEDAS: 10, MULTA: 12, OPCOES: [0, 5, 10], MODOS: { livre: 'Sem regras', tratado: 'Com tratado' } };
+  /** Com quanto fica um país que deu `d`, quando cada um recebe `parte` do fundo já duplicado (nunca menos de zero). */
+  FC.fica = (modo, d, parte) => Math.max(0, FC.MOEDAS - d + parte - (modo === 'tratado' && d < FC.MOEDAS ? FC.MULTA : 0));
+  /** Telemóvel: três botões; a escolha pode mudar até o tempo acabar. Devolve uma promessa com { d: 0 | 5 | 10 }. */
+  FC.jogar = function (host, o) {
+    const W = 600, H = 640, tratado = o.modo === 'tratado';
+    host.innerHTML = '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-quadro" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Três botões: não dar nada, dar metade ou dar tudo"></svg><p class="jg-msg">' +
+      'És um país e tens <b>10 moedas</b>. O que puseres no fundo comum <b>duplica</b> e é dividido por todos os países.' + (tratado ? ' <b>Tratado:</b> todos prometeram pôr as 10; quem puser menos paga uma multa de ' + FC.MULTA + '.' : '') + '</p>';
+    const svg = host.querySelector('svg'), conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span');
+    svg.style.touchAction = 'none';
+    svgEl('rect', { width: W, height: H, rx: 22, fill: '#18222B' }, svg);
+    texto(svg, 300, 62, tratado ? 'Com tratado: menos de 10 dá multa' : 'Sem regras: decides como quiseres', { 'font-size': 30, 'text-anchor': 'middle', 'font-weight': 700, fill: tratado ? '#FFD27A' : '#8FC4E8' });
+    const DEF = [['Não dou nada', 'fico com as minhas 10', '#5E7F99'], ['Dou metade', '5 para o fundo, 5 para mim', '#C8A24A'], ['Dou tudo', '10 para o fundo comum', '#F0A673']];
+    const botoes = DEF.map((b, i) => {
+      const y = 100 + i * 176, g = svgEl('g', {}, svg), r = svgEl('rect', { x: 30, y: y, width: 540, height: 156, rx: 26, fill: b[2], stroke: '#F6F3EC', 'stroke-width': 0 }, g);
+      texto(g, 62, y + 70, b[0], { 'font-size': 50, 'font-weight': 700, fill: '#1E2A33' }); texto(g, 62, y + 118, b[1], { 'font-size': 28, fill: '#1E2A33' });
+      texto(g, 540, y + 100, String(FC.OPCOES[i]), { 'font-size': 84, 'font-weight': 700, 'text-anchor': 'end', fill: '#1E2A33', opacity: 0.55 });
+      g.style.cursor = 'pointer'; return { g: g, r: r };
+    });
+    if (o.cartaz) return null;
+    return new Promise(resolve => {
+      let vivo = false, escolha = -1, t0 = 0;
+      const pintar = () => botoes.forEach((b, i) => { b.g.setAttribute('opacity', escolha < 0 || i === escolha ? 1 : 0.35); b.r.setAttribute('stroke-width', i === escolha ? 8 : 0); });
+      botoes.forEach((b, i) => b.g.addEventListener('pointerdown', ev => { ev.preventDefault(); if (!vivo) return; escolha = i; pintar(); som(660 + i * 160, 0.1, 0.08); vibrar(20); conta.textContent = 'Podes mudar até o tempo acabar'; }));
+      function fim() {
+        if (!vivo) return; vivo = false; barra.style.width = '0%';
+        const d = escolha < 0 ? 0 : FC.OPCOES[escolha];
+        if (escolha < 0) { escolha = 0; pintar(); }
+        conta.textContent = d ? 'Puseste ' + d + ' moedas no fundo' : 'Não puseste nada no fundo';
+        host.querySelector('.jg-msg').textContent = 'Agora olha para o ecrã da sala: o que os outros países fizeram, e com quanto ficaste.';
+        resolve({ d: d });
+      }
+      contagem(conta, o.espera, () => {
+        vivo = true; t0 = performance.now(); conta.textContent = 'Quanto pões no fundo comum?';
+        (function tic() { if (!vivo) return; const resto = o.dur - (performance.now() - t0); barra.style.width = Math.max(0, resto / o.dur * 100) + '%'; if (resto <= 0) return fim(); requestAnimationFrame(tic); })();
+      });
+    });
+  };
+  FC.valido = d => d && typeof d.d === 'number';
+  FC.COLUNAS = ['Ronda', 'Regras', 'Países', 'Deram tudo', 'Não deram nada', 'Quem deu tudo ficou com', 'Quem não deu nada ficou com'];
+  /** Projetor: quantos países escolheram cada opção, o fundo a duplicar e com quanto ficou cada grupo. */
+  FC.painel = function (host, o) {
+    const W = 1200, H = 600, COR = ['#5E7F99', '#C8A24A', '#F0A673'], NOME = ['não deu nada', 'deu metade', 'deu tudo'], X0 = 60, LARG = 150, BASE = 430, ALT = 300;
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="O fundo comum: quantos países deram 0, 5 ou 10 moedas, e com quanto ficou cada grupo"></svg>';
+    const svg = host.querySelector('svg'); let barras = [], contas = [], linhas = [], lFundo = null, lParte = null, lTodos = null;
+    function base() {
+      svg.replaceChildren(); svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+      texto(svg, 40, 52, o.modo === 'tratado' ? 'Com tratado: quem der menos de 10 paga uma multa de ' + FC.MULTA : 'Sem regras', { 'font-size': 34, 'font-weight': 700, fill: '#FFD27A' });
+      texto(svg, X0, 100, 'O que cada país pôs no fundo', { 'font-size': 24, opacity: 0.8 });
+      barras = []; contas = []; linhas = [];
+      FC.OPCOES.forEach((d, i) => {
+        const x = X0 + i * (LARG + 30);
+        svgEl('rect', { x: x, y: BASE - ALT, width: LARG, height: ALT, rx: 10, fill: '#0F171D' }, svg);
+        barras.push(svgEl('rect', { x: x, y: BASE, width: LARG, height: 0, rx: 10, fill: COR[i] }, svg));
+        contas.push(texto(svg, x + LARG / 2, BASE - 14, '', { 'font-size': 44, 'font-weight': 700, 'text-anchor': 'middle' }));
+        texto(svg, x + LARG / 2, BASE + 46, String(d), { 'font-size': 46, 'font-weight': 700, 'text-anchor': 'middle', fill: COR[i] });
+        texto(svg, x + LARG / 2, BASE + 78, d === 1 ? 'moeda' : 'moedas', { 'font-size': 22, 'text-anchor': 'middle', opacity: 0.8 });
+      });
+      lFundo = texto(svg, 660, 150, '', { 'font-size': 36, 'font-weight': 700 });
+      lParte = texto(svg, 660, 204, '', { 'font-size': 32, fill: '#FFD27A', 'font-weight': 700 });
+      FC.OPCOES.forEach((d, i) => linhas.push(texto(svg, 660, 290 + i * 62, '', { 'font-size': 32, fill: COR[i], 'font-weight': 700 })));
+      lTodos = texto(svg, 660, 520, '', { 'font-size': 28, opacity: 0.9 });
+    }
+    return {
+      preparar: base,
+      aoVivo: null,
+      repetir: function (res, dizer) {
+        base();
+        const n = res.length, c = FC.OPCOES.map(d => res.filter(r => r.d.d === d).length), soma = res.reduce((t, r) => t + r.d.d, 0), parte = n ? 2 * soma / n : 0, maior = Math.max(1, c[0], c[1], c[2]);
+        const fica = FC.OPCOES.map(d => FC.fica(o.modo, d, parte));
+        if (dizer) dizer('Primeiro: o que cada país decidiu, em segredo.');
+        return new Promise(resolve => {
+          let passo = 0;
+          (function mais() {
+            if (passo < 3) {
+              const h = ALT * c[passo] / maior; barras[passo].setAttribute('y', BASE - h); barras[passo].setAttribute('height', h); contas[passo].textContent = String(c[passo]); contas[passo].setAttribute('y', Math.min(BASE - 14, BASE - h + 50));
+              contas[passo].setAttribute('fill', h > 70 ? '#1E2A33' : '#F6F3EC'); som(440 + passo * 160, 0.14, 0.07); passo++; return setTimeout(mais, 900);
+            }
+            if (passo === 3) { lFundo.textContent = 'Fundo: ' + soma + ' moedas × 2 = ' + 2 * soma; if (dizer) dizer('O fundo duplica…'); som(880, 0.2, 0.08); passo++; return setTimeout(mais, 1500); }
+            if (passo === 4) { lParte.textContent = 'Cada país recebe ' + virg(parte, parte % 1 ? 1 : 0) + ', tenha dado ou não'; if (dizer) dizer('…e é dividido por todos.'); som(990, 0.2, 0.08); passo++; return setTimeout(mais, 1700); }
+            if (passo < 8) {
+              const i = passo - 5;
+              if (c[i]) linhas[i].textContent = 'Quem ' + NOME[i] + ' ficou com ' + virg(fica[i], fica[i] % 1 ? 1 : 0);
+              else linhas[i].textContent = '';
+              if (c[i]) som(520 + i * 120, 0.14, 0.07);
+              passo++; return setTimeout(mais, c[i] ? 1100 : 50);
+            }
+            lTodos.textContent = 'Se todos tivessem dado tudo: 20 moedas para cada um.';
+            const melhor = fica[0] > fica[2] && c[0] && c[2];
+            const frase = !soma ? 'Ninguém pôs nada no fundo: cada país ficou com as suas <b>10 moedas</b>. Com cooperação total, seriam 20.'
+              : c[2] === n ? 'Todos deram tudo: cada país ficou com <b>20 moedas</b>, o dobro. É o melhor resultado para o grupo.'
+              : o.modo === 'tratado' ? 'Com o tratado, quem não cumpriu pagou a multa de ' + FC.MULTA + ': quem deu tudo ficou com <b>' + virg(fica[2], fica[2] % 1 ? 1 : 0) + '</b>, mais do que os outros. Deixou de compensar ficar de fora.'
+              : melhor ? 'Quem não deu nada ficou com <b>' + virg(fica[0], fica[0] % 1 ? 1 : 0) + '</b>; quem deu tudo, com <b>' + virg(fica[2], fica[2] % 1 ? 1 : 0) + '</b>. Quem não coopera ganha mais… enquanto houver quem pague.'
+              : 'Cada país recebeu <b>' + virg(parte, parte % 1 ? 1 : 0) + '</b> do fundo. Se todos tivessem dado tudo, seriam 20.';
+            resolve({ frase: frase, linha: [FC.MODOS[o.modo], n, c[2], c[0], c[2] ? virg(fica[2], fica[2] % 1 ? 1 : 0) : '–', c[0] ? virg(fica[0], fica[0] % 1 ? 1 : 0) : '–'] });
+          })();
+        });
+      }
+    };
+  };
+})();
