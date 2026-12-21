@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="filme.css">
 <link rel="stylesheet" href="diagramas.css">
+<link rel="stylesheet" href="crise2008.css">
 </head>
 <body>
 
@@ -785,7 +786,7 @@
     <ol class="indice">
       <li style="--i:0"><a href="#bolsa"><b>A Bolsa</b><span>comprar barato, vender caro</span></a></li>
       <li style="--i:1"><a href="#crash"><b>1929</b><span>de Nova Iorque para o mundo</span></a></li>
-      <li style="--i:5"><a href="#crise"><b>A crise de 2008</b><span>uma crise que deu a volta ao mundo</span></a></li>
+      <li style="--i:5"><a href="#aula-5b"><b>A crise de 2008</b><span>nas duas aulas seguintes: 5B e 5C</span></a></li>
       <li style="--i:2"><a href="#deslocalizar"><b>A fábrica muda de país</b><span>a deslocalização</span></a></li>
     </ol>
   </div>
@@ -868,15 +869,6 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="crise" data-src="a5-crise" data-nav="Diagrama: a crise de 2008" data-cap="A crise de 2008">
-  <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 5 · Diagrama</p>
-    <h2>Como é que casas na América tiram empregos em Portugal?</h2></div>
-    <div class="dg-palco" data-dg="cadeia" data-cadeia="crise"></div>
-    <div class="dg-rodape"></div>
-  </div>
-</article>
-
 <article class="slide cine tabuleiro m3d" id="deslocalizar" data-src="a5-deslocalizar" data-nav="Animação: a fábrica muda de país" data-cap="Deslocalização">
   <div class="cine-corpo">
     <div class="palco"></div>
@@ -939,6 +931,321 @@
     <div class="q"><p>Qual é a ordem correta das três fases do capitalismo?</p>
       <div class="opts"><button>industrial, comercial, financeiro</button><button data-ok>comercial, industrial, financeiro</button><button>financeiro, comercial, industrial</button></div>
       <p class="why">Primeiro o comércio (séculos XV a XVIII), depois a fábrica (fim do XVIII e XIX), por fim as finanças (XX e XXI).</p></div>
+  </div>
+</article>
+</section>
+
+
+<!-- ======================= AULAS 5B E 5C: A CRISE DE 2008 ======================= -->
+<!-- Added on 21 December 2026, between lessons 5 and 6, without renumbering the others: two lessons on the 2008 crisis.
+     The eight animations c08-… are the ones of «O papel das organizações internacionais» (11.º ano), which came from
+     CLC 6: same crise2008.js and crise2008.css. New here: the diagram `banco`, the map chapter `contagio` (how the
+     crisis left the United States: finance, trade, confidence) and the class game «A Bolsa» (comum/jogos.js). -->
+<section class="lesson" data-title="Aula 5B · A crise de 2008: a bolha">
+
+<article class="slide cine abertura" id="aula-5b" data-src="a5b" data-nav="Abertura da aula 5B" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 5B · Estados Unidos, 2000 a 2008</p>
+    <h2 class="display">A crise de 2008: a bolha</h2>
+    <p class="lead">Como é que o preço das casas deita abaixo um banco?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#banco"><b>O banco</b><span>como ganha dinheiro, e do que depende</span></a></li>
+      <li style="--i:1"><a href="#c08-abertura"><b>As casas sobem sempre?</b><span>Estados Unidos, 2000 a 2012</span></a></li>
+      <li style="--i:2"><a href="#c08-longo"><b>Apostar e emprestar</b><span>posição longa, posição curta, obrigação</span></a></li>
+      <li style="--i:3"><a href="#c08-hipotecaria"><b>Hipotecas em pacote</b><span>o risco passa de mão em mão</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine dg" id="banco" data-src="a5b-banco" data-nav="Diagrama: como ganha dinheiro um banco?" data-cap="O banco">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 5B · Diagrama</p>
+    <h2>Antes de mais: como é que um banco ganha dinheiro?</h2></div>
+    <div class="dg-palco" data-dg="cadeia" data-cadeia="banco"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide" id="c08-abertura" data-src="a5b-c08-abertura" data-nav="2008: quando as casas deitaram abaixo os bancos">
+  <p class="kicker">Aula 5B · A crise de 2008</p>
+  <h2>Como é que o preço das casas deitou abaixo os bancos?</h2>
+  <div class="cols" style="--n:2">
+    <div class="card peach"><p class="label">Estados Unidos, 2000 a 2006</p><p>Os preços das casas <b>duplicam</b>. Toda a gente compra: «as casas sobem sempre».</p></div>
+    <div class="card sky" data-step="1"><p class="label">2006 a 2012</p><p>Os preços caem <b>cerca de um terço</b>. Em setembro de 2008, vão à falência bancos que pareciam indestrutíveis.</p></div>
+  </div>
+  <div class="c08-mapa" data-step="2"><span>O banco</span><i>→</i><span>Longo ou curto</span><i>→</i><span>Obrigação</span><i>→</i><span>Hipotecas em pacote</span><i>→</i><span>Fatias</span><i>→</i><span>CDO</span><i>→</i><span>Apostas</span><i>→</i><span>A bolha</span><i>→</i><span>O mundo</span></div>
+  <div class="card navy" data-step="3"><p class="label c08-luz">O filme</p><p class="c08-filme-txt"><b>A Queda de Wall Street</b> (<i>The Big Short</i>, de Adam McKay, 2015) conta a história de quem percebeu a tempo e apostou que tudo ia cair.</p>
+  <div class="c08-filme"><a class="btn" href="https://www.youtube.com/watch?v=xbiDrzTd8fE" target="_blank" rel="noopener">Ver o excerto 1</a><a class="btn" href="https://www.youtube.com/watch?v=A25EUhZGBws&amp;t=1s" target="_blank" rel="noopener">Ver o excerto 2</a></div></div>
+  <p class="take" data-step="4">Uma crise que começou nas casas dos Estados Unidos chegou ao mundo inteiro. Como?</p>
+  <p class="src">Preços das casas: índice S&amp;P/Case-Shiller nacional (S&amp;P Indices, comunicado de 28 de fevereiro de 2012).</p>
+</article>
+
+<article class="slide c08-slide" id="c08-longo" data-src="a5b-c08-longo" data-nav="2008 · Longo ou curto?">
+<p class="kicker">A crise de 2008 · 1 de 8</p>
+<h2>Apostar na subida ou na descida?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="longo"></div>
+  <div class="c08-leg">
+    <p><time>Hoje</time>Lembras-te das ações da aula 5? Uma ação de uma padaria custa hoje <b>100 €</b>. Ninguém sabe quanto vai custar daqui a um ano. Há duas maneiras de apostar.</p>
+    <p data-step="1"><time>Posição longa</time>A Ana acha que vai subir: <b>compra hoje</b> por 100 €. Se o preço for para 150 €, vende e ganha <b>50 €</b>.</p>
+    <p data-step="2"><time>Posição longa</time>Mas se o preço cair para 60 €, a ação dela vale menos: perde <b>40 €</b>.</p>
+    <p data-step="3"><time>Posição curta</time>Quem acha que vai descer faz ao contrário: <b>vende hoje</b> por 100 € e compra mais tarde. Se o preço cair para 60 €, ganha <b>40 €</b>.</p>
+    <p data-step="4"><time>Posição curta</time>Mas se o preço subir para 150 €, tem de comprar mais caro do que vendeu: perde <b>50 €</b>.</p>
+    <p data-step="5"><time>Experimenta</time>Mexe no preço. Na posição longa, o pior é perder os 100 €. E na posição curta, quanto se pode perder se o preço não parar de subir?</p>
+    <div class="quadro-def" data-step="6"><span class="qd-term">Posição longa</span><span class="qd-eq">=</span><span class="qd-part">comprar agora</span><span class="qd-op">→</span><span class="qd-part">ganha se o preço subir</span></div>
+    <div class="quadro-def" data-step="7"><span class="qd-term">Posição curta</span><span class="qd-eq">=</span><span class="qd-part">vender agora</span><span class="qd-op">→</span><span class="qd-part">ganha se o preço descer</span></div>
+  </div>
+</div>
+</article>
+<article class="slide c08-slide" id="c08-short" data-src="a5b-c08-short" data-nav="2008 · Vender o que não se tem">
+<p class="kicker">A crise de 2008 · 2 de 8</p>
+<h2>Como se vende uma ação que não se tem?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="short" role="img" aria-label="Animação 3D: a Ana pede uma ação emprestada à D. Rosa, vende-a ao Tiago, compra-a mais barata e devolve-a"></div>
+  <div class="c08-leg">
+    <p><time>A ideia</time>A Ana acha que a padaria vai perder valor. Quer vender agora, a 100 €. Mas não tem nenhuma ação. A D. Rosa tem.</p>
+    <p data-step="1"><time>1 · Pedir emprestado</time>A Ana <b>pede a ação emprestada</b> à D. Rosa. Promete devolvê-la mais tarde e paga uma pequena taxa pelo empréstimo.</p>
+    <p data-step="2"><time>2 · Vender</time>A Ana <b>vende logo</b> a ação ao Tiago, por 100 €. Fica com 100 € no bolso… e a dever uma ação.</p>
+    <p data-step="3"><time>3 · Esperar</time>O tempo passa. A padaria perde clientes e o preço da ação <b>cai para 60 €</b>.</p>
+    <p data-step="4"><time>4 · Comprar de novo</time>A Ana <b>compra uma ação</b> na bolsa por 60 €. Dos 100 €, sobram-lhe 40 €.</p>
+    <p data-step="5"><time>5 · Devolver</time>Devolve a ação à D. Rosa. A dívida está paga e a Ana ficou com <b>40 € de lucro</b> (menos a taxa). Ganhou com a descida.</p>
+    <p data-step="6"><time>E se corre mal?</time>Se o preço tivesse <b>subido para 150 €</b>, a Ana teria de comprar a ação por 150 €: perdia 50 €. O preço pode subir sem limite, por isso a perda também.</p>
+    <div class="quadro-def" data-step="7"><span class="qd-term">Venda a descoberto</span><span class="qd-eq">=</span><span class="qd-part">vender uma ação emprestada</span><span class="qd-op">→</span><span class="qd-part">recomprá-la mais barata</span><span class="qd-op">→</span><span class="qd-part">e devolvê-la</span></div>
+  </div>
+</div>
+</article>
+<article class="slide c08-slide" id="c08-obrigacao" data-src="a5b-c08-obrigacao" data-nav="2008 · O que é uma obrigação?">
+<p class="kicker">A crise de 2008 · 3 de 8</p>
+<h2>Porque é que alguém compra uma dívida?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="obrigacao" role="img" aria-label="Animação 3D: a Ana empresta dinheiro à padaria, recebe um papel e juros todos os anos"></div>
+  <div class="c08-leg">
+    <p><time>O pedido</time>A padaria precisa de <b>1 000 €</b> para um forno novo. Em vez de vender ações, pede dinheiro emprestado.</p>
+    <p data-step="1"><time>O empréstimo</time>A Ana empresta os 1 000 €. Em troca, recebe um papel que prova a dívida: uma <b>obrigação</b>.</p>
+    <p data-step="2"><time>Os juros</time>Todos os anos, a padaria paga à Ana <b>50 € de juros</b> (5%). O juro é o preço de usar o dinheiro de outra pessoa.</p>
+    <p data-step="3"><time>O fim do prazo</time>Ao fim de três anos, a padaria devolve os 1 000 €. A Ana recebeu, ao todo, <b>1 150 €</b>.</p>
+    <p data-step="4"><time>Vender a dívida</time>E se a Ana precisar do dinheiro antes? <b>Vende o papel</b> ao Tiago. Agora é o Tiago que recebe os juros: comprou uma dívida.</p>
+    <p data-step="5"><time>O risco</time>Uma padaria sólida consegue dinheiro a 3%. Uma padaria em dificuldades tem de oferecer <b>12%</b>, senão ninguém lhe empresta.</p>
+    <p data-step="6"><time>O risco</time>O Tiago recebia quatro vezes mais… até a padaria fechar. <b>Mais juro quer dizer mais risco</b> de perder tudo.</p>
+    <div class="quadro-def" data-step="7"><span class="qd-term">Obrigação</span><span class="qd-eq">=</span><span class="qd-part">um empréstimo em papel</span><span class="qd-op">→</span><span class="qd-part">paga juros todos os anos</span><span class="qd-op">→</span><span class="qd-part">e devolve o dinheiro no fim</span></div>
+  </div>
+</div>
+</article>
+<article class="slide c08-slide" id="c08-hipotecaria" data-src="a5b-c08-hipotecaria" data-nav="2008 · Hipotecas em pacote">
+<p class="kicker">A crise de 2008 · 4 de 8</p>
+<h2>Para onde vai a prestação da casa?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="hipotecaria" role="img" aria-label="Animação 3D: uma família, o banco, um pacote de hipotecas e três investidores"></div>
+  <div class="c08-leg">
+    <p><time>A hipoteca</time>Uma família quer uma casa de 200 mil €. O banco empresta o dinheiro. A casa fica como garantia: é a <b>hipoteca</b>.</p>
+    <p data-step="1"><time>A prestação</time>Todos os meses, a família paga a <b>prestação</b>: um bocado do empréstimo e os juros. O banco só recupera tudo ao fim de 30 anos.</p>
+    <p data-step="2"><time>O pacote</time>O banco não quer esperar 30 anos. Junta <b>milhares de hipotecas</b> num só pacote.</p>
+    <p data-step="3"><time>A venda</time>E vende o pacote a investidores de todo o mundo. Chama-se <b>obrigação hipotecária</b>. O banco recebe o dinheiro todo de uma vez.</p>
+    <p data-step="4"><time>O caminho do dinheiro</time>Agora as prestações das famílias já não ficam no banco: <b>vão para os investidores</b>.</p>
+    <p data-step="5"><time>O perigo</time>Se uma família deixar de pagar, quem perde é o investidor, não o banco. O banco ganha por <b>cada empréstimo que faz</b>, seja bom ou mau.</p>
+    <div class="quadro-def" data-step="6"><span class="qd-term">Obrigação hipotecária</span><span class="qd-eq">=</span><span class="qd-part">milhares de créditos à habitação num pacote</span><span class="qd-op">→</span><span class="qd-part">quem a compra recebe as prestações</span></div>
+  </div>
+</div>
+</article>
+<article class="slide c08-slide" id="c08-tranches" data-src="a5b-c08-tranches" data-nav="2008 · Fatias: quem recebe primeiro?">
+<p class="kicker">A crise de 2008 · 5 de 8</p>
+<h2>Quem recebe primeiro? Quem perde primeiro?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="tranches" role="img" aria-label="Animação 3D: vinte casas pagam a um pacote dividido em três fatias que enchem de cima para baixo"></div>
+  <div class="c08-leg">
+    <p><time>O pacote</time>As prestações de 20 famílias (na realidade, milhares) entram no pacote. Mas nem todos os investidores aceitam o mesmo risco.</p>
+    <p data-step="1"><time>As fatias</time>O pacote é cortado em <b>três fatias</b> (em inglês, <i>tranches</i>). As agências de notação dão uma nota a cada uma: AAA é a nota máxima.</p>
+    <p data-step="2"><time>A fila</time>O dinheiro entra por cima. Primeiro enche a fatia <b>AAA</b>, depois a <b>BBB</b>. Só o que sobra chega à fatia de baixo.</p>
+    <p data-step="3"><time>O prémio</time>Quem fica no fim da fila corre mais risco. Por isso recebe <b>mais juro</b>: 15% em baixo, 4% em cima.</p>
+    <p data-step="4"><time>As primeiras falhas</time>Duas famílias em vinte deixam de pagar. Falta 10% do dinheiro: <b>a fatia de baixo não recebe nada</b>. As outras nem dão por isso.</p>
+    <p data-step="5"><time>Experimenta</time>Quantas famílias têm de deixar de pagar para a fatia AAA começar a perder?</p>
+    <div class="quadro-def" data-step="6"><span class="qd-term">Fatia</span><span class="qd-eq">=</span><span class="qd-part">uma parte do pacote com um lugar na fila</span><span class="qd-op">→</span><span class="qd-part">no fim da fila: mais juro e mais risco</span></div>
+  </div>
+</div>
+<p class="src">Modelo ilustrativo: fatias de 70%, 20% e 10% e juros de 4%, 8% e 15%.</p>
+</article>
+
+<article class="slide" id="revisao-5b" data-nav="Revisão da aula 5B">
+  <p class="kicker">Revisão · Aula 5B · para estudar em casa</p>
+  <h2>A bolha: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="V"><p>Um banco empresta dinheiro que não é dele: é dos depositantes e de outros bancos.</p><p class="why">Verdadeiro: por isso depende da confiança. Ganha a diferença entre o juro que cobra e o juro que paga.</p></div>
+    <div class="q" data-answer="F"><p>Quem tem uma posição curta ganha quando o preço sobe.</p><p class="why">Falso: ganha quando o preço desce. Vende agora e compra mais tarde, mais barato.</p></div>
+    <div class="q" data-answer="V"><p>Uma obrigação é um empréstimo em papel: paga juros todos os anos e devolve o dinheiro no fim.</p><p class="why">Verdadeiro: e quanto maior o risco de não pagar, maior o juro que tem de oferecer.</p></div>
+    <div class="q" data-answer="F"><p>Quando o banco vende as hipotecas num pacote, continua a ser ele a perder se as famílias não pagarem.</p><p class="why">Falso: quem perde é o investidor que comprou o pacote. Por isso o banco deixou de ter cuidado com os empréstimos que fazia.</p></div>
+    <div class="q" data-answer="V"><p>Num pacote cortado em fatias, a fatia de baixo é a primeira a perder e a que paga mais juro.</p><p class="why">Verdadeiro: fica no fim da fila. Mais juro quer dizer mais risco.</p></div>
+  </div>
+</article>
+</section>
+
+
+<section class="lesson" data-title="Aula 5C · A crise de 2008: o contágio">
+
+<article class="slide cine abertura" id="aula-5c" data-src="a5c" data-nav="Abertura da aula 5C" data-cap="Abertura">
+  <div class="cine-corpo">
+    <p class="kicker">Aula 5C · De 2008 a 2013</p>
+    <h2 class="display">A crise de 2008: o contágio</h2>
+    <p class="lead">Como é que uma família que deixa de pagar a casa, nos Estados Unidos, fecha uma fábrica na China e traz a troika a Portugal?</p>
+    <ol class="indice">
+      <li style="--i:0"><a href="#c08-cdo"><b>Pacotes de pacotes</b><span>o CDO e as apostas</span></a></li>
+      <li style="--i:1"><a href="#c08-bolha"><b>A bolha rebenta</b><span>2006 a 2008</span></a></li>
+      <li style="--i:2"><a href="#contagio"><b>Três caminhos</b><span>as finanças, o comércio, a confiança</span></a></li>
+      <li style="--i:3"><a href="#bolsa-jogo"><b>A Bolsa</b><span>jogo: tens 1000 € em 2006</span></a></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide c08-slide" id="c08-cdo" data-src="a5b-c08-cdo" data-nav="2008 · CDO: o pacote dos restos">
+<p class="kicker">A crise de 2008 · 6 de 8</p>
+<h2>O que se faz às fatias que ninguém quer?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="cdo" role="img" aria-label="Animação 3D: as fatias BBB de vários pacotes juntam-se num pacote novo, o CDO, e depois num CDO de CDO"></div>
+  <div class="c08-leg">
+    <p><time>O problema</time>As fatias AAA vendem-se bem. As fatias <b>BBB</b>, mais arriscadas, ficam por vender.</p>
+    <p data-step="1"><time>A ideia</time>O banco junta as fatias BBB de centenas de pacotes e faz com elas um <b>pacote novo</b>.</p>
+    <p data-step="2"><time>O CDO</time>O pacote novo chama-se <b>CDO</b> e é cortado outra vez em fatias. A de cima recebe a nota AAA: «não vão falhar todas ao mesmo tempo».</p>
+    <p data-step="3"><time>O engano</time>Mas são todas feitas do mesmo: hipotecas de risco. Com 4 em 20 famílias sem pagar, a AAA verdadeira recebe tudo. A «AAA» do CDO já <b>perde quase um terço</b>.</p>
+    <p data-step="4"><time>Experimenta</time>Com quantas famílias sem pagar é que a «AAA» do CDO fica a zero? E a AAA do primeiro pacote?</p>
+    <p data-step="5"><time>CDO de CDO</time>E com as fatias BBB dos CDO faz-se <b>outro CDO</b>. Cada andar é mais frágil: uma pequena falha em baixo deita abaixo tudo o que está em cima.</p>
+    <div class="quadro-def" data-step="6"><span class="qd-term">CDO</span><span class="qd-eq">=</span><span class="qd-part">um pacote feito de fatias arriscadas de outros pacotes</span><span class="qd-op">→</span><span class="qd-part">parece seguro, mas falha todo ao mesmo tempo</span></div>
+  </div>
+</div>
+<p class="src">CDO: do inglês <i>collateralized debt obligation</i> (obrigação garantida por dívidas). Modelo ilustrativo, com as mesmas fatias de 70%, 20% e 10%.</p>
+</article>
+<article class="slide c08-slide" id="c08-apostas" data-src="a5b-c08-apostas" data-nav="2008 · Apostas sobre apostas">
+<p class="kicker">A crise de 2008 · 7 de 8</p>
+<h2>Como se aposta contra as casas?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="apostas" role="img" aria-label="Animação 3D: um investidor e um banco apostam sobre as obrigações hipotecárias; à volta, outros apostam sobre essa aposta"></div>
+  <div class="c08-leg">
+    <p><time>O problema</time>Um investidor percebe que as hipotecas vão falhar. Quer uma posição curta. Mas não dá para pedir casas emprestadas e vendê-las.</p>
+    <p data-step="1"><time>O seguro</time>Então compra um <b>seguro</b> ao banco: paga um prémio todos os meses. Se as obrigações falharem, o banco paga-lhe uma fortuna. É como fazer um seguro de incêndio à casa do vizinho.</p>
+    <p data-step="2"><time>O outro lado</time>O banco aceita com gosto. O preço das casas nunca tinha caído no país inteiro: para o banco, é <b>dinheiro fácil</b>.</p>
+    <p data-step="3"><time>Apostas ao lado</time>Outros investidores apostam sobre esta aposta: uns que o banco ganha, outros que perde. Como numa mesa de jogo, quando quem está a ver aposta em quem vai ganhar a mão.</p>
+    <p data-step="4"><time>Apostas sobre apostas</time>E outros apostam sobre essas apostas. É o <b>CDO sintético</b>: um pacote feito de apostas, sem nenhuma casa lá dentro. No filme, o dinheiro em jogo chega a ser <b>20 vezes</b> o valor das hipotecas.</p>
+    <p data-step="5"><time>A cascata</time>Quando as hipotecas falham, caem todas as apostas penduradas nelas. As perdas são muito maiores do que o valor das casas.</p>
+    <div class="quadro-def" data-step="6"><span class="qd-term">CDO sintético</span><span class="qd-eq">=</span><span class="qd-part">apostas sobre apostas</span><span class="qd-op">→</span><span class="qd-part">multiplicam as perdas para lá do valor das casas</span></div>
+  </div>
+</div>
+<p class="src">O seguro chama-se, em inglês, <i>credit default swap</i> (seguro contra o incumprimento de um crédito). O valor de 20 vezes é o que se diz no filme.</p>
+</article>
+<article class="slide c08-slide" id="c08-bolha" data-src="a5b-c08-bolha" data-nav="2008 · A bolha rebenta">
+<p class="kicker">A crise de 2008 · 8 de 8</p>
+<h2>Como é que a bolha encheu e rebentou?</h2>
+<div class="c08">
+  <div class="c08-palco" data-cena="bolha" role="img" aria-label="Animação 3D: um bairro de casas cujo preço sobe dentro de uma bolha, que rebenta; cinco peças de dominó caem"></div>
+  <div class="c08-leg">
+    <p><time>Estados Unidos · ano 2000</time>Os juros estão baixos. Compra casa quem consegue crédito: quem tem emprego, rendimento e dinheiro para a entrada.</p>
+    <p data-step="1"><time>Crédito fácil</time>Os bancos passam a emprestar a quase toda a gente, mesmo sem rendimento certo: é o crédito de alto risco (<b>subprime</b>). Porquê? Porque vendem logo a hipoteca no pacote.</p>
+    <p data-step="2"><time>A procura dispara</time>Muito mais compradores para as mesmas casas: <b>a procura sobe e os preços sobem</b>.</p>
+    <p data-step="3"><time>A bolha · 2006</time>Em seis anos, os preços duplicam. Compra-se para revender mais caro: «as casas sobem sempre». Os preços já não dependem do que as famílias podem pagar.</p>
+    <p data-step="4"><time>2007</time>Muitos créditos tinham juros baixos só nos dois primeiros anos. Depois, <b>a prestação dispara</b>. As famílias deixam de conseguir pagar.</p>
+    <p data-step="5"><time>A bolha rebenta</time>As casas penhoradas vão para venda e os bancos fecham o crédito: mais oferta e menos procura. <b>Os preços caem cerca de um terço.</b> Muitas casas passam a valer menos do que a dívida.</p>
+    <p data-step="6"><time>O dominó · 2008</time>Sem prestações, caem as obrigações hipotecárias, os CDO, as apostas… e os bancos que as tinham.</p>
+    <p data-step="7"><time>O fim</time>Quem tinha uma posição curta ganhou fortunas: é a história do filme. Milhões de famílias perderam a casa ou o emprego. <b>E como é que uma crise nas casas dos Estados Unidos chegou ao mundo inteiro?</b></p>
+    <div class="quadro-def" data-step="8"><span class="qd-term">Bolha</span><span class="qd-eq">=</span><span class="qd-part">os preços sobem porque todos esperam que subam</span><span class="qd-op">→</span><span class="qd-part">até deixar de haver quem compre</span></div>
+  </div>
+</div>
+<p class="src">Preços: índice S&P/Case-Shiller nacional (S&P Indices, comunicado de 28 de fevereiro de 2012: menos 33,8% desde o máximo do 2.º trimestre de 2006). Cronologia: Federal Reserve History, «Subprime Mortgage Crisis»; FDIC, <i>Crisis and Response: An FDIC History, 2008–2013</i>. O valor de 2004 é aproximado.</p>
+</article>
+
+<article class="slide cine tabuleiro m3d" id="contagio" data-src="a5c-contagio" data-nav="Animação: a crise dá a volta ao mundo" data-cap="O contágio">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div><p class="kicker">Aula 5C · Animação</p>
+    <h2>Como é que a crise saiu dos Estados Unidos?</h2></div>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>15 de setembro de 2008</time>Vai à falência o <b>Lehman Brothers</b>, um dos maiores bancos dos Estados Unidos. É o dominó da animação anterior a chegar aos bancos.</p>
+        <p class="nota aviso" data-em="leh" data-t="1.6" data-ate="2"><b>Lehman Brothers</b><small>Nova Iorque</small></p>
+        <p class="nota" data-em="@esq" data-t="3.2">Tinha comprado milhares de milhões em pacotes de hipotecas.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>1.º caminho · as finanças</time>Os pacotes de hipotecas americanas tinham sido vendidos a <b>bancos de todo o mundo</b>. Quando perdem valor, as perdas aparecem em Londres, em Frankfurt, em Tóquio.</p>
+        <p class="nota" data-em="b1" data-t="1.6" data-lado="cima" data-ate="2">banco em Londres</p>
+        <p class="nota" data-em="b2" data-t="2.4" data-lado="baixo" data-ate="2">banco em Frankfurt</p>
+        <p class="nota" data-em="b3" data-t="3.2" data-ate="2">banco em Tóquio</p>
+        <p class="nota conceito" data-em="@esq" data-t="5"><b>Globalização financeira</b>O dinheiro circula entre países em segundos. <em>As perdas também.</em></p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>O crédito seca</time>Nenhum banco sabe quais dos outros têm pacotes maus. Com medo, os bancos <b>deixam de emprestar</b> uns aos outros, às empresas e às famílias.</p>
+        <p class="nota aviso" data-em="~78,-14" data-t="2.2">Sem crédito, uma empresa não consegue comprar matérias-primas nem pagar salários.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>2.º caminho · o comércio</time>Sem crédito e com medo, americanos e europeus compram menos. As fábricas que exportam ficam <b>sem encomendas</b>.</p>
+        <p class="nota" data-em="fab" data-t="1.6" data-lado="baixo">fábrica na China<small>produz para exportar</small></p>
+        <p class="nota" data-em="roterdao" data-t="2.8" data-lado="cima">porto de Roterdão<small>a porta da Europa</small></p>
+        <p class="nota num" data-em="60,12" data-t="4.2" data-lado="baixo"><b>−12 %</b>comércio mundial em 2009</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>3.º caminho · a confiança</time>Em todo o lado, famílias e empresas adiam compras e investimentos. Em 2009, o mundo vive a <b>pior recessão desde a Segunda Guerra Mundial</b>.</p>
+        <p class="nota" data-em="@esq" data-t="1.8">A vermelho: países onde a economia <b>encolheu</b> em 2009.</p>
+        <p class="nota" data-em="~112,-8" data-t="3.4">A amarelo: China e Índia<small>continuam a crescer, mas menos</small></p>
+        <p class="nota conceito" data-em="@dir" data-t="5"><b>Recessão</b>Quando a economia <em>encolhe</em>: produz-se menos riqueza e perdem-se empregos.</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>2010 · a crise chega aos Estados</time>Para salvar bancos e empregos, os Estados gastam mais e recebem menos impostos: as <b>dívidas públicas</b> disparam. Quem lhes empresta exige juros cada vez mais altos.</p>
+        <p class="nota aviso" data-em="GR" data-t="1.8" data-lado="dir">Grécia<small>pede ajuda em maio de 2010</small></p>
+        <p class="nota aviso" data-em="IE" data-t="2.8" data-lado="cima">Irlanda<small>novembro de 2010</small></p>
+        <p class="nota aviso" data-em="PT" data-t="3.8" data-lado="esq">Portugal<small>abril de 2011</small></p>
+      </div>
+      <div class="cena" data-step="6">
+        <p class="fala"><time>2011 a 2014 · Portugal</time>Portugal recebe <b>78 mil milhões de euros</b> da União Europeia e do FMI, em troca de cortes: são os anos da <b>troika</b>. O desemprego sobe e muitos jovens emigram.</p>
+        <p class="nota num" data-em="des" data-t="1.8" data-lado="esq"><b>16,3 %</b>de desemprego em 2013</p>
+        <p class="nota num" data-em="paris" data-t="3.4" data-lado="dir"><b>120 mil</b>pessoas saíram de Portugal em 2013</p>
+      </div>
+      <div class="cena" data-step="7">
+        <p class="fala"><time>O que fica</time>Os mesmos fios que levam mercadorias, dinheiro e notícias a todo o mundo levaram a crise. Numa economia global, <b>ninguém fica de fora</b>.</p>
+        <p class="nota" data-em="US" data-t="1.4" data-lado="baixo">onde começou<small>casas e bancos</small></p>
+        <p class="nota" data-em="CN" data-t="2.4" data-lado="baixo">onde as fábricas pararam</p>
+        <p class="nota" data-em="PT" data-t="3.4" data-lado="baixo">onde chegou a troika</p>
+        <p class="nota conceito" data-em="@centro" data-t="5"><b>Contágio</b>Quando a crise de um país passa para os outros: pelos <em>bancos</em>, pelo <em>comércio</em> e pela <em>confiança</em>.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine dg" id="crise" data-src="a5-crise" data-nav="Diagrama: a crise de 2008" data-cap="A crise de 2008">
+  <div class="cine-corpo">
+    <div class="dg-topo"><p class="kicker">Aula 5C · O resumo em seis passos</p>
+    <h2>Como é que casas na América tiram empregos em Portugal?</h2></div>
+    <div class="dg-palco" data-dg="cadeia" data-cadeia="crise"></div>
+    <div class="dg-rodape"></div>
+  </div>
+</article>
+
+<article class="slide" id="bolsa-jogo" data-src="a5c-bolsa" data-nav="Jogo de turma: a Bolsa, de 2006 a 2011">
+  <p class="kicker">Jogo de turma · 6 rondas · cerca de 12 minutos · no telemóvel</p>
+  <h2>Tens 1000 € em 2006. Com quanto chegas a 2011?</h2>
+  <div class="cols" style="--n:3">
+    <div class="card sky"><p class="h3"><i class="fa-solid fa-newspaper"></i> 1 · Lê a pista</p><p>Em cada ronda, o ecrã mostra <b>o que se ouve dizer</b> nesse ano.</p></div>
+    <div class="card peach"><p class="h3"><i class="fa-solid fa-coins"></i> 2 · Compra e vende</p><p>Cinco sítios para pôr o dinheiro. Cada toque em <b>+</b> ou <b>−</b> vale 100 €.</p></div>
+    <div class="card sand"><p class="h3"><i class="fa-solid fa-chart-line"></i> 3 · Vê o que aconteceu</p><p>A notícia, o gráfico e <b>quanto vale</b> agora a tua carteira.</p></div>
+  </div>
+  <p><button type="button" data-esmp-jogo="bolsa">Jogar com a turma toda</button></p>
+  <p class="take" data-step="1">Repara no gráfico: o banco português nunca vendeu uma casa nos Estados Unidos, e foi quem mais perdeu. Numa economia global, <b>o risco viaja</b>: pelas finanças, pelo comércio e pela confiança.</p>
+  <p class="src">Simulação: os cinco ativos são inventados e as subidas e descidas são ilustrativas. Seguem o sentido do que aconteceu a ativos parecidos entre 2006 e 2011, com números redondos.</p>
+</article>
+
+<article class="slide" id="bolsa-sozinho" data-src="a5c-bolsa-sozinho" data-nav="A Bolsa: jogar sozinho">
+  <p class="kicker">O mesmo jogo, num só aparelho · para jogar em casa ou todos juntos neste ecrã</p>
+  <h2>A Bolsa, de 2006 a 2011</h2>
+  <div class="bolsa-sim"></div>
+  <p class="src">Simulação com ativos inventados e variações ilustrativas.</p>
+</article>
+
+<article class="slide" id="revisao-5c" data-nav="Revisão da aula 5C">
+  <p class="kicker">Revisão · Aula 5C · para estudar em casa</p>
+  <h2>O contágio: verdadeiro ou falso?</h2>
+  <div class="quiz">
+    <div class="q" data-answer="F"><p>A crise de 2008 ficou nos Estados Unidos, porque só lá é que as casas perderam valor.</p><p class="why">Falso: os pacotes de hipotecas tinham sido vendidos a bancos de todo o mundo, que também perderam.</p></div>
+    <div class="q" data-answer="V"><p>Depois da falência do Lehman Brothers, os bancos deixaram de emprestar uns aos outros.</p><p class="why">Verdadeiro: nenhum sabia quais dos outros tinham pacotes maus. Sem crédito, as empresas também ficaram em dificuldades.</p></div>
+    <div class="q" data-answer="V"><p>Em 2009, o comércio mundial caiu cerca de 12 %.</p><p class="why">Verdadeiro: com menos compras nos Estados Unidos e na Europa, as fábricas que exportam ficaram sem encomendas.</p></div>
+    <div class="q" data-answer="F"><p>Uma recessão é um período em que a economia cresce mais depressa.</p><p class="why">Falso: é quando a economia encolhe. Produz-se menos riqueza e perdem-se empregos.</p></div>
+    <div class="q" data-answer="V"><p>Em 2011, Portugal recebeu 78 mil milhões de euros da União Europeia e do FMI.</p><p class="why">Verdadeiro: em troca de cortes e reformas, vigiados pela troika (Comissão Europeia, Banco Central Europeu e FMI).</p></div>
+    <div class="q"><p>Por que caminhos passou a crise de um país para os outros?</p>
+      <div class="opts"><button>só pelos navios</button><button data-ok>pelas finanças, pelo comércio e pela confiança</button><button>só pelas notícias</button></div>
+      <p class="why">Bancos com as mesmas perdas, fábricas sem encomendas, famílias e empresas com medo de gastar.</p></div>
   </div>
 </article>
 </section>
@@ -1506,6 +1813,7 @@
     <li>Utilizadores da internet (6 mil milhões, 2025): União Internacional das Telecomunicações, <i>Facts and Figures 2025</i>.</li>
     <li>Empresas (restaurantes, lojas, vendas, datas de abertura): relatórios anuais de 2025 e páginas oficiais da McDonald's, da Inditex e da Jerónimo Martins.</li>
     <li>Crise de 2008 e pedido de assistência de Portugal (78 mil milhões de euros, 2011): Comissão Europeia, <i>Programa de Ajustamento Económico para Portugal</i>.</li>
+    <li>Crise de 2008 (aulas 5B e 5C): preços das casas, índice S&amp;P/Case-Shiller; cronologia, Federal Reserve History e FDIC; recessão de 2009, Fundo Monetário Internacional (relatório anual de 2009); comércio mundial em 2009 (menos 12 % em volume), Organização Mundial do Comércio; desemprego em Portugal (16,3 % em 2013), Instituto Nacional de Estatística; emigração (cerca de 120 mil saídas em 2013), Observatório da Emigração.</li>
     <li>Mapa: Natural Earth (domínio público), projeção Equal Earth, que respeita as áreas dos continentes.</li>
   </ul>
 </article>
@@ -1598,6 +1906,7 @@
 <script src="assets/vendor/three.min.js"></script>
 <script src="mundo-mapa.js"></script>
 <script src="mundo3d.js"></script>
+<script src="crise2008.js"></script>   <!-- the 2008 crisis animations of lessons 5B and 5C (same file as the 11.º site and CLC 6) -->
 <!-- ferramentas comuns a todas as aulas: telemóvel em todos os questionários, respostas da turma, quadro, grafo, pergunta rápida (ver comum/LEIA-ME.md) -->
 <script src="../../comum/partilhado.js"></script>
 <script src="../../comum/aula.js"></script>

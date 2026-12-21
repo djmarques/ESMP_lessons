@@ -10,7 +10,8 @@
       só com a chave do professor).
    3. Jogos de turma (comum/jogos.js): mariposas, fábrica de sapatos e, com
       uma só função (jogoDeTurma), neurónio, reagir e decidir, treinar ao espelho
-      e perceptrão. A rede que reconhece algarismos tem a sua (secção 3d).
+      e perceptrão. A rede que reconhece algarismos tem a sua (secção 3d),
+      e a Bolsa de 2006 a 2011 também (secção 3e).
    Tudo passa pelo Google Apps Script de respostas/config.js (versão 4):
    ver comum/vivo.js para a explicação da ligação e dos seus limites.
    Sons e animações (comum/efeitos.js): música na sala de espera e durante
@@ -566,7 +567,108 @@
       const c = ctx.corpo.querySelector('.ev-controlos'); c.innerHTML = mini(); ligar(c);
     }
   }
-  const JOGOS = { mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, fundo: fundo };
+  /* =====================================================================
+     3e. A Bolsa: de 2006 a 2011 (comum/jogos.js, secção 9)
+         Seis rondas. Em cada uma: o projetor mostra a pista e abre a
+         Bolsa durante 40 segundos (cada telemóvel mexe na sua carteira e
+         envia-a); depois junta as carteiras, aplica as variações da ronda
+         e mostra a notícia, o gráfico e os cinco primeiros. O projetor é
+         quem faz as contas: o estado publicado leva a carteira de cada
+         telemóvel (`cart`), para o telemóvel a desenhar. No fim, o pódio,
+         e o valor final de cada um fica na folha «Avaliação contínua».
+     ===================================================================== */
+  async function bolsa() {
+    const B = J.bolsa, NR = B.RONDAS.length, TITULO = 'A Bolsa: de 2006 a 2011';
+    const ctx = await abrirSala(TITULO, 'jogo de turma');
+    if (!ctx) return;
+    const g = E.codigo(6), cart = {}, diario = {};          // u → carteira [dinheiro livre, 5 ativos]; u → [o que tinha e com quanto ficou, por ronda]
+    let k = -1, fechar = null;
+    const c0 = espera(ctx, '<p class="ev-info">Cada telemóvel recebe <b>1000 €</b> em 2006 e decide onde os põe: um banco americano, uma fábrica chinesa, um banco português, ouro ou uma aposta contra as casas. São <b>seis rondas</b>: em cada uma há uma pista no ecrã, ' + Math.round(B.DUR / 1000) + ' segundos para comprar e vender, e depois a notícia do que aconteceu. Ganha quem chegar a 2011 com mais dinheiro.</p><button type="button" class="ev-ir">Abrir a Bolsa · ronda 1 de ' + NR + '</button>');
+    c0.querySelector('.ev-ir').addEventListener('click', ronda);
+    ctx.tecla(e => { if (e.key === 'Enter') { const b = ctx.corpo.querySelector('.ev-ir'); if (b) { e.preventDefault(); b.click(); } } });
+    ctx.publicar({ fase: 'espera', titulo: 'Estás dentro!', msg: 'Vais receber 1000 € para investir. Olha para o ecrã da sala.' });
+
+    const copia = o => { const x = {}; Object.keys(o).forEach(u => { x[u] = o[u].slice(); }); return x; };
+    function classificacao() {
+      const l = Object.keys(cart).filter(u => ctx.fora.indexOf(u) < 0).map(u => ({ u: u, nome: ctx.lista[u] || '?', v: B.total(cart[u]) }));
+      l.sort((a, b) => b.v - a.v || String(a.nome).localeCompare(String(b.nome), 'pt'));
+      l.forEach((x, i) => { x.pos = i && l[i - 1].v === x.v ? l[i - 1].pos : i + 1; });
+      return l;
+    }
+    const lista = (l, max, ganhos) => '<ol class="ev-rank">' + l.slice(0, max).map((x, i) => '<li class="p' + (i + 1) + '" style="grid-template-columns:40px 1fr auto 150px"><span class="ev-pos">' + x.pos + '</span><span class="ev-nome">' + esc(primeiro(x.nome)) + '</span>' +
+      (ganhos && ganhos[x.u] ? '<span class="ev-ganho">' + (ganhos[x.u] > 0 ? '+' : '−') + B.euro(Math.abs(ganhos[x.u])) + '</span>' : '<span></span>') + '<b>' + B.euro(x.v) + '</b></li>').join('') + '</ol>';
+
+    async function ronda() {
+      const n = ctx.presentes().length;
+      if (!n) return alert('Ainda ninguém entrou na sala.');
+      k++; ctx.aMeio = true; ctx.aoEntrar = null;
+      ctx.presentes().forEach(u => { if (!cart[u]) cart[u] = B.nova(); });
+      const R = B.RONDAS[k], r = 'b' + k, fim = ctx.sala.agora() + B.DUR + 3000;
+      ctx.publicar({ fase: 'jogo', jogo: 'bolsa', g: g, ronda: k, passo: 'decidir', fim: fim, dur: B.DUR, cart: copia(cart) });
+      ctx.corpo.innerHTML = '<div class="ev-jogo ev-turma"><div class="ev-palco"><div class="ev-quadro"></div></div><div class="ev-lado2"><p class="ev-k">Ronda ' + (k + 1) + ' de ' + NR + ' · ' + esc(R.ano) + '</p><p class="ev-estado"></p><div class="ev-tempo"><span></span></div><p class="ev-info ev-quantos"></p><div class="ev-controlos"></div></div><div class="ev-hist"></div></div>';
+      const graf = B.grafico(ctx.corpo.querySelector('.ev-quadro')), estado = ctx.corpo.querySelector('.ev-estado'), barra = ctx.corpo.querySelector('.ev-tempo span'), quantos = ctx.corpo.querySelector('.ev-quantos'), ctl = ctx.corpo.querySelector('.ev-controlos'), hist = ctx.corpo.querySelector('.ev-hist');
+      graf.ate(k, false);
+      if (k) hist.innerHTML = '<p class="ev-k">Os cinco primeiros, até agora</p>' + lista(classificacao(), 5);
+      estado.innerHTML = '<b>O que se ouve dizer:</b> ' + R.pista;
+      ctl.innerHTML = '<button type="button" class="ev-ir">Fechar a ronda já</button>';
+      let cedo = false; ctl.querySelector('.ev-ir').addEventListener('click', () => { cedo = true; });
+      S.musica.tocar('jogo');
+      let msgs = {}, ultima = 0, tic = null;
+      while (ctx.vivo && !cedo) {                              // a Bolsa está aberta, pelo relógio do servidor
+        const resto = fim - ctx.sala.agora(), sg = Math.ceil(resto / 1000);
+        if (resto <= 0) break;
+        barra.style.width = Math.max(0, Math.min(100, resto / B.DUR * 100)) + '%';
+        if (sg <= 5 && sg >= 1 && sg !== tic) { tic = sg; S.fx.tique(sg); S.musica.tensao(true); }
+        if (Date.now() - ultima > 3000) { ultima = Date.now(); ctx.recolher(r).then(m => { if (m) { msgs = m; quantos.textContent = Object.keys(m).length + ' de ' + Object.keys(cart).length + ' já mexeram na carteira'; } }); }
+        await esperar(150);
+      }
+      if (!ctx.vivo) return;
+      S.musica.parar(); barra.style.width = '0%'; ctl.innerHTML = ''; quantos.textContent = 'A Bolsa fechou. A juntar as carteiras…';
+      if (cedo) ctx.publicar({ fase: 'jogo', jogo: 'bolsa', g: g, ronda: k, passo: 'decidir', fim: ctx.sala.agora(), dur: B.DUR, cart: copia(cart) });   // fecha também nos telemóveis
+      await esperar(cedo ? 3200 : 2200);                       // os telemóveis enviam a última mexida
+      for (let t = 0; t < 2 && ctx.vivo; t++) { const m = await ctx.recolher(r); if (m) { msgs = m; break; } await esperar(1200); }
+      if (!ctx.vivo) return;
+      // as contas: quem não enviou nada (ou enviou uma carteira impossível) fica como estava
+      const antes = {}, ganhos = {}, soma = B.ATIVOS.map(() => 0); let livre = 0;
+      Object.keys(cart).forEach(u => {
+        const m = msgs[u], a = m && B.valida(m.h, B.total(cart[u])) ? m.h : cart[u];
+        antes[u] = a.slice(); cart[u] = B.aplicar(a, k); ganhos[u] = B.total(cart[u]) - B.total(a);
+        livre += a[0]; a.slice(1).forEach((x, i) => { soma[i] += x; });
+        (diario[u] = diario[u] || [])[k] = { a: a, v: B.total(cart[u]) };
+      });
+      const l = classificacao(), lugar = {}; l.forEach(x => { lugar[x.u] = x.pos; });
+      const ultimaRonda = k === NR - 1;
+      ctx.publicar({ fase: 'jogo', jogo: 'bolsa', g: g, ronda: k, passo: ultimaRonda ? 'fim' : 'revelar', antes: antes, cart: copia(cart), lugar: lugar, n: l.length });
+      S.fx.fim(true);
+      estado.innerHTML = '<b>' + esc(R.titulo) + '.</b> ' + R.texto;
+      await graf.ate(k + 1, true);
+      if (!ctx.vivo) return;
+      const tudo = livre + soma.reduce((a, b) => a + b, 0) || 1;
+      quantos.innerHTML = 'Onde estava o dinheiro da turma: ' + B.ATIVOS.map((a, i) => ({ t: a.nome.toLowerCase(), p: Math.round(soma[i] / tudo * 100), v: B.RONDAS[k].v[i] })).concat([{ t: 'dinheiro livre', p: Math.round(livre / tudo * 100), v: 0 }]).filter(x => x.p > 0).sort((a, b) => b.p - a.p).map(x => '<b>' + x.p + ' %</b> ' + x.t).join(' · ');
+      hist.innerHTML = '<p class="ev-k">Os cinco primeiros · ' + l.length + (l.length === 1 ? ' investidor' : ' investidores') + '</p>' + lista(l, 5, ganhos);
+      ctx.aMeio = !ultimaRonda;
+      ctl.innerHTML = '<button type="button" class="ev-ir">' + (ultimaRonda ? 'Ver o pódio' : 'Ronda ' + (k + 2) + ' de ' + NR + ' →') + '</button>';
+      ctl.querySelector('.ev-ir').addEventListener('click', ultimaRonda ? podio : ronda);
+    }
+
+    function podio() {
+      const l = classificacao();
+      S.musica.parar(); S.fx.rufar(2.7);
+      setTimeout(() => { if (!ctx.vivo) return; S.fx.podio(); Festa.confete({ chuva: true, n: 240 }); const f = ctx.corpo.querySelector('.ev-fim'); if (f) f.classList.add('revelado'); }, 2750);
+      ctx.corpo.innerHTML = '<div class="ev-fim suspense"><div class="ev-podio">' + [1, 0, 2].map(i => l[i] ? '<div class="ev-degrau d' + (i + 1) + '"><span>' + esc(primeiro(l[i].nome)) + '</span><b>' + B.euro(l[i].v) + '</b><i>' + (i + 1) + '.º</i></div>' : '').join('') + '</div>' +
+        '<div class="ev-todos"><p class="ev-k">Classificação final · todos começaram com ' + B.euro(B.INICIO) + '</p>' + lista(l, 40) + '<p class="ev-info" style="margin-top:14px">' + B.moral() + '</p><p class="ev-guardar">A guardar na folha «Avaliação contínua»…</p></div></div>';
+      const gd = ctx.corpo.querySelector('.ev-guardar');
+      const linhas = l.map(x => ({ nomes: String(x.nome).split(' + '), pontos: x.v, certas: (diario[x.u] || []).filter((d, i) => d && d.v > (i ? ((diario[x.u][i - 1] || {}).v || B.INICIO) : B.INICIO)).length, total: NR,
+        jogo: B.RONDAS.map((R, i) => { const d = (diario[x.u] || [])[i]; return d ? { pergunta: R.titulo, resposta: ['dinheiro livre'].concat(B.ATIVOS.map(a => a.nome.toLowerCase())).map((t, j) => d.a[j] ? t + ' ' + d.a[j] + ' €' : '').filter(Boolean).join('; ') + ' → ' + d.v + ' €', certa: d.v >= B.total(d.a) } : { pergunta: R.titulo, resposta: '(não estava)', certa: false }; }), escrita: [] }));
+      async function guardar() {
+        if (!linhas.length) { gd.textContent = 'Ninguém jogou: nada para guardar.'; return; }
+        try { const j = await ctx.sala.lote(X.disciplina(), TITULO, linhas); if (!j || !j.ok) throw 0; gd.textContent = 'Guardado na folha «Avaliação contínua», separador «' + TITULO + '».'; }
+        catch (e) { gd.innerHTML = 'Não foi possível guardar na folha. <button type="button">Tentar outra vez</button>'; gd.querySelector('button').onclick = () => { gd.textContent = 'A guardar…'; guardar(); }; }
+      }
+      guardar();
+    }
+  }
+  const JOGOS = { mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, fundo: fundo, bolsa: bolsa };
 
   /* ---------- menu «Ao vivo» (tecla J) e botões nos slides ---------- */
   function defDoSlide() {
@@ -587,7 +689,8 @@
       '<button type="button" data-j="treino"><b>Treinar ao espelho</b><span>um gesto novo, oito alvos: a curva de aprendizagem da turma</span></button>' +
       '<button type="button" data-j="perceptrao"><b>Um neurónio que faz contas</b><span>entradas, pesos e limiar: o mesmo neurónio faz «OU» ou «E»</span></button>' +
       '<button type="button" data-j="rede"><b>A turma é uma rede</b><span>cada telemóvel é um neurónio; juntos reconhecem um algarismo</span></button>' +
-      '<button type="button" data-j="fundo"><b>O fundo comum</b><span>cada telemóvel é um país: cooperar ou ficar de fora? (tratados, organizações internacionais)</span></button></div></div>');
+      '<button type="button" data-j="fundo"><b>O fundo comum</b><span>cada telemóvel é um país: cooperar ou ficar de fora? (tratados, organizações internacionais)</span></button>' +
+      '<button type="button" data-j="bolsa"><b>A Bolsa: de 2006 a 2011</b><span>cada telemóvel tem 1000 € e seis rondas para os investir (a crise de 2008, da América ao mundo)</span></button></div></div>');
     X.abrir(ov);
     ov.querySelector('.es-x').addEventListener('click', () => X.fechar(ov));
     ov.addEventListener('click', e => {
@@ -601,5 +704,5 @@
     b.addEventListener('click', () => { const f = JOGOS[b.dataset.esmpJogo]; if (f) f(); });
   });
 
-  window.ESMP_VIVO = { quiz: quiz, ranking: ranking, mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, fundo: fundo, menu: menu };
+  window.ESMP_VIVO = { quiz: quiz, ranking: ranking, mariposas: mariposas, fabrica: fabrica, neuronio: neuronio, reflexo: reflexo, treino: treino, perceptrao: perceptrao, rede: rede, fundo: fundo, bolsa: bolsa, menu: menu };
 })();

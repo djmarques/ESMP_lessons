@@ -32,6 +32,12 @@
                           dividido por todos. O projetor mostra o que a turma
                           decidiu e com quanto ficou cada grupo (cooperação,
                           tratados, organizações internacionais).
+   ESMP.jogos.bolsa       «A Bolsa: de 2006 a 2011»: cada telemóvel tem 1000 € e seis
+                          rondas para os dividir por cinco ativos; em cada ronda há
+                          uma pista, 40 segundos para comprar e vender, e a notícia
+                          do que aconteceu (a crise de 2008). Tem a sua própria
+                          forma: telefone(host, o), grafico(host) e sozinho(host),
+                          que é o jogo completo num só aparelho, dentro de um slide.
    Os quatro primeiros têm a mesma forma: jogar(host, { modo, semente, dur, espera })
    no telemóvel e painel(host, { modo, semente, memoria }) no projetor.
    Os desenhos são feitos aqui, com as cores escritas no próprio SVG, para
@@ -1190,4 +1196,296 @@
       }
     };
   };
+
+  /* ================= 9. A Bolsa: de 2006 a 2011 (a crise de 2008) ================= */
+  /* Um simulador de bolsa muito simples, feito para as aulas sobre a crise de 2008
+     (Área de Integração, 11.º e 12.º anos). Cada jogador começa em 2006 com 1000 €
+     e, em seis rondas, decide onde os põe: cinco ativos e o dinheiro que fica no
+     bolso. Em cada ronda lê uma pista, mexe na carteira (cada toque compra ou vende
+     100 €) e depois vê o que aconteceu: a notícia e quanto subiu ou desceu cada ativo.
+       B.sozinho(host)     o jogo completo num só aparelho, dentro de um slide:
+                           <div class="bolsa-sim"></div>
+       B.telefone(host, o) o telemóvel no jogo ao vivo (respostas/vivo.js)
+       B.grafico(host, o)  o gráfico dos cinco ativos (projetor e jogo sozinho)
+     O lado do professor no jogo ao vivo está em comum/aovivo.js (secção 3e).
+     Os cinco ativos são inventados e as variações são ILUSTRATIVAS: seguem o sentido
+     do que aconteceu a ativos parecidos entre 2006 e 2011 (bancos americanos e
+     portugueses, exportadores, ouro, seguros contra o incumprimento das hipotecas),
+     com números redondos. Os factos estão nas notícias (RONDAS), com as mesmas
+     fontes dos slides da crise de 2008. Para mudar uma notícia ou uma variação,
+     basta mudar a tabela RONDAS: `v` tem a variação, em %, de cada ativo, pela
+     ordem de ATIVOS. */
+  const B = J.bolsa = { INICIO: 1000, DUR: 40000 };
+  B.ATIVOS = [
+    { nome: 'Banco americano', sub: 'Nova Iorque · cheio de pacotes de hipotecas', cor: '#2F6E9E', luz: '#8FC4E8', sigla: 'EUA' },
+    { nome: 'Fábrica chinesa', sub: 'China · vende telemóveis ao mundo inteiro', cor: '#A44A16', luz: '#F0A673', sigla: 'CHN' },
+    { nome: 'Banco português', sub: 'Lisboa · empresta às famílias e ao Estado', cor: '#3F7A4E', luz: '#9BD3A8', sigla: 'PT' },
+    { nome: 'Ouro', sub: 'o refúgio de quem tem medo', cor: '#8A6A0C', luz: '#FFD27A', sigla: 'Au' },
+    { nome: 'Aposta contra as casas', sub: 'um seguro · só paga se as hipotecas falharem', cor: '#7A4A8A', luz: '#D7B0E4', sigla: '↓' }
+  ];
+  B.RONDAS = [
+    { ano: '2006', pista: 'Nos Estados Unidos, o preço das casas duplicou em seis anos. Os bancos emprestam a quase toda a gente. Diz-se: «as casas sobem sempre».',
+      titulo: '2006: a festa continua', texto: 'Os bancos continuam a lucrar com as hipotecas. Quem apostou contra as casas pagou o prémio do seguro… e não recebeu nada.', v: [20, 15, 10, 10, -20] },
+    { ano: '2007', pista: 'Cada vez mais famílias americanas falham a prestação da casa. Há casas à venda que ninguém compra.',
+      titulo: '2007: as primeiras falhas', texto: 'Os pacotes de hipotecas começam a perder valor. Os bancos que os compraram, nos Estados Unidos e na Europa, anunciam as primeiras perdas.', v: [-25, 10, -10, 15, 60] },
+    { ano: 'Setembro de 2008', pista: 'Corre o rumor de que um dos maiores bancos de Nova Iorque não consegue pagar o que deve.',
+      titulo: '15 de setembro de 2008: o Lehman Brothers vai à falência', texto: 'Ninguém sabe que banco cai a seguir. Os bancos deixam de emprestar uns aos outros e as bolsas caem no mundo inteiro, no mesmo dia.', v: [-60, -25, -35, 5, 150] },
+    { ano: 'Fim de 2008', pista: 'Sem crédito e com medo, as famílias americanas e europeias compram menos: menos carros, menos telemóveis, menos roupa.',
+      titulo: '2009: o comércio mundial encolhe', texto: 'Menos compras, menos encomendas. As fábricas que exportam, da Alemanha à China, param máquinas e despedem. É a pior recessão mundial desde a Segunda Guerra Mundial.', v: [-15, -35, -20, 20, -30] },
+    { ano: 'Abril de 2009', pista: 'Os governos salvam bancos com dinheiro público. O G20 reúne-se em Londres e triplica o dinheiro do FMI para emprestar aos países em dificuldade.',
+      titulo: '2009 e 2010: os países respondem em conjunto', texto: 'Com os países a agir ao mesmo tempo, a confiança volta aos poucos. As bolsas dos Estados Unidos e da China recuperam. Já ninguém quer o seguro contra as casas.', v: [70, 60, 10, 15, -50] },
+    { ano: '2010', pista: 'Para travar a crise, os Estados gastaram muito e ficaram endividados. Os juros que Portugal paga para pedir dinheiro emprestado não param de subir.',
+      titulo: '2011: Portugal pede ajuda', texto: 'Portugal deixa de conseguir pedir emprestado a juros que possa pagar. Recebe 78 mil milhões de euros da União Europeia e do FMI, em troca de cortes e reformas: chega a troika.', v: [10, 10, -50, 20, -20] }
+  ];
+  B.EIXO = ['2006', 'fim de 2006', '2007', 'set. 2008', '2009', '2010', '2011'];
+  const NBSP = '\u00A0';
+  const euro = x => virg(Math.round(x)) + NBSP + '€';
+  const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + NBSP + '%';
+  const seta = v => (v > 0 ? '▲' : v < 0 ? '▼' : '■');
+  B.euro = euro; B.pct = pct;
+  B.total = h => h.reduce((a, b) => a + b, 0);
+  /** Quanto vale um toque: 100 € até a carteira chegar aos 1500 €, depois um décimo dela (arredondado às centenas). */
+  B.passo = t => (t < 1500 ? 100 : Math.round(t / 1000) * 100);
+  B.nova = () => [B.INICIO].concat(B.ATIVOS.map(() => 0));
+  /** A carteira depois da ronda k: [dinheiro livre, ativo 1, …, ativo 5], em euros inteiros. */
+  B.aplicar = (h, k) => [h[0]].concat(B.ATIVOS.map((a, i) => Math.round(h[i + 1] * (1 + B.RONDAS[k].v[i] / 100))));
+  /** Uma carteira enviada por um telemóvel é aceite se tiver o mesmo dinheiro que a carteira de partida. */
+  B.valida = (h, total) => Array.isArray(h) && h.length === B.ATIVOS.length + 1 && h.every(x => Number.isInteger(x) && x >= 0) && Math.abs(B.total(h) - total) <= 1;
+  /** Quanto valem hoje 100 € postos em cada ativo no início de 2006, depois de k rondas. */
+  B.indice = (i, k) => { let x = 100; for (let r = 0; r < k; r++) x *= 1 + B.RONDAS[r].v[i] / 100; return x; };
+
+  function estiloBolsa() {
+    if (document.getElementById('bo-css')) return;
+    const s = document.createElement('style'); s.id = 'bo-css';
+    s.textContent = [
+      '.bo{--bo-tinta:#1E2A33;--bo-papel:#fff;--bo-linha:#D9D3C5;--bo-laranja:#A44A16;font-family:Carlito,Calibri,sans-serif;color:var(--bo-tinta);text-align:left;-webkit-tap-highlight-color:transparent}',
+      '.bo *{box-sizing:border-box}',
+      '.bo-topo{display:flex;align-items:center;gap:12px;margin:0 0 8px}',
+      '.bo-ano{font:700 15px Carlito,Calibri,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--bo-tinta);color:#fff;border-radius:99px;padding:4px 12px;white-space:nowrap}',
+      '.bo-tempo{flex:1;height:10px;border-radius:5px;background:var(--bo-linha);overflow:hidden}.bo-tempo i{display:block;height:100%;width:100%;background:var(--bo-laranja)}',
+      '.bo-seg{font:700 17px Carlito,Calibri,sans-serif;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}',
+      '.bo-pista{margin:0 0 10px;font-size:17px;line-height:1.3;background:#FBEBDD;border-left:5px solid var(--bo-laranja);border-radius:0 10px 10px 0;padding:8px 12px}',
+      '.bo-pista b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bo-laranja)}',
+      '.bo-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--bo-tinta);color:#fff;border-radius:12px;padding:9px 14px;margin:0 0 8px}',
+      '.bo-total span{font-size:14px;opacity:.85}.bo-total b{font:700 25px Caladea,Cambria,Georgia,serif;font-variant-numeric:tabular-nums}.bo-total .bo-livre b{font-size:20px;color:#FFD27A}',
+      '.bo-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}',
+      '.bo-lista li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bo-papel);border:2px solid var(--bo-linha);border-left:8px solid var(--c);border-radius:12px;padding:6px 8px 6px 10px}',
+      '.bo-lista li.tem{border-color:var(--c)}',
+      '.bo-sigla{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--c);color:#fff;font:700 14px Carlito,Calibri,sans-serif}',
+      '.bo-nome{min-width:0}.bo-nome b{display:block;font-size:17px;line-height:1.15}.bo-nome small{display:block;font-size:12.5px;line-height:1.2;opacity:.75}',
+      '.bo-var{display:inline-block;font-size:13px;font-weight:700}.bo-var.sobe{color:#2E6B3F}.bo-var.desce{color:#A3261C}',
+      '.bo-ctl{display:grid;grid-template-columns:46px minmax(62px,auto) 46px;gap:4px;align-items:center}',
+      '.bo-ctl output{text-align:center;font:700 17px Carlito,Calibri,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}',
+      '.bo-ctl button{width:46px;height:46px;border-radius:12px;border:0;font:700 26px/1 Carlito,Calibri,sans-serif;cursor:pointer;color:#fff;background:var(--bo-tinta);touch-action:manipulation;user-select:none;-webkit-user-select:none}',
+      '.bo-ctl button.bo-mais{background:var(--bo-laranja)}.bo-ctl button:disabled{opacity:.25;cursor:default}.bo-ctl button:active:not(:disabled){transform:scale(.93)}',
+      '.bo-msg{margin:8px 0 0;font-size:14.5px;line-height:1.3;opacity:.85}.bo-msg b.ok{color:#2E6B3F}',
+      '.bo-rev h3{font:700 22px/1.2 Caladea,Cambria,Georgia,serif;margin:0 0 6px}.bo-rev>p{margin:0 0 10px;font-size:16.5px;line-height:1.35}',
+      '.bo-rev .bo-lista li{grid-template-columns:auto minmax(0,1fr) auto}.bo-quanto{text-align:right;font-size:14px;line-height:1.2;white-space:nowrap}.bo-quanto b{display:block;font-size:19px}',
+      '.bo-quanto b.sobe{color:#2E6B3F}.bo-quanto b.desce{color:#A3261C}',
+      '.bo-saldo{margin:8px 0 0;border-radius:12px;padding:10px 14px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#2E6B3F}.bo-saldo.desce{background:#A3261C}.bo-saldo.igual{background:var(--bo-tinta)}',
+      '.bo-saldo b{font:700 26px Caladea,Cambria,Georgia,serif}.bo-saldo span{font-size:15px}',
+      '.bo-lugar{margin:8px 0 0;text-align:center;font-size:18px}.bo-lugar b{font:700 24px Caladea,Cambria,Georgia,serif;color:var(--bo-laranja)}',
+      '.bo-graf{display:block;width:100%;height:auto;border-radius:14px}',
+      /* o jogo sozinho, dentro de um slide */
+      '.bolsa-sim{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:18px;align-items:start;max-width:76rem}',
+      '.bolsa-sim .bo-esq{display:grid;gap:10px}.bolsa-sim .bo-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}',
+      '.bolsa-sim .bo-ir{font:700 18px Carlito,Calibri,sans-serif;border:0;border-radius:999px;padding:11px 22px;background:#A44A16;color:#fff;cursor:pointer}',
+      '.bolsa-sim .bo-ir.sec{background:none;color:#1E2A33;border:2px solid #1E2A33}',
+      '.bolsa-sim .bo-fim{background:#fff;border:2px solid #D9D3C5;border-radius:12px;padding:10px 14px;font-size:16.5px;line-height:1.35}.bolsa-sim .bo-fim ul{margin:6px 0 0;padding-left:20px}',
+      '@media (max-width:900px){.bolsa-sim{grid-template-columns:minmax(0,1fr)}.bolsa-sim .bo-esq{display:contents}.bolsa-sim .bo-dir{order:1}.bolsa-sim .bo-acoes{order:2;margin-top:0}.bolsa-sim .bo-g{order:3}}',
+      '@media (max-width:700px){.bolsa-sim{padding-right:50px}}',                 /* a barra de ferramentas da aula fica à direita */
+      '@media (max-width:480px){.bo-sigla{display:none}.bo-lista li,.bo-rev .bo-lista li{grid-template-columns:minmax(0,1fr) auto}.bo-ctl{grid-template-columns:44px minmax(56px,auto) 44px}.bo-ctl button{width:44px;height:44px}.bo-nome small{font-size:12px}}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+
+  /** A carteira: uma linha por ativo, com «−» e «+». o = { ronda, h, parado, aoMudar(h) }. Devolve { h(), parar() }. */
+  B.mesa = function (host, o) {
+    estiloBolsa();
+    const k = o.ronda, R = B.RONDAS[k], h = o.h.slice(), tot = B.total(h), passo = B.passo(tot);
+    let parado = !!o.parado;
+    host.innerHTML = '<div class="bo">' + (o.topo || '') +
+      '<p class="bo-pista"><b>' + R.ano + ' · o que se ouve dizer</b>' + R.pista + '</p>' +
+      '<div class="bo-total"><span>A tua carteira<br><b class="bo-t"></b></span><span class="bo-livre">Dinheiro livre<br><b class="bo-l"></b></span></div>' +
+      '<ul class="bo-lista">' + B.ATIVOS.map((a, i) => {
+        const v = k > 0 ? B.RONDAS[k - 1].v[i] : null;
+        return '<li style="--c:' + a.cor + '"><span class="bo-sigla">' + a.sigla + '</span><div class="bo-nome"><b>' + a.nome + '</b>' +
+          (v == null ? '<small>' + a.sub + '</small>' : '<span class="bo-var ' + (v > 0 ? 'sobe' : v < 0 ? 'desce' : '') + '">' + seta(v) + ' ' + pct(v) + ' na última ronda</span>') + '</div>' +
+          '<div class="bo-ctl"><button type="button" class="bo-menos" aria-label="Vender ' + euro(passo) + ' de ' + a.nome + '">−</button><output></output><button type="button" class="bo-mais" aria-label="Comprar ' + euro(passo) + ' de ' + a.nome + '">+</button></div></li>';
+      }).join('') + '</ul><p class="bo-msg">Cada toque em <b>+</b> compra ' + euro(passo) + ' e em <b>−</b> vende ' + euro(passo) + '. O dinheiro livre não sobe nem desce.</p></div>';
+    const linhas = Array.from(host.querySelectorAll('.bo-lista li'));
+    function pintar() {
+      if (!host.querySelector('.bo-t')) return;
+      host.querySelector('.bo-t').textContent = euro(tot); host.querySelector('.bo-l').textContent = euro(h[0]);
+      linhas.forEach((li, i) => {
+        li.classList.toggle('tem', h[i + 1] > 0);
+        li.querySelector('output').textContent = euro(h[i + 1]);
+        li.querySelector('.bo-menos').disabled = parado || h[i + 1] <= 0;
+        li.querySelector('.bo-mais').disabled = parado || h[0] <= 0;
+      });
+    }
+    linhas.forEach((li, i) => {
+      const mexer = (sinal) => (ev) => {
+        ev.preventDefault(); if (parado) return;
+        const q = sinal > 0 ? Math.min(passo, h[0]) : Math.min(passo, h[i + 1]);
+        if (q <= 0) return;
+        h[0] -= sinal * q; h[i + 1] += sinal * q;
+        som(sinal > 0 ? 740 : 520, 0.07, 0.06); vibrar(12); pintar();
+        if (o.aoMudar) o.aoMudar(h.slice());
+      };
+      li.querySelector('.bo-mais').addEventListener('click', mexer(1));
+      li.querySelector('.bo-menos').addEventListener('click', mexer(-1));
+    });
+    pintar();
+    return { h: () => h.slice(), parar: () => { parado = true; pintar(); }, msg: html => { const m = host.querySelector('.bo-msg'); if (m) m.innerHTML = html; } };
+  };
+
+  /** O que aconteceu numa ronda. o = { ronda, antes, depois, lugar, n, fim } */
+  B.resultado = function (host, o) {
+    estiloBolsa();
+    const R = B.RONDAS[o.ronda], a = B.total(o.antes), d = B.total(o.depois), dif = d - a;
+    host.innerHTML = '<div class="bo bo-rev">' + (o.topo || '') + '<h3>' + R.titulo + '</h3><p>' + R.texto + '</p>' +
+      '<ul class="bo-lista">' + B.ATIVOS.map((at, i) => {
+        const v = R.v[i], tinha = o.antes[i + 1];
+        return '<li style="--c:' + at.cor + '" class="' + (tinha ? 'tem' : '') + '"><span class="bo-sigla">' + at.sigla + '</span><div class="bo-nome"><b>' + at.nome + '</b><small>' +
+          (tinha ? 'tinhas ' + euro(tinha) + ' → valem ' + euro(o.depois[i + 1]) : 'não tinhas nada aqui') + '</small></div>' +
+          '<div class="bo-quanto"><b class="' + (v > 0 ? 'sobe' : v < 0 ? 'desce' : '') + '">' + seta(v) + ' ' + pct(v) + '</b></div></li>';
+      }).join('') + '</ul>' +
+      '<div class="bo-saldo ' + (dif < 0 ? 'desce' : dif === 0 ? 'igual' : '') + '"><span>' + (o.fim ? 'Acabaste com' : 'A tua carteira') + '<br>' + (dif === 0 ? 'ficou igual' : (dif > 0 ? 'ganhaste ' : 'perdeste ') + euro(Math.abs(dif))) + '</span><b>' + euro(d) + '</b></div>' +
+      (o.lugar ? '<p class="bo-lugar"><b>' + o.lugar + '.º lugar</b>' + (o.n ? ' de ' + o.n : '') + '</p>' : '') + '</div>';
+    if (dif > 0) { som(660, 0.1, 0.07); setTimeout(() => som(880, 0.16, 0.07), 110); } else if (dif < 0) som(220, 0.3, 0.07);
+  };
+
+  /** O gráfico: quanto valem 100 € postos em cada ativo no início de 2006. Devolve { ate(k, animar) }. */
+  B.grafico = function (host, o) {
+    o = o || {};
+    const W = o.W || 1200, H = o.H || 600, f = o.fonte || 24, mE = f * 2.9, mD = f * 11.2, mT = f * 2.2, mB = f * 2.4, n = B.EIXO.length - 1, MAX = 340;
+    const X = j => mE + j * (W - mE - mD) / n, Y = v => H - mB - Math.min(v, MAX) / MAX * (H - mT - mB);
+    host.innerHTML = '<svg class="bo-graf jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico: quanto valem hoje 100 euros postos em cada ativo no início de 2006"></svg>';
+    const svg = host.querySelector('svg');
+    svgEl('rect', { width: W, height: H, rx: 16, fill: '#18222B' }, svg);
+    texto(svg, mE, f * 1.35, 'Quanto valem 100 € postos em cada ativo no início de 2006', { 'font-size': f * 0.92, opacity: 0.85 });
+    [0, 100, 200, 300].forEach(v => {
+      svgEl('line', { x1: mE, x2: W - mD, y1: Y(v), y2: Y(v), stroke: '#F6F3EC', 'stroke-width': v === 100 ? 2 : 1, 'stroke-dasharray': v === 100 ? '8 6' : '', opacity: v === 100 ? 0.6 : 0.18 }, svg);
+      texto(svg, mE - 10, Y(v) + f * 0.3, v + ' €', { 'font-size': f * 0.75, 'text-anchor': 'end', opacity: 0.75 });
+    });
+    const eixo = B.EIXO.map((t, j) => texto(svg, X(j), H - mB + f * 1.3, t, { 'font-size': f * 0.75, 'text-anchor': 'middle', opacity: 0.3 }));
+    const linhas = B.ATIVOS.map(a => svgEl('polyline', { fill: 'none', stroke: a.luz, 'stroke-width': Math.max(3, f / 5), 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg));
+    const pontos = B.ATIVOS.map(a => svgEl('circle', { r: f / 3.4, fill: a.luz }, svg));
+    const rotulos = B.ATIVOS.map(a => { const g = svgEl('g', {}, svg); return { g: g, nome: texto(g, 0, 0, a.nome, { 'font-size': f * 0.8, 'font-weight': 700, fill: a.luz }), val: texto(g, 0, f * 0.95, '', { 'font-size': f * 0.78, fill: a.luz }) }; });
+    let quadro = 0;
+    function desenhar(k, u) {                      // k rondas reveladas; u de 0 a 1 = quanto da última já se vê
+      const fim = B.ATIVOS.map((a, i) => { const antes = B.indice(i, Math.max(0, k - 1)), agora = B.indice(i, k); return k ? antes + (agora - antes) * u : agora; });
+      const xf = k ? X(k - 1) + (X(k) - X(k - 1)) * u : X(0);
+      B.ATIVOS.forEach((a, i) => {
+        const pts = []; for (let j = 0; j < k; j++) pts.push(X(j).toFixed(1) + ',' + Y(B.indice(i, j)).toFixed(1));
+        pts.push(xf.toFixed(1) + ',' + Y(fim[i]).toFixed(1));
+        linhas[i].setAttribute('points', pts.join(' ')); pontos[i].setAttribute('cx', xf); pontos[i].setAttribute('cy', Y(fim[i]));
+      });
+      eixo.forEach((t, j) => t.setAttribute('opacity', j <= k ? 0.9 : 0.3));
+      // os rótulos, à direita do último ponto, sem ficarem uns em cima dos outros
+      const ordem = B.ATIVOS.map((a, i) => ({ i: i, y: Y(fim[i]) })).sort((p, q) => p.y - q.y), alto = f * 2.15;
+      ordem.forEach((p, j) => { if (j && p.y < ordem[j - 1].y + alto) p.y = ordem[j - 1].y + alto; });
+      const baixo = H - mB - f * 0.2; let sobra = ordem.length ? ordem[ordem.length - 1].y + f - baixo : 0;
+      if (sobra > 0) for (let j = ordem.length - 1; j >= 0; j--) { ordem[j].y -= sobra; if (j && ordem[j].y >= ordem[j - 1].y + alto) break; }
+      ordem.forEach(p => {
+        const r = rotulos[p.i], v = k ? B.RONDAS[k - 1].v[p.i] : 0;
+        r.g.setAttribute('transform', 'translate(' + (W - mD + f * 0.6) + ',' + (p.y - f * 0.1).toFixed(1) + ')');
+        r.val.textContent = euro(fim[p.i]) + (k && u >= 1 ? '   ' + seta(v) + ' ' + pct(v) : '');
+      });
+    }
+    desenhar(0, 1);
+    return {
+      ate: function (k, animar) {
+        const meu = ++quadro;
+        if (!animar || !k) { desenhar(k, 1); return Promise.resolve(); }
+        return new Promise(resolve => {
+          const t0 = performance.now(), dur = 1600;
+          (function tic() {
+            if (meu !== quadro) return resolve();
+            const u = Math.min(1, (performance.now() - t0) / dur);
+            desenhar(k, 1 - Math.pow(1 - u, 3));
+            if (u < 1) requestAnimationFrame(tic); else resolve();
+          })();
+        });
+      }
+    };
+  };
+
+  /** Com quanto ficava quem pusesse os 1000 € num só sítio e não mexesse mais. */
+  B.parados = () => [{ nome: 'dinheiro livre', v: B.INICIO }].concat(B.ATIVOS.map((a, i) => ({ nome: a.nome.toLowerCase(), v: Math.round(B.indice(i, B.RONDAS.length) * B.INICIO / 100) })));
+  B.moral = function () {
+    const p = B.parados().sort((a, b) => b.v - a.v);
+    return 'Quem pusesse os 1000 € num só sítio em 2006 e não mexesse mais acabava com: ' + p.map(x => x.nome + ' <b>' + euro(x.v) + '</b>').join(' · ') + '.';
+  };
+
+  /**
+   * Telemóvel, no jogo ao vivo. o = { e: estado da sala, u: este telemóvel, agora(): hora do servidor,
+   *   guardada: a carteira que este telemóvel já tinha escolhido nesta ronda, enviar(h): promessa }
+   */
+  let relogioBolsa = null;
+  B.telefone = function (host, o) {
+    clearInterval(relogioBolsa);
+    const e = o.e, k = e.ronda, minha = (e.cart || {})[o.u];
+    const topo = (extra) => '<div class="bo-topo"><span class="bo-ano">Ronda ' + (k + 1) + ' de ' + B.RONDAS.length + '</span>' + (extra || '') + '</div>';
+    if (!minha) { estiloBolsa(); host.innerHTML = '<div class="vv-centro"><div class="vv-bola"></div><h2>A Bolsa já abriu</h2><p>Entras na próxima ronda, com 1000 €. Olha para o ecrã da sala.</p></div>'; return; }
+    if (e.passo !== 'decidir') {
+      const antes = (e.antes || {})[o.u] || minha;
+      return B.resultado(host, { ronda: k, antes: antes, depois: minha, lugar: (e.lugar || {})[o.u], n: e.n, fim: e.passo === 'fim', topo: topo() });
+    }
+    const partida = B.valida(o.guardada, B.total(minha)) ? o.guardada : minha;
+    let fila = null, ultimo = null, aEnviar = false, fechada = false;
+    const mesa = B.mesa(host, { ronda: k, h: partida, topo: topo('<span class="bo-tempo"><i></i></span><span class="bo-seg"></span>'), aoMudar: h => { ultimo = h; clearTimeout(fila); fila = setTimeout(mandar, 700); mesa.msg('A guardar…'); } });
+    const barra = host.querySelector('.bo-tempo i'), seg = host.querySelector('.bo-seg');
+    async function mandar() {
+      if (aEnviar || !ultimo) return;
+      aEnviar = true; const h = ultimo; ultimo = null;
+      try { await o.enviar(h); if (!ultimo) mesa.msg(fechada ? '<b class="ok">Ronda fechada.</b> Olha para o ecrã da sala.' : '<b class="ok">Carteira guardada.</b> Podes mudar até o tempo acabar.'); }
+      catch (err) { if (!ultimo) ultimo = h; if (!fechada) mesa.msg('Sem ligação: a tentar outra vez…'); }
+      aEnviar = false; if (ultimo && !fechada) fila = setTimeout(mandar, 900);
+    }
+    let tique = null;
+    relogioBolsa = setInterval(() => {
+      if (!barra.isConnected) return clearInterval(relogioBolsa);          // o ecrã já mudou
+      const resto = e.fim - o.agora(), sg = Math.max(0, Math.ceil(resto / 1000));
+      seg.textContent = sg; barra.style.width = Math.max(0, Math.min(100, resto / e.dur * 100)) + '%';
+      if (sg !== tique && sg >= 1 && sg <= 5 && resto <= e.dur) { tique = sg; som(880, 0.05, 0.05); }
+      if (resto <= 0) {
+        clearInterval(relogioBolsa); fechada = true; mesa.parar(); clearTimeout(fila);
+        mesa.msg('<b class="ok">Ronda fechada.</b> Olha para o ecrã da sala: o que aconteceu?');
+        if (ultimo) mandar();
+      }
+    }, 200);
+  };
+
+  /** O jogo completo num só aparelho (dentro de um slide, ou para quem não tem ligação). */
+  B.sozinho = function (host) {
+    estiloBolsa();
+    host.classList.add('bo');
+    host.innerHTML = '<div class="bo-esq"><div class="bo-g"></div><div class="bo-acoes"></div></div><div class="bo-dir"></div>';
+    const graf = B.grafico(host.querySelector('.bo-g'), { W: 720, H: 430, fonte: 21 }), dir = host.querySelector('.bo-dir'), acoes = host.querySelector('.bo-acoes');
+    let k = 0, h = B.nova(), mesa = null;
+    const topo = () => '<div class="bo-topo"><span class="bo-ano">Ronda ' + (k + 1) + ' de ' + B.RONDAS.length + '</span></div>';
+    const botao = (txt, f, sec) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bo-ir' + (sec ? ' sec' : ''); b.textContent = txt; b.addEventListener('click', f); acoes.appendChild(b); return b; };
+    function decidir() {
+      graf.ate(k, false); acoes.replaceChildren();
+      mesa = B.mesa(dir, { ronda: k, h: h, topo: topo() });
+      botao('Fechar a ronda: o que aconteceu?', revelar);
+    }
+    function revelar() {
+      const antes = mesa.h(); h = B.aplicar(antes, k);
+      const ultima = k === B.RONDAS.length - 1;
+      B.resultado(dir, { ronda: k, antes: antes, depois: h, fim: ultima, topo: topo() });
+      acoes.replaceChildren(); graf.ate(k + 1, true);
+      if (!ultima) botao('Ronda seguinte →', () => { k++; decidir(); });
+      else {
+        const p = document.createElement('div'); p.className = 'bo-fim';
+        p.innerHTML = 'Começaste com ' + euro(B.INICIO) + ' e acabaste com <b>' + euro(B.total(h)) + '</b>. ' + B.moral();
+        acoes.appendChild(p);
+        botao('Jogar outra vez', () => { k = 0; h = B.nova(); decidir(); }, true);
+      }
+    }
+    decidir();
+  };
+  try { document.querySelectorAll('.bolsa-sim').forEach(x => { if (!x.dataset.pronto) { x.dataset.pronto = '1'; B.sozinho(x); } }); } catch (e) { /* página sem slides */ }
 })();

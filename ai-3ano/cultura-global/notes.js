@@ -1,7 +1,7 @@
 /* Teacher notes, shown with the N key. One entry per slide, by its data-src; each string is one paragraph. Written by hand: edit freely. */
 window.NOTES = {
 "inicio": [
- "Tema-problema 7.1, a seguir a «Cidadania europeia». Dez tempos de cerca de 50 minutos: oito aulas de matéria, uma de caso prático e revisão (aula 9) e o teste (aula 10, que não tem diapositivos). Não há folga: cada tempo perdido obriga a cortar.",
+ "Tema-problema 7.1, a seguir a «Cidadania europeia». Dez tempos de cerca de 50 minutos: oito aulas de matéria, uma de caso prático e revisão (aula 9) e o teste (aula 10, que não tem diapositivos). Não há folga: cada tempo perdido obriga a cortar. Desde 21 de dezembro de 2026 há mais dois tempos, as aulas 5B e 5C, sobre a crise de 2008: as outras aulas mantêm o número.",
  "Se faltar tempo, cortar por esta ordem: 1) o capítulo do canal do Suez, na aula 1 (o estreito de Ormuz faz o mesmo trabalho); 2) na aula 4, «Duas revoluções» e «Matérias-primas e mercados» (ficam a máquina a vapor e o monopólio; o diagrama do fim da aula resume os dois); 3) a pesquisa sobre Portugal, na aula 7; 4) fazer o caso prático em 12 minutos no fim da aula 8 e deixar a aula 9 só para revisão. Não cortar a aula 5 (a Bolsa precisa do tempo todo) nem a aula 8 (é a que responde à pergunta do tema).",
  "Todas as aulas de matéria têm a mesma forma: abertura com a pergunta do dia; o fio do tema (onde estamos); dois a quatro capítulos animados no tabuleiro 3D do mundo; um ou dois diagramas que mostram a lógica (caixas ligadas por setas, casos para classificar); um jogo e uma revisão para casa. Regra dos mapas: nada está no mapa só para enfeitar. Uma cor, uma peça ou uma linha só aparece se a frase ou uma nota desse momento disser o que é, e a câmara já não se mexe sozinha.",
  "Como funcionam os diapositivos escuros: cada clique (seta para a direita) é um momento. Em baixo fica a frase do momento, em letra grande; dentro da imagem aparecem notas, uma a uma, ao ritmo da animação, cada uma ligada por uma linha tracejada àquilo que descreve. Os cartões claros com a palavra «Conceito» são as definições do manual. A seta para a esquerda recua um momento. O botão Reproduzir avança sozinho, 10 segundos por momento. O altifalante liga e desliga os sons.",
@@ -120,7 +120,7 @@ window.NOTES = {
  "Pergunta para a turma: conhecem mercados com poucas empresas? (Telecomunicações, combustíveis, sistemas operativos dos telemóveis.)"
 ],
 "a5": [
- "Plano (cerca de 50 minutos): o fio do tema, 2 minutos; a Bolsa, 11; 1929, 7; a crise de 2008 (diagrama), 7; a fábrica muda de país, 7; três fases (classificar seis casos), 7; jogo, 7. É a aula mais abstrata: vale a pena parar em cada momento da Bolsa e pedir a um aluno que diga o que aconteceu."
+ "Plano (cerca de 45 minutos): o fio do tema, 2 minutos; a Bolsa, 11; 1929, 7; a fábrica muda de país, 7; três fases (classificar seis casos), 7; jogo, 7. A crise de 2008 saiu desta aula a 21 de dezembro de 2026 e tem agora duas aulas próprias, 5B e 5C; o diagrama de seis passos está no fim da 5C. É a aula mais abstrata: vale a pena parar em cada momento da Bolsa e pedir a um aluno que diga o que aconteceu."
 ],
 "a5-bolsa": [
  "Os valores são inventados: cada barra é o preço da ação num dia; compra a 14 euros, venda a 39, ganho de 25. A empresa só recebe dinheiro na primeira venda das ações; depois, as ações passam de investidor para investidor.",
@@ -138,6 +138,74 @@ window.NOTES = {
 "a5-fases": [
  "O quadro das três fases do manual, agora como exercício: seis casos, um de cada vez; a turma diz a que fase pertence e tocas na coluna que a turma escolher (ou avanças com a seta). Cada caso fica guardado na sua coluna e, no fim, aparece a ideia que une as três fases.",
  "As características completas de cada fase (mercantilismo, liberalismo económico, neoliberalismo, moeda e letras de câmbio, produtos bancários, Bolsa de Valores) estão no manual e nos capítulos animados das aulas 3 a 5; aqui ficam só as que distinguem as fases. Para acrescentar um caso: uma linha na tabela TABELAS.fases, em diagramas.js."
+],
+"a5b": [
+ "Aulas 5B e 5C, acrescentadas a 21 de dezembro de 2026 entre a aula 5 e a aula 6, sem mudar a numeração das outras: dois tempos de 50 minutos sobre a crise de 2008. As animações são as que já mostraste no 11.º ano e em CLC 6 (a mesma crise2008.js), menos «O que é uma ação?», porque a aula 5 já a deu. O que é novo para o 12.º: o diagrama do banco (o contexto que faltava), a animação «Como é que a crise saiu dos Estados Unidos?» (o contágio, que é o que interessa ao tema da globalização) e o jogo da Bolsa.",
+ "Plano da aula 5B (cerca de 50 minutos): o banco, 6 minutos; as casas sobem sempre? (com um excerto do filme), 8; longo ou curto, 6; vender o que não se tem, 6; a obrigação, 7; hipotecas em pacote, 8; fatias, 8. Se faltar tempo, «Vender o que não se tem» pode passar depressa: é a ideia do título do filme, mas o resto percebe-se sem ela. Não há jogo nesta aula: o jogo das duas aulas é a Bolsa, no fim da 5C.",
+ "Se só houver um tempo para as duas aulas: o banco, hipotecas em pacote, a bolha rebenta, o contágio e a Bolsa (cerca de 45 minutos)."
+],
+"a5b-banco": [
+ "Diapositivo novo, seis caixas, uma por clique. É o contexto que a turma do 12.º não tinha: o que é o juro, de onde vem o lucro de um banco e, sobretudo, que os bancos emprestam uns aos outros todos os dias, mesmo entre países. Sem esta ideia não se percebe porque é que a falência de um banco em Nova Iorque secou o crédito em Lisboa.",
+ "Perguntas: «de quem é o dinheiro que o banco empresta?» (dos depositantes e de outros bancos); «o que acontece se muitos clientes deixarem de pagar ao mesmo tempo?». Simplificação assumida: não se fala do banco central nem da criação de moeda."
+],
+"a5b-c08-abertura": [
+ "Os oito diapositivos da crise de 2008 são os do 11.º ano e da CLC 6, quase sem mudanças: a mesma animação (crise2008.js) e as mesmas legendas. Saiu «O que é uma ação?» (dada na aula 5), a primeira frase de «Longo ou curto?» lembra essa aula, e a pergunta final da «bolha» leva agora ao contágio: como é que a crise chegou ao mundo inteiro.",
+ "Os dois botões abrem os excertos do filme no YouTube (precisa de internet). Sequência: o banco → longo ou curto → venda a descoberto → obrigação → hipotecas em pacote → fatias (fim da aula 5B) → CDO → apostas → a bolha → o contágio → a Bolsa.",
+ "Fonte dos preços: índice S&P/Case-Shiller nacional: mais 105% de 2000 ao máximo de 2006; menos 33,8% do 2.º trimestre de 2006 ao fim de 2011."
+],
+"a5b-c08-longo": [
+ "Gráfico: à esquerda o preço ao longo do tempo; à direita o que ganha ou perde cada posição. Passos 1 e 2: posição longa (sobe para 150 €: +50 €; desce para 60 €: −40 €). Passos 3 e 4: posição curta (o contrário). Passo 5: barra para a turma experimentar.",
+ "Pergunta-chave: na posição longa, o pior é perder os 100 € (o preço não desce abaixo de zero); na curta, a perda não tem limite, porque o preço pode subir sempre mais. O diapositivo seguinte mostra como se vende uma ação que não se tem."
+],
+"a5b-c08-short": [
+ "Oito passos; é o coração do título do filme (short = posição curta). Sequência: pedir emprestado → vender → esperar → comprar de novo → devolver. Insistir: a Ana nunca foi dona da ação; ganhou a diferença entre o preço a que vendeu (100 €) e o preço a que recomprou (60 €). Passo 6: o caso que corre mal (150 €). Na realidade, o empréstimo de ações faz-se através de um corretor e paga-se uma taxa."
+],
+"a5b-c08-obrigacao": [
+ "Oito passos. Ideias: (1) uma obrigação é um empréstimo em papel; (2) o juro é o preço do dinheiro; (3) o papel pode ser vendido: é isto «vender dívida»; (4) mais risco, mais juro. Os passos 5 e 6 comparam duas padarias (3% e 12%): a que paga mais é a que fecha. Guardar esta ideia: volta nas fatias e, no fim da aula, nos juros que Portugal pagava em 2011. Números inventados."
+],
+"a5b-c08-hipotecaria": [
+ "Sete passos. Ponto essencial (passo 5): quando o banco vende o pacote, deixa de ter interesse em saber se a família consegue pagar, porque ganha uma comissão por cada empréstimo. Passo 3: o pacote é vendido a investidores de todo o mundo; é por aqui que a crise vai atravessar o oceano (diapositivo «Uma crise sem fronteiras»). No filme: a cena da Margot Robbie na banheira explica as obrigações hipotecárias e o crédito de alto risco (subprime)."
+],
+"a5b-c08-tranches": [
+ "Sete passos. Modelo ilustrativo: fatias de 70% (AAA), 20% (BBB) e 10% (sem nota); juros de 4%, 8% e 15%. O dinheiro entra por cima: as perdas comem de baixo para cima. Com a barra (passo 5): até 2 em 20 só perde a fatia de baixo; até 6 em 20 perde também a BBB; a AAA só perde a partir de 7 em 20 (35%).",
+ "Simplificação: na realidade, quando uma família não paga, o banco vende a casa e recupera uma parte; aqui cada família que falha é dinheiro que falta. No filme: a torre de Jenga do Jared Vennett (Ryan Gosling)."
+],
+"a5b-c08-cdo": [
+ "Sete passos. As fatias BBB de muitos pacotes juntam-se num pacote novo (CDO), que é outra vez cortado em fatias; a de cima recebe AAA porque se supõe que as fatias não falham todas ao mesmo tempo. Mas falham: são todas hipotecas de risco do mesmo país.",
+ "Com a barra: com 4 em 20 (20%), a AAA do pacote recebe 100%, a «AAA» do CDO 71% e a do CDO de CDO 0%; com 6 em 20 (30%), a «AAA» do CDO fica a zero e a AAA verdadeira continua inteira. No filme: o cozinheiro Anthony Bourdain compara o CDO a uma caldeirada feita com o peixe que não se vendeu."
+],
+"a5b-c08-apostas": [
+ "Sete passos. O investidor do filme é Michael Burry: como não se pode vender casas a descoberto, compra aos bancos um seguro contra o incumprimento das obrigações hipotecárias (credit default swap). Paga prémios todos os meses e recebe muito se elas falharem. Depois, o CDO sintético: apostas sobre essa aposta.",
+ "No filme: a cena da mesa de blackjack com Selena Gomez e o economista Richard Thaler; um gestor de CDO diz a Mark Baum que estas apostas valem 20 vezes mais do que as hipotecas (número do filme, não uma estatística oficial)."
+],
+"a5b-c08-bolha": [
+ "Nove passos; junta tudo e volta à lei da procura e da oferta. A altura das casas é o preço (ano 2000 = 100; cerca de 205 em meados de 2006; cerca de 136 no início de 2012: índice S&P/Case-Shiller nacional; o valor de 2004 é aproximado). O «6 em 20» das casas é ilustrativo.",
+ "Factos: os preços atingem o máximo em meados de 2006 (FDIC); em abril de 2007 vai à falência a New Century, grande banco de crédito de alto risco (Federal Reserve History); 15 de setembro de 2008: falência do Lehman Brothers.",
+ "A pergunta final (como é que a crise chegou a Portugal?) é a ponte para o jogo rápido e para «Uma crise sem fronteiras». Deixar a turma arriscar uma resposta antes do jogo: os pacotes de hipotecas tinham sido vendidos a bancos de todo o mundo."
+],
+"a5c": [
+ "Plano da aula 5C (cerca de 50 minutos): CDO, 6 minutos; apostas sobre apostas, 6; a bolha rebenta, 8; como é que a crise saiu dos Estados Unidos, 10; o resumo em seis passos, 3; a Bolsa (jogo de turma), 12 a 15. A revisão fica para casa.",
+ "Se faltar tempo, cortar «Apostas sobre apostas» (mas então explicar em duas frases o que é a «aposta contra as casas» antes do jogo: um seguro que só paga se as hipotecas falharem). O jogo também pode abrir a aula seguinte."
+],
+"a5c-contagio": [
+ "Diapositivo novo, oito momentos: é aqui que a crise de 2008 passa a ser uma aula sobre globalização. A crise sai dos Estados Unidos por três caminhos, e convém que a turma os saiba dizer no fim: as finanças (bancos de todo o mundo tinham comprado os pacotes), o comércio (menos compras, menos encomendas para as fábricas que exportam) e a confiança (com medo, famílias e empresas adiam gastos em todo o lado). Depois, as dívidas dos Estados europeus e Portugal.",
+ "Liga ao que já foi dado: o segundo momento é o diagrama do banco (bancos emprestam a bancos); o quarto é a cadeia de abastecimento da aula 1 a andar para trás (o navio é o mesmo da viagem do telemóvel); o último lembra «Interdependência», da aula 1.",
+ "Factos e fontes. Lehman Brothers: falência a 15 de setembro de 2008. Comércio mundial: menos 12 % em volume em 2009, a maior queda em mais de 70 anos (Organização Mundial do Comércio). Recessão: «a recessão mais profunda desde a Segunda Guerra Mundial» (FMI, relatório anual de 2009). Países a vermelho no quinto momento: economias cujo produto interno bruto caiu em 2009 (base de dados do World Economic Outlook, FMI); só estão pintados alguns, os maiores. A China (mais 9 %) e a Índia continuaram a crescer, tal como a Polónia e a Austrália, que por isso ficam a cinzento. Pedidos de ajuda: Grécia, maio de 2010; Irlanda, novembro de 2010; Portugal, 7 de abril de 2011, com 78 mil milhões de euros da União Europeia e do FMI (Comissão Europeia). Desemprego em Portugal: 16,3 % em 2013 (Instituto Nacional de Estatística, Estatísticas do Emprego, 4.º trimestre de 2013; a série revista da Pordata dá 16,2 %). Emigração: cerca de 120 mil saídas em 2013, o máximo do século (Observatório da Emigração).",
+ "Cuidado com a simplificação: a crise portuguesa não foi só consequência de 2008. Portugal crescia pouco desde 2000 e tinha dívida e défice altos; a crise financeira e depois a crise das dívidas na zona euro fizeram subir os juros a que o Estado conseguia pedir emprestado. Liga ao diapositivo da obrigação: quem empresta a quem está em dificuldades exige mais juro.",
+ "A linha de pessoas entre Lisboa e Paris, no sétimo momento, é um exemplo: os principais destinos da emigração portuguesa nesses anos foram o Reino Unido, a Suíça, a França e a Alemanha."
+],
+"a5c-bolsa": [
+ "O jogo das aulas 5B e 5C, e o momento em que a turma usa o que aprendeu: quem percebeu os três caminhos do contágio sabe de onde fugir em cada ronda.",
+ "Como se joga: botão «Jogar com a turma toda» (ou tecla J → «A Bolsa: de 2006 a 2011»). Precisa do site publicado e dos telemóveis; quem não tem telemóvel joga com um colega, no mesmo aparelho. Cada telemóvel recebe 1000 € e há seis rondas. Em cada ronda: o ecrã da sala mostra a pista («o que se ouve dizer»), a Bolsa abre 40 segundos, cada um mexe na carteira (cada toque em + ou − vale 100 €; o que não se investe fica em dinheiro livre) e, quando fecha, aparecem a notícia, o gráfico, onde estava o dinheiro da turma e os cinco primeiros. «Fechar a ronda já» serve para quando todos já mexeram. No fim, o pódio, e o valor final de cada um fica na folha «Avaliação contínua», no separador «A Bolsa: de 2006 a 2011».",
+ "Os cinco sítios para pôr o dinheiro: banco americano (cheio de pacotes de hipotecas), fábrica chinesa (vive de exportar), banco português (empresta ao Estado), ouro (o refúgio de quem tem medo) e a «aposta contra as casas» (o seguro do diapositivo «Apostas sobre apostas»: custa um prémio e só paga se as hipotecas falharem). As seis rondas: 2006, a festa continua; 2007, as primeiras falhas; setembro de 2008, o Lehman Brothers; 2009, o comércio mundial encolhe; 2009 e 2010, o G20 e o FMI; 2011, Portugal pede ajuda.",
+ "Rigor: é um modelo para a aula, não uma reconstituição. Os ativos são inventados e as percentagens são números redondos que seguem o sentido do que aconteceu a ativos parecidos: as ações dos bancos americanos caíram a pique em 2008 e recuperaram em parte; os exportadores sofreram em 2009, quando o comércio mundial caiu cerca de 12 % (Organização Mundial do Comércio); as ações dos bancos portugueses caíram mais com a crise das dívidas, de 2010 a 2012, do que com as hipotecas; o ouro subiu durante todo o período; os seguros contra o incumprimento das hipotecas custaram dinheiro até 2007 e renderam fortunas em 2008 (é a história do filme). Convém dizê-lo à turma: na vida real ninguém sabia a ronda seguinte.",
+ "Depois do pódio, a frase no ecrã diz com quanto ficava quem pusesse tudo num só sítio em 2006 e não mexesse mais: ouro 2200 €, fábrica chinesa 1085 €, dinheiro livre 1000 €, aposta contra as casas 896 €, banco americano 572 €, banco português 283 €. Perguntas para a conversa: «quem perdeu mais na ronda 3, e onde tinha o dinheiro?»; «porque é que o banco português cai na ronda 6, se a crise começou nos Estados Unidos?»; «a aposta contra as casas rendeu muito em 2008 e depois perdeu quase tudo: porquê?» (um seguro só vale enquanto o perigo existe).",
+ "Para mudar uma pista, uma notícia ou uma percentagem: tabela RONDAS, na secção 9 de comum/jogos.js (o jogo é o mesmo nos dois sites, 11.º e 12.º). Se a ligação falhar, o diapositivo seguinte tem o mesmo jogo num só aparelho: a turma decide em conjunto e tu carregas.",
+ "A frase que aparece ao segundo clique é a ideia a fixar no 12.º ano: o banco português nunca vendeu uma casa nos Estados Unidos e foi quem mais perdeu. O risco viajou pelas finanças, pelo comércio e pela confiança."
+],
+"a5c-bolsa-sozinho": [
+ "O mesmo jogo, sem sala nem código QR: funciona no computador da sala (a turma decide em conjunto, de braço no ar, e tu carregas nos botões) e no telemóvel de cada aluno, em casa. Não fica registado na folha.",
+ "«Fechar a ronda» mostra a notícia e o que aconteceu a cada ativo; «Ronda seguinte» avança. No fim compara-se o resultado com o de quem não mexesse no dinheiro."
 ],
 "a6": [
  "Plano (cerca de 50 minutos): o fio do tema, 2 minutos; o mundo encolhe, 8; a notícia viaja, 8; a aldeia global, 14; jogo, 8. Os três fatores que favorecem a globalização cultural (transportes, tecnologias de informação e comunicação, circulação de pessoas) estão no índice desta abertura; o terceiro é a aula 7."
@@ -242,9 +310,10 @@ window.NOTES = {
  "Se a aula estiver atrasada, este diagrama pode substituir o capítulo «Matérias-primas e mercados»."
 ],
 "a5-crise": [
+ "Desde 21 de dezembro de 2026 este diagrama está na aula 5C, depois da animação do contágio, como resumo das duas aulas em seis passos (antes era o único diapositivo sobre 2008, na aula 5).",
  "Adaptado das aulas sobre a crise de 2008 de Cultura, Língua e Comunicação 6, reduzido a seis passos. Mostra a mesma ideia de 1929 com um exemplo que as famílias dos alunos viveram: uma crise que começa nas casas dos Estados Unidos e acaba no desemprego em Portugal.",
  "Perguntas: «quem em vossa casa se lembra da troika?»; «o que tem um banco europeu a ver com uma casa na Florida?» (comprou os pacotes de dívida).",
- "Rigor: o resgate português (pedido a 6 de abril de 2011; 78 mil milhões de euros da Comissão Europeia, do Banco Central Europeu e do Fundo Monetário Internacional, a «troika») teve também causas internas, como o défice e a dívida pública acumulados: a crise financeira mundial foi o gatilho, não a única causa. Taxa de desemprego: 12,7 % em 2011 e cerca de 16 % em 2013 (Instituto Nacional de Estatística); confirma o valor de 2013 na Pordata antes de o dares como exato, porque não o encontrei numa fonte primária."
+ "Rigor: o resgate português (pedido a 6 de abril de 2011; 78 mil milhões de euros da Comissão Europeia, do Banco Central Europeu e do Fundo Monetário Internacional, a «troika») teve também causas internas, como o défice e a dívida pública acumulados: a crise financeira mundial foi o gatilho, não a única causa. Taxa de desemprego: 12,7 % em 2011 e 16,3 % em 2013 (Instituto Nacional de Estatística, Estatísticas do Emprego, 4.º trimestre de 2013)."
 ],
 "a7-emigrar": [
  "Adaptado de «Migrar, emigrar, imigrar» e «Porque se parte?», de Cultura, Língua e Comunicação 6. Uma pessoa atravessa uma fronteira: a mesma viagem chama-se emigração no país de onde sai e imigração no país onde chega. Os alunos confundem as duas palavras: a mnemónica do diapositivo é «emigrar = sair, imigrar = entrar».",

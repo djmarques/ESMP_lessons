@@ -38,7 +38,7 @@ The first note of the site (key N on the title slide) says what to cut, and in w
 | Lesson | Animated chapters (slide ids) | Games and phone activities |
 |---|---|---|
 | 1 · Porque é que os países se juntam? | `fronteira` (how far a government rules: a river, a factory, a treaty), `doenca` (a problem of every country: a pandemic and the World Health Organization), `cinco` (five problems, five organisations), then `mapa-mental` (the lesson on one light slide) | `rio` (a vote), `manda` and `eounao` (lightning games), `fundo` (whole-class game: the common fund), `jogo-1` |
-| 2 · Quem manda no mundo? | `multipolar` (centre and periphery), the 2008 crisis (`c08-abertura`, nine animations `c08-acao` to `c08-bolha`), `contagio` (a crisis without borders: the G20 summit of 2008, the IMF, Portugal in 2011), `g7g20` | `estimar` (two estimates), `c08-jogo` (the 2008 crisis), `clube` (G7, G20 or neither?), `jogo-2` |
+| 2 · Quem manda no mundo? | `multipolar` (centre and periphery), the 2008 crisis (`c08-abertura`, nine animations `c08-acao` to `c08-bolha`), `contagio` (a crisis without borders: the G20 summit of 2008, the IMF, Portugal in 2011), `g7g20` | `estimar` (two estimates), `c08-jogo` (the 2008 crisis), `bolsa-jogo` (whole-class game: the stock exchange from 2006 to 2011) and `bolsa-sozinho` (the same game on one device), `clube` (G7, G20 or neither?), `jogo-2` |
 | 3 · Como nasce uma organização internacional? | `nascer` (from a problem to a treaty), `abrangencia` (worldwide or regional) | `regiao`, `jogo-3` |
 | 4 · Juntar economias | `degraus` (the four steps of integration), `mapa` (the map of the organisations) | `degrau-jogo`, `portugal`, `jogo-4` |
 | 5 · A ONU por dentro | `fundacao` (1945), `orgaos` (six organs), `veto` (a vote in the Security Council) | `passa` (does it pass?), `jogo-5` |
@@ -142,6 +142,13 @@ the end) and the opening slide, rewritten with this site's cards. After them com
 heads of state and government (Washington, November 2008), the tripling of the IMF's resources (London, April 2009) and the
 78 billion euros lent to Portugal in 2011 (European Union and IMF; the troika). Sources are in the teacher notes. With these
 slides lesson 2 holds about 90 minutes of material: the first note of the lesson says where to stop and what to cut.
+
+**The stock exchange game (21 December 2026).** After `contagio` comes `bolsa-jogo`: the class game «A Bolsa: de 2006 a 2011»,
+the same one as in «Cultura global» (12.º ano). Each phone starts in 2006 with 1000 euros and has six rounds to move them between
+an American bank, a Chinese factory, a Portuguese bank, gold and a bet against the houses; the last two rounds are the G20 with the
+IMF, and Portugal's request for help. The three cards and the sentence that appear after the game bring it back to this theme: no
+country stopped the crisis alone. `bolsa-sozinho` holds the same game for one device (`<div class="bolsa-sim"></div>`). The game
+lives in `../../comum/jogos.js` (section 9), `../../comum/aovivo.js` (section 3e) and `../../respostas/vivo.js`.
 
 ## Games
 

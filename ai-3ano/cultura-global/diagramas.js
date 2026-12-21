@@ -231,7 +231,16 @@
         ["Por isso", "Expansão", "As potências industriais disputam colónias e rotas."],
         ["Entretanto", "Concentração", "As empresas maiores compram as mais pequenas: oligopólios."],
       ] },
-      // Aula 5: the crisis of 2008, from houses in the United States to jobs in Portugal
+      // Aula 5B: what a bank does (the context the 2008 slides need: interest, and banks lending to banks)
+      banco: { regra: "Um banco empresta dinheiro que não é dele: vive da confiança.", nos: [
+        ["Para começar", "Depósitos", "As famílias guardam o dinheiro no banco. O banco paga-lhes um juro pequeno."],
+        ["Com esse dinheiro", "Empréstimos", "O banco empresta a quem quer comprar casa ou abrir uma empresa."],
+        ["Em troca", "Juros", "Quem pede emprestado devolve mais do que recebeu: o juro é o preço do dinheiro."],
+        ["O que dá", "Lucro", "O banco ganha a diferença entre o juro que cobra e o juro que paga."],
+        ["Todos os dias", "Banco empresta a banco", "Quando falta dinheiro a um banco, ele pede-o a outro, mesmo noutro país."],
+        ["Mas", "E se não lhe pagam?", "Se o banco não recebe o que emprestou, os outros deixam de lhe emprestar."],
+      ] },
+      // Aula 5C (was in aula 5 until 21 December 2026): the crisis of 2008, from houses in the United States to jobs in Portugal
       crise: { regra: "Globalização financeira: uma crise num país chega a todos.", nos: [
         ["2000 a 2006", "Crédito fácil", "Nos Estados Unidos, os bancos emprestam para comprar casa a quem não vai conseguir pagar."],
         ["Depois", "Dívidas em pacotes", "Esses empréstimos são vendidos a bancos do mundo inteiro."],

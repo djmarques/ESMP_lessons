@@ -414,6 +414,8 @@
     oeste: [[-17, 28], [-45, 22]], brasil: [[-18, 26], [-27, 6], [-33, -6]],
   };
   const NAVIOS_PARADOS = (list, parada) => Object.fromEntries(list.map(([lon, lat, r], i) => ["fila" + i, { tipo: "cargueiro", em: [lon, lat], r, s: 0.8, t: 0.4 + i * 0.25 }]));
+  // countries whose economy shrank in 2009 (IMF, World Economic Outlook database): painted in the chapter `contagio`
+  const REC09 = ["US", "CA", "MX", "AR", "GB", "IE", "PT", "ES", "FR", "IT", "DE", "NL", "BE", "AT", "DK", "SE", "FI", "GR", "CZ", "HU", "RO", "UA", "RU", "TR", "JP", "ZA"];
   const CAPITULOS = {
     /* ---------- Aula 1 ---------- */
     viagem: [
@@ -558,6 +560,21 @@
       { cam: "eurasia", paises: { VN: "laranja" }, rotas: { net: { de: "frankfurt", para: [106, 16], tipo: "dados", n: 8, alt: 3 } } },
       { cam: "eurasia", pecas: { fab: { em: [106, 16], s: 1.2 }, trab: { cor: "cinza" }, novos: { tipo: "pessoas", em: [106, 16], n: 8, cor: "foco", dz: 1.0, t: 2.5 } } },
       { cam: "eurasia", rotas: { volta: { de: [106.7, 10.8], para: "roterdao", via: [[110, 6], [104.5, 1], [96, 6], [80, 5], [60, 12], [45, 12], [41, 17], [34.5, 27], [32.5, 31.5], [20, 34.5], [10, 37.6], [-5.6, 36], [-10.2, 38], [-11, 44], [-4, 49.5], [2, 51.3]], tipo: "cargueiro", n: 3 } } },
+    ],
+    /* ---------- Aula 5C · the 2008 crisis: how it left the United States ---------- */
+    // Three ways out: finance (banks everywhere had bought the mortgage packages), trade (fewer orders for the factories that
+    // export) and confidence (the world recession of 2009). Then the public debts in Europe, and Portugal from 2011 to 2014.
+    contagio: [
+      { cam: "atlnorte", paises: { US: "vermelho" }, pecas: { leh: { tipo: "templo", em: "novaiorque", s: 1.1 } }, onda: { em: "novaiorque", cor: "vermelho", raio: 9 } },
+      { cam: "mundo", pecas: { b1: { tipo: "templo", em: "londres", s: 0.7, dz: -0.5, t: 1.2 }, b2: { tipo: "templo", em: "frankfurt", s: 0.7, dx: 1.0, dz: 0.6, t: 2 }, b3: { tipo: "templo", em: "toquio", s: 0.8, t: 2.8 } },
+        rotas: { c1: { de: "novaiorque", para: "londres", tipo: "dinheiro", n: 6, t: 0.8 }, c2: { de: "novaiorque", para: "frankfurt", tipo: "dinheiro", n: 6, t: 1.6, alt: 3 }, c3: { de: "novaiorque", para: "toquio", tipo: "dinheiro", n: 9, t: 2.4, alt: 5 } }, onda: { em: "novaiorque", cor: "vermelho", raio: 26 } },
+      { cam: "mundo", rotas: { c1: null, c2: null, c3: null } },
+      { cam: [-125, -25, 150, 58], paises: { US: null, CN: "laranja" }, pecas: { leh: null, b1: null, b2: null, b3: null, fab: { tipo: "fabrica", em: "shenzhen", s: 1.15, parada: true, cor: "cinza" }, trab: { tipo: "pessoas", em: "shenzhen", n: 7, cor: "cinza", dz: 1.0, t: 1.2 } },
+        rotas: { mar: { de: "shenzhen", para: "roterdao", via: VIA.suezEuropa.concat([[-11, 44], [-4, 49.5], [2, 51.3]]), tipo: "cargueiro", n: 3, parado: true } } },
+      { cam: "mundo", semnomes: true, pecas: { fab: null, trab: null }, rotas: { mar: null }, paises: Object.assign(Object.fromEntries(REC09.map((c) => [c, "vermelho"])), { CN: "ouro", IN: "ouro" }), onda: { em: "novaiorque", cor: "vermelho", raio: 30 } },
+      { cam: "europa", semnomes: false, paises: Object.assign(Object.fromEntries(REC09.map((c) => [c, null])), { CN: null, IN: null, GR: "foco", IE: "foco", PT: "foco" }) },
+      { cam: [-22, 30, 24, 56], paises: { GR: null, IE: null }, pecas: { des: { tipo: "pessoas", em: "lisboa", n: 8, cor: "cinza" } }, rotas: { emi: { de: "lisboa", para: "paris", tipo: "gente", n: 2, t: 2.4 } } },
+      { cam: "mundo", limpa: true, paises: { US: "vermelho", CN: "laranja", PT: "foco" } },
     ],
     /* ---------- Aula 6 ---------- */
     corrida: [

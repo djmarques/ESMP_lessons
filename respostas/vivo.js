@@ -10,7 +10,7 @@
      revelar    a resposta certa, os pontos ganhos e o lugar na turma
      fim        o lugar final
      jogo       um jogo de turma (comum/jogos.js): mariposas, fábrica, neurónio, reflexo, treino,
-                perceptrão ou a rede que reconhece algarismos
+                perceptrão, a rede que reconhece algarismos ou a Bolsa
    O telemóvel nunca recebe os nomes dos colegas: só o seu lugar e os seus pontos.
    Sons curtos e animações (comum/efeitos.js): tiques nos últimos 5 segundos,
    papelinhos e vibração na resposta certa, série de certas, subida de lugar.
@@ -202,6 +202,12 @@
       if (!papel) return aviso('Entraste a meio de uma ronda', 'Na próxima já és um neurónio. Olha para o ecrã da sala.');
       const rr = 'k' + e.ronda + (e.passo === 1 ? 'a' : 'b');
       return J.rede.telefone(ecra, { papel: papel, passo: e.passo, s: e.s, feito: e.passo ? respondi[rr] : undefined, aoResponder: v => { respondi[rr] = v; sala.enviar(S, U, rr, { v: v }).catch(() => sala.enviar(S, U, rr, { v: v }).catch(() => {})); } });
+    }
+    if (e.jogo === 'bolsa' && J.bolsa) {                // a Bolsa não prende o telemóvel: seis rondas, e em cada uma ele continua a ler o estado
+      const rr = 'b' + e.ronda, chave = 'esmp-b-' + S + '-' + (e.g || '') + '-' + e.ronda;
+      let guardada = respondi[rr];
+      if (!guardada) { try { guardada = JSON.parse(ler(chave) || 'null'); } catch (err) { guardada = null; } }
+      return J.bolsa.telefone(ecra, { e: e, u: U, agora: sala.agora, guardada: guardada, enviar: async h => { respondi[rr] = h; guardar(chave, JSON.stringify(h)); const x = await sala.enviar(S, U, rr, { h: h }); if (!x || !x.ok) throw new Error('não chegou'); } });
     }
     const LETRA = { mariposas: 'm', fabrica: 'f', neuronio: 'n', reflexo: 'r', treino: 't', perceptrao: 'p', fundo: 'c' };
     if (!LETRA[e.jogo] || !J[e.jogo]) return aviso('Jogo novo', 'Fecha esta página e lê outra vez o código QR, para ires buscar a versão mais recente.');
