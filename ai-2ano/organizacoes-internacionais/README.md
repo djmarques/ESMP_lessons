@@ -1,6 +1,6 @@
 # O papel das organizações internacionais: interactive lessons
 
-Área de Integração, 11.º ano, tema-problema 7.3. Eleven lessons built from the PowerPoint deck
+Área de Integração, 11.º ano, tema-problema 7.3. Twelve lessons built from the PowerPoint deck
 `O_papel_das_organizações_internacionais.pptx` (the essential facts and the pages of the refletE! textbook, Areal
 Editores): the textbook content is rewritten in short form, not reproduced. Nearly every content slide is a chapter of
 one 3D film; each lesson has a lightning game in the middle, a game at the end and a review quiz. There are no debates.
@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 | `style.css`, `app.js` | Appearance and behaviour shared with the sites «Cidadania europeia» and «Cultura global» (same files) |
 | `filme.css`, `filme.js` | The dark «film» slides: chapter bar, Reproduzir button, the words of the 3D board. Same files as «Cultura global», plus section 8 of the stylesheet (quotations from the Universal Declaration, the button of a phone activity) |
 | `mundo3d.js` | The 3D board, for every slide with the classes `cine tabuleiro m3d`. The engine is the one of «Cultura global»; the countries (every country of the map), the groups of countries (`GRUPOS`), the pieces and the chapters (`CAPITULOS`) are this theme's |
-| `crise2008.js`, `crise2008.css` | The nine 2008 crisis animations of lesson 2 (`c08-acao` to `c08-bolha`), copied from `../../clc6/` (see «The 2008 crisis» below) |
+| `crise2008.js`, `crise2008.css` | The nine 2008 crisis animations (`c08-acao` to `c08-bolha`): one in lesson 3, eight in the extra block, copied from `../../clc6/` (see «The 2008 crisis» below) |
 | `variola3d.js`, `variola3d.css` | The two 3D scenes of the extra block «A varíola»: one person (`corpo`) and one cell (`celula`). Its own small engine, same shape as `mundo3d.js` |
 | `corpo-malha.js` | The body used by `variola3d.js`: the real anatomy, see «The smallpox block» below |
 | `mundo-mapa.js` | The outlines of the countries: Natural Earth 1:50m (public domain), Equal Earth projection. Made by `tools/build_mundo.js` |
@@ -32,24 +32,25 @@ One game lives outside this folder, because every lesson site can open it: «O f
 
 ## The lessons
 
-Eleven lessons of about 50 minutes: nine of content, one of revision made only of games, and the test (one slide).
+Twelve lessons of about 50 minutes: ten of content, one of revision made only of games, and the test (one slide).
 The first note of the site (key N on the title slide) says what to cut, and in which order, if a lesson is lost.
 
 | Lesson | Animated chapters (slide ids) | Games and phone activities |
 |---|---|---|
 | 1 · Porque é que os países se juntam? | `fronteira` (how far a government rules: a river, a factory, a treaty), `doenca` (a problem of every country: a pandemic and the World Health Organization), `cinco` (five problems, five organisations), then `mapa-mental` (the lesson on one light slide) | `rio` (a vote), `manda` and `eounao` (lightning games), `fundo` (whole-class game: the common fund), `jogo-1` |
-| 2 · Quem manda no mundo? | `multipolar` (centre and periphery), the 2008 crisis (`c08-abertura`, nine animations `c08-acao` to `c08-bolha`), `contagio` (a crisis without borders: the G20 summit of 2008, the IMF, Portugal in 2011), `g7g20` | `estimar` (two estimates), `c08-jogo` (the 2008 crisis), `bolsa-jogo` (whole-class game: the stock exchange from 2006 to 2011) and `bolsa-sozinho` (the same game on one device), `clube` (G7, G20 or neither?), `jogo-2` |
-| 3 · Como nasce uma organização internacional? | `nascer` (from a problem to a treaty), `abrangencia` (worldwide or regional) | `regiao`, `jogo-3` |
-| 4 · Juntar economias | `degraus` (the four steps of integration), `mapa` (the map of the organisations) | `degrau-jogo`, `portugal`, `jogo-4` |
-| 5 · A ONU por dentro | `fundacao` (1945), `orgaos` (six organs), `veto` (a vote in the Security Council) | `passa` (does it pass?), `jogo-5` |
-| 6 · Os direitos humanos e o Aljube | `dudh` (the Universal Declaration), `aljube` (four rights violated) | `direito`, `escolha` (a vote), `jogo-6` |
-| 7 · As organizações não governamentais | `ong` (three organisations), `pressao` (public opinion) | `familia`, `noticias` (research in pairs), `jogo-7` |
-| 8 · A ONU no terreno: fome, crianças e saúde | `ods` (the 17 goals), `fome`, `criancas` | `quem`, `jogo-8` |
-| 9 · A ONU no terreno: refugiados, população, ambiente e cultura | `refugiados`, `populacao`, `planeta` | `quantos` (an estimate), `siglas`, `jogo-9` |
-| 10 · Revisão: só jogos | none | `levar` (the theme in eight ideas), `quem-sou`, `relampago-final`, `grande`, `desforra` (the common fund again) |
-| 11 · Teste | none | one slide |
+| 2 · Quem manda no mundo? | `multipolar` (centre and periphery), `g7g20` | `estimar` (two estimates), `clube` (G7, G20 or neither), `jogo-2` |
+| 3 · A crise de 2008: quem socorre um país? | two 2008 slides (`c08-abertura`, `c08-bolha`), then `contagio` (how the crisis reached Portugal), `fmi` (how the International Monetary Fund works, with Iceland in 2008), `troika` (Portugal, 2011 to 2014) | `bolsa-jogo` (class game «A Bolsa: de 2006 a 2011»), `bolsa-sozinho` |
+| 4 · Como nasce uma organização internacional? | `nascer` (from a problem to a treaty), `abrangencia` (worldwide or regional) | `regiao`, `jogo-4` |
+| 5 · Juntar economias | `degraus` (the four steps of integration), `mapa` (the map of the organisations) | `degrau-jogo`, `portugal`, `jogo-5` |
+| 6 · A ONU por dentro | `fundacao` (1945), `orgaos` (six organs), `veto` (a vote in the Security Council) | `passa` (does it pass?), `jogo-6` |
+| 7 · Os direitos humanos e o Aljube | `dudh` (the Universal Declaration), `aljube` (four rights violated) | `direito`, `escolha` (a vote), `jogo-7` |
+| 8 · As organizações não governamentais | `ong` (three organisations), `pressao` (public opinion) | `familia`, `noticias` (research in pairs), `jogo-8` |
+| 9 · A ONU no terreno: fome, crianças e saúde | `ods` (the 17 goals), `fome`, `criancas` | `quem`, `jogo-9` |
+| 10 · A ONU no terreno: refugiados, população, ambiente e cultura | `refugiados`, `populacao`, `planeta` | `quantos` (an estimate), `siglas`, `jogo-10` |
+| 11 · Revisão: só jogos | none | `levar` (the theme in eight ideas), `quem-sou`, `relampago-final`, `grande`, `desforra` (the common fund again) |
+| 12 · Teste | none | one slide |
 
-Every content lesson also ends with a true or false review (`revisao-1` to `revisao-9`).
+Every content lesson also ends with a true or false review (`revisao-1` to `revisao-10`).
 
 ## Lesson 1, rewritten on 14 December 2026
 
@@ -79,8 +80,8 @@ compact (reviews, sources, lesson openings) and a slide that is still taller tha
 ## The smallpox block (extra content, 15 December 2026)
 
 A group of about 25 minutes, after the other extra group: why no country could end smallpox alone, and how
-the World Health Organization did it. It is not one of the eleven lessons; it is there for when there is time,
-and it is the worked example behind «Um problema de todos» in lesson 1 and behind lesson 8.
+the World Health Organization did it. It is not one of the twelve lessons; it is there for when there is time,
+and it is the worked example behind «Um problema de todos» in lesson 1 and behind lesson 9.
 
 | Slide | What it is |
 |---|---|
@@ -126,7 +127,7 @@ country groups `VARIOLA67`, `VARIOLA_AMERICAS`, `VARIOLA_ASIA` and `VARIOLA_AFRI
 the vaccine for the bifurcated needle; the last natural case on 26 October 1977; the declaration of 8 May 1980.
 Sources are in the teacher notes of each slide.
 
-## The 2008 crisis (lesson 2)
+## The 2008 crisis (lesson 3 and one extra block)
 
 Added on 10 December 2026, between «Vários centros de poder» and «Do G7 ao G20»: the slides of CLC 6 (lesson 3) that explain the
 ideas of the film «A Queda de Wall Street» (*The Big Short*, 2015), almost unchanged. `crise2008.js` is the file of
@@ -137,17 +138,29 @@ caption, edit the `<p>` inside `.c08-leg` in `index.html`. A fix made in one cop
 
 Changes from CLC 6: two sentences that pointed to the CLC lessons on house prices, the question at the end of «A bolha
 rebenta» (now: how did a crisis in American houses reach Portugal?), the game (20 seconds per question, no writing question at
-the end) and the opening slide, rewritten with this site's cards. After them comes one new chapter of the 3D board,
-`contagio`: the fall of Lehman Brothers, the crisis crossing the ocean, the world recession of 2009, the first G20 summit of
-heads of state and government (Washington, November 2008), the tripling of the IMF's resources (London, April 2009) and the
-78 billion euros lent to Portugal in 2011 (European Union and IMF; the troika). Sources are in the teacher notes. With these
-slides lesson 2 holds about 90 minutes of material: the first note of the lesson says where to stop and what to cut.
+the end) and the opening slide, rewritten with this site's cards. Sources are in the teacher notes.
 
-**The stock exchange game (21 December 2026).** After `contagio` comes `bolsa-jogo`: the class game «A Bolsa: de 2006 a 2011»,
+**One lesson of its own (21 December 2026).** Until then all of this was inside lesson 2, «Quem manda no mundo?», which
+held about 100 minutes of material and too many ideas at once. Lesson 2 is again only about the G7, the G20 and the
+multipolar world, and the crisis is lesson 3, «A crise de 2008: quem socorre um país?», with one story and four concepts
+(bolha, recessão, FMI, troika). The lessons after it moved up one number (ids, note keys and kickers included).
+
+- Lesson 3 keeps two of the CLC 6 slides, `c08-abertura` and `c08-bolha` (the bubble), and then has three short chapters
+  of the 3D board: `contagio` (four builds: Lehman Brothers, the crisis crosses the ocean, the recession of 2009, three
+  States nobody lends to), `fmi` (six builds: the Fund as a common pot, Iceland borrows in 2008 and pays back in 2015, the
+  G20 triples the Fund's money in 2009) and `troika` (six builds: Portugal asks for help in April 2011, 78 billion euros,
+  the troika, the conditions, what they cost, the end of the programme and the last repayment to the IMF in 2018).
+  `levar-3` sums the lesson up and the stock exchange game closes it.
+- The other eight CLC 6 animations (`c08-acao`, `c08-longo`, `c08-short`, `c08-obrigacao`, `c08-hipotecaria`,
+  `c08-tranches`, `c08-cdo`, `c08-apostas`) and the six-question game `c08-jogo` were not deleted: they are the extra block
+  «Conteúdo extra · A crise de 2008 por dentro», at the end of the index. To bring one back, move its `<article>` into
+  lesson 3.
+
+**The stock exchange game (21 December 2026).** Lesson 3 ends with `bolsa-jogo`: the class game «A Bolsa: de 2006 a 2011»,
 the same one as in «Cultura global» (12.º ano). Each phone starts in 2006 with 1000 euros and has six rounds to move them between
 an American bank, a Chinese factory, a Portuguese bank, gold and a bet against the houses; the last two rounds are the G20 with the
-IMF, and Portugal's request for help. The three cards and the sentence that appear after the game bring it back to this theme: no
-country stopped the crisis alone. `bolsa-sozinho` holds the same game for one device (`<div class="bolsa-sim"></div>`). The game
+IMF, and Portugal's request for help. The sentence under the button points the class to rounds 5 and 6, where the G20, the IMF and the
+troika come in. `bolsa-sozinho` holds the same game for one device (`<div class="bolsa-sim"></div>`). The game
 lives in `../../comum/jogos.js` (section 9), `../../comum/aovivo.js` (section 3e) and `../../respostas/vivo.js`.
 
 ## Games

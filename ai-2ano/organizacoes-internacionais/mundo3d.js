@@ -699,19 +699,6 @@
         rotas: { p1: { de: "lagos", para: "roterdao", via: [[-12, 3], [-19, 22], [-11, 44], [-4, 49.5]], tipo: "cargueiro", n: 2 }, p2: { de: "saopaulo", para: "xangai", via: [[-20, -32], [18, -37], [60, -20], [100, -8], [118, 15]], tipo: "cargueiro", n: 3 }, p3: { de: "kolwezi", para: "novaiorque", tipo: "mercadorias", n: 6 } } },
       { cam: "mundo", rotas: { p1: null, p2: null, p3: null } },
     ],
-    // «Uma crise sem fronteiras»: after the nine 2008 slides (crise2008.js), the crisis seen from the map and how the organisations answered
-    contagio: [
-      { cam: "atlnorte", paises: { US: "vermelho" }, pecas: { leh: { tipo: "templo", em: "novaiorque", s: 0.9, cor: "vermelho", t: 0.6 } }, onda: { em: "novaiorque", cor: "vermelho", raio: 12 } },
-      { cam: "mundo", rotas: varios("c", ["londres", "frankfurt", "paris", "lisboa", "toquio", "saopaulo"], (em, i) => ({ de: "novaiorque", para: em, tipo: "dinheiro", n: 4, t: 0.3 + i * 0.35, linha: 0.4 })), onda: { em: "novaiorque", cor: "vermelho", raio: 30 } },
-      { cam: "mundo", semnomes: true, rotas: varios("c", [0, 1, 2, 3, 4, 5], () => null), todos: "vermelho" },
-      { cam: "mundo", todos: null, paises: Object.assign(grupo("G20", "laranja"), { US: "laranja" }), pecas: { leh: null, mr: { tipo: "mesaredonda", em: [-36, 26], n: 20, raio: 1.6, s: 1.25, t: 1.4 } },
-        rotas: varios("v", ["londres", "pequim", "brasilia", "deli", "toquio", "cabo"], (em, i) => ({ de: em, para: [-36, 26], tipo: "aviao", uma: true, t: i * 0.25, linha: 0.35 })) },
-      { cam: "mundo", pecas: { mr: null, fmi: { tipo: "sede", em: "washington", s: 1.0, cor: "ceu", t: 0.8 } },
-        rotas: Object.assign(varios("v", [0, 1, 2, 3, 4, 5], () => null), varios("f", ["reiquiavique", "budapeste", "kiev", "varsovia", "mexico"], (em, i) => ({ de: "washington", para: em, tipo: "dinheiro", n: 3, t: 2 + i * 0.3, linha: 0.35 }))) },
-      { cam: [-84, 14, 44, 64], semnomes: false, paises: Object.assign(grupo("G20", null), { PT: "foco" }), pecas: { ue: { tipo: "sede", em: "bruxelas", s: 0.8, cor: "azul", t: 0.5 }, bce: { tipo: "templo", em: "frankfurt", s: 0.7, dx: 0.9, t: 0.9 } },
-        rotas: Object.assign(varios("f", [0, 1, 2, 3, 4], () => null), { t1: { de: "bruxelas", para: "lisboa", tipo: "dinheiro", n: 5, t: 1.6 }, t2: { de: "washington", para: "lisboa", tipo: "dinheiro", n: 4, t: 2 } }) },
-      { cam: [-84, 14, 44, 64] },
-    ],
     g7g20: [
       { cam: "mundo", paises: grupo("G7", "foco") },
       { cam: "mundo" },
@@ -720,7 +707,39 @@
       { cam: "mundo", paises: Object.assign(grupo("UE", "azul"), { FR: "foco", DE: "foco", IT: "foco" }, grupo("AFRICA", "verde"), { ZA: "laranja" }) },
       { cam: "mundo", pecas: { mr: { tipo: "mesaredonda", em: [-36, 26], n: 21, raio: 1.6, s: 1.25 } } },
     ],
-    /* ---------- Aula 3 · O que é uma organização internacional? ---------- */
+    /* ---------- Aula 3 · A crise de 2008: quem socorre um país? (21 December 2026) ----------
+       Three short chapters, one idea each, after the two 2008 slides of this lesson (crise2008.js):
+       how the crisis reached Portugal, how the International Monetary Fund works, and the troika. */
+    // «Como é que a crise chegou a Portugal?»
+    contagio: [
+      { cam: "atlnorte", paises: { US: "vermelho" }, pecas: { leh: { tipo: "templo", em: "novaiorque", s: 0.9, cor: "vermelho", t: 0.6 } }, onda: { em: "novaiorque", cor: "vermelho", raio: 12 } },
+      { cam: "mundo", rotas: varios("c", ["londres", "frankfurt", "paris", "lisboa", "toquio", "saopaulo"], (em, i) => ({ de: "novaiorque", para: em, tipo: "dinheiro", n: 4, t: 0.3 + i * 0.35, linha: 0.4 })), onda: { em: "novaiorque", cor: "vermelho", raio: 30 } },
+      { cam: "mundo", semnomes: true, rotas: varios("c", [0, 1, 2, 3, 4, 5], () => null), todos: "vermelho" },
+      { cam: [-30, 30, 40, 62], todos: null, semnomes: true, paises: { US: null, GR: "vermelho", IE: "vermelho", PT: "vermelho" }, pecas: { leh: null } },
+    ],
+    // «Quem empresta a um país a quem ninguém empresta?»: the Fund as a common pot (the game of lesson 1), with Iceland in 2008 as the example
+    fmi: [
+      { cam: "atlnorte", pecas: { fmi: { tipo: "sede", em: "washington", s: 1.0, cor: "ceu", t: 0.6 } } },
+      { cam: "mundo", semnomes: true, todos: "ceu",
+        rotas: varios("q", ["londres", "berlim", "lisboa", "toquio", "pequim", "deli", "brasilia", "cabo", "sydney"], (em, i) => ({ de: em, para: "washington", tipo: "dinheiro", n: 3, t: 0.4 + i * 0.25, linha: 0.35 })) },
+      { cam: "atlnorte", todos: null, paises: { IS: "vermelho" }, rotas: varios("q", [0, 1, 2, 3, 4, 5, 6, 7, 8], () => null), onda: { em: "reiquiavique", cor: "vermelho", raio: 8 } },
+      { cam: "atlnorte", rotas: { emp: { de: "washington", para: "reiquiavique", tipo: "dinheiro", n: 5, t: 0.6 } }, pecas: { acordo: { tipo: "papeis", em: "reiquiavique", s: 0.9, dx: 1.1, t: 1.6 } } },
+      { cam: "atlnorte", paises: { IS: "verde" }, rotas: { emp: null, dev: { de: "reiquiavique", para: "washington", tipo: "dinheiro", n: 5, t: 0.6 } } },
+      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("G20", "laranja"), { IS: null }), pecas: { acordo: null, mr: { tipo: "mesaredonda", em: [-36, 26], n: 20, raio: 1.6, s: 1.25, t: 0.8 } },
+        rotas: Object.assign({ dev: null }, varios("f", ["reiquiavique", "budapeste", "kiev", "varsovia", "mexico"], (em, i) => ({ de: "washington", para: em, tipo: "dinheiro", n: 3, t: 2.4 + i * 0.3, linha: 0.35 }))) },
+    ],
+    // «E quando foi Portugal a pedir ajuda?»: the loan of 2011, the troika, the conditions, what they cost and the end of the programme
+    troika: [
+      { cam: "portugal", paises: { PT: "foco" }, pecas: { gov: { tipo: "templo", em: "lisboa", s: 0.6, t: 0.5 } }, onda: { em: "lisboa", cor: "vermelho", raio: 5 } },
+      { cam: [-84, 14, 44, 64], pecas: { ue: { tipo: "sede", em: "bruxelas", s: 0.8, cor: "azul", t: 0.5 }, fmi: { tipo: "sede", em: "washington", s: 1.0, cor: "ceu", t: 0.8 } },
+        rotas: { t1: { de: "bruxelas", para: "lisboa", tipo: "dinheiro", n: 5, t: 1.6 }, t2: { de: "washington", para: "lisboa", tipo: "dinheiro", n: 4, t: 2 } } },
+      { cam: [-84, 14, 44, 64], pecas: { bce: { tipo: "templo", em: "frankfurt", s: 0.7, dx: 0.9, t: 0.5 } },
+        rotas: { t1: null, t2: null, v1: { de: "bruxelas", para: "lisboa", tipo: "aviao", n: 1, t: 1.2, linha: 0.35 }, v2: { de: "frankfurt", para: "lisboa", tipo: "aviao", n: 1, t: 1.8, linha: 0.35 }, v3: { de: "washington", para: "lisboa", tipo: "aviao", n: 1, t: 2.4, linha: 0.35 } } },
+      { cam: "portugal", rotas: { v1: null, v2: null, v3: null }, pecas: { mem: { tipo: "papeis", em: "lisboa", s: 0.9, dx: -1.2, t: 0.6 } } },
+      { cam: "portugal", rotas: { e1: { de: "lisboa", para: "paris", tipo: "gente", n: 2, alt: 0, t: 0.8 }, e2: { de: "lisboa", para: "londres", tipo: "gente", n: 2, alt: 0, t: 1.4 } } },
+      { cam: [-84, 14, 44, 64], pecas: { mem: null, bce: null }, rotas: { e1: null, e2: null, dev: { de: "lisboa", para: "washington", tipo: "dinheiro", n: 4, t: 1.2 } } },
+    ],
+    /* ---------- Aula 4 · O que é uma organização internacional? ---------- */
     nascer: [
       { cam: "mesa", mesa: true, pecas: { e1: { tipo: "peao", m: [-6.2, -2.2], cor: "azul", s: 1.3 }, e2: { tipo: "peao", m: [6.2, -2.2], cor: "laranja", s: 1.3 }, e3: { tipo: "peao", m: [-6.2, 2.2], cor: "verde", s: 1.3 }, e4: { tipo: "peao", m: [6.2, 2.2], cor: "roxo", s: 1.3 },
         r1: { tipo: "papeis", m: [-5.0, -2.2] }, r2: { tipo: "papeis", m: [5.0, -2.2] }, r3: { tipo: "papeis", m: [-5.0, 2.2] }, r4: { tipo: "papeis", m: [5.0, 2.2] },
@@ -739,7 +758,7 @@
       { cam: "mundo", limpa: true, semnomes: false, paises: grupo("CPLP", "foco"),
         rotas: varios("l", ["brasilia", "luanda", "maputo", "praia", "bissau", "saotome", "malabo", "dili"], (em, i) => ({ de: "lisboa", para: em, tipo: "cultura", n: 5, t: i * 0.2, linha: 0.5 })) },
     ],
-    /* ---------- Aula 4 · Juntar economias ---------- */
+    /* ---------- Aula 5 · Juntar economias ---------- */
     degraus: [
       { cam: "mesa", mesa: true, pecas: { int: { tipo: "integracao", m: [1.0, 0.1], fase: 0 } } },
       { cam: "mesa", pecas: { int: { fase: 1 } } },
@@ -758,7 +777,7 @@
       { cam: "mundo", limpa: true, paises: grupo("OCDE", "ceu") },
       { cam: "portugal", limpa: true, semnomes: false, paises: { PT: "foco" }, pecas: { pt: { tipo: "peao", em: "lisboa", cor: "foco" } } },
     ],
-    /* ---------- Aula 5 · A ONU por dentro ---------- */
+    /* ---------- Aula 6 · A ONU por dentro ---------- */
     fundacao: [
       { cam: "eurasia", semnomes: true, paises: Object.fromEntries("DE PL FR GB IT RU UA BY CN JP NL BE GR AT CZ HU RO PH".split(" ").map((k) => [k, "escuro"])), onda: { em: "berlim", cor: "vermelho", raio: 16 } },
       { cam: "mundo", limpa: true, paises: { US: "azul" }, pecas: { carta: { tipo: "livro", em: "saofrancisco", s: 1.3 } },
@@ -783,7 +802,7 @@
       { cam: "mesa", pecas: { cs: { voto: "SNSNSSSSSSSSSNN" } } },
       { cam: "mesa", pecas: { cs: { voto: "" } } },
     ],
-    /* ---------- Aula 6 · Direitos humanos ---------- */
+    /* ---------- Aula 7 · Direitos humanos ---------- */
     dudh: [
       { cam: "europa", paises: { FR: "azul" }, pecas: { decl: { tipo: "livro", em: "paris", s: 1.2 } } },
       { cam: "europa" },
@@ -798,7 +817,7 @@
       { cam: "mesa", pecas: { grp: { tipo: "pessoas", m: [5.2, 0.4], n: 7, cor: "creme", s: 1.2 }, pol: { tipo: "peao", m: [3.6, 0.6], de: [1.0, 3.2], cor: "carvao", s: 1.3, t: 1.5 } } },
       { cam: "mesa", pecas: { cela: { aberta: true }, pide: null, pol: null, jor: { cortado: false }, grp: { cor: "foco" }, c1: { tipo: "cravo", m: [-2.4, 1.6], s: 1.7 }, c2: { tipo: "cravo", m: [3.4, 2.0], s: 1.5, t: 0.6 }, c3: { tipo: "cravo", m: [0.6, 2.4], s: 1.3, t: 1.1 } } },
     ],
-    /* ---------- Aula 7 · Organizações não governamentais ---------- */
+    /* ---------- Aula 8 · Organizações não governamentais ---------- */
     ong: [
       { cam: "europa", paises: { GB: "ouro" }, pecas: { ai: { tipo: "ativista", em: "londres", cor: "ouro" } },
         rotas: varios("c", ["lisboa", "moscovo", "istambul", "berlim"], (em, i) => ({ de: "londres", para: em, tipo: "dados", n: 5, t: 1 + i * 0.4, linha: 0.4 })) },
@@ -817,7 +836,7 @@
       { cam: "mesa", pecas: { gov: { cor: "creme" }, cela: { aberta: true } } },
       { cam: "mesa", pecas: { hosp: { tipo: "tenda", m: [-6.2, 2.4], cruz: true, s: 1.3 }, com: { tipo: "sacos", m: [-4.6, 2.8], s: 1.3, t: 0.6 }, esc: { tipo: "livro", m: [-3.0, 2.4], s: 0.8, cor: "verde", t: 1.2 } } },
     ],
-    /* ---------- Aula 8 · A ONU no terreno: fome, saúde e crianças ---------- */
+    /* ---------- Aula 9 · A ONU no terreno: fome, saúde e crianças ---------- */
     ods: [
       { cam: "mesa", mesa: true, pecas: { o: { tipo: "ods", m: [0, 0.3], ate: 8, s: 1.25 } } },
       { cam: "mesa", pecas: { o: { ate: 17 } } },
@@ -842,7 +861,7 @@
         rotas: varios("a", ["kinshasa", "daca", "lima", "cabul", "toquio", "lisboa"], (em, i) => ({ de: "genebra", para: em, tipo: "dados", n: 5, t: 0.6 + i * 0.3, linha: 0.4 })) },
       { cam: "mundo" },
     ],
-    /* ---------- Aula 9 · A ONU no terreno: refugiados, população, ambiente e cultura ---------- */
+    /* ---------- Aula 10 · A ONU no terreno: refugiados, população, ambiente e cultura ---------- */
     refugiados: [
       { cam: "crises", paises: { SY: "vermelho", UA: "vermelho", AF: "vermelho", SD: "vermelho" }, pecas: { o1: { tipo: "pessoas", em: "damasco", n: 5 }, o2: { tipo: "pessoas", em: "kiev", n: 5 }, o3: { tipo: "pessoas", em: "cabul", n: 5 }, o4: { tipo: "pessoas", em: "cartum", n: 5 } } },
       { cam: "crises", paises: { TR: "azul", PL: "azul", DE: "azul", IR: "azul", PK: "azul", TD: "azul", EG: "azul" }, pecas: { o1: { s: 0 }, o2: { s: 0 }, o3: { s: 0 }, o4: { s: 0 } },

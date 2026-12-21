@@ -24,7 +24,7 @@ window.ATIVIDADES = {
       { p: 'Que percentagem da riqueza do mundo é produzida nesses sete países?', c: 45, tolerancia: 5, f: 'Cerca de 45% do produto interno bruto mundial.' }
     ] }]
   },
-  // Aula 6 · votação (sem resposta certa) e uma frase
+  // Aula 7 · votação (sem resposta certa) e uma frase
   escolha: {
     disciplina: 'AI 11.º', titulo: 'Qual destes direitos escolhias?',
     passos: [
@@ -32,12 +32,12 @@ window.ATIVIDADES = {
       { tipo: 'escrita', titulo: 'Porquê?', perguntas: ['Explica a tua escolha numa frase.'] }
     ]
   },
-  // Aula 7 · pesquisa em pares
+  // Aula 8 · pesquisa em pares
   noticia: {
     disciplina: 'AI 11.º', titulo: 'Uma notícia sobre uma organização não governamental',
     passos: [{ tipo: 'escrita', titulo: 'A notícia que encontraram', perguntas: ['Que organização escolheram, e em que país se passa a notícia?', 'Que problema estava a acontecer?', 'O que fez a organização? A quem pediu que agisse?', 'Onde leram a notícia (sítio e data)?'] }]
   },
-  // Aula 9 · 117,8 milhões de pessoas deslocadas à força no fim de 2025 (Alto Comissariado das Nações Unidas para os Refugiados, Global Trends 2025)
+  // Aula 10 · 117,8 milhões de pessoas deslocadas à força no fim de 2025 (Alto Comissariado das Nações Unidas para os Refugiados, Global Trends 2025)
   quantos: {
     disciplina: 'AI 11.º', titulo: 'Quanto achas? Pessoas que tiveram de fugir',
     passos: [{ tipo: 'escala', titulo: 'Estimativa', p: 'Quantos milhões de pessoas estavam deslocadas à força, em todo o mundo, no fim de 2025?', min: 0, max: 300, passo: 10, c: 120, tolerancia: 20, unidade: 'milhões', f: 'Cerca de 118 milhões: uma em cada 70 pessoas no mundo.' }]
