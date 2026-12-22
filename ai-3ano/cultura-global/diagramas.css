@@ -124,3 +124,16 @@
 #toc ol.extra a { color: var(--grey); }
 #toc ol.extra a[aria-current] { color: var(--paper); }
 .toc-group.extra.primeiro { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--sand); }
+
+/* ---------- The map of the Persian Gulf (slide «golfo»): names over a map and two satellite views ---------- */
+.dg.golfo svg text { paint-order: stroke; stroke: rgba(18, 25, 31, .85); stroke-width: 5px; stroke-linejoin: round; }
+.dg.golfo svg .nome-pais { font-size: 24px; font-weight: 700; letter-spacing: .06em; }
+.dg.golfo svg .mar { font-size: 25px; font-family: var(--serif); font-style: italic; fill: #BFE3F2; }
+.dg.golfo svg .mar.grande { font-size: 38px; }
+.dg.golfo svg .cidade { fill: #F6F3EC; stroke: #12191F; stroke-width: 2; }
+.dg.golfo svg .capital { fill: #F0A673; stroke: #12191F; stroke-width: 2; }
+.dg.golfo svg .moldura { fill: none; stroke: rgba(246, 243, 236, .5); stroke-width: 2; }
+.dg.golfo svg .guia { fill: none; stroke: #F6F3EC; stroke-width: 2; }
+.dg.golfo svg .guia.forte { stroke: #F0A673; stroke-width: 3; }
+.dg.golfo svg .alvo { fill: none; stroke: #F0A673; stroke-width: 4; }
+.dg.golfo svg .rota { fill: none; stroke: #F0A673; stroke-width: 4; stroke-dasharray: 12 9; }

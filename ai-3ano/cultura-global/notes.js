@@ -65,6 +65,12 @@ window.NOTES = {
  "Plano (cerca de 50 minutos): o fio do tema, 2 minutos; o estreito de Ormuz, 14 (começar por perguntar o que a turma ouviu nas notícias e quanto custa o gasóleo); diagrama do preço, 6; três dimensões, 8; multinacionais, 6; as marcas, 7; jogo, 6. É a aula mais cheia: se faltar tempo, o jogo fica para casa (a revisão tem as mesmas perguntas).",
  "A aula fecha a definição de globalização: económica (mercadorias e energia), financeira (dinheiro) e cultural (valores e práticas). A pergunta do tema aparece pela primeira vez no fim do capítulo das três dimensões."
 ],
+"a2-golfo": [
+ "Dois a três minutos, antes da animação do estreito de Ormuz: situar a turma no mapa. São três imagens, uma por clique: o mapa com o localizador, a vista de satélite do golfo e a vista de satélite do estreito.",
+ "Pergunta para a turma: se fossem o capitão de um petroleiro carregado no Kuwait, por onde saíam para o oceano? (Só há um caminho por mar: o estreito de Ormuz, depois o golfo de Omã e o mar Arábico.)",
+ "Omã aparece em dois pedaços: a ponta que entra no estreito (península de Musandam) é de Omã, separada do resto do país pelos Emirados. A distância é em linha reta, de Lisboa ao estreito (cerca de 6150 km). O tracejado da rota é esquemático.",
+ "O nome: «Golfo Pérsico» é o nome corrente em português; em vários países árabes diz-se «Golfo Arábico». O mapa foi desenhado a partir do Natural Earth (domínio público)."
+],
 "a2-ormuz": [
  "A mesma cadeia de cinco elos, agora com o petróleo: 1 extração (Golfo Pérsico), 2 transporte (petroleiros, pelo estreito de Ormuz), 3 refinação, 4 distribuição, 5 consumo. A fábrica do terceiro momento é a fábrica de montagem do telemóvel: a energia e os plásticos também fazem parte da cadeia dele.",
  "Antes da crise (dados de 2024, Administração de Informação de Energia dos Estados Unidos): passavam pelo estreito cerca de 20 milhões de barris por dia, o equivalente a um quinto do consumo mundial de petróleo, e cerca de um quinto do comércio mundial de gás natural liquefeito, sobretudo do Catar. Segundo a Agência Internacional de Energia, cerca de 80% seguia para a Ásia.",
