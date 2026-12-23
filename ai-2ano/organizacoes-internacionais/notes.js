@@ -4,7 +4,7 @@ window.NOTES = {
  "Tema-problema 7.3, a seguir a «O trabalho». Doze tempos de cerca de 50 minutos: dez aulas de matéria, uma de revisão só com jogos (aula 11) e o teste (aula 12). Não há debates: onde o manual pedia debate, há um jogo ou uma votação no telemóvel.",
  "Todas as aulas têm a mesma forma: abertura com a pergunta do dia, dois ou três capítulos animados no tabuleiro 3D, um jogo relâmpago a meio (cartas de 10 a 15 segundos), um jogo de 4 ou 5 perguntas no fim e uma revisão de verdadeiro ou falso para quem quiser estudar.",
  "Se faltar tempo, cortar por esta ordem: 1) o segundo jogo relâmpago da aula 5, «Portugal pertence?» (pode abrir a aula 6); 2) a pesquisa da aula 8; 3) o capítulo da população, na aula 10. O jogo do fundo comum (aula 1) pode passar para o início da aula 2, mas não o cortes: é ele que faz sentir porque é que os países precisam de tratados. «A nova ordem mundial» e «Como funciona a Bolsa» saíram da aula 1 a 14 de dezembro de 2026 e estão no conteúdo extra.",
- "Como funcionam os diapositivos escuros: cada clique (seta para a direita) é um momento. Em baixo fica a frase do momento, em letra grande; dentro da imagem aparecem notas, uma a uma, ao ritmo da animação, cada uma ligada por uma linha tracejada àquilo que descreve. Os cartões claros com a palavra «Conceito» são as definições. A seta para a esquerda recua um momento. O botão Reproduzir avança sozinho, 10 segundos por momento. O altifalante liga e desliga os sons.",
+ "Como funcionam as animações: cada clique (seta para a direita) é um momento. A frase do momento está ao lado da imagem ou por cima dela, em letra grande; as definições ficam num cartão azul-escuro, junto à frase. Em baixo, uma tira de ícones constrói o raciocínio, uma ideia de cada vez: a última é a que está a azul-escuro. Entre as animações 3D há esquemas a duas dimensões, com a lógica do que se acabou de ver. A seta para a esquerda recua um momento. O botão Reproduzir avança sozinho, 10 segundos por momento. O altifalante liga e desliga os sons.",
  "Para mudar um texto: procura a frase no index.html (cada momento é um <div class=\"cena\">). Para mudar o que se mexe: tabela CAPITULOS, no mundo3d.js, pelo id do diapositivo."
 ],
 "tema": [
@@ -69,10 +69,15 @@ window.NOTES = {
 ],
 "a1-doenca": [
  "Sete momentos. 1) Pessoas a atravessar fronteiras todos os dias. 2) 2020: a covid-19 espalha-se pelo mundo; conceito de pandemia. 3) Um governo sozinho não chega. 4) A Organização Mundial da Saúde, criada por tratado em 1948, com sede em Genebra. 5) O que faz: junta informação, avisa, organiza vacinação. 6) A prova: a varíola. 7) O nome disto: organização internacional (definição do manual) e os três ingredientes.",
- "É o exemplo que a turma viveu: pergunta-lhes do que se lembram de 2020 (escola em casa, máscaras) antes do momento 2. No momento 7, pede que apontem no mapa os três ingredientes: os países (a azul), o tratado (1948) e a sede (Genebra).",
+ "É o exemplo que a turma viveu: pergunta-lhes do que se lembram de 2020 (escola em casa, máscaras) antes do momento 2. No momento 7 aparecem os três ingredientes, um a um: países, tratado e sede. Antes de avançar, pergunta à turma quais são, no caso da Organização Mundial da Saúde.",
  "Rigor: os primeiros casos foram comunicados em Wuhan no fim de dezembro de 2019 e a Organização Mundial da Saúde declarou a pandemia a 11 de março de 2020. A organização existe desde 7 de abril de 1948, data em que o seu tratado fundador (a Constituição) entrou em vigor. O último caso natural de varíola foi em 1977, na Somália; a erradicação foi declarada a 8 de maio de 1980. A estimativa de cerca de 300 milhões de mortes no século XX é da própria organização.",
  "A confirmar antes da aula: no mapa, os Estados Unidos e a Argentina estão a cinzento porque saíram da organização em 2026 (22 de janeiro e 17 de março). Se alguém perguntar, é um bom exemplo de que a associação é voluntária. Se a situação mudar, tira «US» e «AR» da linha do capítulo «doenca», em mundo3d.js.",
  "O conceito de globalização não é dado aqui com esse nome (fica para a aula 2 e para o conteúdo extra): o primeiro momento mostra só a ideia."
+],
+"a1-circuito": [
+ "Esquema da animação anterior: para que serve uma organização, passo a passo. Cinco momentos: um país deteta a doença; informa a Organização Mundial da Saúde; ela avisa todos; organiza a vacinação; todos se preparam a tempo.",
+ "Pergunta antes do segundo clique: «E se esse país não contasse a ninguém?» A resposta liga à ideia de tratado: os países comprometeram-se a informar.",
+ "Rigor: essa obrigação existe mesmo. Está no Regulamento Sanitário Internacional, que manda comunicar à organização, em 24 horas, os acontecimentos que possam ser uma emergência internacional. O esquema simplifica: a organização coordena e aconselha, mas quem vacina são os países, muitas vezes com a UNICEF e outros parceiros."
 ],
 "a1-cinco": [
  "Cinco momentos, um por organização, sempre com a mesma forma: primeiro o problema, depois quem trata dele. ONU (guerra), Organização Mundial da Saúde (doenças), União Europeia (vizinhos separados), NATO (ser atacado), FIFA (as regras do futebol).",
@@ -93,7 +98,7 @@ window.NOTES = {
  "Conteúdo extra desde 14 de dezembro de 2026 (era o primeiro capítulo da aula 1).",
  "Segue o texto «Espaço mundial, um cenário de relações complexas» do manual: a globalização da economia originou uma nova ordem mundial; os mercados e o sistema financeiro passaram para o controlo de grandes empresas e consórcios internacionais; os Estados ficaram «esvaziados de poder de intervenção e capacidade de resposta»; a cooperação surge como resposta ao isolamento.",
  "As duas definições são as do manual, abreviadas. A de organização internacional completa: «associação voluntária de sujeitos de direito internacional, instituída por tratado ou por ato não convencional, destinada a reger o comportamento dos Estados soberanos e outros atores do sistema internacional».",
- "A empresa do mapa é inventada (sede nos Estados Unidos). O quarto momento não nomeia nenhuma crise em particular; exemplos que a turma conhece: a crise financeira de 2008, a pandemia de 2020, as alterações climáticas.",
+ "A empresa do mapa é inventada (sede nos Estados Unidos). No terceiro momento, o governo fica do seu lado da cancela e a fábrica e o dinheiro passam para o outro: é a ideia do manual, um governo que só manda no seu território. O quarto momento não nomeia nenhuma crise em particular; exemplos que a turma conhece: a crise financeira de 2008, a pandemia de 2020, as alterações climáticas.",
  "Ligação ao 12.º ano: quem tem irmãos ou colegas no 12.º pode ter ouvido falar da viagem do telemóvel e do estreito de Ormuz (tema 7.1)."
 ],
 "a1-bolsa": [
@@ -123,7 +128,7 @@ window.NOTES = {
 ],
 "a2-multipolar": [
  "É o parágrafo do manual sobre o espaço económico multipolar: tríade Estados Unidos, União Europeia e Japão; China; países emergentes (Índia, Filipinas, Vietname); potências regionais (Rússia, Austrália, África do Sul); espaços periféricos (a maioria dos países da África subsariana, da Ásia e da América Latina).",
- "O manual só diz que os espaços periféricos «são dependentes dos espaços centrais». O cartão acrescenta «têm menos riqueza e menos peso nas decisões», para os alunos perceberem em que consiste a dependência. No mapa, os países a escuro são uma ilustração da ideia, não uma classificação oficial.",
+ "O manual só diz que os espaços periféricos «são dependentes dos espaços centrais». O cartão acrescenta «têm menos riqueza e menos peso nas decisões», para os alunos perceberem em que consiste a dependência. No mapa, os países a cinzento são uma ilustração da ideia, não uma classificação oficial.",
  "A caixa do manual «Os países mais poderosos · ONU, 2020» não foi usada: essa lista é de uma revista norte-americana (U.S. News & World Report), não da ONU."
 ],
 "a3-c08-abertura": [
@@ -179,10 +184,10 @@ window.NOTES = {
  "Cuidado com a simplificação: a crise portuguesa não foi só consequência de 2008. Portugal crescia pouco desde 2000 e tinha dívida e défice altos; a crise de 2008 e depois a crise das dívidas na zona euro fizeram subir os juros a que o Estado conseguia pedir emprestado. Quem empresta a quem está em dificuldades exige um juro mais alto (é a ideia do diapositivo «O que é uma obrigação?», no conteúdo extra)."
 ],
 "a3-fmi": [
- "Seis momentos, um mecanismo: 1) o FMI nasce em 1944; 2) é um fundo comum, para onde todos os países põem dinheiro; 3) um país em crise, a Islândia em 2008; 4) o FMI empresta aos poucos e com condições; 5) o país recupera e devolve; 6) em 2009, o G20 triplica o dinheiro do fundo. Um só conceito: FMI.",
+ "Seis momentos, um mecanismo: 1) o FMI nasce em 1944; 2) é um fundo comum, para onde todos os países põem dinheiro; 3) um país em crise, a Islândia em 2008; 4) o FMI empresta aos poucos e com condições; 5) o país recupera e devolve; 6) em 2009, o G20 triplica o dinheiro do fundo. Um só conceito: FMI. O fundo é um cofre de vidro: o nível das moedas sobe quando os países contribuem ou devolvem e desce quando o FMI empresta. A altura é ilustrativa.",
  "A ponte para a aula 1 é o jogo do fundo comum: lá, cada um punha moedas num fundo que servia todos. Perguntar antes do segundo clique: «o que acontecia no jogo quando alguém não punha nada?». No FMI, a parte de cada país chama-se quota e depende do tamanho da economia; quem põe mais tem mais votos (a palavra «quota» não está no diapositivo, para não juntar mais um conceito).",
  "Factos e fontes. O FMI foi concebido em julho de 1944, na conferência de Bretton Woods, com 44 países; tem 191 membros e as quotas são a sua principal fonte de dinheiro (FMI, «IMF at a Glance»). Islândia: acordo aprovado a 19 de novembro de 2008, cerca de 2,1 mil milhões de dólares, com 827 milhões logo disponíveis e o resto em oito parcelas, depois de avaliações de três em três meses (FMI, comunicado n.º 08/296); a 9 de outubro de 2015, a Islândia pagou antes do prazo tudo o que ainda devia ao FMI (comunicado n.º 15/469).",
- "G20: os líderes reuniram-se pela primeira vez em Washington, a 14 e 15 de novembro de 2008; na cimeira de Londres, a 2 de abril de 2009, decidiram triplicar os recursos do FMI, de 250 para 750 mil milhões de dólares (comunicado da cimeira). No último momento, as linhas de dinheiro a partir de Washington vão para países a que o FMI emprestou ou abriu crédito em 2008 e 2009 (Islândia, Hungria, Ucrânia, Polónia e México). O G20 já é conhecido da aula 2."
+ "G20: os líderes reuniram-se pela primeira vez em Washington, a 14 e 15 de novembro de 2008; na cimeira de Londres, a 2 de abril de 2009, decidiram triplicar os recursos do FMI, de 250 para 750 mil milhões de dólares (comunicado da cimeira). No último momento, a mesa do G20 está ao lado do fundo, que fica cheio. O G20 já é conhecido da aula 2."
 ],
 "a3-troika": [
  "Seis momentos: o pedido de ajuda; o empréstimo; a troika; as condições; o custo; o fim do programa. Um conceito: troika. A palavra «austeridade» aparece numa nota, sem cartão de conceito.",
@@ -190,6 +195,11 @@ window.NOTES = {
  "As condições estão no memorando de maio de 2011: subida de impostos (IVA, IRS, IMI), congelamento e cortes de salários e pensões do Estado, venda das participações do Estado na EDP e na REN, e mais tarde a concessão da ANA. Desemprego: 16,3% em 2013 (INE, Estatísticas do Emprego, 4.º trimestre de 2013). Emigração: cerca de 120 mil saídas em 2013, o máximo do século (Observatório da Emigração). A economia encolheu em 2011, 2012 e 2013.",
  "O programa terminou em maio de 2014. Portugal acabou de pagar ao FMI a 10 de dezembro de 2018, antes do prazo (Ministério das Finanças); os empréstimos europeus têm prazos muito mais longos e ainda estão a ser pagos.",
  "Rigor e equilíbrio: há quem defenda que, sem o empréstimo, o Estado deixava de conseguir pagar salários e pensões, e há quem defenda que a austeridade agravou a recessão e o desemprego. O diapositivo mostra as duas coisas (o dinheiro que chegou e o que custou) e não toma partido. Muitos alunos têm histórias de família destes anos (pais desempregados, familiares emigrados): vale a pena perguntar."
+],
+"a3-juros": [
+ "O círculo da dívida: o Estado precisa de dinheiro, quem empresta tem medo, pede juros mais altos, o Estado fica a dever mais. O último clique mostra por onde se sai: alguém que empreste a juros mais baixos.",
+ "Se a turma não souber o que é um juro: é o preço de usar dinheiro de outra pessoa. Exemplo rápido: pedir 100 € e devolver 107 €.",
+ "Rigor: é um modelo simplificado, que mostra o sentido e não valores. Os juros não foram o único problema: Portugal crescia pouco e tinha contas públicas desequilibradas antes da crise. E o empréstimo quebra o círculo, mas não apaga a dívida: tem de ser pago, e veio com condições."
 ],
 "a3-levar": [
  "O resumo da aula numa cadeia de quatro passos e três cartões. O que interessa ao tema 7.3 é a diferença entre os três: o G20 é um fórum (não tem sede nem tratado; aula 2), o FMI é uma organização intergovernamental (os membros são Estados) e a troika não é uma organização: são três instituições a trabalhar juntas num programa.",
@@ -214,16 +224,38 @@ window.NOTES = {
  "«Fórum» não está definido no manual; a definição do cartão é a corrente. O que importa: nem o G7 nem o G20 aprovam leis nem têm sede.",
  "Quarto momento: a nota «em 1999, só ministros das Finanças» prepara a aula 3 («Quem empresta a um país a quem ninguém empresta?»). O G20 nasceu em 1999 como encontro de ministros das Finanças e governadores dos bancos centrais; os chefes de Estado e de governo só se juntaram a partir de novembro de 2008, por causa da crise."
 ],
+"a2-clubes": [
+ "Três círculos, uns dentro dos outros: os 193 países da ONU, o G20 e, dentro dele, o G7. Cada clique acrescenta um círculo; o último põe a diferença em palavras.",
+ "Pergunta: «Quem fica de fora dos dois círculos de dentro?» A maior parte dos países do mundo, que mesmo assim sente as decisões.",
+ "Rigor: o tamanho dos círculos não está à escala. O G20 tem 19 países, a União Europeia e a União Africana: 21 membros, apesar do nome. Segundo a página oficial (g20.org), representa cerca de 85% da riqueza e dois terços da população do mundo. Portugal não é membro; está representado através da União Europeia."
+],
 "a4": [
- "Plano (cerca de 50 minutos): do problema ao tratado, 10 minutos; cada vez mais organizações, 5; mundial ou regional, 8; jogo relâmpago, 5; duas famílias, 3; jogo final, 7.",
+ "Plano (cerca de 50 minutos): do problema ao tratado, 10 minutos; um tratado ou muitos acordos, 5; de 1865 até hoje, 4; porque há cada vez mais, 5; mundial ou regional, 8; jogo relâmpago, 5; duas famílias, 3; jogo final, 7. Se faltar tempo, salta «De 1865 até hoje».",
+ "Aula redesenhada a 22 de dezembro de 2026: fundo claro, a mensagem ao lado ou por cima da animação, e esquemas a duas dimensões entre as animações 3D. As animações mostram o que aconteceu; os esquemas mostram porquê.",
  "A aula mais «teórica» do tema. A animação do tratado dá-lhe um mecanismo: problema comum, Estados soberanos, tratado, órgãos comuns, novos membros."
 ],
 "a4-nascer": [
  "O manual diz que as organizações internacionais surgiram em meados do século XIX, para a cooperação técnica entre as potências europeias. O exemplo é meu: a União Telegráfica Internacional, criada em Paris em 1865 por vinte Estados, hoje União Internacional de Telecomunicações (está na lista de organismos da ONU do manual, com a sigla UIT). Outro exemplo da mesma época: a União Postal Universal, de 1874.",
+ "Primeiro momento: cada peça é uma palavra da frase. De cada lado, um aparelho diferente (à esquerda, o de Morse, com a fita de papel; à direita, um telégrafo de mostrador, com um ponteiro que aponta as letras), um livro de regras e um preço, pago em moedas diferentes. Seguir com a turma o telegrama: o fio acaba na fronteira, um funcionário copia-o à mão, entrega a cópia por cima da barreira e ela volta a ser enviada. Era o que acontecia em Estrasburgo: um empregado francês escrevia o telegrama vindo de Paris e dava-o ao colega alemão, que o traduzia e o reenviava. Fonte: https://www.itu.int/en/history/Pages/Pre1865Agreements.aspx",
+ "Segundo momento: a mesa é redonda e as bandeiras têm todas a mesma altura, porque ninguém manda em ninguém. O monumento é o Arco do Triunfo (a Torre Eiffel ainda não existia em 1865). Portugal foi um dos vinte fundadores (o peão verde); o Reino Unido não participou. Os dois países do primeiro momento são inventados.",
+ "Terceiro momento: o tratado responde, por ordem, aos três problemas do início: o mesmo aparelho (o de Morse), as mesmas regras, preços combinados (com uma só moeda para as contas, o franco francês). Boa pergunta antes de avançar: «O que é que tem de estar escrito neste tratado?» O texto do livro é um resumo, não uma citação. Foi assinado a 17 de maio de 1865. Fonte: https://www.itu.int/en/history/Pages/ITUBorn1865.aspx",
+ "Quarto momento: a sede aberta, com os funcionários em baixo e as reuniões em cima; à frente, o mesmo aparelho dos dois lados e o telegrama que já não para. A sede permanente, em Berna, foi decidida na conferência de Viena, em 1868, três anos depois do tratado; mudou para Genebra em 1948. O edifício é imaginado. Fonte: https://www.itu.int/en/history/pages/ITUsHistory.aspx",
+ "Quinto momento (dura cerca de quinze segundos): dois Estados leem o tratado, assinam e entram; o terceiro lê e fica de fora. É isso que quer dizer «voluntária».",
  "«Estado soberano» e «tratado» aparecem na definição do manual sem serem explicados; as duas definições dos cartões são as correntes, em linguagem simples.",
  "Pergunta para a turma, antes do último momento: o que acontece se um Estado assinar e depois não cumprir? (Liga ao jogo do fundo comum.)"
 ],
+"a4-acordos": [
+ "A lógica do tratado, em números pequenos. Dois Estados precisam de um acordo; quatro, combinados dois a dois, precisam de seis; vinte precisariam de 190 (cada um dos 20 com os outros 19, a dividir por dois). Com um só tratado, há um só texto.",
+ "No segundo momento a resposta está escondida: pedir palpites de braço no ar antes de avançar. A barra pode ser arrastada em qualquer altura, de 2 a 20 Estados; a seta seguinte volta a pôr o número certo.",
+ "Rigor: é um modelo simplificado. Antes de 1865 não havia 190 acordos: havia acordos entre dois Estados e também uniões regionais (a Austro-Alemã, de 1850, e a da Europa Ocidental, de 1855), com regras que não coincidiam. Foi essa confusão que levou à convenção única de Paris. Fonte: União Internacional de Telecomunicações, https://www.itu.int/en/history/Pages/Pre1865Agreements.aspx"
+],
+"a4-interdependencia": [
+ "Responde à pergunta «porque há cada vez mais?» com um círculo: mais ligações, mais problemas comuns, mais regras comuns, mais organizações, e outra vez mais ligações. O exemplo do telégrafo dá uma volta completa ao círculo: vale a pena contá-lo outra vez com o dedo em cada caixa.",
+ "Pergunta para a turma: dar outro exemplo que dê a volta toda (o correio, os aviões, a internet, uma pandemia).",
+ "A definição de interdependência é a que já estava na aula. O círculo é um esquema da ideia, não uma lei: há momentos em que os Estados saem de organizações (o Reino Unido saiu da União Europeia em 2020)."
+],
 "a4-historia": [
+ "Linha do tempo à escala. As datas não estão no manual; foram confirmadas a 22 de dezembro de 2026 nas páginas oficiais indicadas no diapositivo das fontes: União Telegráfica Internacional, 1865; União Postal Universal, 1874 (até 1878 chamou-se União Geral dos Correios); Sociedade das Nações, 1919 (em funções desde 10 de janeiro de 1920, quando entrou em vigor o Tratado de Versalhes); ONU, 24 de outubro de 1945; NATO, 4 de abril de 1949; Comunidade Económica Europeia, tratado assinado a 25 de março de 1957 e em vigor desde 1 de janeiro de 1958; Organização Mundial do Comércio, 1 de janeiro de 1995; União Africana, julho de 2002; Amnistia Internacional, 1961; Greenpeace, 1971 (a primeira viagem saiu de Vancouver a 15 de setembro); Médicos Sem Fronteiras, 22 de dezembro de 1971. O início da Guerra Fria não tem uma data única: 1947 é a do Imperial War Museum.",
  "Os quatro passos são os quatro pontos do teu diapositivo «Organizações internacionais»: meados do século XIX; século XX (depois das guerras mundiais e da Guerra Fria); interdependência crescente a partir de meados do século XX; integração em espaços económicos e políticos."
 ],
 "a4-abrangencia": [
@@ -240,9 +272,14 @@ window.NOTES = {
 ],
 "a5-degraus": [
  "São os quatro tipos de associação de Estados do manual, pela mesma ordem e com as mesmas definições: zona de comércio livre, união aduaneira, mercado comum, união económica e monetária. A animação mostra que cada degrau acrescenta uma coisa ao anterior.",
- "Como ler a animação: três países (azul, laranja, verde) e, à esquerda, o resto do mundo (cinzento). As cancelas entre eles são as alfândegas; os muros à frente de cada país são a tarifa que cada um cobra a quem vem de fora (alturas diferentes = tarifas diferentes). No terceiro degrau aparecem um peão (as pessoas) e pontos dourados (os capitais) a circular; no quarto, as três moedas diferentes dão lugar a uma só.",
+ "Como ler a animação: as três ilhas são os membros. O camião para em cada cancela e paga uma moeda: é a tarifa. No primeiro degrau, as cancelas abrem. Os muros à frente das ilhas são a tarifa que cada um cobra a quem vem de fora: primeiro com alturas diferentes, depois todos iguais. No terceiro degrau, circulam também pessoas (com malas) e capitais (moedas no ar); no quarto, as três moedas dão lugar a uma só.",
  "Exemplos: mantive os do manual para os três primeiros degraus (NAFTA, Mercosul, União Europeia). No quarto, o manual dá a Comunidade de Estados Independentes, «que mantém o rublo como moeda»: não é exato (cada um desses países tem hoje a sua moeda), por isso usei a zona euro, que os alunos conhecem. São 21 países desde 1 de janeiro de 2026, com a entrada da Bulgária (Banco Central Europeu).",
  "A definição de organização intergovernamental é a do manual. «Tarifa alfandegária» não está definida no manual; o cartão explica-a em linguagem simples."
+],
+"a5-escada": [
+ "O resumo dos quatro degraus num só desenho. Cada degrau guarda o que os anteriores já tinham e acrescenta uma coisa.",
+ "Antes de cada clique, pergunta: «O que é que ainda falta?» É um bom treino para o jogo que vem a seguir.",
+ "Rigor: a escada é a arrumação do manual. Na vida real, os países não têm de subir degrau a degrau, nem de chegar ao fim: a NAFTA nunca quis passar do primeiro, e há países do mercado comum europeu que não usam o euro."
 ],
 "a5-mapa": [
  "Corresponde à figura 6 do manual e à atividade 4 («indica um país-membro de cada organização» e «refere as organizações a que Portugal pertence»). Os países pintados são os membros em dezembro de 2026.",
@@ -259,8 +296,8 @@ window.NOTES = {
  "Corresponde à página «Organismos especializados da ONU» do manual (texto de abertura e quadro dos principais órgãos)."
 ],
 "a6-fundacao": [
- "Do manual: criada em 1945 por 51 países; hoje 193; quatro pilares do Preâmbulo da Carta (paz e segurança, direitos humanos, Estado de Direito e desenvolvimento); sede em Nova Iorque e três sedes subsidiárias, em Genebra, Viena e Nairobi.",
- "A Carta foi assinada em São Francisco a 26 de junho de 1945 e entrou em vigor a 24 de outubro (Dia das Nações Unidas). No primeiro momento, os países a escuro são alguns dos mais atingidos pela guerra; é uma ilustração, não uma lista.",
+ "Do manual: criada em 1945 por 51 países; hoje 193. Um pormenor que o diapositivo corrige: a 26 de junho assinaram 50; a Polónia, que não esteve na conferência, assinou a 15 de outubro e conta como o 51.º membro fundador (Nações Unidas, https://research.un.org/en/unmembers/founders). Também do manual: quatro pilares do Preâmbulo da Carta (paz e segurança, direitos humanos, Estado de Direito e desenvolvimento); sede em Nova Iorque e três sedes subsidiárias, em Genebra, Viena e Nairobi.",
+ "A Carta foi assinada em São Francisco a 26 de junho de 1945 e entrou em vigor a 24 de outubro (Dia das Nações Unidas). No primeiro momento, as ruínas não são de uma cidade em particular.",
  "«Dezenas de milhões de mortos»: as estimativas para a Segunda Guerra Mundial variam entre 70 e 85 milhões."
 ],
 "a6-orgaos": [
@@ -270,10 +307,15 @@ window.NOTES = {
 ],
 "a6-veto": [
  "O veto não está no manual; acrescentei-o porque explica muitas notícias que os alunos ouvem. Regra (artigo 27.º da Carta): as decisões precisam de 9 votos a favor em 15, e nenhum dos cinco membros permanentes pode votar contra. A abstenção de um membro permanente não bloqueia.",
- "Como ler a animação: os cinco peões dourados, ao fundo, são os membros permanentes. Verde = a favor; vermelho = contra; cinzento = abstenção. A lâmpada no meio fica verde se a decisão passa e vermelha se cai.",
+ "Como ler a animação: os quinze lugares são os quinze membros; os cinco permanentes estão assinalados. Verde = a favor; vermelho = contra; cinzento = abstenção. O quadro em frente conta os votos e diz se a decisão passa.",
  "O caso de 2026 é real: o Conselho de Segurança tem de recomendar à Assembleia-Geral o próximo Secretário-Geral. Entre 30 de julho e 30 de novembro fez dez votações informais; na décima, a candidata mais votada, Rebeca Grynspan, da Costa Rica, teve 11 votos de encorajamento e 4 contra, dois deles de membros permanentes (fontes: Security Council Report e imprensa). São votações informais, mas mostram onde estão os vetos.",
  "A REVER NO DIA: quando deres esta aula, o Secretário-Geral pode já estar escolhido (o mandato começa a 1 de janeiro de 2027). Nesse caso, acrescentar uma frase ao quarto momento com o nome e a data. A história das dez votações continua a servir de exemplo.",
  "O último momento apresenta os dois argumentos habituais sem tomar partido. Não é para debate: chega pedir braços no ar (ou tecla P, pergunta rápida, «verdadeiro ou falso») e seguir para o jogo."
+],
+"a6-decisao": [
+ "O caminho de uma decisão no Conselho de Segurança, com duas perguntas: tem 9 votos? Algum dos cinco permanentes votou contra? Só passa quem responder bem às duas.",
+ "Serve de treino para «Passa ou não passa?»: volta a este esquema sempre que a turma se enganar numa carta.",
+ "Rigor: artigos 25.º e 27.º da Carta. A regra das duas perguntas vale para os assuntos importantes; nas questões de organização dos trabalhos bastam 9 votos e não há veto. A abstenção de um permanente não bloqueia."
 ],
 "a7": [
  "Plano (cerca de 50 minutos): a Declaração, 7 minutos; o Aljube, 12; jogo «Que direito foi violado?», 6; votação da turma, 6; jogo final, 7.",
@@ -286,8 +328,13 @@ window.NOTES = {
 ],
 "a7-aljube": [
  "Factos que não estão no manual (o manual mostra só fotografias do museu): o Aljube foi cadeia política da ditadura até 1965; por lá passaram milhares de presos, levados pela polícia política (a PIDE, a partir de 1945); o museu abriu a 25 de abril de 2015. Fonte: Museu do Aljube, Resistência e Liberdade (museudoaljube.pt).",
- "Os quatro artigos citados são os que as fotografias do manual sugerem: as celas (artigo 9.º), o interrogatório (artigo 5.º), os ficheiros e a censura (artigo 19.º). O artigo 20.º (reunião e associação) completa o quadro. A animação não mostra violência: há um preso, um polícia, um jornal riscado e um grupo.",
+ "Os quatro artigos citados são os que as fotografias do manual sugerem: as celas (artigo 9.º), o interrogatório (artigo 5.º), os ficheiros e a censura (artigo 19.º). O artigo 20.º (reunião e associação) completa o quadro. A animação não mostra violência: há uma cela, um preso a ser levado, uma sala de interrogatório, um jornal cortado e uma reunião vigiada. Os cravos do último momento lembram o 25 de Abril.",
  "As celas mais pequenas do Aljube ficaram conhecidas como «curros» ou «gavetas»: cerca de um metro por dois. Se houver possibilidade de visita de estudo, o museu fica junto à Sé de Lisboa."
+],
+"a7-direitos": [
+ "Quatro atos da ditadura, à esquerda, e o artigo da Declaração que cada um violava, à direita. Mostra o ato, pergunta «que direito é este?» e só depois aponta o artigo.",
+ "É a atividade 3.2 do manual, preparada para o jogo «Que direito foi violado?».",
+ "Rigor: os textos dos artigos estão abreviados; os completos estão na Declaração Universal dos Direitos Humanos. Portugal só entrou na ONU em 1955, e a Declaração não é um tratado: diz o que é justo, mas não obrigava o regime por si só."
 ],
 "a7-escolha": [
  "Votação sem resposta certa: as barras da turma aparecem ao lado do código QR. A segunda pergunta («porquê?», uma frase) só tu a vês, na folha.",
@@ -301,12 +348,17 @@ window.NOTES = {
  "Do manual: Amnistia Internacional (movimento global em mais de 150 países, independente, financiado por quotas e donativos); Greenpeace (1971, protesto contra os testes nucleares dos Estados Unidos no Alasca, doze pessoas num barco de pesca alugado, intercetados pela Guarda Costeira, criação de um santuário de aves); Médicos Sem Fronteiras (criada em França em 1971 por médicos e jornalistas, voluntários no Biafra no fim dos anos 1960; Nobel da Paz em 1999).",
  "Acrescentado: a Amnistia nasceu em Londres, em 1961, de um artigo do advogado Peter Benenson. Segundo a própria organização, o artigo foi escrito depois de ele ler que dois estudantes portugueses tinham sido presos por brindarem à liberdade; os historiadores nunca conseguiram identificar esses estudantes. É uma boa ponte com a aula anterior, desde que se diga que é a versão da organização.",
  "O manual fala em «mais de 7 milhões de pessoas»; a Amnistia fala hoje em mais de 10 milhões. O diapositivo diz apenas «milhões».",
- "No mapa, a ilha dos testes (Amchitka, nas Aleutas) está desenhada do lado esquerdo; na realidade fica mesmo em cima da linha de mudança de data. O barco chamava-se Phyllis Cormack."
+ "A ilha dos testes é Amchitka, nas Aleutas. O barco chamava-se Phyllis Cormack."
 ],
 "a8-pressao": [
  "É o parágrafo do manual sobre o papel das organizações não governamentais: a sua atividade «influencia a formação da opinião pública, nacional e internacional, exercendo, por essa via, pressão sobre os Estados que identificam como violadores de direitos humanos ou que governam de forma antidemocrática»; e também «ações de cariz humanitário, ambiental ou outro».",
  "«Opinião pública» não está definida no manual. Pergunta para a turma: já assinaram alguma petição? Já deixaram de comprar uma marca por causa de uma notícia?",
  "O quinto momento diz «nem sempre, e raramente depressa» de propósito: a pressão não funciona como um interruptor."
+],
+"a8-volta": [
+ "Porque é que uma organização sem poder consegue mudar um Estado: o caminho direto está cortado, por isso dá a volta pelos jornais e pela opinião pública.",
+ "Pergunta antes do segundo clique: «Se não pode obrigar, o que pode fazer?»",
+ "Rigor: é um modelo. A pressão nem sempre resulta, e resulta pior onde os jornais não são livres: nesse caso, a volta fica cortada logo na segunda seta. Liga à censura da aula anterior."
 ],
 "a8-noticias": [
  "É a atividade 5 do manual (notícias com exemplos de ações de cada organização), em pares e com tempo marcado. As respostas escrevem-se no telemóvel (botão «Escrever a resposta no telemóvel»; o botão ao lado, «Respostas da turma», abre o código QR) e ficam na folha.",
@@ -324,12 +376,17 @@ window.NOTES = {
 "a9-fome": [
  "Números atualizados (o manual citava 780 milhões, de uma notícia de 2023): 645 milhões de pessoas passaram fome em 2025, 7,8% da população mundial, e pela primeira vez África tem mais pessoas com fome do que a Ásia. Fonte: O Estado da Segurança Alimentar e da Nutrição no Mundo 2026, das Nações Unidas (julho de 2026).",
  "Programa Mundial de Alimentação: o manual fala em 90 milhões de pessoas por ano; em 2025 foram 121 milhões (wfp.org). Sede em Roma, como a da FAO. As pressões são as do manual: falta de acesso às zonas de guerra e falta de financiamento, que obriga a cortar rações.",
- "No mapa, as rotas de ajuda são ilustrativas. Gaza aparece porque é o exemplo das notícias do manual."
+ "Os treze pratos do primeiro momento são a proporção: 7,8% é cerca de uma pessoa em cada treze, por isso um dos pratos está vazio. Os camiões parados junto às ruínas são a falta de acesso às zonas de guerra; não representam um sítio em particular."
 ],
 "a9-criancas": [
  "UNICEF: sede em Nova Iorque; a única organização mundial dedicada especificamente às crianças (manual). Convenção sobre os Direitos da Criança: adotada a 20 de novembro de 1989, 54 artigos, quatro pilares (manual).",
  "Acrescentado: 196 Estados ratificaram a Convenção; só os Estados Unidos não o fizeram. No mapa aparecem a cinzento.",
  "Organização Mundial da Saúde: a definição de saúde é a do manual. Se os alunos perguntarem: os Estados Unidos saíram da organização a 22 de janeiro de 2026. O diapositivo não fala nisso; é um bom exemplo de que a participação é voluntária e de que as organizações dependem do dinheiro dos membros."
+],
+"a9-ciclo": [
+ "Um círculo em que cada problema puxa o seguinte: fome, doença, faltar à escola, pobreza, e outra vez fome. O último clique mostra os organismos da ONU a cortar o círculo em vários pontos ao mesmo tempo.",
+ "Pergunta: «Se só se der comida, o círculo para?» Ajuda, mas falta a escola e a saúde. É por isso que são precisos vários organismos.",
+ "Rigor: é um esquema da ideia, não uma regra sem exceções. O manual trata cada organismo em separado; o círculo é uma ligação acrescentada."
 ],
 "a10": [
  "Plano (cerca de 50 minutos): estimativa, 3 minutos; refugiados, 10; oito mil milhões, 7 (primeiro corte); ambiente, cultura e voluntários, 9; sopa de siglas, 5; jogo final, 7.",
@@ -341,11 +398,16 @@ window.NOTES = {
 ],
 "a10-refugiados": [
  "Números atualizados (o manual citava 108,4 milhões, de 2022). Os motivos e as três soluções (repatriamento, integração local ou noutro país) são os do manual. A definição de refugiado do cartão é a corrente, simplificada.",
- "65% dos refugiados vivem em países vizinhos do seu (Global Trends 2025). No mapa, os percursos e os campos são ilustrativos.",
+ "65% dos refugiados vivem em países vizinhos do seu (Global Trends 2025). Os percursos e os campos da animação são ilustrativos.",
  "É um tema que pode tocar alunos da turma. A animação mostra percursos, não sofrimento."
 ],
+"a10-saidas": [
+ "As três soluções do manual como um caminho com perguntas: já é seguro voltar? (repatriamento); pode ficar no país que o acolheu? (integração local); se não, um terceiro país (reinstalação).",
+ "Pergunta à turma, antes de cada resposta, o que escolheria e porquê. Atenção a quem possa ter vivido isto.",
+ "Rigor: na vida real, a ordem não é sempre esta e muitas pessoas esperam anos sem nenhuma das três. O regresso tem de ser voluntário. A reinstalação chega a uma parte muito pequena dos refugiados."
+],
 "a10-populacao": [
- "É a figura 8 do manual transformada em escada: mil milhões em 1804, 2 mil milhões em 1927 (123 anos), e depois 1960, 1974, 1987, 1999, 2011 e 2022 (8 mil milhões). As duas últimas barras, a azul, são previsões.",
+ "É a figura 8 do manual transformada em escada: mil milhões em 1804, 2 mil milhões em 1927 (123 anos), e depois 1960, 1974, 1987, 1999, 2011 e 2022 (8 mil milhões). As duas últimas barras, a laranja-claro, são previsões. Cada degrau é mais um milhar de milhões: a altura cresce sempre o mesmo, e o que encurta é o tempo entre as datas.",
  "O manual fala num pico de 10,4 mil milhões nos anos 2080; a revisão de 2024 das Nações Unidas aponta para cerca de 10,3 mil milhões a meio dessa década. O diapositivo diz «cerca de 10 mil milhões».",
  "Fundo de População das Nações Unidas: criado em 1969 (manual)."
 ],

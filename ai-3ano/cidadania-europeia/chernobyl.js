@@ -19,13 +19,13 @@
    How a simulation follows the lesson: app.js records the number of builds shown in the slide's
    data-at. Every frame, the simulation receives that number ("passo") and draws the matching
    moment, so going back a build, or opening the slide from the sidebar, always shows the right
-   picture. The captions (one per build) are HTML, in index.html.
+   picture. The message (one per build, above or beside the picture) is HTML, in index.html.
 
    Controls are ordinary HTML inside the slide (class "rad-controlos"): a range input or a button
    with data-ctl="name"; a simulation reads them with ctl("name").
 
-   Drawing space: the canvas fills the slide, behind the title and the caption. Each simulation
-   draws in the free rectangle between them, in "virtual" units: the rectangle is always at least
+   Drawing space: the canvas fills the slide, behind the words. Each simulation draws in the free
+   rectangle that the message leaves (the element .rad-meio), in "virtual" units: the rectangle is always at least
    760 wide and 520 high, whatever the screen (600 by 500 on a phone), so sizes written here look
    alike on a projector and on a laptop.
 
@@ -36,11 +36,13 @@
   const radSlides = [...document.querySelectorAll(".slide.rad")];
   if (!radSlides.length) return;
 
-  /* ---------- Palette (the site's tokens, plus one colour per radiation) ---------- */
+  /* ---------- Palette of the light look (22 December 2026): pastels for surfaces, darker tones of the
+     same colours for lines and words, navy for what has to stand out ---------- */
   const C = {
-    fundo: "#12191F", tinta: "#F6F3EC", areia: "#DDD5C6", cinza: "#8A929A", ardosia: "#4A5560",
-    laranja: "#A44A16", alperce: "#F0A673", azul: "#2F6E9E", ceu: "#7FB0D0", ouro: "#E8C65A",
-    alfa: "#F0A673", beta: "#7FB0D0", gama: "#E8C65A", grafite: "#3A4550", agua: "#2F6E9E", vapor: "#DCE8F2",
+    fundo: "#FBF8F2", tinta: "#1E2A33", areia: "#5A6671", cinza: "#8A929A", ardosia: "#8FA9BF", navy: "#22384C",
+    laranja: "#DE8F68", alperce: "#A2502E", quente: "#E9A67F", azul: "#86AED0", ceu: "#3F77A3", ouro: "#E2B33C",
+    alfa: "#C2704A", beta: "#3F77A3", gama: "#A67C12", grafite: "#B7BCC0", agua: "#8DB9DA", vapor: "#C3D6E3",
+    neutrao: "#E0A11E", neutraoTexto: "#8A6410", perigo: "#C9503A", brasa: "#FF9A50",
   };
   const SERIF = 'Cambria, Caladea, Georgia, serif';
   const SANS = 'Calibri, Carlito, "Segoe UI", Arial, sans-serif';
@@ -55,6 +57,7 @@
   /** Move `v` towards `target` so that most of the distance is covered in about 1/k seconds. */
   const approach = (v, target, dt, k = 4) => v + (target - v) * (1 - Math.exp(-dt * k));
   const TAU = Math.PI * 2;
+  const LETRA = 1.1;          // every text of the simulations, a little larger: the classroom screen is small
   /** "#RRGGBB" → "rgba(r, g, b, a)". */
   function rgba(hex, a) {
     const n = parseInt(hex.slice(1), 16);
@@ -74,10 +77,10 @@
    * @param {CanvasRenderingContext2D} g
    * @param {string} s        the text
    * @param {number} x, y     position (see `align` and `base`)
-   * @param {object} o        size (px), weight, family, color, align, base, alpha, plate (dark box behind the text)
+   * @param {object} o        size (px), weight, family, color, align, base, alpha, plate (paper behind the text, or a colour)
    */
   function text(g, s, x, y, o = {}) {
-    const size = o.size || 18;
+    const size = (o.size || 18) * LETRA;
     g.save();
     g.font = `${o.weight || 400} ${size}px ${o.family || SANS}`;
     g.textAlign = o.align || "left";
@@ -87,7 +90,7 @@
       const w = g.measureText(s).width, px = size * 0.45, py = size * 0.28;
       const left = g.textAlign === "center" ? x - w / 2 : g.textAlign === "right" ? x - w : x;
       const top = g.textBaseline === "middle" ? y - size / 2 : g.textBaseline === "top" ? y : y - size * 0.82;
-      g.fillStyle = typeof o.plate === "string" ? o.plate : "rgba(18, 25, 31, .82)";
+      g.fillStyle = typeof o.plate === "string" ? o.plate : "rgba(255, 255, 255, .9)";
       rr(g, left - px, top - py, w + px * 2, size + py * 2, size * 0.25);
       g.fill();
     }
@@ -164,7 +167,7 @@
       const freq = speed / lambda;                            // crests per second through any point
       const energy = clamp((freq - 0.43) / (2.67 - 0.43));    // 0…1 for the meter (energy grows with frequency)
       const hue = lerp(8, 268, s);                            // red for long waves, violet for short ones
-      const color = `hsl(${hue}, 85%, 66%)`;
+      const color = `hsl(${hue}, 58%, 56%)`;
       offset += speed * dt;
       const x0 = W * 0.03, x1 = W * (passo >= 2 ? 0.8 : 0.97), midY = H * 0.43, amp = H * 0.17;
       const yAt = (x) => midY - amp * Math.cos((x - offset) / lambda * TAU);
@@ -172,7 +175,7 @@
       // axis and wave
       g.strokeStyle = rgba(C.tinta, 0.18); g.lineWidth = 1.5; g.setLineDash([6, 8]);
       g.beginPath(); g.moveTo(x0, midY); g.lineTo(x1, midY); g.stroke(); g.setLineDash([]);
-      g.strokeStyle = color; g.lineWidth = 5; g.lineJoin = "round"; g.shadowColor = color; g.shadowBlur = 14;
+      g.strokeStyle = color; g.lineWidth = 5; g.lineJoin = "round"; g.shadowColor = color; g.shadowBlur = 0;
       g.beginPath();
       for (let x = x0; x <= x1; x += 3) (x === x0 ? g.moveTo(x, yAt(x)) : g.lineTo(x, yAt(x)));
       g.stroke(); g.shadowBlur = 0;
@@ -204,7 +207,7 @@
         const bx = W * 0.88, bw = W * 0.06, by = H * 0.14, bh = H * 0.6;
         rr(g, bx, by, bw, bh, 8); g.fillStyle = rgba(C.tinta, 0.1); g.fill();
         const fill = bh * lerp(0.06, 1, energy);
-        rr(g, bx, by + bh - fill, bw, fill, 8); g.fillStyle = color; g.shadowColor = color; g.shadowBlur = 18; g.fill(); g.shadowBlur = 0;
+        rr(g, bx, by + bh - fill, bw, fill, 8); g.fillStyle = color; g.shadowColor = color; g.shadowBlur = 0; g.fill(); g.shadowBlur = 0;
         text(g, "energia de", bx + bw / 2, by - 34, { size: 19, align: "center", color: C.areia });
         text(g, "cada fotão", bx + bw / 2, by - 12, { size: 19, weight: 700, align: "center" });
         text(g, "muita", bx - 10, by + 8, { size: 16, align: "right", base: "middle", color: C.areia });
@@ -221,13 +224,13 @@
   SIMS.espectro = (api) => {
     // Regions by wavelength, as powers of ten of a metre (limits are conventions; NASA's and Britannica's are used here).
     const BANDS = [
-      { nome: "Rádio", de: 3, a: -0.52, cor: "#B5553C" },
-      { nome: "Micro-ondas", de: -0.52, a: -3, cor: "#C4703A" },
-      { nome: "Infravermelho", de: -3, a: -6.155, cor: "#D08A3A" },
+      { nome: "Rádio", de: 3, a: -0.52, cor: "#E3A08C" },
+      { nome: "Micro-ondas", de: -0.52, a: -3, cor: "#E9B48C" },
+      { nome: "Infravermelho", de: -3, a: -6.155, cor: "#EBCB8E" },
       { nome: "Luz visível", de: -6.155, a: -6.398, cor: "#FFFFFF" },
-      { nome: "Ultravioleta", de: -6.398, a: -8, cor: "#8E6FD0" },
-      { nome: "Raios X", de: -8, a: -11, cor: "#6F8FD8" },
-      { nome: "Raios gama", de: -11, a: -13, cor: "#7FD0C4" },
+      { nome: "Ultravioleta", de: -6.398, a: -8, cor: "#BBA6DE" },
+      { nome: "Raios X", de: -8, a: -11, cor: "#9DB4E2" },
+      { nome: "Raios gama", de: -11, a: -13, cor: "#8CCBC0" },
     ];
     const IONIZA = -6.9;        // about 124 nm: photons of 10 electron-volts, enough to tear an electron from an atom
     const TICKS = [[3, "1 km"], [0, "1 m"], [-3, "1 mm"], [-6, "1 µm"], [-9, "1 nm"], [-12, "1 pm"]];
@@ -273,14 +276,14 @@
       // the wave for the chosen wavelength (drawn shorter and shorter, on a scale of its own)
       const lambda = W * 0.4 * Math.pow(0.02 / 0.4, s), midY = H * 0.36, amp = H * 0.085;
       offset += W * 0.16 * dt;
-      const color = band.nome === "Luz visível" ? `hsl(${lerp(0, 270, (band.de - log) / (band.de - band.a))}, 90%, 65%)` : band.cor;
+      const color = band.nome === "Luz visível" ? `hsl(${lerp(0, 270, (band.de - log) / (band.de - band.a))}, 70%, 50%)` : band.cor;
       const rows = [["comprimento de onda", nice(log)],
         ["do tamanho de", log < -10.5 ? "menos do que um átomo" : below(SIZES, log)],
         ["onde a encontras", below(USES, log)],
         ["energia de cada fotão", energyWords(log)]];
-      g.font = `700 21px ${SANS}`;
+      g.font = `700 ${21 * LETRA}px ${SANS}`;
       const wx0 = Math.max(W * 0.5, bx + 190 + Math.max(...rows.map(([, v]) => g.measureText(v).width)) + 26), wx1 = W * 0.97;
-      g.strokeStyle = color; g.lineWidth = 4; g.shadowColor = color; g.shadowBlur = 12; g.lineJoin = "round";
+      g.strokeStyle = color; g.lineWidth = 4; g.shadowColor = color; g.shadowBlur = 0; g.lineJoin = "round";
       g.beginPath();
       for (let x = wx0; x <= wx1; x += 1.5) { const y = midY - amp * Math.cos((x - offset) / lambda * TAU); (x === wx0 ? g.moveTo(x, y) : g.lineTo(x, y)); }
       g.stroke(); g.shadowBlur = 0;
@@ -304,8 +307,8 @@
           g.beginPath(); g.moveTo((xa + xb) / 2, by - 10); g.lineTo((xa + xb) / 2, by - 30); g.stroke();
           text(g, "luz visível", (xa + xb) / 2, by - 38, { size: 17, weight: 700, align: "center" });
         } else {
-          g.fillStyle = rgba(b.cor, b === band ? 0.95 : 0.5); g.fillRect(xa, by, xb - xa - 2, bh);
-          text(g, b.nome, (xa + xb) / 2, by + bh / 2, { size: xb - xa > 130 ? 20 : 16, weight: 700, align: "center", base: "middle", color: b === band ? C.fundo : C.tinta });
+          g.fillStyle = rgba(b.cor, b === band ? 1 : 0.5); g.fillRect(xa, by, xb - xa - 2, bh);
+          text(g, b.nome, (xa + xb) / 2, by + bh / 2, { size: xb - xa > 130 ? 20 : 16, weight: 700, align: "center", base: "middle", color: C.tinta });
         }
       }
       for (const [l, label] of TICKS) {
@@ -343,9 +346,9 @@
       { id: "gama", letra: "γ", nome: "gama", sub: "onda (fotão), sem massa", cor: C.gama, passo: 3, vel: 0.6, para: 2, cada: 0.4 },
     ];
     const WALLS = [
-      { nome: "papel", x: 0.5, w: 0.012, cor: C.tinta },
-      { nome: "alumínio", sub: "alguns milímetros", x: 0.665, w: 0.03, cor: "#A9B6C2" },
-      { nome: "chumbo ou betão", sub: "espesso", x: 0.83, w: 0.085, cor: "#5B6773" },
+      { nome: "papel", x: 0.5, w: 0.012, cor: "#E3D3B4" },
+      { nome: "alumínio", sub: "alguns milímetros", x: 0.665, w: 0.03, cor: "#C3CFDA" },
+      { nome: "chumbo ou betão", sub: "espesso", x: 0.83, w: 0.085, cor: "#8E9BA7" },
     ];
     const parts = [], sparks = [], clock = { alfa: 0, beta: 0, gama: 0 };
     // The nucleus: protons and neutrons packed in a ball (positions fixed once, so it only trembles).
@@ -406,7 +409,7 @@
           g.strokeStyle = trail; g.lineWidth = 3; g.beginPath(); g.moveTo(p.x - 46, p.y); g.lineTo(p.x, p.y); g.stroke();
           dot(g, p.x, p.y, 5, k.cor, 1.5);
         } else {
-          g.strokeStyle = k.cor; g.lineWidth = 3; g.shadowColor = k.cor; g.shadowBlur = 10;
+          g.strokeStyle = k.cor; g.lineWidth = 3; g.shadowBlur = 0;
           g.beginPath();
           for (let d = 0; d <= 54; d += 2) { const x = p.x - d, y = p.y + Math.sin(d * 0.42) * 7 * Math.sin(d / 54 * Math.PI); (d ? g.lineTo(x, y) : g.moveTo(x, y)); }
           g.stroke();
@@ -475,7 +478,7 @@
       };
 
       /* ----- body picture ----- */
-      text(g, onde === "fora" ? "A fonte está fora do corpo" : tiroide ? "Iodo-131 na tiroide" : "A fonte está dentro do corpo", W * 0.02, H * 0.03, { size: 20, weight: 700, color: C.areia, base: "top" });
+      text(g, onde === "fora" ? "A fonte está fora do corpo" : tiroide ? "Iodo-131 na tiroide" : "A fonte está dentro do corpo", 0, 0, { size: 19, weight: 700, color: C.areia, base: "top" });
       g.fillStyle = rgba(C.tinta, 0.1); g.strokeStyle = rgba(C.tinta, 0.75); g.lineWidth = 2.5;
       g.beginPath(); g.arc(X(0), Y(0.075), 0.065 * bh, 0, TAU); g.fill(); g.stroke();
       for (const [a, b, c, d] of BOXES) { rr(g, X(a), Y(b), (c - a) * bh, (d - b) * bh, 0.03 * bh); g.fill(); g.stroke(); }
@@ -485,11 +488,11 @@
       if (tiroide) {
         g.strokeStyle = C.alperce; g.lineWidth = 2;
         g.beginPath(); g.ellipse(X(0), Y(0.152), 0.03 * bh, 0.014 * bh, 0, 0, TAU); g.stroke();
-        text(g, "tiroide", X(0.05), Y(0.15), { size: 17, color: C.alperce, weight: 700, base: "middle" });
+        text(g, "tiroide", X(0.09), Y(0.15), { size: 17, color: C.alperce, weight: 700, base: "middle" });
       } else text(g, "pulmões", X(0.2), Y(0.27), { size: 15, color: C.cinza, base: "middle" });
       // the source
       dot(g, src.x, src.y, 6 + Math.sin(t * 6) * 1.5, cor, 3);
-      if (onde === "fora") text(g, "poeira radioativa", src.x, src.y + 0.09 * bh, { size: 16, align: "center", color: C.areia });
+      if (onde === "fora") text(g, "poeira radioativa", src.x + 0.04 * bh, src.y + 0.09 * bh, { size: 16, align: "right", color: C.areia });
 
       // fire the bullets
       const A = { alfa: [6, 0.13], beta: [8, 0.5], gama: [10, 0.9] }[tipo];           // [bullets per second, speed in body heights per second]
@@ -520,7 +523,7 @@
         g.save(); g.globalAlpha = clamp(p.life);
         const a = Math.atan2(p.vy, p.vx);
         if (tipo === "gama") {
-          g.strokeStyle = cor; g.lineWidth = 2.5; g.shadowColor = cor; g.shadowBlur = 8;
+          g.strokeStyle = cor; g.lineWidth = 2.5; g.shadowBlur = 0;
           g.beginPath(); g.moveTo(p.x - Math.cos(a) * 20, p.y - Math.sin(a) * 20); g.lineTo(p.x, p.y); g.stroke();
         } else dot(g, p.x, p.y, tipo === "alfa" ? 5 : 3, cor, 1.2);
         g.restore();
@@ -535,7 +538,7 @@
       g.strokeStyle = rgba(C.tinta, 0.3); g.lineWidth = 1.5; g.setLineDash([5, 6]);
       g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(px, py); g.moveTo(from.x, from.y); g.lineTo(px, py + ph); g.stroke(); g.setLineDash([]);
       g.save();
-      rr(g, px, py, pw, ph, 10); g.fillStyle = "#1B252E"; g.fill(); g.clip();
+      rr(g, px, py, pw, ph, 10); g.fillStyle = "#FBEDE6"; g.fill(); g.clip();
       if (deadRows) {
         // the outer layer of the skin: flat dead cells, no nucleus
         g.fillStyle = rgba(C.areia, 0.2); g.strokeStyle = rgba(C.areia, 0.35); g.lineWidth = 1;
@@ -545,10 +548,10 @@
       }
       for (const c of cells) {
         c.d = Math.max(0, c.d - dt * 0.05);                                       // cells repair most damage, slowly
-        g.fillStyle = c.d > 0.02 ? rgba(C.laranja, 0.15 + c.d * 0.8) : rgba(C.tinta, 0.07);
+        g.fillStyle = c.d > 0.02 ? rgba(C.laranja, 0.2 + c.d * 0.8) : "rgba(255, 255, 255, .75)";
         g.strokeStyle = rgba(C.tinta, 0.28); g.lineWidth = 1.2;
         g.beginPath(); g.arc(c.x, c.y, cs * 0.46, 0, TAU); g.fill(); g.stroke();
-        dot(g, c.x, c.y, cs * 0.15, c.d > 0.55 ? C.alperce : rgba(C.ceu, 0.75));
+        dot(g, c.x, c.y, cs * 0.15, c.d > 0.55 ? C.alperce : C.azul);
       }
       // new tracks
       const B = { alfa: 1.5, beta: 2.6, gama: 4.5 }[tipo];
@@ -602,11 +605,11 @@
       // verdict and damage meter
       rate = approach(rate, hits / Math.max(dt, 1e-3), dt, 1.5);
       const vy = py + ph + 34;
-      text(g, VEREDICTO[`${onde}-${tipo}`], px, vy, { size: 22, weight: 700, color: cor });
+      text(g, VEREDICTO[`${onde}-${tipo}`], px, vy, { size: W < 700 ? 17 : 22, weight: 700, color: cor });
       text(g, "ionizações nas células vivas", px, vy + 34, { size: 17, color: C.areia });
       const mx = px + 232, mw = pw - 232;
       rr(g, mx, vy + 21, mw, 14, 7); g.fillStyle = rgba(C.tinta, 0.12); g.fill();
-      rr(g, mx, vy + 21, mw * clamp(rate / 26), 14, 7); g.fillStyle = mix(C.ceu, "#E0603A", rate / 20); g.fill();
+      rr(g, mx, vy + 21, mw * clamp(rate / 26), 14, 7); g.fillStyle = mix(C.ceu, C.perigo, rate / 20); g.fill();
 
       for (const list of [macro, tracks, sparksA, sparksB]) for (let i = list.length - 1; i >= 0; i--) if (list[i].life <= 0) list.splice(i, 1);
     };
@@ -659,26 +662,26 @@
           dot(g, x + Math.cos(a) * d + Math.sin(t * 9 + i) * wob, y + Math.sin(a) * d + Math.cos(t * 8 + i) * wob, Math.max(2.2, r * 0.9 / Math.sqrt(n)), i % 2 ? C.laranja : C.ardosia);
         }
       };
-      const neutron = (x, y) => dot(g, x, y, 6, "#FFF3B0", 2);
+      const neutron = (x, y) => dot(g, x, y, 6, C.neutrao, 1.4);
       if (passo === 0) {
         const T = t % 7, cx = W * 0.5, cy = H * 0.5, R = H * 0.14;
         if (T < 2.3) {
           nucleus(cx, cy, R, 46, T > 1.7 ? 5 : 1);
           text(g, "núcleo de urânio-235", cx, cy + R + 34, { size: 22, weight: 700, align: "center" });
           const nx = lerp(W * 0.1, cx - R, clamp(T / 1.7));
-          if (T < 1.7) { neutron(nx, cy); text(g, "neutrão", nx, cy - 22, { size: 20, align: "center", color: "#FFF3B0" }); }
+          if (T < 1.7) { neutron(nx, cy); text(g, "neutrão", nx, cy - 22, { size: 20, align: "center", color: C.neutraoTexto }); }
         } else {
           const k = ease((T - 2.3) / 2.2), fade = clamp((7 - T) / 0.8);
           g.save(); g.globalAlpha = fade;
           // heat: a ring that spreads
-          g.strokeStyle = rgba("#E0603A", (1 - k) * 0.9); g.lineWidth = 10 * (1 - k) + 1;
+          g.strokeStyle = rgba(C.perigo, (1 - k) * 0.9); g.lineWidth = 10 * (1 - k) + 1;
           g.beginPath(); g.arc(cx, cy, R * (1 + k * 2.4), 0, TAU); g.stroke();
           nucleus(cx - W * 0.17 * k, cy - H * 0.13 * k, R * 0.72, 24, 1); nucleus(cx + W * 0.17 * k, cy + H * 0.13 * k, R * 0.68, 22, 1);
           for (const a of [-0.5, 0.75, 2.6]) neutron(cx + Math.cos(a) * W * 0.3 * k, cy + Math.sin(a) * H * 0.42 * k);
           if (k > 0.5) {
             text(g, "dois núcleos mais pequenos", cx - W * 0.17, cy - H * 0.13 - R * 0.9, { size: 20, align: "center", alpha: (k - 0.5) * 2 });
-            text(g, "2 ou 3 neutrões novos", cx + W * 0.3, cy - H * 0.26, { size: 20, align: "center", color: "#FFF3B0", alpha: (k - 0.5) * 2 });
-            text(g, "calor", cx, cy + 8, { size: 34, weight: 700, family: SERIF, align: "center", color: "#F08A5A", alpha: (k - 0.5) * 2 });
+            text(g, "2 ou 3 neutrões novos", cx + W * 0.3, cy - H * 0.26, { size: 20, align: "center", color: C.neutraoTexto, alpha: (k - 0.5) * 2 });
+            text(g, "calor", cx, cy + 8, { size: 34, weight: 700, family: SERIF, align: "center", color: C.perigo, alpha: (k - 0.5) * 2 });
           }
           g.restore();
         }
@@ -696,7 +699,7 @@
           else {
             const k = clamp((T - hitAt) / 0.6);
             nucleus(p.x - r * 0.7 * k, p.y - r * 0.5 * k, r * 0.62, 5); nucleus(p.x + r * 0.7 * k, p.y + r * 0.5 * k, r * 0.62, 4);
-            g.strokeStyle = rgba("#E0603A", 1 - k); g.lineWidth = 4; g.beginPath(); g.arc(p.x, p.y, r * (1 + k * 1.8), 0, TAU); g.stroke();
+            g.strokeStyle = rgba(C.perigo, 1 - k); g.lineWidth = 4; g.beginPath(); g.arc(p.x, p.y, r * (1 + k * 1.8), 0, TAU); g.stroke();
             // its two neutrons, on their way to the next generation
             if (gen < GEN - 1) for (const child of [2 * i, 2 * i + 1]) {
               const q = pos(gen + 1, child), f = clamp((T - hitAt) / LEG);
@@ -715,7 +718,7 @@
     return (g, W, H, t, dt, passo) => {
       if (passo !== lastPasso) {
         tp = 0; lastPasso = passo; chain.born = t;
-        if (acidente && passo === 5) { flash = 1; debris.length = 0; for (let i = 0; i < 46; i++) debris.push({ x: 0, y: 0, vx: rand(-1, 1) * 0.45, vy: -rand(0.25, 1), r: rand(3, 9), c: Math.random() < 0.5 ? C.grafite : "#E0603A", a: rand(TAU) }); }
+        if (acidente && passo === 5) { flash = 1; debris.length = 0; for (let i = 0; i < 46; i++) debris.push({ x: 0, y: 0, vx: rand(-1, 1) * 0.45, vy: -rand(0.25, 1), r: rand(3, 9), c: Math.random() < 0.5 ? C.grafite : C.perigo, a: rand(TAU) }); }
       }
       tp += dt;
       if (!acidente && passo < 2) return drawChain(g, W, H, t, passo);
@@ -734,7 +737,7 @@
       g.save(); g.translate(rand(-shake, shake), rand(-shake, shake));
 
       // building and ground
-      g.strokeStyle = rgba(C.tinta, 0.4); g.lineWidth = 2.5; g.fillStyle = rgba(C.tinta, 0.03);
+      g.strokeStyle = rgba(C.navy, 0.55); g.lineWidth = 3; g.fillStyle = rgba(C.tinta, 0.03);
       g.beginPath(); g.moveTo(wallL, ground); g.lineTo(wallL, roof);
       if (boom) { g.lineTo(cx + cw * 0.12, roof); g.moveTo(cx + cw * 0.9, roof); }           // the roof is gone above the core
       g.lineTo(wallR, roof); g.lineTo(wallR, ground); g.stroke();
@@ -747,7 +750,7 @@
       // lower header: where the water comes in
       g.fillStyle = rgba(C.agua, 0.55); g.fillRect(cx, cy + ch, cw, H * 0.05);
       const glow = g.createRadialGradient(cx + cw / 2, cy + ch * (fast ? 0.72 : 0.5), 0, cx + cw / 2, cy + ch / 2, cw * 0.62);
-      glow.addColorStop(0, rgba("#FF7A30", 0.12 + heat * 0.55 + (fast ? clamp(now.logP - 3.5, 0, 1.5) * 0.25 : 0))); glow.addColorStop(1, rgba("#FF7A30", 0));
+      glow.addColorStop(0, rgba(C.brasa, 0.12 + heat * 0.55 + (fast ? clamp(now.logP - 3.5, 0, 1.5) * 0.25 : 0))); glow.addColorStop(1, rgba(C.brasa, 0));
       g.fillStyle = glow; g.fillRect(cx - cw * 0.3, cy - ch * 0.4, cw * 1.6, ch * 1.9);
 
       // channels: even slots carry fuel and boiling water, odd slots carry a control rod
@@ -758,16 +761,16 @@
           const w = slot * 0.52;
           const water = g.createLinearGradient(0, cy + ch, 0, cy);
           water.addColorStop(0, C.agua); water.addColorStop(clamp(1 - now.vapor * 1.1, 0.02, 0.98), C.agua); water.addColorStop(1, mix(C.agua, C.vapor, clamp(now.vapor * 1.6)));
-          g.fillStyle = boom ? "#2A323A" : water; g.fillRect(x - w / 2, cy, w, ch);
-          g.fillStyle = mix("#B5653A", "#FFD08A", heat); g.shadowColor = "#FF8A3A"; g.shadowBlur = heat * 18;
+          g.fillStyle = boom ? "#8A929A" : water; g.fillRect(x - w / 2, cy, w, ch);
+          g.fillStyle = mix("#C98A66", "#FF8A3A", heat); g.shadowColor = "#FF8A3A"; g.shadowBlur = heat * 8;
           g.fillRect(x - w * 0.14, cy + 4, w * 0.28, ch - 8); g.shadowBlur = 0;
         } else {
           const w = slot * 0.44, y0 = cy + now.barras * ch;
           g.save(); g.beginPath(); g.rect(x - w / 2 - 2, roof + 4, w + 4, cy + ch + H * 0.05 - roof - 4); g.clip();
           if (boom) g.globalAlpha = 0.45;
           g.fillStyle = rgba(C.agua, 0.7); g.fillRect(x - w / 2, cy, w, ch);                      // the channel is full of water…
-          g.fillStyle = "#9AA3AB"; g.fillRect(x - w / 2, y0 + ch * 0.18, w, ch * 0.64);         // …except where the graphite piece sits
-          g.fillStyle = C.tinta; g.fillRect(x - w / 2, y0 - ch, w, ch);                          // the absorber, above it
+          g.fillStyle = "#6E777F"; g.fillRect(x - w / 2, y0 + ch * 0.18, w, ch * 0.64);         // …except where the graphite piece sits
+          g.fillStyle = C.navy; g.fillRect(x - w / 2, y0 - ch, w, ch);                          // the absorber, above it
           g.fillStyle = C.fundo; for (let y = y0 - ch + 8; y < y0; y += 16) g.fillRect(x - w / 2, y, w, 3);
           g.fillStyle = rgba(C.tinta, 0.6); g.fillRect(x - 1.5, y0, 3, ch * 0.18);                // the link between the two
           g.restore();
@@ -790,7 +793,7 @@
         n.a += rand(-1, 1) * 0.6; n.x += Math.cos(n.a) * dt * 0.5; n.y += Math.sin(n.a) * dt * 0.5;
         if (n.x < 0 || n.x > 1) { n.a = Math.PI - n.a; n.x = clamp(n.x); }
         if (n.y < 0 || n.y > 1) { n.a = -n.a; n.y = clamp(n.y); }
-        dot(g, cx + n.x * cw, cy + n.y * ch, 2.4, "#FFF3B0", 1.4);
+        dot(g, cx + n.x * cw, cy + n.y * ch, 2.4, C.neutrao, 1);
       }
 
       // the lid ("tampa"): 1000 tonnes of steel and concrete, thrown aside by the steam
@@ -801,7 +804,7 @@
         ly += -H * 0.3 * Math.sin(k * Math.PI) * (passo === 5 ? 1 : 0) - H * 0.1 * k; la = 0.27 * k;
       }
       g.save(); g.translate(lx + lidW / 2, ly + lidH / 2); g.rotate(la);
-      g.fillStyle = "#B9BFC4"; rr(g, -lidW / 2, -lidH / 2, lidW, lidH, 4); g.fill();
+      g.fillStyle = "#9CA7B1"; rr(g, -lidW / 2, -lidH / 2, lidW, lidH, 4); g.fill();
       g.restore();
 
       /* ----- the steam circuit: core → turbine → condenser → pumps → core ----- */
@@ -819,21 +822,21 @@
       // turbine (a wheel of blades), generator and pump
       spin += dt * now.turbina * 7; pumpSpin += dt * now.agua * 5;
       const wheel = (x, y, r, angle, blades, color) => {
-        g.fillStyle = "#22303A"; g.strokeStyle = color; g.lineWidth = 3;
+        g.fillStyle = "#FFFFFF"; g.strokeStyle = color; g.lineWidth = 3;
         g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.stroke();
         for (let b = 0; b < blades; b++) { const a = angle + b * TAU / blades; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r * 0.86, y + Math.sin(a) * r * 0.86); g.stroke(); }
         dot(g, x, y, r * 0.16, color);
       };
-      wheel(tx, ty, tr, spin, 8, C.vapor);
+      wheel(tx, ty, tr, spin, 8, C.navy);
       wheel(pxp, pyp, H * 0.035, pumpSpin, 4, C.ceu);
       g.strokeStyle = C.cinza; g.lineWidth = 6; g.beginPath(); g.moveTo(tx + tr, ty); g.lineTo(gx - H * 0.06, ty); g.stroke();
-      rr(g, gx - H * 0.06, ty - H * 0.055, H * 0.12, H * 0.11, 8); g.fillStyle = "#22303A"; g.fill(); g.strokeStyle = C.alperce; g.lineWidth = 3; g.stroke();
+      rr(g, gx - H * 0.06, ty - H * 0.055, H * 0.12, H * 0.11, 8); g.fillStyle = "#FFFFFF"; g.fill(); g.strokeStyle = C.alperce; g.lineWidth = 3; g.stroke();
       const volts = clamp(now.turbina);
-      g.fillStyle = rgba(C.ouro, 0.25 + volts * 0.75); g.shadowColor = C.ouro; g.shadowBlur = volts * 22;
+      g.fillStyle = rgba(C.ouro, 0.25 + volts * 0.75); g.shadowColor = C.ouro; g.shadowBlur = volts * 10;
       g.beginPath(); g.moveTo(gx + 5, ty - 26); g.lineTo(gx - 13, ty + 4); g.lineTo(gx - 1, ty + 4); g.lineTo(gx - 7, ty + 26); g.lineTo(gx + 13, ty - 6); g.lineTo(gx + 1, ty - 6); g.closePath(); g.fill(); g.shadowBlur = 0;
       const lab = (s2, x, y, on = true, o = {}) => { if (on) text(g, s2, x, y, Object.assign({ size: 17, align: "center", plate: true }, o)); };
       lab("turbina", tx, ty + tr + 24); lab("gerador", gx, ty + H * 0.055 + 24); lab("bombas", pxp, pyp + H * 0.035 + 22);
-      lab("vapor", W * 0.585 + 34, cy + H * 0.035 - 16, !boom, { color: C.vapor }); lab("água", W * 0.535 - 28, pyp - 16, !boom && !(acidente && passo === 3), { color: C.ceu });
+      lab("vapor", W * 0.585 + 34, cy + H * 0.035 - 16, !boom, { color: C.areia }); lab("água", W * 0.535 - 28, pyp - 16, !boom && !(acidente && passo === 3), { color: C.ceu });
 
       /* ----- labels on the reactor, by build ----- */
       const rodX = cx + 1.5 * slot, fuelX = cx + 4.5 * slot;
@@ -859,7 +862,7 @@
         }
         if (passo === 4) {
           const yTip = cy + now.barras * ch + ch * 0.82;
-          g.fillStyle = rgba("#FF7A30", 0.25 + 0.2 * Math.sin(t * 10)); g.fillRect(cx, cy + ch * 0.8, cw, ch * 0.2);
+          g.fillStyle = rgba(C.brasa, 0.25 + 0.2 * Math.sin(t * 10)); g.fillRect(cx, cy + ch * 0.8, cw, ch * 0.2);
           lab("as barras descem devagar: 18 segundos até ao fundo", cx + cw / 2, roof + 26, true, { weight: 700 });
           lab("ponta de grafite: empurra a água e acelera a reação", cx + cw / 2, cy + ch + H * 0.11, true, { size: 19, weight: 700, color: C.fundo, plate: C.alperce });
           arrow(g, rodX + slot * 0.9, cy + ch + H * 0.075, rodX + 4, Math.min(yTip, cy + ch) - 4, C.alperce, 3);
@@ -879,7 +882,7 @@
           const p = smoke[i];
           p.x += p.vx * dt * (1.6 - p.life); p.y += p.vy * dt; p.r += dt * 16; p.life -= dt * 0.22;
           if (p.life <= 0) { smoke.splice(i, 1); continue; }
-          dot(g, ox + p.x, oy + p.y, p.r, rgba(p.life > 0.8 ? "#E0603A" : "#77818A", p.life * 0.32));
+          dot(g, ox + p.x, oy + p.y, p.r, rgba(p.life > 0.8 ? C.perigo : "#9AA3AB", p.life * 0.32));
         }
         const fire = g.createRadialGradient(ox, cy + ch * 0.2, 0, ox, cy + ch * 0.2, cw * 0.6);
         fire.addColorStop(0, rgba("#FFB040", 0.7 + 0.15 * Math.sin(t * 13))); fire.addColorStop(1, rgba("#FF5020", 0));
@@ -895,19 +898,19 @@
 
       /* ----- instruments ----- */
       const ix = W * 0.585, iw = W * 0.395;
-      if (acidente) text(g, s.relogio, ix, H * 0.075, { size: 30, weight: 700, family: MONO, color: C.alperce });
-      text(g, "POTÊNCIA DO REATOR", ix, H * (acidente ? 0.135 : 0.075), { size: 15, weight: 700, color: C.areia });
+      if (acidente) text(g, s.relogio, ix, H * 0.075, { size: s.relogio.length > 20 ? 19 : 28, weight: 700, family: MONO, color: C.alperce });
+      text(g, "POTÊNCIA DO REATOR", ix, H * (acidente ? 0.135 : 0.075), { size: 17, weight: 700, color: C.areia });
       const over = P > 3500, by2 = H * (acidente ? 0.2 : 0.14);
       const reading = boom && (passo > 5 || tp > 1.6) ? "reator destruído" : acidente ? `${num(P >= 1000 ? Math.round(P / 100) * 100 : Math.round(P / 10) * 10)} MW` : `${num(Math.round(P / 3200 * 100))} %`;
-      text(g, reading, ix, by2 + 12, { size: reading.length > 12 ? 30 : 42, weight: 700, family: SERIF, color: over ? "#FF8A5A" : C.tinta });
+      text(g, reading, ix, by2 + 12, { size: reading.length > 12 ? 30 : 42, weight: 700, family: SERIF, color: over ? C.perigo : C.tinta });
       if (acidente && reading !== "reator destruído") {
         // a scale where each mark is ten times the one before, so 30 MW and 320 000 MW both fit
         const barY = by2 + 30, toX = (v) => ix + clamp((Math.log10(v) - 1) / 4.6) * iw;
         rr(g, ix, barY, iw, 12, 6); g.fillStyle = rgba(C.tinta, 0.12); g.fill();
-        rr(g, ix, barY, Math.max(8, toX(P) - ix), 12, 6); g.fillStyle = over ? "#E0603A" : C.ceu; g.fill();
+        rr(g, ix, barY, Math.max(8, toX(P) - ix), 12, 6); g.fillStyle = over ? C.perigo : C.ceu; g.fill();
         g.fillStyle = C.tinta; g.fillRect(toX(3200) - 1.5, barY - 5, 3, 22);
         text(g, "normal: 3200 MW", toX(3200), barY + 36, { size: 15, align: "center", color: C.areia });
-        if (passo === 4 || (passo === 5 && tp < 1.6)) text(g, "100 × o normal", ix + iw, barY + 36, { size: 15, align: "right", color: "#FF8A5A", weight: 700 });
+        if (passo === 4 || (passo === 5 && tp < 1.6)) text(g, "100 × o normal", ix + iw, barY + 60, { size: 17, align: "right", color: C.perigo, weight: 700 });
       }
       if (flash > 0) { flash -= dt * 1.4; if (!calm) { g.fillStyle = rgba("#FFF3D0", clamp(flash) * 0.85); g.fillRect(-W, -H, W * 3, H * 3); } }
     };
@@ -931,16 +934,16 @@
     const UE_DEPOIS = ["BG", "RO", "HR"];                      // 2007, 2007 and 2013
     // Where each name is written (longitude, latitude) and, for small countries, how far the name is pushed away (in units of text size).
     const NOME = {
-      RU: [96, 62, "Rússia"], UA: [31.5, 49, "Ucrânia"], BY: [28, 53.4, "Bielorrússia"], MD: [28.6, 47.2, "Moldávia", -4, 2.6],
+      RU: [96, 62, "Rússia"], UA: [35, 49, "Ucrânia"], BY: [28, 53.4, "Bielorrússia"], MD: [28.6, 47.2, "Moldávia", -4, 2.6],
       EE: [25.6, 58.8, "Estónia", -5.5, -1.6], LV: [25, 57, "Letónia", -6, 0], LT: [23.9, 55.3, "Lituânia", -5.5, 1.5],
-      GE: [43.5, 42.2, "Geórgia", -5, 1.6], AM: [44.9, 40.3, "Arménia", -3, 2.6], AZ: [48, 40.4, "Azerbaijão", 1.5, 3.2],
-      KZ: [67, 48.5, "Cazaquistão"], UZ: [63.3, 41.9, "Usbequistão", -2, 2.6], TM: [59, 39.3, "Turquemenistão", -4, 3],
-      KG: [74.8, 41.5, "Quirguistão", 5, -0.8], TJ: [71, 38.8, "Tajiquistão", 4, 2],
+      GE: [43.5, 42.2, "Geórgia", -5, 1.6], AM: [44.9, 40.3, "Arménia", -3, 2.6], AZ: [48, 40.4, "Azerbaijão", -1.3, 4],
+      KZ: [67, 48.5, "Cazaquistão"], UZ: [63.3, 41.9, "Usbequistão", 1.6, 5.6], TM: [59, 39.3, "Turquemenistão", -2.4, 4],
+      KG: [74.8, 41.5, "Quirguistão", 5, -0.8], TJ: [71, 38.8, "Tajiquistão", 6.2, 2.4],
     };
     // One tint per republic for the moment they become fifteen countries (neighbours never share a tint).
-    const TINTA = { RU: "#B5553C", UA: "#E8C65A", BY: "#8FBF8F", MD: "#F0A673", EE: "#7FB0D0", LV: "#B58AC4", LT: "#E8C65A", GE: "#8FBF8F",
-      AM: "#B58AC4", AZ: "#7FB0D0", KZ: "#D9A066", UZ: "#8FBF8F", TM: "#7FB0D0", KG: "#B58AC4", TJ: "#E8C65A" };
-    const SOVIET = "#A44A16", NEUTRO = "#48545F", FORA = "#2A343D", MEMBRO = "#2F6E9E";
+    const TINTA = { RU: "#E3A08C", UA: "#F0D88C", BY: "#B5D3AE", MD: "#F2C4A0", EE: "#A9C8E0", LV: "#CDB6DD", LT: "#F0D88C", GE: "#B5D3AE",
+      AM: "#CDB6DD", AZ: "#A9C8E0", KZ: "#EBC79C", UZ: "#B5D3AE", TM: "#A9C8E0", KG: "#CDB6DD", TJ: "#F0D88C" };
+    const SOVIET = "#E5A88C", NEUTRO = "#DCD6C8", FORA = "#EAE5DA", MEMBRO = "#A9C8E0", CANDIDATO = "#F0CF72", PARADO = "#DDCB9A";
     const PLACE = { chernobyl: [30.1, 51.39], kiev: [30.52, 50.45], moscovo: [37.62, 55.75], forsmark: [18.17, 60.4], lisboa: [-9.14, 38.72],
       berlim: [13.4, 52.52], tallinn: [24.75, 59.44], riga: [24.1, 56.95], vilnius: [25.28, 54.69], ignalina: [26.56, 55.6], minsk: [27.56, 53.9] };
 
@@ -987,21 +990,22 @@
         return passo >= 2 && code === "LT" ? TINTA.LT : SOVIET;
       }
       // scene "ue"
-      if (UE15.includes(code)) return code === "UK" && passo >= 3 ? "#3A3532" : MEMBRO;
-      if (UE2004.includes(code)) return passo >= 3 ? MEMBRO : passo === 2 ? (tp > 3.5 ? MEMBRO : "#D9692A") : ["EE", "LV", "LT"].includes(code) ? TINTA[code] : NEUTRO;
+      if (UE15.includes(code)) return code === "UK" && passo >= 3 ? "#D3CCBE" : MEMBRO;
+      if (UE2004.includes(code)) return passo >= 3 ? MEMBRO : passo === 2 ? (tp > 3.5 ? MEMBRO : "#F0AE88") : ["EE", "LV", "LT"].includes(code) ? TINTA[code] : NEUTRO;
       if (UE_DEPOIS.includes(code)) return passo >= 3 ? MEMBRO : NEUTRO;
-      if (passo >= 3 && ["UA", "MD"].includes(code)) return "#C9A227";
-      if (passo >= 3 && code === "GE") return "#8A7A45";
-      return soviet ? (code === "RU" || code === "BY" ? "#5A3A30" : mixHex(TINTA[code], NEUTRO, 0.55)) : NEUTRO;
+      if (passo >= 3 && ["UA", "MD"].includes(code)) return CANDIDATO;
+      if (passo >= 3 && code === "GE") return PARADO;
+      return soviet ? (code === "RU" || code === "BY" ? "#D9C0B4" : mixHex(TINTA[code], NEUTRO, 0.55)) : NEUTRO;
     }
     const mixHex = (a, b, t) => { const x = hex(a), y = hex(b); return "#" + x.map((v, i) => Math.round(lerp(v, y[i], t)).toString(16).padStart(2, "0")).join(""); };
 
     /** The radiation warning sign (trefoil). */
     function trefoil(g, x, y, r, color) {
-      dot(g, x, y, r * 1.45, C.fundo);
-      g.fillStyle = color;
+      const fundo = color === C.cinza ? "#E3DFD5" : "#F5D667", tinta = color === C.cinza ? C.cinza : C.navy;   // grey: a reactor that is only being compared
+      dot(g, x, y, r * 1.45, fundo);
+      g.fillStyle = tinta;
       for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + i * TAU / 3; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r * 1.2, a - 0.52, a + 0.52); g.closePath(); g.fill(); }
-      dot(g, x, y, r * 0.42, C.fundo); dot(g, x, y, r * 0.24, color);
+      dot(g, x, y, r * 0.42, fundo); dot(g, x, y, r * 0.24, tinta);
     }
 
     const frame = (g, cw, ch, box, t, dt, passo) => {
@@ -1009,7 +1013,7 @@
       const opening = lastPasso === -1;
       if (passo !== lastPasso) { tp = 0; lastPasso = passo; }
       tp += dt;
-      const u = clamp(Math.min(box.w / 62, box.h / 26), 10, 24);          // text size that suits this screen
+      const u = clamp(Math.min(box.w / 62, box.h / 26), 11, 24);          // text size that suits this screen
 
       /* ----- camera ----- */
       const target = CAM[CENAS[cena][Math.min(passo, CENAS[cena].length - 1)]];
@@ -1040,7 +1044,7 @@
           path.closePath();
         }
         g.fillStyle = fill; g.fill(path, "evenodd");
-        g.strokeStyle = C.fundo; g.lineWidth = 1; g.stroke(edge);
+        g.strokeStyle = "#FFFFFF"; g.lineWidth = 1.2; g.stroke(edge);
       };
       draw(shapes._, FORA);
       const offsets = {};
@@ -1056,6 +1060,8 @@
         offsets[code] = [dx, dy];
         draw(shapes[code], `rgb(${have.map(Math.round).join(",")})`, dx, dy, code === "RU");
       }
+
+      if (cena !== "nuvem") paper(g, cw, box);        // the cloud is drawn first in its scene
 
       /* ----- things written and drawn on the map ----- */
       const label = (place, s, o = {}) => { const [x, y] = proj(place); text(g, s, x + (o.dx || 0) * u, y + (o.dy || 0) * u, Object.assign({ size: u, align: "center", base: "middle", plate: true }, o)); };
@@ -1089,21 +1095,22 @@
             const f = p.s * (route.pts.length - 1), i = Math.min(route.pts.length - 2, Math.floor(f)), a = proj(route.pts[i]), b = proj(route.pts[i + 1]), k = f - i;
             const spread = u * (0.4 + p.s * 4), x = lerp(a[0], b[0], k) + Math.cos(p.wob) * p.off * spread, y = lerp(a[1], b[1], k) + Math.sin(p.wob + 1) * p.off * spread;
             const fade = clamp((front[ri] - p.s) * 12) * clamp(p.s * 10) * clamp((1 - p.s) * 8);
-            dot(g, x, y, u * (0.6 + p.s * 2.2), rgba(C.gama, (0.1 + p.s * 0.08) * fade));
+            dot(g, x, y, u * (0.6 + p.s * 2.2), rgba(C.ouro, (0.12 + p.s * 0.08) * fade));
           }
         });
+        paper(g, cw, box);
         // places
         const pulse = (t * 0.7) % 1;
         g.strokeStyle = rgba(C.gama, 1 - pulse); g.lineWidth = 2.5; g.beginPath(); g.arc(chern[0], chern[1], u * (0.8 + pulse * 2.2), 0, TAU); g.stroke();
         trefoil(g, chern[0], chern[1], u * 0.62, C.gama);
         text(g, "Chernobyl · Pripyat", chern[0] + u * 1.1, chern[1] - u * 1.1, { size: u, weight: 700, color: C.gama, plate: true, base: "middle" });
-        city(PLACE.kiev, passo >= 4 ? "Kiev: desfile do 1.º de Maio" : "Kiev", passo >= 4 ? { dy: 1.1, color: "#FFB08A", weight: 700 } : { dy: 1.1 });
+        city(PLACE.kiev, passo >= 4 ? "Kiev: desfile do 1.º de Maio" : "Kiev", passo >= 4 ? { dy: 1.1, color: C.alperce, weight: 700 } : { dy: 1.1 });
         city(PLACE.moscovo, "Moscovo"); city(PLACE.lisboa, "Lisboa");
         if (passo >= 2) {
           const f = proj(PLACE.forsmark), ring = (t * 1.4) % 1;
-          g.strokeStyle = rgba("#FF8A5A", 1 - ring); g.lineWidth = 3; g.beginPath(); g.arc(f[0], f[1], u * (0.4 + ring * 1.8), 0, TAU); g.stroke();
-          dot(g, f[0], f[1], u * 0.28, "#FF8A5A");
-          text(g, "Forsmark (Suécia): alarme", f[0] - u * 0.6, f[1] - u * 0.2, { size: u, weight: 700, color: "#FFB08A", align: "right", base: "middle", plate: true });
+          g.strokeStyle = rgba(C.perigo, 1 - ring); g.lineWidth = 3; g.beginPath(); g.arc(f[0], f[1], u * (0.4 + ring * 1.8), 0, TAU); g.stroke();
+          dot(g, f[0], f[1], u * 0.28, C.perigo);
+          text(g, "Forsmark (Suécia): alarme", f[0] - u * 0.6, f[1] - u * 0.2, { size: u, weight: 700, color: C.alperce, align: "right", base: "middle", plate: true });
         }
         // the silence, in numbers
         const rows = [[1, "36 horas", "até evacuar Pripyat"], [3, "quase 3 dias", "até ao primeiro comunicado"], [5, "18 dias", "até Gorbachev falar ao país"]].filter(([from]) => passo >= from);
@@ -1113,13 +1120,13 @@
           text(g, big, x, y, { size: u * 1.6, weight: 700, family: SERIF, color: C.alperce, plate: true });
           text(g, small, x, y + u * 1.15, { size: u * 0.9, plate: true });
         });
-        text(g, "esquema: o percurso real da nuvem foi mais irregular", box.x, box.y + box.h * 0.36 - u * 2.6, { size: u * 0.72, color: C.cinza });
+        text(g, "esquema: o percurso real da nuvem foi mais irregular", box.x, box.y + box.h * 0.36 - u * 2.6, { size: u * 0.85, color: C.areia });
       }
 
       if (cena === "fim") {
         if (passo === 0) {
           label([85, 60], "UNIÃO SOVIÉTICA", { size: u * 2, weight: 700, family: SERIF, plate: false });
-          label([85, 60], "um país · 15 repúblicas", { size: u, plate: false, dy: 1.7, color: C.areia });
+          label([85, 60], "um país · 15 repúblicas", { size: u, plate: false, dy: 2.2, color: C.areia });
           // Portugal at the same scale, for comparison (drawn where there is free sea, in the Arctic)
           const home = proj([40, 78]), kPt = R * scale, lPt = -8 * RAD, sPt = Math.sin(39.6 * RAD), cPt = Math.cos(39.6 * RAD);
           g.fillStyle = C.alperce; g.beginPath();
@@ -1139,13 +1146,13 @@
           city(PLACE.tallinn, "Tallinn"); city(PLACE.riga, "Riga"); city(PLACE.vilnius, "Vilnius");
           label([24.3, 57.7], "Via Báltica · 2 milhões de pessoas", { dx: -9.5, weight: 700, color: C.alperce });
           city(PLACE.berlim, passo === 1 ? "Berlim: cai o Muro, 9 de novembro de 1989" : "Berlim"); city(PLACE.moscovo, "Moscovo");
-          if (passo === 2) label([23.9, 55.3], "Lituânia · 11 de março de 1990", { dx: -8.5, dy: 1.6, weight: 700, color: TINTA.LT });
+          if (passo === 2) label([23.9, 55.3], "Lituânia · 11 de março de 1990", { dx: -8.5, dy: 1.6, weight: 700, color: C.alperce });
         }
         if (passo === 3) { city(PLACE.moscovo, "Moscovo · golpe falhado, 19 a 21 de agosto", { weight: 700, color: C.alperce }); }
         if (passo === 4) {
           // the three places are close together at this scale: the labels are spread out, each with a line to its dot
           const far = (place, s, dx, dy, color) => { const [x, y] = proj(place); g.strokeStyle = rgba(C.tinta, 0.7); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * u, y + dy * u); g.stroke(); city(place, s, { dx, dy, weight: 700, color }); };
-          far(PLACE.kiev, "Ucrânia · 1 dez: mais de 90 % pela independência", 3, 3.2, TINTA.UA);
+          far(PLACE.kiev, "Ucrânia · 1 dez: mais de 90 % pela independência", 3, 3.2, C.tinta);
           far(PLACE.minsk, "Bielorrússia · 8 dez: «a URSS deixou de existir»", 4.5, -2.6, C.tinta);
           far(PLACE.moscovo, "Moscovo · 25 dez: Gorbachev demite-se", 5, 0.6, C.alperce);
         }
@@ -1175,13 +1182,19 @@
           label([-2.5, 53.6], "Reino Unido: saiu em 2020", { size: u * 0.8 });
           // key
           const kx = box.x, ky = box.titleBottom + u * 0.6;
-          [[MEMBRO, "União Europeia: 27 países"], ["#C9A227", "candidatos a negociar (antigas repúblicas soviéticas)"], ["#8A7A45", "candidata, com o processo parado"]].forEach(([c, s], i) => {
+          [[MEMBRO, "União Europeia: 27 países"], [CANDIDATO, "candidatos a negociar (antigas repúblicas soviéticas)"], [PARADO, "candidata, com o processo parado"]].forEach(([c, s], i) => {
             g.fillStyle = c; g.fillRect(kx, ky + i * u * 1.45 - u * 0.4, u * 0.9, u * 0.9);
             text(g, s, kx + u * 1.3, ky + i * u * 1.45 + u * 0.05, { size: u * 0.85, base: "middle", plate: true });
           });
         }
       }
     };
+    /** Paper behind the message: the map fades out instead of crossing the words. */
+    function paper(g, cw, box) {
+      const fade = g.createLinearGradient(0, box.y - 6, 0, box.y + 26);
+      fade.addColorStop(0, C.fundo); fade.addColorStop(1, rgba(C.fundo, 0));
+      g.fillStyle = fade; g.fillRect(0, 0, cw, box.y + 26);
+    }
     /** A five-pointed star, as on the European flag. */
     function star(g, x, y, r, color) {
       g.fillStyle = color; g.beginPath();
@@ -1216,7 +1229,7 @@
       if (!make) continue;
       const canvas = document.createElement("canvas");
       canvas.setAttribute("role", "img");
-      canvas.setAttribute("aria-label", "Animação: o que mostra está descrito na legenda por baixo.");
+      canvas.setAttribute("aria-label", "Animação: o que mostra está descrito no texto do diapositivo.");
       host.append(canvas);
       const sim = make({ host, slide, ctl: (name) => readCtl(slide, name), setCtl: (name, value) => writeCtl(slide, name, value) });
       stages.push({ slide, host, canvas, g: canvas.getContext("2d"), frame: sim.frame || sim, raw: Boolean(sim.raw), t0: 0, box: null, boxAt: -1 });
@@ -1232,16 +1245,10 @@
     }
   }
 
-  /** The free rectangle of a slide: below the title, above the controls and the caption, clear of the teacher's tools on the right. */
+  /** The free rectangle of a slide: the element .rad-meio, which chernobyl.css places under or beside the message. */
   function freeBox(st) {
-    const host = st.host.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize), phone = host.width < 700;
-    const edge = (sel, side) => { const el = st.slide.querySelector(sel); return el && el.offsetParent ? el.getBoundingClientRect()[side] - host.top : null; };
-    // A map is land from edge to edge, so it may also use the space beside the title; the other pictures start below it.
-    const top = Math.max(st.raw ? 0 : edge(".rad-topo", "bottom") || 0, edge(".capitulos", "bottom") || 0) + rem * 0.6;
-    const bottom = Math.min(edge(".rad-controlos", "top") ?? host.height, edge(".legendas", "top") ?? host.height) - rem * 0.7;
-    const left = rem * (phone ? 0.8 : 2), right = host.width - rem * (phone ? 0.8 : 4.6);
-    // titleBottom: where the title ends, for a map's key and notes (a map itself may run beside the title).
-    return { x: left, y: top, w: Math.max(120, right - left), h: Math.max(100, bottom - top), cw: host.width, ch: host.height, titleBottom: (edge(".rad-topo", "bottom") || top) + rem * 0.5 };
+    const host = st.host.getBoundingClientRect(), meio = st.slide.querySelector(".rad-meio").getBoundingClientRect();
+    return { x: meio.left - host.left, y: meio.top - host.top, w: Math.max(120, meio.width), h: Math.max(100, meio.height), cw: host.width, ch: host.height, titleBottom: meio.top - host.top + 14 };
   }
 
   function drawStage(st, nowS, dt) {

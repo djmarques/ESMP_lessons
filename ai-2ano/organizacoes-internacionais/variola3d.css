@@ -17,3 +17,14 @@
   .v3d h2 { font-size: 1.25rem; }
   .v3d .escala { display: none; }
 }
+
+/* ---------- The light look (22 December 2026): the message in its own column, the picture beside it ---------- */
+.v3d.claro .cine-corpo { padding: 0; }
+.v3d.claro .palco:not(.sem-3d)::after { content: none; }
+.v3d.claro h2 { max-width: none; font-size: 1.35rem; text-shadow: none; }
+.v3d.claro .escala { top: 1.05rem; right: 9.5rem; bottom: auto; max-width: none; color: var(--slate); opacity: 1; font-size: 1rem; }
+@media (min-width: 901px) {
+  .v3d.claro .cine-corpo > .palco { left: 35%; }
+  .v3d.claro .falas .cena .fala.fala { font-size: 1.6rem; }
+  .v3d.claro .definicao { margin-top: .7rem; padding: .55rem .85rem .65rem; font-size: 1.15rem; }
+}

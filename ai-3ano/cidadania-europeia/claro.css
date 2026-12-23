@@ -1,0 +1,181 @@
+/* ==========================================================================
+   The light look (22 December 2026). A slide uses it when its <article> has the class
+   "claro" next to "cine"; slides without it keep the dark screen of filme.css.
+
+     1. Colours and frame
+     2. The message: beside the picture (data-lugar="lado") or above it ("topo").
+        On the 3D slides each scene can choose: <div class="cena" data-lugar="topo">
+     3. The notes inside the 3D picture
+     4. The strip with the logic of the animation (.trilho)
+     5. The 2D schematics (.dg, drawn by esquemas.js)
+     6. Phones
+   ========================================================================== */
+
+/* ---------- 1. Colours and frame ---------- */
+.slide.cine.claro { --tinta: #1E2A33; --escuro: #FBF8F2; --realce: #A2502E;
+  /* pastels, and the navy of the site for what has to stand out */
+  --marca: #22384C; --azul-claro: #B4CDDF; --quente: #E9B594; background: var(--escuro); }
+.slide.cine.claro.current { grid-template-columns: 1fr; animation: entra-claro .5s ease-out; }
+@keyframes entra-claro { from { opacity: 0; } }
+.slide.cine.claro::after { content: none; }                    /* no film grain */
+.claro .cine-corpo > .palco { background: var(--escuro); }
+.claro.m3d .palco:not(.sem-3d)::after { content: none; }
+.claro h2 { text-shadow: none; }
+.claro .lead { color: var(--slate); }
+.claro .capitulos { left: 2.2rem; }
+.claro .capitulos a, .claro .capitulos button, .claro .capitulos .eu-som { background: var(--escuro); border-color: var(--sand); color: var(--slate); }
+/* the other chapters are dots: one name at a time, so the bar never competes with the message */
+.claro .capitulos a:not([aria-current]) { flex: none; width: .85rem; height: .85rem; padding: 0; overflow: hidden; text-indent: 3rem; background: var(--sand); }
+.claro .capitulos a.visto { border-color: var(--azul-claro); background: var(--azul-claro); }
+.claro .capitulos a:not([aria-current]):hover { background: var(--marca); }
+.claro .capitulos a[aria-current] { border-color: var(--marca); background: var(--marca); color: #fff; }
+.claro .capitulos button.tocar { color: var(--marca); border-color: var(--marca); }
+.claro .capitulos button:hover, .a-tocar .claro .capitulos .tocar { background: var(--marca); color: #fff; }
+.claro .tempo { background: var(--marca); }
+.claro .indice a { border-color: var(--sand); border-top-color: var(--marca); background: #fff; }
+.claro .indice a::before { color: var(--marca); }
+.claro .indice a:hover, .claro .indice a:focus-visible { background: #E6EFF5; }
+@media (min-width: 901px) { .claro .indice { grid-template-columns: repeat(4, 1fr); } }
+.claro .indice span { color: var(--slate); }
+
+/* ---------- 2. The message ---------- */
+.claro:not(.abertura) .cine-corpo { display: block; padding: 0; min-height: 100%; }
+.claro .mensagem { position: absolute; z-index: 2; top: 3.5rem; left: 2.2rem; }
+.claro[data-lugar="lado"] .mensagem { width: 34%; }
+/* paper behind the words: a board that passes under them fades out instead of crossing the text */
+.claro.m3d .cine-corpo::before, .claro.m3d .cine-corpo::after { content: ""; position: absolute; z-index: 1; pointer-events: none; }
+.claro.m3d[data-lugar="lado"] .cine-corpo::before { inset: 0 auto 0 0; width: calc(34% + 5.2rem); background: linear-gradient(90deg, var(--escuro) calc(100% - 3rem), transparent); }
+.claro.m3d[data-lugar="topo"] .cine-corpo::before { inset: 0 0 auto; height: calc(var(--fim-mensagem, 8rem) + 2rem); background: linear-gradient(var(--escuro) calc(100% - 2rem), transparent); }
+.claro.m3d .cine-corpo::after { inset: auto 0 0; height: 9.5rem; background: linear-gradient(transparent, var(--escuro) 2.6rem); }
+.claro[data-lugar="topo"] .mensagem { right: 5.2rem; }
+.claro .mensagem h2 { max-width: none; margin-bottom: .7rem; font-size: 1.35rem; line-height: 1.2; color: var(--slate); }
+.claro[data-lugar="topo"] .mensagem h2 { margin-bottom: .35rem; }
+.claro .falas { display: block; max-width: none; margin: 0; padding: 0 0 0 1rem; border-left: 5px solid var(--quente); border-radius: 0; background: none; }
+.claro .falas > .cena { display: none; opacity: 1; transform: none; filter: none; }
+.claro .falas > .cena:not([data-step]):not(:has(~ .on)), .claro .falas > .cena.on:not(:has(~ .on)) { display: block; animation: fala-entra .55s var(--ease); }
+@keyframes fala-entra { from { opacity: 0; transform: translateY(.8rem); } }
+.claro .fala { font-size: 1.75rem; line-height: 1.22; color: var(--tinta); text-wrap: pretty; }
+.claro .fala b { color: var(--realce); }
+.claro .fala time { margin-bottom: .3rem; font: 700 1rem/1.25 var(--sans); letter-spacing: .06em; color: #4F6C84; }
+.claro .pequena { margin: .8rem 0 0; font-size: 1.15rem; line-height: 1.3; color: var(--slate); }
+.claro[data-lugar="lado"]:not(#acordos) .cena:not(:has(.definicao, .pequena)) .fala { font-size: 2rem; }   /* nothing below it: the sentence can be larger */
+.claro .junto { white-space: nowrap; }
+/* the definition of a new word: part of the message, not a card over the picture */
+.claro .definicao { margin: 1rem 0 0; padding: .7rem .95rem .8rem; border-radius: 6px; background: var(--marca); font-size: 1.3rem; line-height: 1.28; color: #F6F3EC; animation: fala-entra .6s var(--ease) 1s both; }
+.claro .definicao b { display: block; margin-bottom: .15rem; font: 700 1.5rem/1.15 var(--serif); color: #F3C9AC; }
+.claro .definicao em { font-style: normal; font-weight: 700; }
+.claro[data-lugar="topo"] .cena:has(.definicao) { grid-template-columns: 2fr 3fr; gap: 1.6rem; align-items: start; }
+.claro[data-lugar="topo"] .falas > .cena.on:has(.definicao):not(:has(~ .on)), .claro[data-lugar="topo"]:not(#nascer) .falas > .cena:not([data-step]):has(.definicao):not(:has(~ .on)) { display: grid; }
+.claro[data-lugar="topo"] .definicao { margin: 0; }
+
+/* ---------- 3. The notes inside the 3D picture ---------- */
+.claro .m-camada .nota { border-bottom: 0; background: #fff; color: var(--tinta); box-shadow: 0 .15rem .8rem rgba(70, 50, 25, .22); font-size: 1.25rem; }
+.claro .nota b { color: var(--realce); }
+.claro .nota small { color: var(--slate); }
+.claro .m-camada .nota.aviso { background: var(--marca); color: #fff; }
+.claro .nota.aviso b { color: #fff; }
+.claro .m-camada .nota.aviso small { color: #D5DEE6; }
+.claro .m-fios path { stroke: var(--tinta); }
+.claro .m-fios circle { fill: var(--marca); stroke: #fff; }
+.claro .pais-et { color: var(--tinta); text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 2px #fff; letter-spacing: .04em; text-transform: none; }
+
+/* ---------- 4. The strip with the logic ----------
+   One item per idea. Each item is a build: first the idea of before, then the arrow, then the new idea.
+   .pares: items without arrows between them (a comparison, not a sequence). */
+.claro .trilho { position: absolute; z-index: 2; left: 2.2rem; right: 18.5rem; bottom: 1rem; display: flex; gap: 1.7rem; margin: 0; padding: 0; list-style: none; }
+.claro .trilho li { position: relative; flex: 1 1 0; display: grid; justify-items: center; align-content: start; gap: .1rem; max-width: 11rem; margin: 0; text-align: center; font: 700 1rem/1.15 var(--sans); color: var(--tinta); }
+.claro .trilho svg { box-sizing: border-box; width: 3rem; height: 3rem; padding: .5rem; border-radius: 50%; background: #fff; fill: none; stroke: var(--slate); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 0 0 2px var(--sand); transition: background .5s, stroke .5s; }
+.claro .trilho svg .cheio { fill: currentColor; }
+.claro .trilho span { font-weight: 400; color: var(--slate); }
+.claro .trilho li[data-step] { transform: none; filter: none; transition: opacity .6s var(--ease) .9s; }
+.claro .trilho li[data-step]:not(.on) { opacity: 0; transform: none; filter: none; transition-delay: 0s; }
+/* the newest idea is the one in colour */
+.claro .trilho li:not([data-step]):not(:has(~ .on)) svg, .claro .trilho li.on:not(:has(~ .on)) svg { background: var(--marca); stroke: #fff; box-shadow: none; }
+.claro .trilho li + li::before { content: ""; position: absolute; top: 1.4rem; left: calc(-50% + .05rem); width: calc(100% - 2.35rem); height: 3px; background: var(--marca); }
+.claro .trilho li + li::after { content: ""; position: absolute; top: 1.08rem; left: calc(50% - 2.35rem); border: .4rem solid transparent; border-left: .6rem solid var(--marca); border-right: 0; }
+.claro .trilho.pares li::before, .claro .trilho.pares li::after { content: none; }
+.claro .trilho.pares li { grid-template-columns: auto 1fr; justify-items: start; column-gap: .6rem; max-width: 17rem; text-align: left; }
+.claro .trilho.pares svg { grid-row: 1 / span 2; }
+
+/* ---------- 5. The 2D schematics ---------- */
+.dg.claro .cine-corpo { display: grid; box-sizing: border-box; height: 100%; padding: 3.5rem 4.6rem 1rem 2.2rem; gap: .6rem 1.4rem; }
+.dg.claro[data-lugar="lado"] .cine-corpo { grid-template-columns: 34% minmax(0, 1fr); }
+.dg.claro[data-lugar="topo"] .cine-corpo { grid-template-rows: auto minmax(0, 1fr); padding-bottom: 4.2rem; }
+.dg.claro .mensagem { position: relative; inset: auto; width: auto; }
+.dg-palco { position: relative; min-width: 0; min-height: 0; }
+.dg-palco svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dg-marca { display: none; }
+.dg-palco text { font-family: var(--sans); fill: #1E2A33; dominant-baseline: middle; text-anchor: middle; }
+.dg-palco .serifa { font-family: var(--serif); font-weight: 700; }
+.dg-palco .forte { font-weight: 700; }
+.dg-palco .suave { fill: #4A5560; }
+.dg-palco .realce { fill: #A2502E; }
+.dg-palco .branco { fill: #fff; }
+.dg-palco .esq { text-anchor: start; } .dg-palco .fim { text-anchor: end; }
+.dg-palco [data-v] { transition: opacity .6s var(--ease); }
+.dg-palco .some { opacity: 0 !important; pointer-events: none; }
+/* an arrow or a line that draws itself (pathLength = 1) */
+.dg-palco .traco { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .8s var(--ease) .15s; }
+.dg-palco .some .traco, .dg-palco .traco.some { stroke-dashoffset: 1; transition: none; }
+.dg-palco .atraso { transition-delay: .8s; }
+.dg-palco .some.atraso { transition-delay: 0s; }
+.dg-conta { margin-top: 1.1rem; font-size: 1.3rem; color: var(--slate); }
+.dg-conta b { display: block; font: 700 4.2rem/1 var(--serif); color: var(--marca); font-variant-numeric: tabular-nums; }
+.dg-regua { display: grid; gap: .3rem; margin-top: 1rem; font-size: 1.05rem; color: var(--slate); }
+.dg-regua input { width: 100%; height: 1.6rem; accent-color: var(--marca); cursor: pointer; }
+
+/* ---------- 6. Phones ---------- */
+@media (max-width: 900px) {
+  .slide.cine.claro.current { grid-template-rows: 1fr; }
+  .claro:not(.abertura) .cine-corpo { min-height: 100%; }
+  .claro .mensagem, .claro[data-lugar="topo"] .mensagem, .claro[data-lugar="lado"] .mensagem { top: 3.6rem; left: 1rem; right: 1rem; width: auto; }
+  .claro .mensagem h2 { font-size: 1rem; margin-bottom: .3rem; }
+  .claro .fala { font-size: 1.2rem; } .claro .fala time { font-size: .8rem; }
+  .claro .definicao { margin-top: .5rem; padding: .45rem .7rem .5rem; font-size: 1rem; } .claro .definicao b { font-size: 1.1rem; }
+  .claro .pequena { margin-top: .3rem; font-size: .9rem; }
+  .claro[data-lugar="topo"] .falas > .cena.on:has(.definicao):not(:has(~ .on)) { display: block; }
+  .claro .cena .nota { display: inline-block; margin: .3rem .7rem 0 0; font-size: .9rem; color: var(--slate); }
+  .claro.m3d-vivo .cena .nota { display: none; } .claro.m3d-vivo .cena .nota.visivel { display: inline-block; }
+  .claro .trilho { left: .6rem; right: 3.6rem; bottom: 5.4rem; gap: .5rem; }
+  .claro .trilho li, .claro .trilho.pares li { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; font-size: .68rem; }
+  .claro .trilho svg { width: 1.6rem; height: 1.6rem; padding: .25rem; } .claro .trilho.pares svg { grid-row: auto; } .claro .trilho span { display: none; }
+  .claro .trilho li + li::before { top: .95rem; left: calc(-50% - .25rem + 1.15rem); width: calc(100% + .5rem - 2.4rem); }
+  .claro .trilho li + li::after { top: .7rem; left: calc(50% - 1.45rem); border-width: .3rem; border-left-width: .45rem; }
+  .dg.claro .cine-corpo, .dg.claro[data-lugar] .cine-corpo { display: flex; flex-direction: column; padding: 3.6rem 1rem 6.4rem; }
+  .dg.claro .mensagem { top: 0; left: 0; right: 0; }
+  .claro .cena .nota.aviso b { color: var(--realce); }
+  .dg-palco { flex: 1 1 20rem; }
+  .dg.claro[data-lugar="topo"] .dg-palco { overflow-x: auto; }   /* the wide drawings scroll sideways: shrunk to a phone they could not be read */
+  .dg.claro[data-lugar="topo"] .dg-palco svg { position: static; width: 46rem; height: 21rem; }
+  .dg-conta { margin-top: .4rem; font-size: 1rem; } .dg-conta b { display: inline; margin-right: .4rem; font-size: 1.9rem; }
+  .dg-regua { margin-top: .3rem; font-size: .9rem; }
+}
+
+/* ---------- 7. Lessons 1 to 10 ---------- */
+.claro[data-lugar="topo"]:not(#nascer) .cena:has(.definicao) { grid-template-columns: 1fr 1fr; }
+/* set by mundo3d.js when the message would touch the strip */
+@media (min-width: 901px) {
+  .claro.apertada[data-lugar="lado"] .falas .cena .fala.fala { font-size: 1.5rem; }
+  .claro.apertada .definicao { margin-top: .7rem; padding: .5rem .8rem .6rem; font-size: 1.12rem; } .claro.apertada .definicao b { font-size: 1.25rem; } .claro.apertada .definicao em { font-size: inherit; }
+  .claro.apertada .pequena { margin-top: .5rem; font-size: 1.05rem; } .claro.apertada .numero { margin-top: .5rem; font-size: 1.05rem; } .claro.apertada .numero > b { font-size: 2.3rem; }
+}
+.claro .trilho.pares span { white-space: nowrap; }
+.dg.claro .cena .fala b { font-weight: 700; }
+.claro .trilho.pares:has(li:nth-child(5)) { gap: .7rem; } .claro .trilho.pares:has(li:nth-child(5)) li { column-gap: .4rem; font-size: .9rem; } .claro .trilho.pares:has(li:nth-child(5)) svg { width: 2.5rem; height: 2.5rem; padding: .4rem; }
+/* a number that matters: large, inside the message (never over the picture) */
+.claro .numero { margin: .9rem 0 0; font-size: 1.2rem; line-height: 1.25; color: var(--slate); animation: fala-entra .6s var(--ease) 1s both; }
+.claro .numero > b { margin-right: .5rem; font: 700 3rem/1 var(--serif); color: var(--marca); font-variant-numeric: tabular-nums; }
+.claro .numero small { display: block; font-size: 1.05rem; }
+.claro .pequena b { color: var(--realce); }
+.claro .pequena small, .claro .definicao small { display: block; font-size: .85em; }
+.claro .definicao small { color: #DDD5C6; }
+.claro[data-lugar="topo"] .falas > .cena:has(.numero):not(:has(.definicao)) { grid-template-columns: minmax(0, 1fr) auto; gap: 0 2rem; align-items: center; }
+@media (min-width: 901px) { .claro[data-lugar="topo"] .falas > .cena:has(.numero):not(:has(.definicao)):not([data-step]):not(:has(~ .on)), .claro[data-lugar="topo"] .falas > .cena.on:has(.numero):not(:has(.definicao)):not(:has(~ .on)) { display: grid; } }   /* on a phone the number goes under the sentence */
+.claro[data-lugar="topo"] .numero { margin: 0; }
+@media (max-width: 900px) {
+  .claro .numero { margin-top: .3rem; font-size: .95rem; } .claro .numero > b { font-size: 1.7rem; } .claro .numero small { font-size: .85rem; }
+  .claro[data-lugar="topo"] .falas > .cena.on:has(.numero):not(:has(~ .on)), .claro[data-lugar="topo"] .falas > .cena:has(.numero):not([data-step]):not(:has(~ .on)) { display: block; }
+}
+@media (max-width: 900px) {   /* on a phone, the first scene too: the definition or the number goes under the sentence */
+  .claro[data-lugar="topo"]:not(#nascer) .falas > .cena:not([data-step]):has(.definicao, .numero):not(:has(~ .on)) { display: block; }
+}

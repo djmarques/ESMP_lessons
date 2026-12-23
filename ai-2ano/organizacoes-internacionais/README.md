@@ -30,6 +30,40 @@ One game lives outside this folder, because every lesson site can open it: «O f
 `../../comum/jogos.js` (rules and drawings), `../../comum/aovivo.js` (the teacher's side) and `../../respostas/vivo.js`
 (the phone's side). The folder is also listed in `../../respostas/config.js`, so its answers go to the sheet as «AI 11.º».
 
+## The light look (22 December 2026; all the lessons)
+
+Lesson 4 was the sample; the other lessons and the extra content followed on the same day. A slide uses the look when its `<article>` has the
+class `claro` next to `cine`; without it, the slide goes back to the dark screen of `filme.css`.
+
+| File | What it holds |
+|---|---|
+| `claro.css` | Colours, the place of the message, the strip with the logic, the 2D schematics |
+| `estudio3d.js` | The light and the materials of the 3D pictures (pale oak, lacquer, stone, glass, drawn by code: no image files) and the pieces redrawn for them. A piece that is not there falls back to the one in `PROPS`, in `mundo3d.js` |
+| `esquemas.js` | The 2D schematics: `acordos` (one treaty or many agreements, with a slider), `historia` (line of time), `interdependencia` (the circle), `familias` (one question, two answers) |
+| `modelos3d.js` | The pieces of lessons 1 to 3 and 5 to 10 and of the extra content (about 80), one function each, in blocks by lesson |
+| `fluxos.js` | Flow charts written as tables, one per lesson: `circuito`, `juros`, `decisao`, `direitos`, `volta`, `ciclo`, `saidas` (the first lines of the file say how to add a box or an arrow). `clubes` and `escada` are drawn in `esquemas.js` |
+| `crise2008.css`, `variola3d.css` | The last block of each file holds the light look of those slides |
+
+- **Where the message goes.** `data-lugar="lado"` puts it beside the picture and `data-lugar="topo"` above it. It is written on the
+  slide and any `<div class="cena">` can choose another. Rule of thumb: tall pictures (Africa, the table) take `lado`, wide ones
+  (the world, the long board) take `topo`. The camera frames the space that is left by itself.
+- **A definition** is a `<p class="definicao">` inside the scene, next to the sentence, and no longer a card over the picture.
+- **The strip** (`<ol class="trilho">`) builds the logic of the animation one idea at a time; add `pares` for a comparison without arrows.
+- **No tray.** The pieces stand on the page itself, which only receives their shadows, and the sea of the map has no edge.
+- **Each model is a word of the sentence.** In `nascer`: `morse`, `mostrador`, `regras`, `precos`, `fronteira` and `correio` (machines, rules, prices, the wire that
+  stops), `conferencia` and `arco` (twenty equal States, Paris), `tratado` (one answer for each problem), `sedeaberta` and `linha` (clerks, meetings, the telegram that
+  no longer stops), `adesao` (two States sign and go in, one stays outside). They are functions in `estudio3d.js`; the words written on them are there too.
+- **Camera:** `cam: { mesa: [width, depth, height, x, z], alto: 0.5 }` films a part of the scene; `alto` is how high it looks from (0.4 = almost from the front).
+- **A label that would cover its model** can be pushed away with `data-longe="60"` (pixels).
+- **Colours:** pastels for countries, pieces and boxes, always with navy words on them; navy also marks the one thing that counts now (the
+  current chapter, the newest idea of the strip, a definition). To change them: the first lines of `claro.css`, `COR` and `TOM` in
+  `esquemas.js`, `PALETA` in `estudio3d.js`.
+- **A number that matters** is a `<p class="numero"><b>31</b>países</p>` inside the scene; a second, smaller sentence is a `<p class="pequena">`.
+- **Pieces that change with the lesson** take their state from the table: `mercado` has `fase` 0 to 4 (the steps of integration), `seguranca`
+  has `voto`, 15 letters (S yes, N no, A abstains; the first five are the permanent members), `fundo` has `nivel` (how full it is).
+  Give a new piece a new name: a name used twice in a chapter keeps the piece it had first.
+- The versions before this change are in `archive/`, dated 2026-12-22.
+
 ## The lessons
 
 Twelve lessons of about 50 minutes: ten of content, one of revision made only of games, and the test (one slide).
@@ -40,7 +74,7 @@ The first note of the site (key N on the title slide) says what to cut, and in w
 | 1 · Porque é que os países se juntam? | `fronteira` (how far a government rules: a river, a factory, a treaty), `doenca` (a problem of every country: a pandemic and the World Health Organization), `cinco` (five problems, five organisations), then `mapa-mental` (the lesson on one light slide) | `rio` (a vote), `manda` and `eounao` (lightning games), `fundo` (whole-class game: the common fund), `jogo-1` |
 | 2 · Quem manda no mundo? | `multipolar` (centre and periphery), `g7g20` | `estimar` (two estimates), `clube` (G7, G20 or neither), `jogo-2` |
 | 3 · A crise de 2008: quem socorre um país? | two 2008 slides (`c08-abertura`, `c08-bolha`), then `contagio` (how the crisis reached Portugal), `fmi` (how the International Monetary Fund works, with Iceland in 2008), `troika` (Portugal, 2011 to 2014) | `bolsa-jogo` (class game «A Bolsa: de 2006 a 2011»), `bolsa-sozinho` |
-| 4 · Como nasce uma organização internacional? | `nascer` (from a problem to a treaty), `abrangencia` (worldwide or regional) | `regiao`, `jogo-4` |
+| 4 · Como nasce uma organização internacional? | `nascer` (from a problem to a treaty), `abrangencia` (worldwide or regional); 2D: `acordos`, `historia`, `interdependencia`, `familias` | `regiao`, `jogo-4` |
 | 5 · Juntar economias | `degraus` (the four steps of integration), `mapa` (the map of the organisations) | `degrau-jogo`, `portugal`, `jogo-5` |
 | 6 · A ONU por dentro | `fundacao` (1945), `orgaos` (six organs), `veto` (a vote in the Security Council) | `passa` (does it pass?), `jogo-6` |
 | 7 · Os direitos humanos e o Aljube | `dudh` (the Universal Declaration), `aljube` (four rights violated) | `direito`, `escolha` (a vote), `jogo-7` |

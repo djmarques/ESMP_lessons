@@ -1,6 +1,6 @@
 /* ==========================================================================
    Aula 5 · «Instituições, cidadania e desafios»: the interactive diagrams.
-   Loaded after app.js, fundadores.js and europa3d.js (and after europa-mapa.js,
+   Loaded after app.js, fundadores.js and mundo3d.js (and after europa-mapa.js,
    whose country outlines the climate map reuses). Styles: aula5.css.
 
    Which slides: every slide with the classes "cine dg". Inside it,
@@ -71,6 +71,19 @@
       return t;
     };
     return t.escreve(str);
+  }
+  /**
+   * The conclusion of a diagram, written under the title (never at the bottom of the picture).
+   * *Like this* is bold. Its line is kept free from the start, so the drawing does not jump.
+   */
+  function conclusao(slide, str) {
+    const p = document.createElement("p");
+    p.className = "dg-regra";
+    for (const parte of str.split(/(\*[^*]+\*)/)) {
+      if (parte[0] === "*") { const b = document.createElement("b"); b.textContent = parte.slice(1, -1); p.append(b); } else p.append(parte);
+    }
+    slide.querySelector(".dg-topo").append(p);
+    return p;
   }
   /** Show or hide a piece (CSS fades it). */
   const ver = (node, on) => { node.setAttribute("data-v", ""); node.classList.toggle("some", !on); return node; };
@@ -230,8 +243,8 @@
     ]);
     const selo = grupo("selo", [el("circle", { cx: 1138, cy: 352, r: 50, fill: "var(--certo)" }), texto(1138, 354, T.lei, "t3 b serif meio f-fundo")]);
     const semLei = texto(1138, 352, T.semLei, "t2 b meio f-errado");
-    const regra = texto(600, 668, T.regra, "t3 serif meio");
-    svg.append(viaA, pontaA, rotA, parl, viaB, rotB, gov, viaB2, pontaB, cons, com, fios, cadeado, selo, semLei, tu, pergunta, regra);
+    const regra = conclusao(api.slide, T.regra);
+    svg.append(viaA, pontaA, rotA, parl, viaB, rotB, gov, viaB2, pontaB, cons, com, fios, cadeado, selo, semLei, tu, pergunta);
 
     function desenha() {
       const p = api.passo();
@@ -286,7 +299,7 @@
       eSim: (f) => `É ${f ? "cidadã" : "cidadão"} da União`, eNao: "Não é",
       caixaSim: ["Cidadania da União", "junta-se à cidadania nacional,", "não a substitui"],
       caixaNao: ["Não tem cidadania da União", "viver cá não chega"],
-      regra: "A regra: *nacionalidade de um Estado-Membro = cidadania da União*.\nQuem dá e tira a nacionalidade é cada país, não a União.",
+      regra: "A regra: *nacionalidade de um Estado-Membro = cidadania da União*. Quem dá e tira a nacionalidade é cada país, não a União.",
     };
     const svg = api.svg, C = passosDeCasos(CASOS.length);
     const escolhas = [];
@@ -313,8 +326,8 @@
     const bSim = botao(280, 566, 350, 62, "", "", () => responde(true));
     const bNao = botao(660, 566, 260, 62, T.eNao, "", () => responde(false));
     const porque = texto(600, 664, "", "t2 meio");
-    const regra = texto(600, 610, T.regra, "t3 serif meio");
-    svg.append(cartao, entra, losango, ramoSim, ramoNao, letSim, letNao, caixaSim, caixaNao, bSim, bNao, porque, regra, contador);
+    const regra = conclusao(api.slide, T.regra);
+    svg.append(cartao, entra, losango, ramoSim, ramoNao, letSim, letNao, caixaSim, caixaNao, bSim, bNao, porque, contador);
 
     return {
       passos: C.passos,
@@ -468,8 +481,8 @@
     const casa = grupo("", [
       el("path", { class: "telhado", d: "M64 150 L600 26 L1136 150 Z" }),
       texto(600, 98, T.nome, "t3 b serif meio"), texto(600, 132, T.artigos, "t1 b meio f-alperce"),
-      el("rect", { x: 64, y: 150, width: 1072, height: 22, fill: "#3A4853" }),
-      el("rect", { x: 44, y: 470, width: 1112, height: 38, fill: "#3A4853" }),
+      el("rect", { x: 64, y: 150, width: 1072, height: 22, fill: "#DCE8F1" }),
+      el("rect", { x: 44, y: 470, width: 1112, height: 38, fill: "#DCE8F1" }),
       texto(600, 490, T.base, "t1 meio f-areia"),
     ]);
     const colunas = TITULOS.map((t, j) => {
@@ -542,8 +555,8 @@
     const seta = grupo("move", [el("path", { d: "M-44 0 H30", class: "traco alperce" }), ponta(48, 0, 0, "f-alperce")]);
     seta.style.transformBox = "fill-box";
     const garante = texto(600, 462, T.garante, "t1 b i meio f-alperce");
-    const regra = texto(600, 660, T.regra, "t3 serif meio");
-    svg.append(...escolha, ...pessoas, trocar, ...cartoes, seta, garante, regra);
+    const regra = conclusao(api.slide, T.regra);
+    svg.append(...escolha, ...pessoas, trocar, ...cartoes, seta, garante);
 
     function desenha() {
       const dr = DIREITOS[d], titular = P[lado], outro = P[1 - lado];
@@ -622,7 +635,7 @@
     const porta = grupo("", [
       cx1, texto(300, 476, T.caixa1, "t2 b meio"), cx2, texto(900, 476, T.caixa2, "t2 b meio"),
       el("path", { d: "M490 475 H556 M710 475 H644", class: "traco" }),
-      el("circle", { cx: 600, cy: 475, r: 42, fill: "#24303A", stroke: "var(--alperce)", "stroke-width": 3 }), texto(600, 477, T.e, "t4 b serif meio f-alperce"),
+      el("circle", { cx: 600, cy: 475, r: 42, fill: "#F8E1D1", stroke: "var(--alperce)", "stroke-width": 3 }), texto(600, 477, T.e, "t4 b serif meio f-alperce"),
       el("path", { d: "M600 517 V548", class: "traco" }), ponta(600, 562, 90),
     ]);
     const pRes = placa(190, 566, 820, 68), tRes = texto(600, 601, "", "t2 b meio");
@@ -691,7 +704,7 @@
     const CXY = [600, 392], R = 186;
     const estrelas = Array.from({ length: 27 }, (_, k) => {
       const a = (k / 27) * Math.PI * 2 - Math.PI / 2;
-      return el("circle", { cx: CXY[0] + R * Math.cos(a), cy: CXY[1] + R * Math.sin(a), r: 7, fill: "#E8C65A" });
+      return el("circle", { cx: CXY[0] + R * Math.cos(a), cy: CXY[1] + R * Math.sin(a), r: 7, fill: "#E3BE62" });
     });
     const anel = grupo("", [el("circle", { cx: CXY[0], cy: CXY[1], r: R, fill: "rgba(47,110,158,.18)" }), ...estrelas, texto(600, 262, T.ue, "rotulo meio")]);
     // where each threat lands: three places inside the ring, three outside (with an arrow towards it)
@@ -777,7 +790,7 @@
     // the last domino falls on a family's house
     const cx = X(n - 1) + 168;
     const casa = grupo("", [
-      el("path", { d: `M${cx} ${CHAO} V${CHAO - 78} L${cx + 50} ${CHAO - 122} L${cx + 100} ${CHAO - 78} V${CHAO} Z`, fill: "#3A4853", stroke: "var(--areia)", "stroke-width": 2.5, "stroke-linejoin": "round" }),
+      el("path", { d: `M${cx} ${CHAO} V${CHAO - 78} L${cx + 50} ${CHAO - 122} L${cx + 100} ${CHAO - 78} V${CHAO} Z`, fill: "#DCE8F1", stroke: "var(--areia)", "stroke-width": 2.5, "stroke-linejoin": "round" }),
       el("rect", { x: cx + 38, y: CHAO - 44, width: 24, height: 44, fill: "var(--alperce)" }),
     ]);
     const rotulos = PECAS.map((pc, i) => texto(X(i) + (i === n - 1 ? 130 : 30), CHAO + 28, pc.rotulo, "rotulo meio"));
@@ -817,7 +830,7 @@
     const paineis = grupo("", [placa(30, 20, 370, 480), placa(415, 20, 370, 480), placa(800, 20, 370, 480),
       texto(60, 54, T.loja, "rotulo"), texto(445, 54, T.porto, "rotulo"), texto(830, 54, T.fabrica, "rotulo")]);
     // shop: products on the shelf and the price
-    const CORES = ["var(--alperce)", "var(--ceu)", "var(--areia)", "#8CC084", "#E8C65A", "#C59BD0"];
+    const CORES = ["var(--alperce)", "var(--ceu)", "var(--areia)", "#97BF92", "#E3BE62", "#B39FD2"];
     const produtos = Array.from({ length: 12 }, (_, k) => el("rect", { x: 62 + (k % 4) * 78, y: 100 + Math.floor(k / 4) * 62, width: 60, height: 46, rx: 8, fill: CORES[k % CORES.length] }));
     const preco = texto(62, 344, "", "t4 b f-alperce"), vLoja = texto(62, 440, T.vLoja, "t1 b f-certo");
     const loja = grupo("", [texto(62, 84, T.variedade, "t1 f-areia"), ...produtos, texto(62, 306, T.preco, "t1 f-areia"), preco, vLoja]);
@@ -825,23 +838,23 @@
     const contentores = Array.from({ length: 10 }, (_, k) => el("rect", { x: 480 + (k % 5) * 48, y: 262 - Math.floor(k / 5) * 34, width: 44, height: 30, rx: 3, fill: CORES[(k * 2) % CORES.length] }));
     const vPorto = texto(445, 440, T.vPorto, "t1 b f-certo");
     const porto = grupo("", [
-      ...contentores, el("path", { d: "M452 296 H748 L716 348 H484 Z", fill: "#3A4853", stroke: "var(--areia)", "stroke-width": 2 }),
+      ...contentores, el("path", { d: "M452 296 H748 L716 348 H484 Z", fill: "#DCE8F1", stroke: "var(--areia)", "stroke-width": 2 }),
       el("path", { d: "M430 362 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0", class: "traco ceu fino" }),
       vPorto,
     ]);
     // factory: it leaves, and some workers lose their jobs
     const fabrica = grupo("", [
-      el("path", { d: "M0 0 V-74 L46 -104 V-74 L92 -104 V-74 L138 -104 V0 Z", fill: "#3A4853", stroke: "var(--areia)", "stroke-width": 2 }),
-      el("rect", { x: 152, y: -126, width: 24, height: 126, fill: "#3A4853", stroke: "var(--areia)", "stroke-width": 2 }),
+      el("path", { d: "M0 0 V-74 L46 -104 V-74 L92 -104 V-74 L138 -104 V0 Z", fill: "#DCE8F1", stroke: "var(--areia)", "stroke-width": 2 }),
+      el("rect", { x: 152, y: -126, width: 24, height: 126, fill: "#DCE8F1", stroke: "var(--areia)", "stroke-width": 2 }),
       el("rect", { x: 22, y: -44, width: 30, height: 26, fill: "var(--alperce)" }), el("rect", { x: 78, y: -44, width: 30, height: 26, fill: "var(--alperce)" }),
     ]);
     const desloc = texto(830, 96, T.desloc, "t1 f-errado");
     const trabalhadores = Array.from({ length: N }, (_, k) => grupo("", [peao(858 + k * 50, 404, 0.95, "var(--alperce)")]));
     const estado = texto(830, 462, "", "t1 b");
     const fabricaG = grupo("", [desloc, fabrica, ...trabalhadores, estado]);
-    const regra = texto(600, 546, T.regra, "t3 serif meio");
-    const feg = grupo("", [placa(150, 586, 900, 96, "ceu"), texto(600, 618, T.feg[0], "t2 b meio"), texto(600, 654, T.feg[1], "t1 meio f-areia")]);
-    svg.append(paineis, loja, porto, fabricaG, regra, feg);
+    const regra = conclusao(api.slide, T.regra);
+    const feg = grupo("", [placa(150, 548, 900, 96, "ceu"), texto(600, 580, T.feg[0], "t2 b meio"), texto(600, 616, T.feg[1], "t1 meio f-areia")]);
+    svg.append(paineis, loja, porto, fabricaG, feg);
 
     const range = api.rodape && api.rodape.querySelector("input[type=range]");
     const botaoFeg = api.rodape && api.rodape.querySelector("button");
@@ -862,7 +875,7 @@
       const u = Math.round(sai * 4);
       trabalhadores.forEach((g, k) => {
         const fora = k >= N - u;
-        g.firstChild.setAttribute("style", `--cor:${fora ? (fundo ? "var(--ceu)" : "#66727D") : "var(--alperce)"}`);
+        g.firstChild.setAttribute("style", `--cor:${fora ? (fundo ? "var(--ceu)" : "#9AA5AE") : "var(--alperce)"}`);
         g.setAttribute("transform", fora ? "translate(0 12)" : "");
       });
       estado.escreve(u && fundo ? T.formacao(u) : T.semEmprego(u));
@@ -890,13 +903,13 @@
   DIAGRAMAS.clima = function (api) {
     // Lines: "+" more, "-" less, "!" at risk. Order: from north to south.
     const REGIOES = [
-      { nome: "Ártico", lon: 24, lat: 69.6, cor: "#BFE3F2", linhas: [["+", "temperatura muito acima\nda média"], ["-", "gelo no mar e na Gronelândia"], ["!", "biodiversidade e populações\nlocais em risco"]] },
+      { nome: "Ártico", lon: 24, lat: 69.6, cor: "#A9D3E6", linhas: [["+", "temperatura muito acima\nda média"], ["-", "gelo no mar e na Gronelândia"], ["!", "biodiversidade e populações\nlocais em risco"]] },
       { nome: "Região boreal", lon: 26.5, lat: 63.2, cor: "#7FB0D0", linhas: [["+", "chuvas fortes"], ["-", "neve"], ["+", "pragas nas florestas"], ["+", "colheitas (e menos gasto\nem aquecimento)"]] },
       { nome: "Região atlântica", lon: -9.3, lat: 52, cor: "#5FA3D0", linhas: [["+", "chuvas fortes e cheias"], ["+", "tempestades de inverno\nmais destrutivas"]] },
-      { nome: "Região continental", lon: 19.5, lat: 52, cor: "#D9C27A", linhas: [["+", "fenómenos extremos"], ["-", "chuva no verão"], ["+", "cheias e incêndios"]] },
-      { nome: "Zonas de montanha", lon: 9.6, lat: 46.6, cor: "#DDD5C6", linhas: [["-", "glaciares"], ["+", "espécies a subir em altitude"], ["-", "turismo de inverno"]] },
+      { nome: "Região continental", lon: 19.5, lat: 52, cor: "#D9B85A", linhas: [["+", "fenómenos extremos"], ["-", "chuva no verão"], ["+", "cheias e incêndios"]] },
+      { nome: "Zonas de montanha", lon: 9.6, lat: 46.6, cor: "#B9AE9B", linhas: [["-", "glaciares"], ["+", "espécies a subir em altitude"], ["-", "turismo de inverno"]] },
       { nome: "Costas e mares", lon: 2.6, lat: 57.6, cor: "#6FC2C0", linhas: [["+", "nível do mar"], ["+", "oceanos mais quentes\ne mais ácidos"], ["+", "zonas marinhas mortas"]] },
-      { nome: "Região mediterrânica\n· Portugal", lon: -4.6, lat: 39.6, cor: "#F0A673", linhas: [["+", "calor extremo e secas"], ["-", "água para a agricultura"], ["+", "incêndios florestais"], ["+", "mortes em ondas de calor"]] },
+      { nome: "Região mediterrânica\n· Portugal", lon: -4.6, lat: 39.6, cor: "#E08D5F", linhas: [["+", "calor extremo e secas"], ["-", "água para a agricultura"], ["+", "incêndios florestais"], ["+", "mortes em ondas de calor"]] },
     ];
     const T = {
       inicio: "Onde vai chover mais?\nOnde vai faltar água?", toque: "Toquem numa região do mapa.",
@@ -921,9 +934,9 @@
     const mapa = grupo("", [], { "clip-path": `url(#${id})` });
     svg.append(el("defs", {}, [
       el("clipPath", { id }, el("rect", { x: OX, y: OY, width: (X1 - X0) * S, height: 22.2 * S, rx: 10 })),
-      el("linearGradient", { id: id + "-g", x1: 0, y1: 0, x2: 0, y2: 1 }, [el("stop", { offset: 0, "stop-color": "#5FA3D0" }), el("stop", { offset: 1, "stop-color": "#F0A673" })]),
+      el("linearGradient", { id: id + "-g", x1: 0, y1: 0, x2: 0, y2: 1 }, [el("stop", { offset: 0, "stop-color": "#5FA3D0" }), el("stop", { offset: 1, "stop-color": "#E08D5F" })]),
     ]));
-    mapa.append(el("rect", { x: OX, y: OY, width: (X1 - X0) * S, height: 22.2 * S, fill: "#1A2A36" }));
+    mapa.append(el("rect", { x: OX, y: OY, width: (X1 - X0) * S, height: 22.2 * S, fill: "#D3E4EC" }));
     const M = window.EUROPA_MAPA;
     if (M) for (const codigo in M.countries) {
       let d = "";

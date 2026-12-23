@@ -60,10 +60,10 @@
 
   /* ---------- Colours: the site's palette ---------- */
   const C = {
-    pele: 0xd7bfa6, tinta: 0xf6f3ec, areia: 0xddd5c6, creme: 0xf6f3ec,
-    laranja: 0xa44a16, alperce: 0xf0a673, azul: 0x2f6e9e, ceu: 0x7fb0d0, ouro: 0xe8c65a,
-    navy: 0x1e2a33, carvao: 0x2a3640, verde: 0x6f9a5a, vermelho: 0xc8503a, rosa: 0xd98f7a,
-    virus: 0xa44a16, adn: 0xe8c65a, enzima: 0x7fb0d0, nucleo: 0x2f6e9e, fabrica: 0xc8503a,
+    pele: 0xd9a98a, tinta: 0x22384c, areia: 0xddd0b8, creme: 0xf7f1e4,
+    laranja: 0xd98a63, alperce: 0xf0b489, azul: 0x86aed0, ceu: 0x86b9d6, ouro: 0xe6bb55,
+    navy: 0x22384c, carvao: 0x9aa3aa, verde: 0x97bf92, vermelho: 0xd2695c, rosa: 0xe0a094,
+    virus: 0xd9774f, adn: 0xe6b03c, enzima: 0x5f9fc4, nucleo: 0x86aed0, fabrica: 0xdc8178,
   };
 
   /* ---------- Small helpers ---------- */
@@ -181,13 +181,16 @@
      ====================================================================== */
   function cenaCorpo() {
     const scene = new T.Scene();
-    scene.add(new T.HemisphereLight(0xffffff, 0x27323b, 1.7));
+    scene.add(new T.HemisphereLight(0xffffff, 0xd9cdb8, 1.7));
     const sun = new T.DirectionalLight(0xfff0dc, 2.4);
     sun.position.set(-5, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536);
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 9, bottom: -3, near: 0.5, far: 30 });
     sun.shadow.bias = -0.0006; sun.shadow.radius = 4;
     scene.add(sun);
-    scene.add(put(new T.Mesh(new T.CylinderGeometry(3.4, 3.6, 0.3, 40), clay(0x22303a)), 0, -0.15, 0));
+    // no board: the person stands on the page, which only receives the shadow
+    const chao = put(new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ color: 0x4a4438, opacity: 0.2 })));
+    chao.rotation.x = -Math.PI / 2; chao.castShadow = false;
+    scene.add(chao);
 
     /* ---- the person: translucent, so what happens inside can be seen ---- */
     const peleMat = clay(C.pele, { transparent: true, opacity: 0.3, roughness: 0.6, depthWrite: false });
@@ -206,7 +209,7 @@
       c.scale.z = 0.63;
       return c;
     }
-    corpo.add(calcoes(clay(0x44515d, { roughness: 0.8 })));
+    corpo.add(calcoes(clay(0x5f7d95, { roughness: 0.8 })));
     scene.add(corpo);
 
     /* ---- what is inside ---- */
@@ -280,13 +283,13 @@
     function figura(x, z, cor, rodar) {
       const m = clay(cor, { roughness: 0.65 });
       const g = new T.Group();
-      if (MALHA) { g.add(put(new T.Mesh(MALHA.geo, m), 0, 0, 0)); g.add(calcoes(clay(0x2b343d, { roughness: 0.8 }))); }
+      if (MALHA) { g.add(put(new T.Mesh(MALHA.geo, m), 0, 0, 0)); g.add(calcoes(clay(0x5f7d95, { roughness: 0.8 }))); }
       else g.add(perfil([[0.02, 0], [0.5, 0.2], [0.5, 4.3], [0.02, 5.84]], m, 16));
       g.position.set(x, 0, z); g.rotation.y = rodar || 0; g.scale.setScalar(0.96);
       return g;
     }
     const doente = figura(3.4, -0.5, C.carvao, -0.5);                // the person who coughs at the start
-    const vizinho = figura(-3.5, -0.4, 0x4a5560, 0.5);               // the person infected at the end
+    const vizinho = figura(-3.5, -0.4, 0xa9bccb, 0.6);               // the person infected at the end
     scene.add(doente, vizinho);
 
     /* ---- the virus particles ---- */
@@ -402,7 +405,7 @@
      ====================================================================== */
   function cenaCelula() {
     const scene = new T.Scene();
-    scene.add(new T.HemisphereLight(0xffffff, 0x27323b, 1.8));
+    scene.add(new T.HemisphereLight(0xffffff, 0xd9cdb8, 1.8));
     const sun = new T.DirectionalLight(0xfff0dc, 2.3);
     sun.position.set(-6, 9, 8); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536);
     Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 34 });
@@ -416,7 +419,7 @@
     const rimMat = new T.MeshBasicMaterial({ color: C.ceu, transparent: true, opacity: 0.3, side: T.BackSide, depthWrite: false });
     const rim = ball(3.34, rimMat, 0, 0, 0, 44); rim.castShadow = rim.receiveShadow = false;
     scene.add(rim);
-    const citoMat = clay(0x4e6f85, { transparent: true, opacity: 0.1, roughness: 0.6, depthWrite: false });
+    const citoMat = clay(0x9fcbe0, { transparent: true, opacity: 0.1, roughness: 0.6, depthWrite: false });
     const citoplasma = ball(3.1, citoMat, 0, 0, 0, 32);
     const nucMat = clay(C.nucleo, { transparent: true, opacity: 0.82, roughness: 0.5, emissive: C.nucleo, emissiveIntensity: 0 });
     const nucleo = ball(1.05, nucMat, 1.4, 0.35, -0.5, 26);
@@ -596,6 +599,12 @@
   /** The part of the picture that the title and the sentence do not hide. */
   function freeArea() {
     const el = current.el, r = canvas.getBoundingClientRect();
+    // light look: the message has its own column beside the picture (variola3d.css), so only the strip at the bottom takes space
+    if (el.classList.contains("claro")) {
+      if (wide) return { x0: -0.95, x1: 0.95, y0: -0.66, y1: 0.86 };
+      const m = el.querySelector(".mensagem").getBoundingClientRect();
+      return { x0: -0.95, x1: 0.95, y0: -0.62, y1: Math.max(0, 1 - 2 * (m.bottom - r.top + 8) / r.height) };
+    }
     let y0 = -0.92, y1 = 0.9;
     const head = el.querySelector(".cine-corpo > div:not(.palco):not(.falas)"), cap = el.querySelector(".falas");
     if (head) { const b = head.getBoundingClientRect(); y1 = Math.min(y1, 1 - 2 * (b.top + b.height * 0.45 - r.top) / r.height); }

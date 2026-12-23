@@ -482,3 +482,21 @@ table.cmp tbody th { color: var(--navy); width: 22%; }
 tr[data-step] { transform: none; }
 .ctxgrid { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 28px; align-items: center; }
 @media (max-width: 860px) { .ctxgrid { grid-template-columns: 1fr; } }
+
+/* ---------- 13. Message on top and 2D schematics (22 December 2026) --- */
+/* The main message of a slide goes right under the title, never at the bottom. */
+.msg { background: var(--cream); border-left: 5px solid var(--orange); border-radius: 6px; padding: 14px 20px; margin: -12px 0 18px; font-size: 22px; line-height: 1.35; color: var(--navy); }
+.msg b { color: var(--orange); }
+/* Schematics are drawn by esquemas.js. */
+.esq { margin: 12px 0; }
+.esq svg > .draw { stroke-dashoffset: 0; }          /* arrows that belong to no build */
+.esq svg { display: block; width: 100%; height: auto; font-family: var(--body); }
+@media (min-width: 861px) { .source { max-width: calc(100% - 200px); } }   /* clear of the navigation bar */
+@media (max-width: 860px) {
+  .msg { font-size: 19px; margin-top: 0; }
+  .esq { overflow-x: auto; }
+  .esq svg { width: 760px; max-width: none; }          /* wide drawings scroll sideways on a phone */
+  .split .esq svg { width: 100%; }
+  .g5 { grid-template-columns: 1fr; }
+  table.cmp { display: block; overflow-x: auto; }
+}

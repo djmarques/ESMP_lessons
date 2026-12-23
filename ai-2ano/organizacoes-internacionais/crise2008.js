@@ -221,8 +221,8 @@
   readout.className = 'c08-read';
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(30, 1, 0.1, 140);
-  scene.add(new T.HemisphereLight(0xffffff, 0x27323b, 1.9));
-  const sun = new T.DirectionalLight(0xfff0dc, 2.5);     // warm key light from the front left
+  scene.add(new T.HemisphereLight(0xffffff, 0xd9cdb8, 2.1));
+  const sun = new T.DirectionalLight(0xfff0dc, 2.0);     // warm key light from the front left
   sun.position.set(-7, 14, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -231,10 +231,10 @@
   sun.shadow.radius = 5;
   scene.add(sun);
 
-  /* ---------- Colours: the deck's palette ---------- */
+  /* ---------- Colours: pastels, with navy only for details ---------- */
   const C = {
-    slab: 0x2a3640, rim: 0x1a232b, cream: 0xf6f3ec, peach: 0xf1cdb0, apricot: 0xf0a673, orange: 0xa44a16,
-    blue: 0x2f6e9e, sky: 0x8fb8d8, green: 0x7fa05a, gold: 0xe8b84a, gray: 0x77828b, dark: 0x3a4650, red: 0xc5543c, navy: 0x1e2a33,
+    cream: 0xf7f1e4, peach: 0xf3cfae, apricot: 0xf0b489, orange: 0xd98a63,
+    blue: 0x86aed0, sky: 0x9fcbe0, green: 0x97bf92, gold: 0xebc46a, gray: 0xb4babe, dark: 0x8d979f, red: 0xdc8178, navy: 0x22384c,
   };
 
   /* ---------- Building blocks (matte clay pieces) ---------- */
@@ -343,7 +343,7 @@
       const h = TH * s.part;
       const g = new T.BoxGeometry(TW, h - 0.05, TD);
       const m = new T.Mesh(g, glass); m.position.y = y + h / 2;
-      const edge = new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({ color: 0xf6f3ec, transparent: true, opacity: 0.55 }));
+      const edge = new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({ color: 0x22384c, transparent: true, opacity: 0.55 }));
       edge.position.copy(m.position);
       frame.add(m, edge);
       S.add(name + '_' + s.id, column(TW - 0.1, h - 0.09, TD - 0.1, s.cor, { roughness: 0.6 }));
@@ -675,10 +675,10 @@
   SCENES.bolha = {
     build(S) {
       addHouses(S, 20);
-      for (let i = 0; i < 8; i++) S.add('comp' + i, pawn([0x56718a, 0x8197a8, 0x34495a][i % 3]));
-      S.add('bolha', mesh(new T.SphereGeometry(1, 40, 28), new T.MeshStandardMaterial({ color: 0xf0a673, transparent: true, opacity: 0.2, roughness: 0.15, depthWrite: false })));
+      for (let i = 0; i < 8; i++) S.add('comp' + i, pawn([0xb39fd2, 0x9fcbe0, 0x97bf92][i % 3]));
+      S.add('bolha', mesh(new T.SphereGeometry(1, 40, 28), new T.MeshStandardMaterial({ color: 0xf0a673, transparent: true, opacity: 0.3, roughness: 0.15, depthWrite: false })));
       S.pieces.bolha.castShadow = false;
-      DOMINOS.forEach((n, i) => S.add('dom' + i, column(0.42, 2.5, 1.4, [C.cream, C.apricot, C.orange, C.blue, C.navy][i], i === 4 ? { emissive: 0x2f6e9e, emissiveIntensity: 0.35 } : null)));
+      DOMINOS.forEach((n, i) => S.add('dom' + i, column(0.42, 2.5, 1.4, [C.cream, C.apricot, C.orange, C.blue, C.navy][i], null)));
     },
     pose(step) {
       step = Math.min(step, 7);
@@ -732,8 +732,10 @@
   /** Build the pieces of a scene the first time its slide is shown. */
   function buildStage(st) {
     st.root = new T.Group();
-    st.root.add(box(16.5, 0.5, 11.5, C.slab, 0, -0.25, 0), box(17, 0.3, 12, C.rim, 0, -0.5, 0));   // slab and rim
-    st.root.children.forEach(m => { m.castShadow = false; });
+    // no board: the pieces stand on the page, which only receives their shadows
+    const ground = mesh(new T.PlaneGeometry(160, 160), new T.ShadowMaterial({ color: 0x4a4438, opacity: 0.2 }));
+    ground.rotation.x = -Math.PI / 2; ground.castShadow = false;
+    st.root.add(ground);
     scene.add(st.root);
     const S = { pieces: st.pieces, add(name, obj) { obj.scale.setScalar(0.001); st.root.add(obj); st.pieces[name] = obj; st.state[name] = { g: 0 }; return obj; } };
     st.def.build(S);
@@ -788,7 +790,7 @@
         obj.position.y = mem.g + (obj.userData.walks && dist > 0.08 && !reduced ? Math.abs(Math.sin(time / 130)) * 0.3 : 0);
         if (goal.rz !== undefined) obj.rotation.z += (goal.rz - obj.rotation.z) * Math.min(1, ease * 2.2);
         if (goal.c !== undefined && obj.userData.tint) obj.userData.tint.color.lerp(tmpColor.setHex(goal.c), ease);
-        if (goal.c !== undefined && obj.userData.roof) obj.userData.roof.color.lerp(tmpColor.setHex(goal.c === C.gray ? 0x4d5861 : C.orange), ease);   // a house that stopped paying goes grey, roof and all
+        if (goal.c !== undefined && obj.userData.roof) obj.userData.roof.color.lerp(tmpColor.setHex(goal.c === C.gray ? 0x8d979f : C.orange), ease);   // a house that stopped paying goes grey, roof and all
         if (goal.o !== undefined) obj.material.opacity += (goal.o - obj.material.opacity) * Math.min(1, ease * 3);
       }
       const k = Math.min(ease * 1.8, 1);
@@ -838,7 +840,12 @@
       anchor(st, item.spec.on, item.spec.dy).project(camera);
       const shown = point.z < 1 && (!piece || piece.scale.x > 0.4);
       item.el.classList.toggle('visivel', shown);
-      item.el.style.transform = 'translate(-50%, -100%) translate(' + ((point.x + 1) / 2 * width).toFixed(1) + 'px, ' + ((1 - point.y) / 2 * height).toFixed(1) + 'px)';
+      // a label never leaves the picture, and never sits under the readout in the corner
+      const lw = item.el.offsetWidth, lh = item.el.offsetHeight;
+      let lx = (point.x + 1) / 2 * width;
+      const ly = Math.max((1 - point.y) / 2 * height, lh + 4);
+      if (!readout.hidden && !item.el.classList.contains('fatia') && ly - lh < readout.offsetTop + readout.offsetHeight + 6) lx = Math.max(lx, readout.offsetLeft + readout.offsetWidth + 10 + lw / 2);
+      item.el.style.transform = 'translate(-50%, -100%) translate(' + lx.toFixed(1) + 'px, ' + ly.toFixed(1) + 'px)';
     });
   }
 

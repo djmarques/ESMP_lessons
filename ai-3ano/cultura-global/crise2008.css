@@ -136,3 +136,48 @@
 #c08-abertura .c08-luz { color: var(--apricot); }
 #c08-abertura .c08-filme-txt { font-size: 1.15rem; }
 #c08-abertura .c08-filme .btn { display: inline-block; width: auto; margin: 0; padding: .5rem 1.1rem; border-color: var(--apricot); background: var(--apricot); color: var(--navy); font-weight: 700; text-decoration: none; }
+
+/* ==========================================================================
+   The light look (22 December 2026): no dark stage, and the message above the
+   picture instead of below it. These rules come last, so they win over the
+   dark ones above. To go back to the dark stage, delete from here to the end
+   and restore archive/crise2008_2026-12-22.js.
+   ========================================================================== */
+.c08-slide { max-width: none; }
+.c08 { display: flex; flex-direction: column; overflow: visible; border-radius: 0; background: none; color: var(--navy); --accent: #A2502E; --peach: #4F6C84; }
+.c08-leg { order: -2; min-height: 5.6rem; align-items: start; padding: 0 0 .4rem 1rem; border-top: 0; border-left: 5px solid #E9B594; }
+.c08-leg > * { font-family: var(--serif); font-size: 1.6rem; line-height: 1.24; color: var(--navy); }
+.c08-leg time { font: 700 1rem/1.25 var(--sans); letter-spacing: .06em; }
+.c08-ctr { order: -1; padding: .4rem 0 0 1.2rem; }
+.c08-ctr .rng span { color: var(--navy); }
+.c08-palco { height: 460px; background: none; }
+.c08-palco.sem-3d::after { color: var(--slate); }
+.c08-et { color: var(--navy); text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 2px #fff; }
+.c08-et.nome { background: #fff; box-shadow: 0 .12rem .6rem rgba(70, 50, 25, .22); }
+.c08-et.valor { background: #22384C; color: #fff; }
+.c08-et.valor b, .c08-et.valor small { color: #F3C9AC; }
+.c08-et small, .c08-et.nome small, .c08-et.nota small { color: #4A5560; }
+.c08-et.valor small { color: #F3C9AC; }
+.c08-et.mau small { color: #7A2413; } .c08-et.bom small { color: #2E4A14; }
+.c08-et.nota, .c08-et.dom, .c08-et.fatia { background: #fff; color: var(--navy); box-shadow: 0 .12rem .6rem rgba(70, 50, 25, .22); }
+.c08-et.fatia b { color: var(--navy); }
+.c08-et.fatia small { color: #3F6321; }
+.c08-et.fatia.falha small { color: #A33520; }
+.c08-read { background: #fff; box-shadow: 0 .12rem .8rem rgba(70, 50, 25, .2); color: var(--navy); }
+.c08-read b { color: #3F6321; }
+.c08-read .falha b { color: #A33520; }
+.c08-leg .quadro-def { padding: .55rem .9rem .65rem; border-radius: 6px; background: #22384C; font-family: var(--sans); font-size: 1.35rem; color: #F6F3EC; }
+.c08-leg .qd-term, .c08-leg .qd-eq, .c08-leg .qd-op { color: #F3C9AC; }
+.c08-leg .qd-ask { color: #F3C9AC; }
+.c08-2d .eixos line, .c08-2d .zero { stroke: var(--navy); }
+.c08-2d text { fill: var(--navy); }
+.c08-2d .pfim { fill: var(--accent); }
+.c08-2d .hoje, .c08-2d .fim { fill: var(--navy); stroke: #fff; }
+.c08-2d .b.ganha .val { fill: #3F6321; }
+.c08-2d .b.perde .val { fill: #A33520; }
+.c08-2d .b.ganha rect { fill: #97BF92; }
+.c08-2d .b.perde rect { fill: #DC9189; }
+#c08-abertura .card.navy { background: #E3EDF3; color: var(--navy); }
+#c08-abertura .c08-luz { color: #A2502E; }
+#c08-abertura .c08-filme .btn { border-color: var(--navy); background: var(--navy); color: #fff; }
+@media (max-width: 900px) { .c08-leg { min-height: 0; } .c08-leg > * { font-size: 1.15rem; } .c08-leg time { font-size: .8rem; } .c08-leg .quadro-def { font-size: 1rem; } .c08-palco { height: 48vh; } }

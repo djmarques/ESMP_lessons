@@ -230,7 +230,7 @@
   };
 
   /* ---------- 2b. curvas: the law of supply and demand, Manim style ----
-     Dark board, lines drawn one stroke at a time, big text. One widget, four
+     On the page itself (light look), lines drawn one stroke at a time, big text. One widget, four
      slides (data-modo):
        procura     rows of buyers at three prices → the demand line
        oferta      rows of houses for sale at the same prices → the supply line
@@ -241,7 +241,7 @@
      B buyers, S houses for sale; they meet at P = 200 + 6,25 × (B − S). */
   W.curvas = function (w) {
     const modo = w.dataset.modo || 'explorar';
-    const K = { fg: '#F6F3EC', dim: 'rgba(246,243,236,.45)', grid: 'rgba(246,243,236,.12)', dem: '#F0A673', sup: '#8EC1E6', pt: '#FFFFFF', bad: '#F0A673' };
+    const K = { fg: '#22384C', dim: '#5F6B76', grid: '#E4DCCB', dem: '#C46F45', sup: '#4F8FB8', pt: '#22384C' };
     const big = modo !== 'explorar';
     // Scales: the three definition slides zoom in on prices 100–300 and up to 14 houses; the explorer shows more.
     const Q1 = big ? 14 : 24, P0 = big ? 100 : 50, P1 = big ? 300 : 350;
@@ -262,7 +262,7 @@
     const clip = (q1, q2) => [Math.max(0, q1), Math.min(Q1, q2)];
     const dLine = (g, B, o) => { const [a, b] = clip(B - (P1 - 200) / 12.5, B + (200 - P0) / 12.5); return line(g, a, 200 + 12.5 * (B - a), b, 200 + 12.5 * (B - b), K.dem, o); };
     const sLine = (g, S, o) => { const [a, b] = clip(S - (200 - P0) / 12.5, S + (P1 - 200) / 12.5); return line(g, a, 200 + 12.5 * (a - S), b, 200 + 12.5 * (b - S), K.sup, o); };
-    const dot = (g, q, p, color, r = 9) => el('circle', { cx: X(q), cy: Y(p), r, fill: color, stroke: '#1E2A33', 'stroke-width': 3, class: 'mn-pop' }, g);
+    const dot = (g, q, p, color, r = 9) => el('circle', { cx: X(q), cy: Y(p), r, fill: color, stroke: '#FFFFFF', 'stroke-width': 3, class: 'mn-pop' }, g);
 
     // axes (all modes)
     const ax = part(big ? 1 : 0);
@@ -282,7 +282,7 @@
       for (let k = 0; k < n; k++) {
         const cx = X(k + 0.5);
         if (kind === 'p') person(r, cx, Y(p) - 4, 0.62, K.dem);
-        else house(r, cx - 15, Y(p) - 34, 30, 30, '#1E2A33', K.sup);
+        else house(r, cx - 15, Y(p) - 34, 30, 30, '#FFFFFF', K.sup);
       }
       el('line', { x1: X0, x2: X(n), y1: Y(p), y2: Y(p), stroke: K.dim, 'stroke-dasharray': '4 6' }, r);
       return r;
@@ -293,41 +293,41 @@
       const pts = isD ? [[225, 2], [200, 4], [175, 6]] : [[175, 2], [200, 4], [225, 6]];
       if (!isD) { const g = part(1); dLine(g, 4, { ghost: true }); txt(g, X(10.3), Y(138), 'procura', { fill: K.dem, opacity: .7, class: 'mn-s' }); }
       pts.forEach(([p, n], k) => {
-        const g = part(2 + k, 99, 5, 0.25);
+        const g = part(2 + k, 99, 5, 0.3), words = part(2 + k, 4);
         row(g, p, n, isD ? 'p' : 'h');
         dot(g, n, p, col);
-        txt(g, X(n) + 22, Y(p) + 9, 'a ' + p + ' mil €: ' + n + (isD ? ' compradores' : ' casas à venda'), { class: 'mn-t mn-lado', fill: col });
+        txt(words, X(n) + 22, Y(p) + 9, 'a ' + p + ' mil €: ' + n + (isD ? ' compradores' : ' casas à venda'), { class: 'mn-t mn-lado', fill: col });
       });
       const L = part(5);
       isD ? dLine(L, 4) : sLine(L, 4);
       pts.forEach(([p, n]) => dot(L, n, p, col));
-      txt(L, isD ? X(11.1) : X(10.4), isD ? Y(142) : Y(292), isD ? 'procura' : 'oferta', { fill: col, class: 'mn-t mn-nome' });
-      txt(L, X(isD ? 6.6 : 4.4), isD ? Y(270) : Y(132), isD ? 'mais cara → menos compradores' : 'mais cara → mais casas à venda', { fill: col, class: 'mn-t mn-lado' });
+      txt(L, isD ? X(11.1) : X(9.3), isD ? Y(142) : Y(292), isD ? 'procura' : 'oferta', { fill: col, class: 'mn-t mn-nome' });
+      txt(L, X(isD ? 5.2 : 6.6), isD ? Y(228) : Y(196), isD ? 'mais cara → menos compradores' : 'mais cara → mais casas à venda', { fill: col, class: 'mn-t mn-lado' });
     }
 
     if (modo === 'equilibrio') {
       const g1 = part(1);
       dLine(g1, 4); sLine(g1, 4);
-      txt(g1, X(10.7), Y(146), 'procura', { fill: K.dem, class: 'mn-t mn-nome' });
-      txt(g1, X(11.6), Y(285), 'oferta', { fill: K.sup, class: 'mn-t mn-nome' });
+      txt(g1, X(11), Y(142), 'procura', { fill: K.dem, class: 'mn-t mn-nome' });
+      txt(g1, X(9.4), Y(290), 'oferta', { fill: K.sup, class: 'mn-t mn-nome' });
       // above the crossing: 2 buyers, 6 houses → houses left over, the price falls
-      const g2 = part(2, 3, 3, 0.3);
+      const g2 = part(2, 2);
       el('line', { x1: X(2), x2: X(6), y1: Y(225), y2: Y(225), stroke: K.fg, 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }, g2);
       dot(g2, 2, 225, K.dem); dot(g2, 6, 225, K.sup);
-      txt(g2, X(6.5), Y(225) + 9, 'a 225 mil €: 2 compradores, 6 casas', { class: 'mn-t mn-lado' });
-      txt(g2, X(6.5), Y(225) + 44, 'sobram casas → o preço desce ↓', { class: 'mn-t mn-lado', fill: K.sup, 'font-weight': 700 });
+      txt(g2, X(7.4), Y(225) + 9, 'a 225 mil €: 2 compradores, 6 casas', { class: 'mn-t mn-lado' });
+      txt(g2, X(7.4), Y(225) + 44, 'sobram casas → o preço desce ↓', { class: 'mn-t mn-lado', fill: K.sup, 'font-weight': 700 });
       // below: 6 buyers, 2 houses → houses missing, the price rises
       const g3 = part(3, 3);
       el('line', { x1: X(2), x2: X(6), y1: Y(175), y2: Y(175), stroke: K.fg, 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }, g3);
       dot(g3, 2, 175, K.sup); dot(g3, 6, 175, K.dem);
-      txt(g3, X(6.5), Y(175) + 9, 'a 175 mil €: 6 compradores, 2 casas', { class: 'mn-t mn-lado' });
-      txt(g3, X(6.5), Y(175) + 44, 'faltam casas → o preço sobe ↑', { class: 'mn-t mn-lado', fill: K.dem, 'font-weight': 700 });
+      txt(g3, X(7.4), Y(175) - 24, 'a 175 mil €: 6 compradores, 2 casas', { class: 'mn-t mn-lado' });
+      txt(g3, X(7.4), Y(175) + 11, 'faltam casas → o preço sobe ↑', { class: 'mn-t mn-lado', fill: K.dem, 'font-weight': 700 });
       // the meeting point
       const g4 = part(4);
       el('line', { x1: X0, x2: X(4), y1: Y(200), y2: Y(200), stroke: K.fg, 'stroke-dasharray': '6 6' }, g4);
       el('line', { x1: X(4), x2: X(4), y1: Y(200), y2: Y0, stroke: K.fg, 'stroke-dasharray': '6 6' }, g4);
-      el('circle', { cx: X(4), cy: Y(200), r: 15, fill: K.pt, stroke: '#1E2A33', 'stroke-width': 4, class: 'wg-pulse' }, g4);
-      txt(g4, X(4) + 26, Y(200) - 14, 'equilíbrio: 4 casas a 200 mil €', { class: 'mn-t mn-nome', fill: K.pt });
+      el('circle', { cx: X(4), cy: Y(200), r: 15, fill: K.pt, stroke: '#FFFFFF', 'stroke-width': 4, class: 'wg-pulse' }, g4);
+      txt(g4, X(4) + 34, Y(200) + 11, 'equilíbrio: 4 casas a 200 mil €', { class: 'mn-t mn-nome', fill: K.pt });
     }
 
     if (modo === 'explorar') {
@@ -337,7 +337,7 @@
       const D = el('line', { stroke: K.dem, 'stroke-width': 6, 'stroke-linecap': 'round' }, live);
       const S = el('line', { stroke: K.sup, 'stroke-width': 6, 'stroke-linecap': 'round' }, live);
       const gh = el('line', { stroke: K.fg, 'stroke-dasharray': '6 6' }, live), gv = el('line', { stroke: K.fg, 'stroke-dasharray': '6 6' }, live);
-      const pt = el('circle', { r: 14, fill: K.pt, stroke: '#1E2A33', 'stroke-width': 4 }, live);
+      const pt = el('circle', { r: 14, fill: K.pt, stroke: '#FFFFFF', 'stroke-width': 4 }, live);
       const ptT = txt(live, 0, 0, '', { class: 'mn-t mn-nome', fill: K.pt });
       const dT = txt(live, 0, 0, 'procura', { class: 'mn-t mn-lado', fill: K.dem, 'font-weight': 700 });
       const sT = txt(live, 0, 0, 'oferta', { class: 'mn-t mn-lado', fill: K.sup, 'font-weight': 700 });
@@ -350,13 +350,13 @@
         const B = Math.max(1, Math.min(20, v.B - lost(v.j))), Sv = v.S;
         const P = 200 + 6.25 * (B - Sv), Q = (B + Sv) / 2;
         let [a, b] = clip(B - (P1 - 200) / 12.5, B + (200 - P0) / 12.5); set(D, a, 200 + 12.5 * (B - a), b, 200 + 12.5 * (B - b));
-        dT.setAttribute('x', X(b) - 6); dT.setAttribute('y', Y(200 + 12.5 * (B - b)) - 14); dT.setAttribute('text-anchor', 'end');
+        dT.setAttribute('x', X(b) - 4); dT.setAttribute('y', Y(200 + 12.5 * (B - b)) - 26);
         [a, b] = clip(Sv - (200 - P0) / 12.5, Sv + (P1 - 200) / 12.5); set(S, a, 200 + 12.5 * (a - Sv), b, 200 + 12.5 * (b - Sv));
-        sT.setAttribute('x', X(b) - 6); sT.setAttribute('y', Y(200 + 12.5 * (b - Sv)) + 34); sT.setAttribute('text-anchor', 'end');
+        sT.setAttribute('x', X(b) - 26); sT.setAttribute('y', Y(200 + 12.5 * (b - Sv)) + 8); sT.setAttribute('text-anchor', 'end');
         set(gh, 0, P, Q, P); set(gv, Q, P, Q, P0);
         pt.setAttribute('cx', X(Q)); pt.setAttribute('cy', Y(P));
         ptT.textContent = nf(P) + ' mil €';
-        ptT.setAttribute('x', X(Q) + 22); ptT.setAttribute('y', Y(P) - 16);
+        ptT.setAttribute('x', X(Q) + 30); ptT.setAttribute('y', Y(P) + 11);
         const ch = (P / 200 - 1) * 100;
         read.innerHTML = '<span>Preço de equilíbrio: <b>' + nf(P) + ' mil €</b> (' + (ch > 0 ? '+' : '') + nf(ch, 1) + '%)</span><span>Casas vendidas: <b>' + nf(Q, Q % 1 ? 1 : 0) + '</b></span>' +
           (v.j !== 3 ? '<span>Com juros a ' + v.j + '%, ' + (lost(v.j) > 0 ? 'desistem ' + lost(v.j) : 'juntam-se ' + (-lost(v.j))) + ' compradores</span>' : '');
@@ -386,34 +386,34 @@
        3 the five hottest years since 1931 (IPMA)
        4 hot extremes up, cold extremes down (IPCC, sixth report) */
   W.clima = function (w) {
-    const K = { fg: '#F6F3EC', dim: 'rgba(246,243,236,.45)', grid: 'rgba(246,243,236,.12)', hot: '#F0A673', hot2: '#E8743B', cold: '#8EC1E6' };
+    const K = { fg: '#22384C', dim: '#5F6B76', grid: '#E4DCCB', hot: '#E9A67F', hot2: '#D27850', cold: '#86AED0', bar: '#C6CBCE' };
     const s = svg(1000, 440, w, 'Gráficos: temperatura média e ondas de calor em Portugal continental');
     s.classList.add('mn-svg');
     const parts = [];
     const part = (from, to = 99, dimAt = 99, dimTo = 0.22) => { const g = el('g', { opacity: 0, class: 'mn-part' }, s); parts.push({ g, from, to, dimAt, dimTo }); return g; };
     const txt = (g, x, y, t, o = {}) => el('text', Object.assign({ x, y, fill: K.fg, class: 'mn-t' }, o), g, t);
     // 1 · two thermometers (the scale starts at 15 °C, said on the drawing)
-    const A = part(1, 99, 3);
+    const A = part(1, 2);
     txt(A, 30, 34, 'Temperatura média anual', { class: 'mn-t mn-nome' });
     const T0 = 15, T1 = 16.5, Yb = 330, Yt = 80, Ty = v => Yb - (v - T0) * (Yb - Yt) / (T1 - T0);
-    [[2005, 15.53, 110], [2015, 16.08, 300]].forEach(([y0, v, x], k) => {
+    [[2005, 15.53, 110], [2015, 16.08, 290]].forEach(([y0, v, x], k) => {
       el('rect', { x: x - 18, y: Yt - 10, width: 36, height: Yb - Yt + 10, rx: 18, fill: 'none', stroke: K.fg, 'stroke-width': 3 }, A);
       el('circle', { cx: x, cy: Yb + 22, r: 30, fill: k ? K.hot2 : K.hot }, A);
       const bar = el('rect', { x: x - 11, y: Ty(v), width: 22, height: Yb - Ty(v) + 10, rx: 9, fill: k ? K.hot2 : K.hot, class: 'mn-sobe' }, A);
       bar.style.animationDelay = (0.3 + k * 0.5) + 's';
-      txt(A, x, Ty(v) - 22, (v + '').replace('.', ',') + ' °C', { 'text-anchor': 'middle', class: 'mn-t mn-nome' });
+      txt(A, x + 26, Ty(v) + 9, (v + '').replace('.', ',') + ' °C', { class: 'mn-t mn-nome' });
       txt(A, x, Yb + 84, y0 + '–' + (y0 + 9), { 'text-anchor': 'middle', class: 'mn-t mn-lado' });
     });
     for (let v = 15; v <= 16.5; v += 0.5) { el('line', { x1: 64, x2: 86, y1: Ty(v), y2: Ty(v), stroke: K.dim }, A); txt(A, 58, Ty(v) + 7, (v + '').replace('.', ','), { 'text-anchor': 'end', fill: K.dim, class: 'mn-s' }); }
     txt(A, 30, 436, 'a escala começa nos 15 °C', { fill: K.dim, class: 'mn-s' });
-    const plus = txt(A, 206, 300, '+0,55 °C', { 'text-anchor': 'middle', fill: K.hot, class: 'mn-t mn-grande' });
+    const plus = txt(A, 204, 306, '+0,55 °C', { 'text-anchor': 'middle', fill: '#A2502E', class: 'mn-t mn-grande' });
     plus.style.animationDelay = '1.2s';
     // 2 · heat waves per year
-    const B = part(2, 99, 3);
+    const B = part(2, 2);
     const X0 = 470, Y0 = 356, Hy = v => Y0 - v * 32;
     txt(B, X0, 34, 'Ondas de calor por ano', { class: 'mn-t mn-nome' });
     for (let v = 0; v <= 8; v += 2) { el('line', { x1: X0, x2: 985, y1: Hy(v), y2: Hy(v), stroke: K.grid }, B); txt(B, X0 - 10, Hy(v) + 8, v, { 'text-anchor': 'end', fill: K.dim, class: 'mn-s' }); }
-    const bars = [['média\n2005–14', 3, K.dim], ['média\n2015–24', 5, K.dim], ['2022', 6, K.hot], ['2023', 7, K.hot], ['2024', 8, K.hot2], ['2025', 6, K.hot], ['2026*', 6, K.hot]];
+    const bars = [['média\n05–14', 3, K.bar], ['média\n15–24', 5, K.bar], ['2022', 6, K.hot], ['2023', 7, K.hot], ['2024', 8, K.hot2], ['2025', 6, K.hot], ['2026*', 6, K.hot]];
     bars.forEach(([lab, v, col], k) => {
       const x = X0 + 18 + k * 72;
       const r = el('rect', { x, y: Hy(v), width: 50, height: Y0 - Hy(v), rx: 5, fill: col, class: 'mn-sobe' }, B);
@@ -428,23 +428,23 @@
     ['2022', '2023', '1997', '2024', '2025'].forEach((y, k) => {
       const x = 220 + k * 140, g = el('g', { class: 'mn-pop' }, C3);
       g.style.animationDelay = (0.2 + k * 0.25) + 's';
-      el('rect', { x: x - 58, y: 160, width: 116, height: 76, rx: 14, fill: y === '1997' ? 'rgba(246,243,236,.15)' : K.hot2 }, g);
+      el('rect', { x: x - 58, y: 160, width: 116, height: 76, rx: 14, fill: y === '1997' ? K.bar : K.hot }, g);
       txt(g, x, 212, y, { 'text-anchor': 'middle', class: 'mn-t mn-grande' });
       txt(g, x, 268, (k + 1) + '.º', { 'text-anchor': 'middle', fill: K.dim, class: 'mn-s' });
     });
-    txt(C3, 500, 330, '4 destes 5 anos são os últimos 4 anos', { 'text-anchor': 'middle', fill: K.hot, class: 'mn-t mn-lado', 'font-weight': 700 });
+    txt(C3, 500, 330, '4 destes 5 anos são os últimos 4 anos', { 'text-anchor': 'middle', fill: '#A2502E', class: 'mn-t mn-lado', 'font-weight': 700 });
     // 4 · hot up, cold down
     const D = part(4, 4);
-    const card = (x, col, arrow, l1, l2) => {
+    const card = (x, col, ink, arrow, l1, l2) => {
       const g = el('g', { class: 'mn-pop' }, D);
-      el('rect', { x, y: 90, width: 400, height: 250, rx: 18, fill: 'rgba(246,243,236,.08)', stroke: col, 'stroke-width': 3 }, g);
-      txt(g, x + 200, 190, arrow, { 'text-anchor': 'middle', fill: col, class: 'mn-t mn-enorme' });
-      txt(g, x + 200, 250, l1, { 'text-anchor': 'middle', fill: col, class: 'mn-t mn-nome' });
+      el('rect', { x, y: 90, width: 400, height: 250, rx: 18, fill: '#FFFFFF', stroke: col, 'stroke-width': 3 }, g);
+      txt(g, x + 200, 190, arrow, { 'text-anchor': 'middle', fill: ink, class: 'mn-t mn-enorme' });
+      txt(g, x + 200, 250, l1, { 'text-anchor': 'middle', fill: ink, class: 'mn-t mn-nome' });
       txt(g, x + 200, 292, l2, { 'text-anchor': 'middle', class: 'mn-t mn-lado' });
       return g;
     };
-    card(70, K.hot, '↑', 'Extremos de calor', 'mais frequentes e intensos');
-    card(530, K.cold, '↓', 'Extremos de frio', 'menos frequentes, mas ainda há').style.animationDelay = '.5s';
+    card(70, K.hot, '#A2502E', '↑', 'Extremos de calor', 'mais frequentes e intensos');
+    card(530, K.cold, '#2F6E9E', '↓', 'Extremos de frio', 'menos frequentes, mas ainda há').style.animationDelay = '.5s';
     txt(D, 500, 400, 'IPCC, 6.º relatório (desde 1950)', { 'text-anchor': 'middle', fill: K.dim, class: 'mn-s' });
     onStep(w, k => parts.forEach(pt => { const on = k >= pt.from && k <= pt.to; pt.g.setAttribute('opacity', on ? (k >= pt.dimAt ? pt.dimTo : 1) : 0); pt.g.classList.toggle('on', on); }));
   };

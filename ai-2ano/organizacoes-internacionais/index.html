@@ -45,6 +45,7 @@
 <link rel="stylesheet" href="filme.css">
 <link rel="stylesheet" href="crise2008.css">
 <link rel="stylesheet" href="variola3d.css">
+<link rel="stylesheet" href="claro.css">
 </head>
 <body>
 
@@ -128,7 +129,7 @@
 <!-- ======================= AULA 1 · PORQUE É QUE OS PAÍSES SE JUNTAM? ======================= -->
 <section class="lesson" data-title="Aula 1 · Porque é que os países se juntam?">
 
-<article class="slide cine abertura" id="aula-1" data-src="a1" data-nav="Abertura da aula 1" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-1" data-src="a1" data-nav="Abertura da aula 1" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 1</p>
     <h2 class="display">Porque é que os países se juntam?</h2>
@@ -149,47 +150,55 @@
   <p class="take" data-step="1">Não digam ainda quem tem razão: a animação a seguir responde.</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="fronteira" data-src="a1-fronteira" data-nav="Animação: até onde manda um governo?" data-cap="A fronteira">
+<article class="slide cine tabuleiro m3d claro" id="fronteira" data-lugar="lado" data-src="a1-fronteira" data-nav="Animação: até onde manda um governo?" data-cap="A fronteira">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 1 · Animação</p>
-    <h2>Até onde manda um governo?</h2></div>
+    <div class="mensagem">
+    <h2>Até onde manda um governo?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Um país</time>Portugal tem um <b>território</b>, pessoas que lá vivem e um <b>governo</b> que faz as leis.</p>
-        <p class="nota" data-em="gov" data-t="1.5" data-lado="esq">governo<small>faz as leis</small></p>
-        <p class="nota" data-em="-7.9,41.4" data-t="3" data-lado="cima">território</p>
+        <p class="nota" data-em="pt" data-t="3" data-lado="baixo" data-longe="30">território</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>A fronteira</time>As leis de Portugal valem até à <b>fronteira</b>. Do outro lado, quem manda é o governo de Espanha.</p>
-        <p class="nota" data-em="-6.95,40.5" data-t="1.5" data-lado="cima">fronteira</p>
-        <p class="nota" data-em="gov2" data-t="2.8" data-lado="dir">governo de Espanha</p>
-        <p class="nota conceito" data-em="@esq" data-t="4.5"><b>Estado soberano</b>Estado que governa o seu território <em>sem obedecer a nenhum outro</em>. As suas leis só valem dentro das suas fronteiras.</p>
+        <p class="definicao"><b>Estado soberano</b>Estado que governa o seu território <em>sem obedecer a nenhum outro</em>. As suas leis só valem dentro das suas fronteiras.</p>
+        <p class="nota" data-em="can" data-t="1.5" data-lado="cima">fronteira</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Um rio não para na fronteira</time>O rio Tejo nasce em Espanha, atravessa a fronteira e chega ao mar em Lisboa.</p>
         <p class="nota" data-em="-1.8,40.3" data-t="1.2" data-lado="cima">nascente</p>
         <p class="nota" data-em="-5.2,39.9" data-t="2.8" data-lado="baixo">rio Tejo</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Imaginem…</time>…que uma fábrica em Espanha despeja lixo no rio. A água suja chega a Portugal.</p>
-        <p class="nota aviso" data-em="fab" data-t="1.5" data-lado="cima">fábrica<small>exemplo inventado</small></p>
-        <p class="nota aviso" data-em="-8.5,39.3" data-t="4" data-lado="esq"><b>água suja</b></p>
+        <p class="nota" data-em="fab" data-t="1.5" data-lado="dir">exemplo inventado</p>
+        <p class="nota aviso" data-em="agua.suja" data-t="3" data-lado="baixo">água suja</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>E agora?</time>O governo português não pode fechar uma fábrica em Espanha: as suas leis acabam na fronteira.</p>
-        <p class="nota aviso" data-em="@dir" data-t="2.5">Um problema que atravessa a fronteira: Portugal <b>sozinho</b> não o resolve.</p>
+        <p class="pequena">Um problema que atravessa a fronteira: Portugal <b>sozinho</b> não o resolve.</p>
+        <p class="nota aviso" data-em="can" data-t="2.5" data-lado="cima">a lei <b>para aqui</b></p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>A saída</time>Os dois governos sentam-se à mesma mesa e combinam regras para os dois lados: <b>cooperam</b>.</p>
-        <p class="nota" data-em="mr" data-t="2.8" data-lado="baixo">cooperação<small>trabalhar em conjunto</small></p>
+        <p class="definicao"><b>Cooperação</b>Trabalhar em conjunto para resolver um problema de todos.</p>
       </div>
       <div class="cena" data-step="6">
         <p class="fala"><time>Fica escrito</time>A esse acordo escrito chama-se <b>tratado</b>. Em 1998, Portugal e Espanha assinaram um sobre os rios que partilham.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.5"><b>Tratado</b>Acordo escrito entre Estados. Quem assina fica <em>obrigado a cumprir</em>.</p>
-        <p class="nota num" data-em="@esq" data-t="4.5"><b>1998</b>Convenção de Albufeira<small>cinco rios partilhados</small></p>
+        <p class="definicao"><b>Tratado</b>Acordo escrito entre Estados. Quem assina fica <em>obrigado a cumprir</em>.</p>
+        <p class="pequena">Chama-se <b>Convenção de Albufeira</b> e protege cinco rios partilhados.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>Um governo</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8v34M40 14v28M8 18h32M8 27h32"/><path d="M16 18l-4 9M26 18l-4 9M36 18l-4 9"/></svg><b>A fronteira</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16c7-6 13 6 20 0s13 6 20 0M4 26c7-6 13 6 20 0s13 6 20 0M4 36c7-6 13 6 20 0s13 6 20 0"/></svg><b>Um rio passa</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>Problema comum</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="20" rx="18" ry="7"/><path d="M24 27v14M15 41h18"/></svg><b>Cooperação</b></li>
+      <li data-step="6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h20l7 7v31H11Z"/><path d="M17 17h14M17 24h14"/><circle cx="30" cy="34" r="4"/></svg><b>Tratado</b></li>
+    </ol>
   </div>
 </article>
 
@@ -205,45 +214,76 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="doenca" data-src="a1-doenca" data-nav="Animação: um problema de todos" data-cap="Um problema de todos">
+<article class="slide cine tabuleiro m3d claro" id="doenca" data-lugar="topo" data-src="a1-doenca" data-nav="Animação: um problema de todos" data-cap="Um problema de todos">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 1 · Animação</p>
-    <h2>E quando o problema é de todos os países?</h2></div>
+    <div class="mensagem">
+    <h2>E quando o problema é de todos os países?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Todos os dias</time>Milhões de pessoas atravessam fronteiras de avião, de barco e de carro.</p>
-        <p class="nota" data-em="~-40,44" data-t="2.5">pessoas em viagem</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>2020</time>As doenças viajam com elas. Em poucos meses, a covid-19 chegou a quase todos os países do mundo.</p>
+        <p class="definicao"><b>Pandemia</b>Doença que se espalha por <em>muitos países</em> ao mesmo tempo.</p>
         <p class="nota aviso" data-em="wuhan" data-t="1.2" data-lado="dir">primeiros casos<small>Wuhan, China · fim de 2019</small></p>
-        <p class="nota conceito" data-em="@esq" data-t="4"><b>Pandemia</b>Doença que se espalha por <em>muitos países</em> ao mesmo tempo.</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="lado">
         <p class="fala"><time>Sozinho não dá</time>Um governo trata os doentes do seu país. Mas não manda nos outros países, e o vírus não para na fronteira.</p>
-        <p class="nota aviso" data-em="@dir" data-t="2.5">Nenhum país resolve isto <b>sozinho</b>.</p>
+        <p class="pequena">Nenhum país resolve isto <b>sozinho</b>.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>A resposta existe desde 1948</time>Por tratado, os países criaram uma organização só para a saúde: a <b>Organização Mundial da Saúde</b>.</p>
-        <p class="nota" data-em="oms" data-t="1.5" data-lado="cima">sede em Genebra<small>com pessoas a trabalhar todos os dias</small></p>
-        <p class="nota" data-em="~95,58" data-t="3.5">países membros<small>quase todos os do mundo</small></p>
+        <p class="pequena">Quase todos os países do mundo são membros.</p>
+        <p class="nota" data-em="oms" data-t="1.5" data-lado="dir">sede em Genebra</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>O que faz</time>Junta a informação de todos os países, avisa quando aparece uma doença nova e organiza a vacinação.</p>
-        <p class="nota" data-em="@esq" data-t="1.5">informação<small>de cada país para a sede</small></p>
-        <p class="nota" data-em="@dir" data-t="4.5">avisos e vacinas<small>da sede para todos</small></p>
       </div>
-      <div class="cena" data-step="5">
+      <div class="cena" data-step="5" data-lugar="lado">
         <p class="fala"><time>Funciona?</time>A varíola matou cerca de 300 milhões de pessoas no século XX. Com vacinação em todos os países, desapareceu.</p>
-        <p class="nota num" data-em="@dir" data-t="2.5"><b>1980</b>a varíola deixa de existir<small>nenhum país o conseguia sozinho</small></p>
+        <p class="pequena">Em <b>1980</b> deixou de existir. Nenhum país o conseguia sozinho.</p>
       </div>
-      <div class="cena" data-step="6">
-        <p class="fala"><time>O nome disto</time>Países, um tratado e uma casa comum para tratar de um problema de todos: é uma <b>organização internacional</b>.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.5"><b>Organização internacional</b>Associação <em>voluntária</em> de Estados, criada por um <em>tratado</em>, que atua para lá das fronteiras e promove a cooperação entre os seus membros.</p>
-        <p class="nota" data-em="@esq" data-t="5">Três ingredientes: vários <b>países</b>, um <b>tratado</b> e uma <b>sede</b> sempre a funcionar.</p>
+      <div class="cena" data-step="6" data-lugar="topo">
+        <p class="fala"><time>O nome disto</time>Países, um tratado e uma casa comum: é uma <b>organização internacional</b>.</p>
+        <p class="definicao"><b>Organização internacional</b>Associação <em>voluntária</em> de Estados, criada por um <em>tratado</em>, que atua para lá das fronteiras e promove a cooperação entre os seus membros.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c3 0 3 5 3 13l17 10v5l-17-5-1 10 6 4v3l-8-2-8 2v-3l6-4-1-10-17 5v-5l17-10c0-8 0-13 3-13Z"/></svg><b>Pessoas viajam</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10"/><path d="M24 4v10M24 34v10M4 24h10M34 24h10M10 10l7 7M31 31l7 7M38 10l-7 7M17 31l-7 7"/></svg><b>A doença também</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="7"/><path d="M12 42c0-20 24-20 24 0Z"/></svg><b>Um só não chega</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>Criam a OMS</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>Todos cooperam</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25l11 11 23-25"/></svg><b>Varíola: acabou</b></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine dg claro" id="circuito" data-lugar="lado" data-src="a1-circuito" data-nav="Esquema: o que faz a Organização Mundial da Saúde?" data-cap="O circuito">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>O que acontece quando aparece uma doença nova?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Num país</time>Um médico descobre doentes com uma doença que ninguém conhece.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Informar</time>O governo desse país informa a <b>Organização Mundial da Saúde</b>.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Avisar</time>A organização avisa todos os outros países.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Organizar</time>E organiza a vacinação, sobretudo onde faltam médicos e dinheiro.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>O resultado</time>Todos se preparam a tempo. <b>Um só país não conseguia avisar e ajudar todos os outros.</b></p>
+      </div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="circuito"></div>
   </div>
 </article>
 
@@ -259,38 +299,45 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="cinco" data-src="a1-cinco" data-nav="Animação: cinco problemas, cinco organizações" data-cap="Cinco organizações">
+<article class="slide cine tabuleiro m3d claro" id="cinco" data-lugar="topo" data-src="a1-cinco" data-nav="Animação: cinco problemas, cinco organizações" data-cap="Cinco organizações">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 1 · Animação</p>
-    <h2>Cinco problemas, cinco organizações</h2></div>
+    <div class="mensagem">
+    <h2>Cinco problemas, cinco organizações</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Problema 1 · a guerra</time>Depois de duas guerras mundiais, os países criaram a <b>Organização das Nações Unidas</b> para manter a paz.</p>
+        <p class="numero"><b>193</b>países<small>quase todos os do mundo</small></p>
         <p class="nota" data-em="onu" data-t="1.5" data-lado="esq">ONU<small>sede em Nova Iorque · 1945</small></p>
-        <p class="nota num" data-em="@dir" data-t="3.5"><b>193</b>países<small>quase todos os do mundo</small></p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Problema 2 · as doenças</time>A <b>Organização Mundial da Saúde</b> vigia as doenças e ajuda os países a tratá-las.</p>
-        <p class="nota" data-em="oms" data-t="1.5" data-lado="cima">OMS<small>sede em Genebra · 1948</small></p>
-        <p class="nota" data-em="@dir" data-t="3.5">É uma agência da ONU.</p>
+        <p class="pequena">É uma agência da ONU.</p>
+        <p class="nota" data-em="oms" data-t="1.5" data-lado="dir">OMS<small>sede em Genebra · 1948</small></p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="lado">
         <p class="fala"><time>Problema 3 · vizinhos separados</time>Na <b>União Europeia</b>, 27 países têm regras comuns: pessoas e mercadorias circulam sem parar na fronteira.</p>
-        <p class="nota" data-em="ue" data-t="1.5" data-lado="cima">União Europeia<small>sede em Bruxelas</small></p>
-        <p class="nota num" data-em="PT" data-t="3.5" data-lado="esq"><b>1986</b>Portugal entra</p>
+        <p class="nota" data-em="PT" data-t="3.5" data-lado="baixo">Portugal<small>desde 1986</small></p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Problema 4 · ser atacado</time>Na <b>NATO</b>, 32 países prometem defender-se uns aos outros: atacar um é atacar todos.</p>
-        <p class="nota" data-em="esc" data-t="1.5" data-lado="cima">NATO<small>Organização do Tratado do Atlântico Norte · 1949</small></p>
-        <p class="nota" data-em="PT" data-t="3.5" data-lado="baixo">Portugal<small>membro desde o início</small></p>
+        <p class="pequena">NATO: Organização do Tratado do Atlântico Norte.</p>
+        <p class="nota" data-em="PT" data-t="3.5" data-lado="baixo">Portugal<small>membro desde o início, em 1949</small></p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="lado">
         <p class="fala"><time>Problema 5 · as regras do futebol</time>A <b>FIFA</b> junta 211 federações de futebol: as mesmas regras em todo o lado, e um Mundial de quatro em quatro anos.</p>
-        <p class="nota" data-em="fifa" data-t="1.5" data-lado="cima">FIFA<small>Federação Internacional de Futebol · sede em Zurique</small></p>
-        <p class="nota aviso" data-em="@dir" data-t="4">Atenção: aqui os membros <b>não são governos</b>.<small>Há organizações com governos e sem governos.</small></p>
+        <p class="definicao"><b>Atenção</b>Aqui os membros <em>não são governos</em>: são federações de futebol.</p>
+        <p class="pequena">FIFA: Federação Internacional de Futebol, com sede em Zurique.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho pares">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 20c8 2 12-2 16-10 4 8 10 12 24 8-6 12-14 18-26 18l-8 6 2-10C6 30 4 26 4 20Z"/></svg><b>ONU</b><span>a guerra</span></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h12v12h12v12H30v12H18V30H6V18h12Z"/></svg><b>OMS</b><span>as doenças</span></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 20l14-2Z"/></svg><b>UE</b><span>as fronteiras</span></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 5c0 16-4 26-16 33C12 36 8 26 8 10Z"/></svg><b>NATO</b><span>os ataques</span></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 15l8 6-3 10H19l-3-10ZM24 6v9M41 19l-9 2M35 38l-6-7M13 38l6-7M7 19l9 2"/></svg><b>FIFA</b><span>o futebol</span></li>
+    </ol>
   </div>
 </article>
 
@@ -360,7 +407,7 @@
 <!-- ======================= AULA 2 · QUEM MANDA NO MUNDO? ======================= -->
 <section class="lesson" data-title="Aula 2 · Quem manda no mundo?">
 
-<article class="slide cine abertura" id="aula-2" data-src="a2" data-nav="Abertura da aula 2" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-2" data-src="a2" data-nav="Abertura da aula 2" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 2</p>
     <h2 class="display">Quem manda no mundo?</h2>
@@ -390,88 +437,122 @@
   <p class="take" data-step="2">Poucos países, muita riqueza. Quem são, e quem fica de fora?</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="multipolar" data-src="a2-multipolar" data-nav="Animação: vários centros de poder" data-cap="Centro e periferia">
+<article class="slide cine tabuleiro m3d claro" id="multipolar" data-lugar="topo" data-src="a2-multipolar" data-nav="Animação: vários centros de poder" data-cap="Centro e periferia">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 2 · Animação</p>
-    <h2>Onde está o poder económico do mundo?</h2></div>
+    <div class="mensagem">
+    <h2>Onde está o poder económico do mundo?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>A tríade</time>Durante décadas, a economia mundial teve três centros: os Estados Unidos, a União Europeia e o Japão.</p>
-        <p class="nota" data-em="US" data-t="1.2">Estados Unidos</p>
-        <p class="nota" data-em="10,50" data-t="2">União Europeia</p>
-        <p class="nota" data-em="JP" data-t="2.8" data-lado="dir">Japão</p>
+        <p class="nota" data-em="us" data-t="1.2" data-lado="esq">Estados Unidos</p>
+        <p class="nota" data-em="ue" data-t="2" data-lado="cima">União Europeia</p>
+        <p class="nota" data-em="jp" data-t="2.8" data-lado="dir">Japão</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Um novo gigante</time>Mais recentemente, a <b>China</b> passou a disputar esse lugar.</p>
-        <p class="nota" data-em="CN" data-t="1.5">China</p>
+        <p class="nota" data-em="cn" data-t="1.5" data-lado="cima">China</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Países emergentes</time>Juntam-se as economias que mais crescem, como a Índia, as Filipinas e o Vietname.</p>
-        <p class="nota" data-em="IN" data-t="1.2" data-lado="baixo">Índia</p>
-        <p class="nota" data-em="PH" data-t="2" data-lado="dir">Filipinas</p>
-        <p class="nota" data-em="VN" data-t="2.8" data-lado="baixo">Vietname</p>
+        <p class="nota" data-em="in" data-t="1.2" data-lado="esq">Índia</p>
+        <p class="nota" data-em="ph" data-t="2" data-lado="dir">Filipinas</p>
+        <p class="nota" data-em="vn" data-t="2.8" data-lado="baixo">Vietname</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Potências regionais</time>E os países que pesam na sua região: a Rússia, a Austrália e a África do Sul.</p>
-        <p class="nota" data-em="RU" data-t="1.2">Rússia</p>
-        <p class="nota" data-em="AU" data-t="2">Austrália</p>
-        <p class="nota" data-em="ZA" data-t="2.8" data-lado="esq">África do Sul</p>
+        <p class="nota" data-em="ru" data-t="1.2" data-lado="dir">Rússia</p>
+        <p class="nota" data-em="au" data-t="2" data-lado="esq">Austrália</p>
+        <p class="nota" data-em="za" data-t="2.8" data-lado="esq">África do Sul</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Os espaços periféricos</time>A maioria dos países da África subsariana, da Ásia e da América Latina depende dos espaços centrais.</p>
-        <p class="nota" data-em="20,5" data-t="1.5">África subsariana</p>
-        <p class="nota" data-em="-58,-12" data-t="2.3">América Latina</p>
-        <p class="nota conceito" data-em="@esq" data-t="4.5"><b>Espaços periféricos</b>Países que <em>dependem</em> dos espaços centrais: têm menos riqueza e menos peso nas decisões.</p>
+        <p class="definicao"><b>Espaços periféricos</b>Países que <em>dependem</em> dos espaços centrais: têm menos riqueza e menos peso nas decisões.</p>
+        <p class="nota" data-em="m1" data-t="1.5" data-lado="esq">vendem matérias-primas</p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>Em resumo</time>Já não há um só centro: o espaço económico é <b>multipolar</b>.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.5"><b>Espaço multipolar</b>Mundo com <em>vários centros</em> de poder económico, em vez de um só.</p>
+        <p class="definicao"><b>Espaço multipolar</b>Mundo com <em>vários centros</em> de poder económico, em vez de um só.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V22h10v20M16 42V8h14v34M30 42V18h12v24M3 42h42M21 15h4M21 23h4M21 31h4"/></svg><b>Tríade</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 36l12-12 8 7 17-19M31 11h11v11"/></svg><b>China</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20 24 6l9 9-14 14ZM26 22l17 17M4 42h20"/></svg><b>Emergentes</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 20l14-2Z"/></svg><b>Potências regionais</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14l19-8 19 8v22l-19 8-19-8ZM5 14l19 8 19-8M24 22v22"/></svg><b>Periferia</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>Multipolar</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="g7g20" data-src="a2-g7g20" data-nav="Animação: do G7 ao G20" data-cap="G7 e G20">
+<article class="slide cine tabuleiro m3d claro" id="g7g20" data-lugar="lado" data-src="a2-g7g20" data-nav="Animação: do G7 ao G20" data-cap="G7 e G20">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 2 · Animação</p>
-    <h2>O que são o G7 e o G20?</h2></div>
+    <div class="mensagem">
+    <h2>O que são o G7 e o G20?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1975 · G7</time>Os sete países mais industrializados criam um fórum informal de chefes de Estado e de governo: o <b>Grupo dos Sete</b>.</p>
-        <p class="nota conceito" data-em="@esq" data-t="3"><b>Fórum</b>Encontro regular para debater e combinar posições. Não tem sede nem aprova leis.</p>
+        <p class="definicao"><b>Fórum</b>Encontro regular para debater e combinar posições. Não tem sede nem aprova leis.</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Poucos, mas ricos</time>Juntos, têm cerca de 10% da população do mundo e produzem cerca de 45% da riqueza.</p>
-        <p class="nota num" data-em="@esq" data-t="1.5"><b>10%</b>da população mundial</p>
-        <p class="nota num" data-em="@esq" data-t="3"><b>45%</b>da riqueza produzida</p>
-        <p class="nota" data-em="@dir" data-t="5">São dos que mais pagam o funcionamento das organizações internacionais.</p>
+        <p class="pequena">São dos que mais pagam o funcionamento das organizações internacionais.</p>
+        <p class="nota" data-em="pr.gente" data-t="2" data-lado="cima"><b>1 em cada 10</b> pessoas</p>
+        <p class="nota" data-em="pr.ouro" data-t="4" data-lado="baixo" data-longe="30">quase <b>metade</b> da riqueza</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>1998 a 2014 · G8</time>A Rússia entra em 1998. Em 2014 é suspensa, como sanção por ter anexado a Crimeia, território da Ucrânia.</p>
-        <p class="nota aviso" data-em="RU" data-t="2"><b>Suspensa</b> em 2014</p>
-        <p class="nota" data-em="34.2,45" data-t="3.5" data-lado="baixo">Crimeia</p>
+        <p class="nota aviso" data-em="g8.l5" data-t="2.5" data-lado="cima">Rússia: <b>suspensa</b></p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>1999 · G20</time>Com a globalização, sete já não chegam. Nasce o <b>Grupo dos 20</b>: as 19 maiores economias do mundo…</p>
-        <p class="nota" data-em="BR" data-t="1.5">Brasil</p>
+        <p class="pequena">No início, só se reuniam os ministros das Finanças. Os chefes de Estado e de governo vêm desde 2008, por causa da crise (próxima aula).</p>
+        <p class="nota" data-em="BR" data-t="1.5" data-lado="esq">Brasil</p>
         <p class="nota" data-em="IN" data-t="2.2" data-lado="baixo">Índia</p>
-        <p class="nota" data-em="CN" data-t="2.9">China</p>
-        <p class="nota" data-em="@esq" data-t="4.5">cor clara: países industrializados<small>cor escura: países emergentes</small></p>
-        <p class="nota" data-em="@dir" data-t="5.5">em 1999, só ministros das Finanças<small>chefes de Estado e de governo desde 2008, por causa da crise de 2008 (próxima aula)</small></p>
+        <p class="nota" data-em="CN" data-t="2.9" data-lado="cima">China</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>…e duas uniões</time>…mais a União Europeia e, desde 2023, a União Africana.</p>
         <p class="nota" data-em="12,50" data-t="1.5">União Europeia</p>
         <p class="nota" data-em="20,8" data-t="2.5">União Africana<small>desde 2023</small></p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>Para quê?</time>O G20 é um fórum: países industrializados e emergentes debatem o equilíbrio da economia mundial.</p>
-        <p class="nota" data-em="mr" data-t="2">uma mesa, 21 lugares</p>
-        <p class="nota num" data-em="@dir" data-t="4"><b>85%</b>da riqueza do mundo está sentada a esta mesa</p>
+        <p class="numero"><b>85%</b>da riqueza do mundo está sentada a esta mesa</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho pares">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="20" rx="18" ry="7"/><path d="M24 27v14M15 41h18"/></svg><b>G7</b><span>os sete mais ricos</span></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M12 12l24 24"/></svg><b>G8</b><span>com a Rússia</span></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>G20</b><span>e emergentes</span></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine dg claro" id="clubes" data-lugar="lado" data-src="a2-clubes" data-nav="Esquema: um clube dentro do outro" data-cap="Um dentro do outro">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Quem está em que grupo?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>193 países</time>São todos os países que pertencem à ONU.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>G20</time>Dentro deles, 19 países e duas uniões: a União Europeia e a União Africana.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>G7</time>E, dentro do G20, os sete do G7.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>A diferença</time>O G7 junta os ricos. O <b>G20</b> junta ricos e emergentes: por isso representa muito mais gente.</p>
+      </div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="clubes"></div>
   </div>
 </article>
 
@@ -517,7 +598,7 @@
 <!-- ======================= AULA 3 · A CRISE DE 2008: QUEM SOCORRE UM PAÍS? ======================= -->
 <section class="lesson" data-title="Aula 3 · A crise de 2008: quem socorre um país?">
 
-<article class="slide cine abertura" id="aula-3" data-src="a3" data-nav="Abertura da aula 3" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-3" data-src="a3" data-nav="Abertura da aula 3" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 3</p>
     <h2 class="display">Quem socorre um país em crise?</h2>
@@ -566,114 +647,152 @@
 <p class="src">Preços: índice S&P/Case-Shiller nacional (S&P Indices, comunicado de 28 de fevereiro de 2012: menos 33,8% desde o máximo do 2.º trimestre de 2006). Cronologia: Federal Reserve History, «Subprime Mortgage Crisis»; FDIC, <i>Crisis and Response: An FDIC History, 2008–2013</i>. O valor de 2004 é aproximado.</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="contagio" data-src="a3-contagio" data-nav="Animação: como a crise chegou a Portugal" data-cap="O contágio">
+<article class="slide cine tabuleiro m3d claro" id="contagio" data-lugar="lado" data-src="a3-contagio" data-nav="Animação: como a crise chegou a Portugal" data-cap="O contágio">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 3 · Animação</p>
-    <h2>Como é que a crise chegou a Portugal?</h2></div>
+    <div class="mensagem">
+    <h2>Como é que a crise chegou a Portugal?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>15 de setembro de 2008</time>Vai à falência o <b>Lehman Brothers</b>, um dos maiores bancos dos Estados Unidos. É o último dominó da animação anterior.</p>
-        <p class="nota aviso" data-em="leh" data-t="1.6"><b>Lehman Brothers</b><small>Nova Iorque</small></p>
-        <p class="nota" data-em="@esq" data-t="3.2">Tinha comprado milhares de milhões em pacotes de hipotecas.</p>
+        <p class="pequena">Tinha comprado milhares de milhões em pacotes de hipotecas.</p>
+        <p class="nota" data-em="pac" data-t="2.4" data-lado="cima">pacotes de hipotecas</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>A crise atravessa o oceano</time>Os pacotes de hipotecas tinham sido vendidos a <b>bancos de todo o mundo</b>. As perdas chegam à Europa, à Ásia e à América do Sul.</p>
-        <p class="nota" data-em="londres" data-t="1.4" data-lado="cima">Londres</p>
-        <p class="nota" data-em="lisboa" data-t="2.4" data-lado="baixo">Lisboa</p>
-        <p class="nota" data-em="toquio" data-t="3.4">Tóquio</p>
+        <p class="nota" data-em="b0" data-t="1.4" data-lado="cima">Londres</p>
+        <p class="nota" data-em="b3" data-t="2.4" data-lado="baixo">Lisboa</p>
+        <p class="nota" data-em="b4" data-t="3.4" data-lado="cima">Tóquio</p>
       </div>
-      <div class="cena" data-step="2">
-        <p class="fala"><time>2009</time>Os bancos deixam de emprestar, as empresas fecham e o desemprego sobe. É a <b>pior recessão mundial desde a Segunda Guerra Mundial</b>.</p>
-        <p class="nota conceito" data-em="@esq" data-t="2.5"><b>Recessão</b>Quando a economia <em>encolhe</em>: produz-se menos riqueza e perdem-se empregos.</p>
+      <div class="cena" data-step="2" data-lugar="topo">
+        <p class="fala"><time>2009</time>Os bancos deixam de emprestar, as empresas fecham e o desemprego sobe.</p>
+        <p class="definicao"><b>Recessão</b>Quando a economia <em>encolhe</em>. Esta foi a pior desde a Segunda Guerra Mundial.</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="lado">
         <p class="fala"><time>2010 e 2011</time>Para salvar bancos e pagar subsídios de desemprego, os Estados pedem cada vez mais dinheiro emprestado. A três deles, já quase ninguém quer emprestar.</p>
+        <p class="pequena"><b>A quem pede ajuda um país inteiro?</b></p>
         <p class="nota aviso" data-em="GR" data-t="1.4" data-lado="baixo"><b>Grécia</b><small>2010</small></p>
         <p class="nota aviso" data-em="IE" data-t="2.2" data-lado="cima"><b>Irlanda</b><small>2010</small></p>
         <p class="nota aviso" data-em="PT" data-t="3" data-lado="baixo"><b>Portugal</b><small>2011</small></p>
-        <p class="nota" data-em="@dir" data-t="4.6"><b>A quem pede ajuda um país inteiro?</b></p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>Cai um banco</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14l19-8 19 8v22l-19 8-19-8ZM5 14l19 8 19-8M24 22v22"/></svg><b>Bancos de todo o mundo</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12l12 12 8-7 17 19M31 37h11V26"/></svg><b>Recessão</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>Três Estados sem dinheiro</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="fmi" data-src="a3-fmi" data-nav="Animação: como funciona o FMI" data-cap="O FMI">
+<article class="slide cine tabuleiro m3d claro" id="fmi" data-lugar="lado" data-src="a3-fmi" data-nav="Animação: como funciona o FMI" data-cap="O FMI">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 3 · Animação</p>
-    <h2>Quem empresta a um país a quem ninguém empresta?</h2></div>
+    <div class="mensagem">
+    <h2>Quem empresta a um país a quem ninguém empresta?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="lado">
         <p class="fala"><time>1944</time>Ainda durante a Segunda Guerra Mundial, 44 países combinam criar um fundo comum, para se ajudarem em tempo de crise: o <b>Fundo Monetário Internacional</b>.</p>
-        <p class="nota" data-em="fmi" data-t="1.4"><b>FMI</b><small>sede em Washington</small></p>
-        <p class="nota conceito" data-em="@dir" data-t="3.2"><b>FMI</b>Fundo Monetário Internacional: organização intergovernamental que <em>empresta dinheiro</em> aos países em crise, em troca de condições.</p>
+        <p class="definicao"><b>FMI</b>Fundo Monetário Internacional: organização intergovernamental que <em>empresta dinheiro</em> aos países em crise, em troca de condições.</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>O fundo comum</time>Lembras-te do jogo do fundo comum? Aqui é a sério: cada país põe dinheiro no fundo, e põe mais quem tem a economia maior.</p>
-        <p class="nota num" data-em="@esq" data-t="2.6"><b>191</b>países-membros: quase todos os do mundo</p>
+        <p class="numero"><b>191</b>países-membros</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Islândia · outubro de 2008</time>Um exemplo. Os três maiores bancos da Islândia vão à falência em poucos dias, e ninguém quer emprestar ao país. A Islândia pede ajuda ao FMI.</p>
-        <p class="nota aviso" data-em="IS" data-t="1.4" data-lado="dir"><b>Islândia</b></p>
+        <p class="nota" data-em="il" data-t="1.4" data-lado="baixo"><b>Islândia</b></p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Emprestar, com condições</time>O FMI empresta cerca de <b>2 mil milhões de dólares</b>, aos poucos. De três em três meses, vem ver se a Islândia cumpre o que prometeu: só então manda mais dinheiro.</p>
-        <p class="nota" data-em="@esq" data-t="3"><b>Em troca:</b> gastar menos, cobrar mais impostos, arrumar os bancos.</p>
+        <p class="pequena"><b>Em troca:</b> gastar menos, cobrar mais impostos, arrumar os bancos.</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>Devolver</time>A economia recupera. A Islândia devolve o dinheiro, com juros, e acaba de pagar em <b>2015</b>, antes do prazo. O dinheiro fica pronto para o país seguinte.</p>
-        <p class="nota" data-em="@esq" data-t="3">Todos põem. Quem precisa pede. <b>Quem pede devolve.</b></p>
+        <p class="pequena">Todos põem. Quem precisa pede. <b>Quem pede devolve.</b></p>
       </div>
       <div class="cena" data-step="5">
-        <p class="fala"><time>Abril de 2009 · Londres</time>Em 2009, são tantos os países a pedir ajuda que o fundo pode não chegar. As vinte maiores economias do mundo, o <b>G20</b>, combinam <b>triplicar</b> o dinheiro do FMI.</p>
-        <p class="nota" data-em="mr" data-t="1.6"><b>G20</b><small>19 países e a União Europeia</small></p>
-        <p class="nota num" data-em="fmi" data-t="3" data-lado="baixo"><b>750 mil milhões</b>de dólares para emprestar</p>
+        <p class="fala"><time>Abril de 2009 · Londres</time>São tantos os países a pedir ajuda que o fundo pode não chegar. O <b>G20</b> combina <b>triplicar</b> o dinheiro do FMI.</p>
+        <p class="pequena">Passa a ter <b>750 mil milhões de dólares</b> para emprestar.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>Todos põem</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>Um precisa</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 20l9-6 11 5 11-5 9 6"/><path d="M13 14v15l11 9 11-9V14"/><path d="M19 27l5-4 5 4"/></svg><b>O fundo empresta</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 20h20a9 9 0 0 1 0 19H16M20 11l-9 9 9 9"/></svg><b>O país devolve</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="troika" data-src="a3-troika" data-nav="Animação: Portugal e a troika" data-cap="Portugal e a troika">
+<article class="slide cine tabuleiro m3d claro" id="troika" data-lugar="lado" data-src="a3-troika" data-nav="Animação: Portugal e a troika" data-cap="Portugal e a troika">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 3 · Animação</p>
-    <h2>E quando foi Portugal a pedir ajuda?</h2></div>
+    <div class="mensagem">
+    <h2>E quando foi Portugal a pedir ajuda?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Abril de 2011</time>O Estado português precisa de pedir emprestado para pagar salários, pensões e dívidas antigas. Mas quem empresta exige juros cada vez mais altos. A 6 de abril, o Governo anuncia que vai <b>pedir ajuda</b>.</p>
-        <p class="nota" data-em="@esq" data-t="3.4">A quem está em dificuldades, pede-se <b>mais juro</b>.</p>
+        <p class="pequena">A quem está em dificuldades, pede-se <b>mais juro</b>.</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Maio de 2011</time>Chega um empréstimo de <b>78 mil milhões de euros</b>, para três anos. Dois terços vêm da União Europeia e um terço do FMI.</p>
-        <p class="nota num" data-em="PT" data-t="2.4" data-lado="baixo"><b>78 mil milhões €</b>emprestados a Portugal</p>
-        <p class="nota" data-em="ue" data-t="3.2"><b>União Europeia</b><small>52 mil milhões</small></p>
-        <p class="nota" data-em="fmi" data-t="3.8"><b>FMI</b><small>26 mil milhões</small></p>
+        <p class="pequena">Cada moeda vale 2 mil milhões de euros.</p>
       </div>
-      <div class="cena" data-step="2">
-        <p class="fala"><time>A troika</time>Quem empresta quer ter a certeza de que recebe de volta. Três instituições combinam as condições com o Governo e, de três em três meses, vêm a Lisboa ver se são cumpridas.</p>
-        <p class="nota" data-em="ue" data-t="1.2">Comissão Europeia</p>
-        <p class="nota" data-em="bce" data-t="1.8" data-lado="dir">Banco Central Europeu</p>
-        <p class="nota" data-em="fmi" data-t="2.4">FMI</p>
-        <p class="nota conceito" data-em="~14,27" data-t="3.6"><b>Troika</b>Palavra russa para um trio. Em Portugal: as três instituições que <em>vigiaram</em> se o país cumpria as condições.</p>
+      <div class="cena" data-step="2" data-lugar="topo">
+        <p class="fala"><time>A troika</time>Quem empresta quer ter a certeza de que recebe de volta. De três em três meses, três instituições vêm a Lisboa ver se o Governo cumpre as condições.</p>
+        <p class="definicao"><b>Troika</b>Palavra russa para um trio. Em Portugal: as três instituições que <em>vigiaram</em> se o país cumpria as condições.</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>As condições</time>Em troca do dinheiro, o Estado tem de <b>gastar menos e cobrar mais</b>.</p>
-        <p class="nota" data-em="@esq" data-t="1.4">Impostos mais altos</p>
-        <p class="nota" data-em="@esq" data-t="2.2">Cortes nos salários e nas pensões do Estado</p>
-        <p class="nota" data-em="@esq" data-t="3">Venda de empresas públicas<small>EDP, REN, ANA</small></p>
-        <p class="nota" data-em="@dir" data-t="4.4">A isto chama-se <b>austeridade</b>.</p>
+        <p class="definicao"><b>Austeridade</b>O Estado gasta menos e cobra mais.</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>O custo · 2013</time>Com menos dinheiro a circular, a economia encolhe três anos seguidos. Muitas empresas fecham e muita gente sai do país.</p>
-        <p class="nota num" data-em="@esq" data-t="1.6"><b>16,3%</b>de desemprego em 2013</p>
-        <p class="nota num" data-em="@dir" data-t="3"><b>120 mil</b>pessoas emigram, só em 2013</p>
+        <p class="numero"><b>16,3%</b>de desemprego em 2013<small><b>120 mil</b> pessoas emigram nesse ano</small></p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>Maio de 2014 · e depois</time>O programa termina e a troika sai. Portugal volta a conseguir pedir emprestado a juros mais baixos e, em <b>2018</b>, acaba de pagar ao FMI, antes do prazo.</p>
-        <p class="nota" data-em="@esq" data-t="3.4">O empréstimo da União Europeia ainda está a ser pago.</p>
+        <p class="pequena">O empréstimo da União Europeia ainda está a ser pago.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 36l12-12 8 7 17-19M31 11h11v11"/></svg><b>Juros</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>Empréstimo</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24c10-18 32-18 42 0-10 18-32 18-42 0Z"/><circle cx="24" cy="24" r="6"/></svg><b>Troika</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="36" r="6"/><circle cx="37" cy="36" r="6"/><path d="M15 31 36 5M33 31 12 5"/></svg><b>Austeridade</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12l12 12 8-7 17 19M31 37h11V26"/></svg><b>O custo</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 20h20a9 9 0 0 1 0 19H16M20 11l-9 9 9 9"/></svg><b>Devolver</b></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine dg claro" id="juros" data-lugar="lado" data-src="a3-juros" data-nav="Esquema: porque é que um país não sai sozinho da dívida?" data-cap="O círculo da dívida">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Porque é que Portugal não conseguia sair sozinho?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>A dívida</time>O Estado precisa de pedir dinheiro emprestado.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>O medo</time>Quem empresta tem medo de não o receber de volta.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>O preço</time>Por isso pede <b>juros</b> mais altos.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>O círculo</time>Com juros altos, o Estado fica a dever ainda mais. E recomeça.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>A saída</time>Para quebrar o círculo, é preciso alguém que empreste a juros mais baixos.</p>
+      </div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="juros"></div>
   </div>
 </article>
 
@@ -735,85 +854,134 @@
 <!-- ======================= AULA 4 · COMO NASCE UMA ORGANIZAÇÃO INTERNACIONAL? ======================= -->
 <section class="lesson" data-title="Aula 4 · Como nasce uma organização internacional?">
 
-<article class="slide cine abertura" id="aula-4" data-src="a4" data-nav="Abertura da aula 4" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-4" data-src="a4" data-nav="Abertura da aula 4" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 4</p>
     <h2 class="display">Como nasce uma organização internacional?</h2>
     <p class="lead">Tudo começa com um problema que ninguém resolve sozinho.</p>
     <ol class="indice">
       <li style="--i:0"><a href="#nascer"><b>Do problema ao tratado</b><span>a receita, passo a passo</span></a></li>
-      <li style="--i:1"><a href="#historia"><b>De 1865 até hoje</b><span>cada vez mais organizações</span></a></li>
-      <li style="--i:2"><a href="#abrangencia"><b>Mundial ou regional?</b><span>quem pode ser membro</span></a></li>
-      <li style="--i:3"><a href="#regiao"><b>Jogo: mundial ou regional?</b><span>oito organizações, dez segundos cada</span></a></li>
+      <li style="--i:1"><a href="#acordos"><b>Um tratado ou muitos acordos?</b><span>porque é que todos assinam o mesmo texto</span></a></li>
+      <li style="--i:2"><a href="#historia"><b>De 1865 até hoje</b><span>cada vez mais organizações</span></a></li>
+      <li style="--i:3"><a href="#abrangencia"><b>Mundial ou regional?</b><span>quem pode ser membro</span></a></li>
     </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="nascer" data-src="a4-nascer" data-nav="Animação: do problema ao tratado" data-cap="Do problema ao tratado">
+<article class="slide cine tabuleiro m3d claro" id="nascer" data-lugar="lado" data-src="a4-nascer" data-nav="Animação: do problema ao tratado" data-cap="Do problema ao tratado">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Como nasce uma organização internacional?</h2></div>
+    <div class="mensagem">
+    <h2>Como nasce uma organização internacional?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>1865 · Um problema comum</time>Um telegrama não passava a fronteira: cada Estado tinha os seus aparelhos, as suas regras e os seus preços.</p>
-        <p class="nota" data-em="e1" data-t="1.2">um Estado</p>
-        <p class="nota" data-em="r1" data-t="2.2" data-lado="baixo">as suas regras</p>
-        <p class="nota" data-em="fio" data-t="3.4">telégrafo</p>
+        <p class="nota aviso" data-em="cor.espaco" data-t="1.4" data-lado="cima">o fio <b>para na fronteira</b></p>
       </div>
       <div class="cena" data-step="1">
-        <p class="fala"><time>Sentam-se à mesa</time>Vinte Estados reúnem-se em Paris. Ninguém manda em ninguém: são <b>Estados soberanos</b>.</p>
-        <p class="nota conceito" data-em="@dir" data-t="3"><b>Estado soberano</b>Estado que governa o seu território sem obedecer a nenhum outro.</p>
+        <p class="fala"><time>Sentam-se à mesa</time>Vinte Estados <span class="junto">reúnem-se</span> em Paris. Ninguém manda em ninguém.</p>
+        <p class="definicao"><b>Estado soberano</b>Governa o seu território sem obedecer a nenhum outro.</p>
+        <p class="nota" data-em="e3" data-t="2.8" data-lado="baixo" data-longe="60">Portugal é um dos vinte</p>
+        <p class="nota" data-em="arco" data-t="1.4" data-lado="dir">Paris</p>
       </div>
       <div class="cena" data-step="2">
-        <p class="fala"><time>Assinam um tratado</time>Combinam regras iguais para todos e escrevem-nas num <b>tratado</b>.</p>
-        <p class="nota" data-em="trat" data-t="1.5">regras comuns</p>
-        <p class="nota conceito" data-em="@dir" data-t="3"><b>Tratado</b>Acordo escrito entre Estados. Quem assina fica obrigado a cumprir.</p>
+        <p class="fala"><time>Assinam um tratado</time>Combinam regras iguais para todos e escrevem-nas.</p>
+        <p class="definicao"><b>Tratado</b>Acordo escrito entre Estados. Quem assina fica obrigado a cumprir.</p>
+        <p class="nota" data-em="trat.selos" data-t="4.6" data-lado="baixo">vinte assinaturas</p>
       </div>
       <div class="cena" data-step="3">
-        <p class="fala"><time>Criam órgãos comuns</time>Para o tratado funcionar, criam uma sede, com funcionários e reuniões regulares. Nasce a União Telegráfica Internacional.</p>
-        <p class="nota" data-em="sede" data-t="1.5" data-lado="esq">sede e funcionários</p>
-        <p class="nota" data-em="@esq" data-t="4.5">Ainda existe: hoje é a União Internacional de Telecomunicações, um organismo da ONU.</p>
+        <p class="fala"><time>Criam órgãos comuns</time>Uma sede, com funcionários e reuniões regulares. Nasce a <b>União Telegráfica Internacional</b>.</p>
+        <p class="pequena">Ainda existe: hoje é a União Internacional de Telecomunicações, um organismo da ONU.</p>
+        <p class="nota" data-em="sede" data-t="1.2" data-lado="dir">sede, em Berna</p>
+        <p class="nota" data-em="fios.fio" data-t="3.4" data-lado="baixo" data-longe="50">o telegrama já não para</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>Outros aderem</time>A adesão é <b>voluntária</b>: entra quem quiser aceitar as regras.</p>
-        <p class="nota" data-em="mr" data-t="2">novos membros</p>
+        <p class="nota" data-em="ade.dentro" data-t="8" data-lado="baixo" data-longe="36">novo membro</p>
+        <p class="nota" data-em="ade.fora" data-t="13" data-lado="cima">este prefere ficar de fora</p>
       </div>
-      <div class="cena" data-step="5">
-        <p class="fala"><time>A receita</time>Problema comum, Estados soberanos, tratado, órgãos comuns: é assim que nasce uma organização internacional.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.5"><b>Organização internacional</b>Associação <em>voluntária</em> de Estados, criada por um <em>tratado</em>, com órgãos próprios, para <em>cooperarem</em> em áreas de interesse comum.</p>
+      <div class="cena" data-step="5" data-lugar="topo">
+        <p class="fala"><time>A receita</time>É assim que nasce uma organização internacional.</p>
+        <p class="definicao"><b>Organização internacional</b>Associação <em>voluntária</em> de Estados, criada por um <em>tratado</em>, com órgãos próprios, para <em>cooperarem</em> em áreas de interesse comum.</p>
+        <p class="nota" data-em="ade.porta" data-t="1.2" data-lado="cima">voluntária</p>
+        <p class="nota" data-em="ade.tratado" data-t="2.2" data-lado="dir">tratado</p>
+        <p class="nota" data-em="sede.parede" data-t="3.2" data-lado="esq">órgãos próprios</p>
+        <p class="nota" data-em="fios.fio" data-t="4.2" data-lado="baixo">cooperação</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>Problema comum</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>Estados soberanos</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h20l7 7v31H11Z"/><path d="M17 17h14M17 24h14"/><circle cx="30" cy="34" r="4"/></svg><b>Tratado</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>Órgãos comuns</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 7h19v34H22"/><path d="M4 24h24M20 15l9 9-9 9"/></svg><b>Adesão voluntária</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide" id="historia" data-src="a4-historia" data-nav="Cada vez mais organizações">
-  <p class="kicker">De 1865 até hoje</p>
-  <h2>Porque há cada vez mais organizações internacionais?</h2>
-  <ol class="tl icons">
-    <li><i class="fa-solid fa-tower-broadcast"></i><time>Meados do século XIX</time><b>Cooperação técnica</b>Telégrafo e correios: as potências europeias combinam regras.</li>
-    <li data-step="1"><i class="fa-solid fa-dove"></i><time>Século XX</time><b>Segurança, economia, sociedade</b>Depois de cada guerra mundial e da Guerra Fria nascem novas organizações.</li>
-    <li data-step="2"><i class="fa-solid fa-diagram-project"></i><time>Desde meados do século XX</time><b>Interdependência</b>A ciência e a tecnologia ligam os Estados: dependem cada vez mais uns dos outros.</li>
-    <li data-step="3"><i class="fa-solid fa-layer-group"></i><time>Hoje</time><b>Integração</b>Espaços económicos e políticos comuns; organizações governamentais e não governamentais.</li>
-  </ol>
-  <div class="cols wide-right" style="margin-top:1.4rem">
-    <div class="card sand" data-step="2"><p class="label">Conceito</p><p class="h3">Interdependência</p><p>Os Estados dependem uns dos outros na política, na economia e na sociedade.</p></div>
-    <p class="take" data-step="4">Quanto mais os países dependem uns dos outros, mais precisam de regras comuns. Por isso as organizações internacionais são cada vez mais importantes.</p>
+<article class="slide cine dg claro" id="acordos" data-lugar="lado" data-src="a4-acordos" data-nav="Esquema: um tratado ou muitos acordos?" data-cap="Um tratado ou muitos acordos?">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Porque é que todos assinam o mesmo texto?</h2>
+    <div class="stack falas">
+      <div class="cena"><p class="fala"><time>Dois Estados</time>Para trocarem telegramas, basta um acordo entre os dois.</p></div>
+      <div class="cena" data-step="1"><p class="fala"><time>Quatro Estados</time>E se cada par tiver de combinar as suas regras? Quantos acordos são precisos?</p></div>
+      <div class="cena" data-step="2"><p class="fala"><time>Quatro Estados</time>Seis acordos, e podem ser todos diferentes.</p></div>
+      <div class="cena" data-step="3"><p class="fala"><time>Vinte Estados</time>Como em Paris, em 1865. Dois a dois, ninguém se entende.</p></div>
+      <div class="cena" data-step="4"><p class="fala"><time>A solução</time><b>Um só tratado</b>: as mesmas regras para todos. Quem chega depois só precisa de assinar esse texto.</p></div>
+    </div>
+    <div class="dg-conta" aria-live="polite"></div>
+    <label class="dg-regua"><span>Quantos Estados?</span><input type="range" min="2" max="20" value="2"></label>
+    </div>
+    <div class="dg-palco" data-dg="acordos"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="abrangencia" data-src="a4-abrangencia" data-nav="Animação: mundial ou regional?" data-cap="Mundial ou regional?">
+<article class="slide cine dg claro" id="historia" data-lugar="topo" data-src="a4-historia" data-nav="Esquema: de 1865 até hoje" data-cap="De 1865 até hoje">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Quando nasceram as organizações internacionais?</h2>
+    <div class="stack falas">
+      <div class="cena"><p class="fala"><time>Meados do século XIX · Cooperação técnica</time>Telégrafo e correios: as potências europeias combinam regras.</p></div>
+      <div class="cena" data-step="1"><p class="fala"><time>Século XX · Segurança, economia, sociedade</time>Depois de cada guerra mundial e da Guerra Fria nascem novas organizações.</p></div>
+      <div class="cena" data-step="2"><p class="fala"><time>Desde meados do século XX · Integração</time>Alguns Estados vão mais longe: criam espaços económicos e políticos comuns.</p></div>
+      <div class="cena" data-step="3"><p class="fala"><time>Hoje</time>E nascem também organizações criadas por pessoas, sem governos: as <b>não governamentais</b>.</p></div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="historia"></div>
+  </div>
+</article>
+
+<article class="slide cine dg claro" id="interdependencia" data-lugar="lado" data-src="a4-interdependencia" data-nav="Esquema: porque há cada vez mais?" data-cap="Porque há cada vez mais?">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Porque há cada vez mais organizações internacionais?</h2>
+    <div class="stack falas">
+      <div class="cena"><p class="fala">A ciência e a tecnologia ligam os países.</p></div>
+      <div class="cena" data-step="1"><p class="fala">O que acontece num país passa a afetar os outros.</p></div>
+      <div class="cena" data-step="2"><p class="fala">Um problema de muitos só se resolve com regras de muitos.</p></div>
+      <div class="cena" data-step="3"><p class="fala">Alguém tem de fazer cumprir essas regras, todos os dias.</p></div>
+      <div class="cena" data-step="4"><p class="fala">E com regras comuns é mais fácil haver ainda mais ligações. O círculo recomeça.</p>
+        <p class="definicao"><b>Interdependência</b>Os Estados dependem uns dos outros na política, na economia e na sociedade.</p></div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="interdependencia"></div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d claro" id="abrangencia" data-lugar="lado" data-src="a4-abrangencia" data-nav="Animação: mundial ou regional?" data-cap="Mundial ou regional?">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Quem pode ser membro?</h2></div>
+    <div class="mensagem">
+    <h2>Quem pode ser membro?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Abrangência mundial</time>Algumas organizações estão abertas a quase todos os países do mundo.</p>
-        <p class="nota" data-em="@esq" data-t="1.5"><b>ONU</b><small>Organização das Nações Unidas</small></p>
-        <p class="nota" data-em="@esq" data-t="2.5"><b>OMC</b><small>Organização Mundial do Comércio</small></p>
-        <p class="nota" data-em="@esq" data-t="3.5"><b>FMI</b><small>Fundo Monetário Internacional</small></p>
-        <p class="nota" data-em="@esq" data-t="4.5"><b>Banco Mundial</b></p>
+        <p class="nota" data-em="onu" data-lado="cima" data-t="1.5"><b>ONU</b><small>Organização das Nações Unidas</small></p>
+        <p class="nota" data-em="omc" data-lado="dir" data-t="2.5"><b>OMC</b><small>Organização Mundial do Comércio</small></p>
+        <p class="nota" data-em="fmi" data-lado="esq" data-t="3.5"><b>FMI</b><small>Fundo Monetário Internacional</small></p>
+        <p class="nota" data-em="fmi" data-lado="baixo" data-t="4.5"><b>Banco Mundial</b></p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Abrangência regional</time>Outras só juntam os países de uma região. A <b>União Africana</b>: os países de África.</p>
@@ -822,17 +990,24 @@
       <div class="cena" data-step="2">
         <p class="fala"><time>Nas Américas</time>A <b>Organização dos Estados Americanos</b>: os países das Américas.</p>
         <p class="nota" data-em="-60,-10" data-t="1.5">do Canadá à Argentina</p>
+        <p class="nota" data-em="oea" data-t="2.6" data-lado="dir">sede em Washington</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Na Europa</time>A <b>União Europeia</b>: 27 países da Europa.</p>
-        <p class="nota" data-em="10,50" data-t="1.5">27 países</p>
+        <p class="nota" data-em="16,38" data-t="1.5" data-lado="baixo">27 países</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>E esta?</time>A <b>Comunidade dos Países de Língua Portuguesa</b> junta nove países de quatro continentes. O que os une não é a vizinhança: é a língua.</p>
         <p class="nota" data-em="lisboa" data-t="2.5" data-lado="cima">sede em Lisboa</p>
         <p class="nota num" data-em="@esq" data-t="4.5"><b>9</b>países, uma língua</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho pares">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c-13 12-13 26 0 38M24 5c13 12 13 26 0 38"/></svg><b>Aberta a quase todos</b><span>mundial</span></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke-dasharray="3 5"/><path class="cheio" d="M16 17l10-4 8 7-3 11-11 2-6-8Z"/></svg><b>Só os de uma região</b><span>regional</span></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h27v19H17l-7 7v-7H5Z"/><path d="M36 17h7v17h-4v6l-6-6H22v-3"/></svg><b>Só os de uma língua</b><span>e agora?</span></li>
+    </ol>
   </div>
 </article>
 
@@ -848,24 +1023,19 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide" id="familias" data-src="a4-familias" data-nav="Duas grandes famílias">
-  <p class="kicker">Para arrumar as ideias</p>
-  <h2>Duas grandes famílias</h2>
-  <div class="cols" style="--n:2">
-    <div class="card sky">
-      <p class="label">Os membros são <b>Estados</b></p>
-      <p class="h3"><i class="fa-solid fa-landmark"></i> Organizações intergovernamentais</p>
-      <p>Criadas por tratados entre governos.</p>
-      <ul class="chips"><li>ONU</li><li>União Europeia</li><li>NATO</li><li>Mercosul</li></ul>
+<article class="slide cine dg claro" id="familias" data-lugar="topo" data-src="a4-familias" data-nav="Esquema: duas grandes famílias" data-cap="Duas grandes famílias">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Duas grandes famílias</h2>
+    <div class="stack falas">
+      <div class="cena"><p class="fala">Para saber de que família é uma organização, basta uma pergunta.</p></div>
+      <div class="cena" data-step="1"><p class="fala">Se os membros são Estados, é <b>intergovernamental</b>: criada por um tratado entre governos.</p></div>
+      <div class="cena" data-step="2"><p class="fala">Se os membros são pessoas e associações, é <b>não governamental</b>: independente dos governos e sem fins lucrativos.</p></div>
+      <div class="cena" data-step="3"><p class="fala">Próximas aulas: primeiro as que juntam governos; depois os direitos humanos e as que nascem sem governos.</p></div>
     </div>
-    <div class="card peach" data-step="1">
-      <p class="label">Os membros são <b>pessoas e associações</b></p>
-      <p class="h3"><i class="fa-solid fa-bullhorn"></i> Organizações não governamentais</p>
-      <p>Independentes dos governos e sem fins lucrativos.</p>
-      <ul class="chips"><li>Amnistia Internacional</li><li>Greenpeace</li><li>Médicos Sem Fronteiras</li></ul>
     </div>
+    <div class="dg-palco" data-dg="familias"></div>
   </div>
-  <p class="take" data-step="2">Próximas aulas: primeiro as que juntam governos; depois os direitos humanos e as que nascem sem governos.</p>
 </article>
 
 <article class="slide game-slide" id="jogo-4" data-src="jogo" data-nav="Jogo: Como nasce uma organização internacional?">
@@ -896,7 +1066,7 @@
 <!-- ======================= AULA 5 · JUNTAR ECONOMIAS ======================= -->
 <section class="lesson" data-title="Aula 5 · Juntar economias">
 
-<article class="slide cine abertura" id="aula-5" data-src="a5" data-nav="Abertura da aula 5" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-5" data-src="a5" data-nav="Abertura da aula 5" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 5</p>
     <h2 class="display">Porque é que uma encomenda de Espanha não paga alfândega?</h2>
@@ -910,48 +1080,68 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="degraus" data-src="a5-degraus" data-nav="Animação: os quatro degraus da integração" data-cap="Os quatro degraus">
+<article class="slide cine tabuleiro m3d claro" id="degraus" data-lugar="topo" data-src="a5-degraus" data-nav="Animação: os quatro degraus da integração" data-cap="Os quatro degraus">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
-    <h2>Como é que os países juntam as suas economias?</h2></div>
+    <div class="mensagem">
+    <h2>Como é que os países juntam as suas economias?</h2>
     <div class="stack falas">
       <div class="cena">
-        <p class="fala"><time>Três países, três alfândegas</time>Uma caixa de laranjas atravessa duas fronteiras. Em cada uma, pára e paga uma taxa.</p>
-        <p class="nota" data-em="int.porta" data-t="1.5">alfândega</p>
-        <p class="nota" data-em="int.caixa" data-t="2.8" data-lado="baixo">mercadoria</p>
-        <p class="nota conceito" data-em="@dir" data-t="4.5"><b>Tarifa alfandegária</b>Taxa que um país cobra sobre as mercadorias que vêm de fora.</p>
+        <p class="fala"><time>Três países, três alfândegas</time>Um camião de laranjas atravessa duas fronteiras. Em cada uma, pára e paga uma taxa.</p>
+        <p class="definicao"><b>Tarifa alfandegária</b>Taxa que um país cobra sobre as mercadorias que vêm de fora.</p>
+        <p class="nota" data-em="int.porta" data-t="1.5" data-lado="cima">alfândega</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>1.º degrau · Zona de comércio livre</time>Os três países acordam reduzir ou eliminar as tarifas <b>entre si</b>. As mercadorias passam.</p>
-        <p class="nota" data-em="int.murob" data-t="2.5" data-lado="baixo">Para o resto do mundo, cada um mantém a sua tarifa: muros de alturas diferentes.</p>
-        <p class="nota" data-em="@esq" data-t="5">Exemplo: <b>NAFTA</b><small>Estados Unidos, Canadá e México</small></p>
+        <p class="pequena">Para o resto do mundo, cada um mantém a sua tarifa: muros de alturas diferentes.<br>Exemplo: <b>NAFTA</b> (Estados Unidos, Canadá e México)</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>2.º degrau · União aduaneira</time>Além disso, passam a cobrar todos a <b>mesma tarifa</b> a quem vem de fora.</p>
-        <p class="nota" data-em="int.muro" data-t="2.5" data-lado="baixo">um muro igual para os três</p>
-        <p class="nota" data-em="@esq" data-t="5">Exemplo: <b>Mercosul</b><small>Mercado Comum do Sul</small></p>
+        <p class="pequena">Um muro igual para os três.<br>Exemplo: <b>Mercosul</b> (Mercado Comum do Sul)</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>3.º degrau · Mercado comum</time>Agora circulam livremente as mercadorias, os <b>capitais</b> e as <b>pessoas</b>.</p>
-        <p class="nota" data-em="int.gente" data-t="2">pessoas<small>viver e trabalhar noutro país</small></p>
-        <p class="nota" data-em="int.capital" data-t="3.5" data-lado="baixo">capitais<small>investir noutro país</small></p>
-        <p class="nota" data-em="@esq" data-t="5.5">Exemplo: <b>União Europeia</b></p>
+        <p class="pequena">Pode-se <b>investir</b>, <b>viver</b> e <b>trabalhar</b> noutro país do grupo.<br>Exemplo: <b>União Europeia</b></p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>4.º degrau · União económica e monetária</time>E, no último degrau, uma <b>moeda própria e comum</b>.</p>
-        <p class="nota" data-em="int.moeda" data-t="2.5">moeda comum</p>
-        <p class="nota" data-em="@esq" data-t="5">Exemplo: <b>zona euro</b><small>21 países da União Europeia usam o euro</small></p>
+        <p class="pequena">Exemplo: <b>zona euro</b> (21 países da União Europeia usam o euro)</p>
       </div>
       <div class="cena" data-step="5">
-        <p class="fala"><time>Os quatro degraus</time>Cada degrau acrescenta uma coisa ao anterior.</p>
-        <p class="nota" data-em="@esq" data-t="1">1 · Zona de comércio livre<small>menos tarifas entre os membros</small></p>
-        <p class="nota" data-em="@esq" data-t="2">2 · União aduaneira<small>tarifa igual para quem vem de fora</small></p>
-        <p class="nota" data-em="@esq" data-t="3">3 · Mercado comum<small>mercadorias, capitais e pessoas</small></p>
-        <p class="nota" data-em="@esq" data-t="4">4 · União económica e monetária<small>moeda comum</small></p>
-        <p class="nota conceito" data-em="@dir" data-t="6"><b>Organização intergovernamental</b>Organização entre <em>Estados soberanos</em>, regida por tratados, com órgãos comuns e objetivos que servem os interesses dos seus membros.</p>
+        <p class="fala"><time>Quem gere tudo isto?</time>Para subir estes degraus, os Estados criam organizações com regras e órgãos comuns.</p>
+        <p class="definicao"><b>Organização intergovernamental</b>Organização entre <em>Estados soberanos</em>, regida por tratados, com órgãos comuns e objetivos que servem os interesses dos seus membros.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14l19-8 19 8v22l-19 8-19-8ZM5 14l19 8 19-8M24 22v22"/></svg><b>Comércio livre</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8v34M40 14v28M8 18h32M8 27h32"/><path d="M16 18l-4 9M26 18l-4 9M36 18l-4 9"/></svg><b>União aduaneira</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>Mercado comum</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>Moeda comum</b></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine dg claro" id="escada" data-lugar="lado" data-src="a5-escada" data-nav="Esquema: os quatro degraus" data-cap="Os quatro degraus">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>O que acrescenta cada degrau?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1.º degrau</time>Entre os membros, deixa de se pagar tarifa.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>2.º degrau</time>Para quem vem de fora, a tarifa passa a ser <b>igual</b>.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>3.º degrau</time>Além das mercadorias, circulam <b>pessoas e capitais</b>.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>4.º degrau</time>E usa-se a mesma moeda. Cada degrau guarda o que os anteriores já tinham.</p>
+      </div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="escada"></div>
   </div>
 </article>
 
@@ -967,51 +1157,48 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="mapa" data-src="a5-mapa" data-nav="Animação: o mapa das organizações intergovernamentais" data-cap="O mapa">
+<article class="slide cine tabuleiro m3d claro" id="mapa" data-lugar="lado" data-src="a5-mapa" data-nav="Animação: o mapa das organizações intergovernamentais" data-cap="O mapa">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
-    <h2>Onde estão as organizações intergovernamentais?</h2></div>
+    <div class="mensagem">
+    <h2>Onde estão as organizações intergovernamentais?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>América do Norte · 1994</time>NAFTA, o Acordo de Comércio Livre Norte-Americano: Estados Unidos, Canadá e México.</p>
-        <p class="nota" data-em="@esq" data-t="3.5">Em 2020 foi substituído por um novo acordo entre os mesmos três países.</p>
+        <p class="pequena">Em 2020 foi substituído por um novo acordo entre os mesmos três países.</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>América do Sul · 1991</time>Mercosul, o Mercado Comum do Sul: uma rede de acordos comerciais entre países da América do Sul.</p>
-        <p class="nota" data-em="BR" data-t="2.5" data-lado="dir">Mercosul</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Europa</time>União Europeia: 27 países. É a que subiu mais degraus.</p>
-        <p class="nota num" data-em="10,50" data-t="1.5"><b>27</b>países</p>
+        <p class="numero"><b>27</b>países</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Outros blocos regionais</time>África Austral, antigas repúblicas soviéticas, as margens do Pacífico: quase todos os países pertencem a algum bloco.</p>
-        <p class="nota" data-em="24,-22" data-t="1.5" data-lado="esq"><b>SADC</b><small>Comunidade para o Desenvolvimento da África Austral</small></p>
-        <p class="nota" data-em="68,48" data-t="2.8" data-lado="cima"><b>CEI</b><small>Comunidade de Estados Independentes: antigas repúblicas da União Soviética</small></p>
-        <p class="nota" data-em="@dir" data-t="4.1"><b>APEC</b><small>Cooperação Económica da Ásia e do Pacífico: os dois lados do oceano</small></p>
+        <p class="pequena"><b>SADC</b>: Comunidade para o Desenvolvimento da África Austral. <b>CEI</b>: Comunidade de Estados Independentes. <b>APEC</b>: Cooperação Económica da Ásia e do Pacífico.</p>
+        <p class="nota" data-em="30,-8" data-t="1.5" data-lado="esq"><b>SADC</b></p>
+        <p class="nota" data-em="68,48" data-t="2.5" data-lado="cima"><b>CEI</b></p>
+        <p class="nota" data-em="US" data-t="3.5" data-lado="cima"><b>APEC</b></p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Nem tudo é comércio: a defesa</time>NATO, a Organização do Tratado do Atlântico Norte: 32 países com um sistema de defesa coletiva.</p>
-        <p class="nota" data-em="esc" data-t="2">Um ataque a um é um ataque a todos.</p>
-        <p class="nota" data-em="PT" data-t="4" data-lado="baixo">Portugal<small>membro fundador, 1949</small></p>
+        <p class="pequena">Um ataque a um é um ataque a todos.</p>
+        <p class="nota" data-em="PT" data-t="3" data-lado="baixo">Portugal<small>membro fundador, 1949</small></p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>O petróleo</time>OPEP, a Organização dos Países Exportadores de Petróleo: os membros combinam quanto petróleo extraem.</p>
-        <p class="nota" data-em="@esq" data-t="3">Se combinam extrair menos, o preço do petróleo sobe em todo o mundo.</p>
+        <p class="pequena">Se combinam extrair menos, o preço do petróleo sobe em todo o mundo.</p>
       </div>
-      <div class="cena" data-step="6">
+      <div class="cena" data-step="6" data-lugar="topo">
         <p class="fala"><time>As economias desenvolvidas</time>OCDE, a Organização para a Cooperação e Desenvolvimento Económico: 38 países que aceitam a democracia representativa e a economia de mercado.</p>
-        <p class="nota num" data-em="@esq" data-t="2.5"><b>38</b>países</p>
+        <p class="numero"><b>38</b>países</p>
       </div>
       <div class="cena" data-step="7">
         <p class="fala"><time>E Portugal?</time>A que organizações pertence Portugal?</p>
-        <p class="nota" data-em="PT" data-t="1.2" data-lado="esq"><b>ONU</b><small>desde 1955</small></p>
-        <p class="nota" data-em="PT" data-t="2.2" data-lado="cima"><b>NATO</b><small>fundador, 1949</small></p>
-        <p class="nota" data-em="PT" data-t="3.2" data-lado="dir"><b>União Europeia</b><small>desde 1986</small></p>
-        <p class="nota" data-em="PT" data-t="4.2" data-lado="baixo"><b>OCDE</b><small>fundador, 1961</small></p>
-        <p class="nota" data-em="@dir" data-t="5.4"><b>CPLP</b><small>Comunidade dos Países de Língua Portuguesa: fundador, 1996</small></p>
+        <p class="pequena"><b>NATO</b>, fundador em 1949<br><b>ONU</b>, desde 1955<br><b>OCDE</b>, fundador em 1961<br><b>União Europeia</b>, desde 1986<br><b>CPLP</b>, fundador em 1996<small>Comunidade dos Países de Língua Portuguesa</small></p>
       </div>
+    </div>
     </div>
   </div>
 </article>
@@ -1057,7 +1244,7 @@
 <!-- ======================= AULA 6 · A ONU POR DENTRO ======================= -->
 <section class="lesson" data-title="Aula 6 · A ONU por dentro">
 
-<article class="slide cine abertura" id="aula-6" data-src="a6" data-nav="Abertura da aula 6" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-6" data-src="a6" data-nav="Abertura da aula 6" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 6</p>
     <h2 class="display">Quem decide na ONU?</h2>
@@ -1071,33 +1258,28 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="fundacao" data-src="a6-fundacao" data-nav="Animação: a ONU nasce em 1945" data-cap="1945">
+<article class="slide cine tabuleiro m3d claro" id="fundacao" data-lugar="lado" data-src="a6-fundacao" data-nav="Animação: a ONU nasce em 1945" data-cap="1945">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 6 · Animação</p>
-    <h2>Porque foi criada a ONU?</h2></div>
+    <div class="mensagem">
+    <h2>Porque foi criada a ONU?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1945</time>Acaba a Segunda Guerra Mundial. Morreram dezenas de milhões de pessoas; há cidades inteiras em ruínas.</p>
-        <p class="nota aviso" data-em="berlim" data-t="2">a guerra mais mortífera da história</p>
+        <p class="pequena">É a guerra mais mortífera da história.</p>
       </div>
       <div class="cena" data-step="1">
-        <p class="fala"><time>26 de junho de 1945 · São Francisco</time>51 países assinam a <b>Carta das Nações Unidas</b>. Nasce a ONU, a Organização das Nações Unidas.</p>
-        <p class="nota" data-em="carta" data-t="2" data-lado="dir">a Carta<small>o tratado que cria a ONU</small></p>
-        <p class="nota num" data-em="@dir" data-t="4.5"><b>51</b>países fundadores</p>
+        <p class="fala"><time>26 de junho de 1945 · São Francisco</time>50 países assinam a <b>Carta das Nações Unidas</b>, o tratado que cria a ONU, a Organização das Nações Unidas.</p>
+        <p class="numero"><b>51</b>países fundadores<small>A Polónia assinou em outubro.</small></p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Para quê?</time>Para que não volte a haver uma guerra assim. O trabalho da ONU assenta em quatro pilares.</p>
-        <p class="nota" data-em="@dir" data-t="1.2">1 · paz e segurança</p>
-        <p class="nota" data-em="@dir" data-t="2.2">2 · direitos humanos</p>
-        <p class="nota" data-em="@dir" data-t="3.2">3 · Estado de Direito</p>
-        <p class="nota" data-em="@dir" data-t="4.2">4 · desenvolvimento</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Hoje</time>É a maior organização internacional do mundo: 193 países, quase todos os que existem.</p>
-        <p class="nota num" data-em="@esq" data-t="2"><b>193</b>países-membros</p>
+        <p class="numero"><b>193</b>países</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>Onde está</time>A sede é em Nova Iorque. Há mais três, em Genebra, em Viena e em Nairobi.</p>
         <p class="nota" data-em="ny" data-t="1.2">Nova Iorque<small>sede</small></p>
         <p class="nota" data-em="ge" data-t="2.2" data-lado="esq">Genebra</p>
@@ -1105,79 +1287,105 @@
         <p class="nota" data-em="na" data-t="3.8" data-lado="dir">Nairobi</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42h40M8 42V16l7 6 4-14 6 12 5-4v26M36 42V26l4 4v12"/></svg><b>Uma guerra terrível</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h20l7 7v31H11Z"/><path d="M17 17h14M17 24h14"/><circle cx="30" cy="34" r="4"/></svg><b>Uma carta</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>Quatro pilares</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>Quase todos os países</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="orgaos" data-src="a6-orgaos" data-nav="Animação: os seis órgãos da ONU" data-cap="Seis órgãos">
+<article class="slide cine tabuleiro m3d claro" id="orgaos" data-lugar="lado" data-src="a6-orgaos" data-nav="Animação: os seis órgãos da ONU" data-cap="Seis órgãos">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 6 · Animação</p>
-    <h2>Como funciona a ONU por dentro?</h2></div>
+    <div class="mensagem">
+    <h2>Como funciona a ONU por dentro?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Assembleia-Geral</time>Todos os países-membros, cada um com um voto. Debate os problemas do mundo e faz recomendações.</p>
-        <p class="nota" data-em="ag" data-t="1.5"><b>Assembleia-Geral</b><small>193 lugares · um país, um voto</small></p>
+        <p class="numero"><b>193</b>lugares: um país, um voto</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Conselho de Segurança</time>Zela pela paz e pela segurança internacionais. Só 15 países têm lugar.</p>
-        <p class="nota" data-em="cs" data-t="1.5"><b>Conselho de Segurança</b><small>15 lugares</small></p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Secretariado</time>É a administração da ONU, com funcionários espalhados pelo mundo. Quem o lidera é o <b>Secretário-Geral</b>.</p>
-        <p class="nota" data-em="sec" data-t="1.2" data-lado="esq"><b>Secretariado</b></p>
-        <p class="nota" data-em="sg" data-t="2.6" data-lado="baixo">António Guterres, português<small>Secretário-Geral de 2017 a 2026</small></p>
+        <p class="pequena">António Guterres, português, é Secretário-Geral de 2017 a 2026.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Tribunal Internacional de Justiça</time>É o tribunal da ONU: decide conflitos entre países-membros. Fica em Haia, nos Países Baixos.</p>
-        <p class="nota" data-em="tij" data-t="1.5" data-lado="dir"><b>Tribunal Internacional de Justiça</b></p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Conselho Económico e Social</time>Coordena o trabalho da ONU nas áreas económica, social e ambiental, e acompanha as metas de desenvolvimento.</p>
-        <p class="nota" data-em="eco" data-t="1.5"><b>Conselho Económico e Social</b></p>
       </div>
-      <div class="cena" data-step="5">
+      <div class="cena" data-step="5" data-lugar="topo">
         <p class="fala"><time>Organismos especializados</time>São as agências que trabalham no terreno, cada uma na sua área.</p>
-        <p class="nota" data-em="a1" data-t="1">saúde</p>
-        <p class="nota" data-em="a2" data-t="1.8" data-lado="baixo">alimentação</p>
-        <p class="nota" data-em="a3" data-t="2.6" data-lado="dir">educação</p>
-        <p class="nota" data-em="a4" data-t="3.4" data-lado="esq">ambiente</p>
       </div>
-      <div class="cena" data-step="6">
+      <div class="cena" data-step="6" data-lugar="topo">
         <p class="fala"><time>Os principais órgãos</time>Uma assembleia que debate, um conselho que decide sobre a paz, uma administração, um tribunal, um conselho que coordena e as agências no terreno.</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="veto" data-src="a6-veto" data-nav="Animação: o veto no Conselho de Segurança" data-cap="O veto">
+<article class="slide cine tabuleiro m3d claro" id="veto" data-lugar="lado" data-src="a6-veto" data-nav="Animação: o veto no Conselho de Segurança" data-cap="O veto">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 6 · Animação</p>
-    <h2>Como se decide no Conselho de Segurança?</h2></div>
+    <div class="mensagem">
+    <h2>Como se decide no Conselho de Segurança?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>15 lugares</time>Cinco são <b>membros permanentes</b>: China, Estados Unidos, França, Reino Unido e Rússia, os vencedores de 1945. Os outros dez são eleitos por dois anos.</p>
-        <p class="nota" data-em="cs.p2" data-t="1.5">5 permanentes</p>
-        <p class="nota" data-em="cs.e1" data-t="3" data-lado="esq">10 eleitos<small>por dois anos</small></p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Para aprovar</time>Uma decisão precisa de, pelo menos, <b>9 votos</b> a favor.</p>
-        <p class="nota" data-em="cs.luz" data-t="2">9 a favor: <b>aprovada</b></p>
+        <p class="numero"><b>9</b>votos em 15</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>O veto</time>Mas basta um membro permanente votar contra para a decisão cair, mesmo com 14 votos a favor.</p>
-        <p class="nota aviso" data-em="cs.p2" data-t="1.5"><b>Veto</b></p>
-        <p class="nota conceito" data-em="@dir" data-t="3.5"><b>Veto</b>Poder de cada um dos cinco membros permanentes de bloquear, sozinho, uma decisão do Conselho de Segurança.</p>
+        <p class="definicao"><b>Veto</b>Poder de cada um dos cinco membros permanentes de bloquear, sozinho, uma decisão do Conselho de Segurança.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Novembro de 2026</time>O Conselho tem de propor o próximo Secretário-Geral. Em dez votações informais, a candidata mais votada chegou a 11 votos em 15… com dois membros permanentes contra.</p>
-        <p class="nota aviso" data-em="cs.luz" data-t="2"><b>Sem decisão</b></p>
-        <p class="nota" data-em="@esq" data-t="4">O mandato de António Guterres termina a 31 de dezembro de 2026.</p>
+        <p class="pequena">O mandato de António Guterres termina a 31 de dezembro de 2026.</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>E tu, o que achas?</time>Cinco países devem poder travar os outros 188? Uns dizem que o veto evita guerras entre os mais fortes; outros, que paralisa a ONU.</p>
       </div>
     </div>
+    </div>
+  </div>
+</article>
+
+<article class="slide cine dg claro" id="decisao" data-lugar="lado" data-src="a6-decisao" data-nav="Esquema: como passa uma decisão do Conselho de Segurança?" data-cap="A decisão, passo a passo">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Quando é que uma decisão passa?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>A proposta</time>Um país propõe, por exemplo, uma missão de paz.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Primeira pergunta</time>Tem pelo menos 9 votos em 15?</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Não</time>Se não tem, é rejeitada.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Segunda pergunta</time>Se tem, falta ver o que votaram os cinco permanentes.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>O veto</time>Basta <b>um</b> votar contra para a decisão cair.</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>Aprovada</time>Só assim passa. E, então, todos os países da ONU têm de a cumprir.</p>
+      </div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="decisao"></div>
   </div>
 </article>
 
@@ -1223,7 +1431,7 @@
 <!-- ======================= AULA 7 · OS DIREITOS HUMANOS E O ALJUBE ======================= -->
 <section class="lesson" data-title="Aula 7 · Os direitos humanos e o Aljube">
 
-<article class="slide cine abertura" id="aula-7" data-src="a7" data-nav="Abertura da aula 7" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-7" data-src="a7" data-nav="Abertura da aula 7" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 7</p>
     <h2 class="display">E se pudesses ser preso por dizeres o que pensas?</h2>
@@ -1237,66 +1445,93 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="dudh" data-src="a7-dudh" data-nav="Animação: a Declaração Universal dos Direitos Humanos" data-cap="A Declaração">
+<article class="slide cine tabuleiro m3d claro" id="dudh" data-lugar="lado" data-src="a7-dudh" data-nav="Animação: a Declaração Universal dos Direitos Humanos" data-cap="A Declaração">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 7 · Animação</p>
-    <h2>O que é a Declaração Universal dos Direitos Humanos?</h2></div>
+    <div class="mensagem">
+    <h2>O que é a Declaração Universal dos Direitos Humanos?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>10 de dezembro de 1948 · Paris</time>Três anos depois da guerra, a ONU aprova a <b>Declaração Universal dos Direitos Humanos</b>.</p>
-        <p class="nota num" data-em="decl" data-t="2" data-lado="dir"><b>30</b>artigos</p>
+        <p class="numero"><b>30</b>artigos</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Artigo 1.º</time>A primeira frase diz quase tudo.</p>
-        <p class="nota conceito artigo" data-em="@dir" data-t="1.5"><b>Artigo 1.º</b>«Todos os seres humanos nascem livres e iguais em dignidade e em direitos.»</p>
+        <p class="definicao artigo"><b>Artigo 1.º</b>«Todos os seres humanos nascem livres e iguais em dignidade e em direitos.»</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Universal</time>Vale para todas as pessoas, em todos os países: respeito pelas diferenças entre os povos e promoção da dignidade humana.</p>
-        <p class="nota conceito" data-em="@esq" data-t="2.5"><b>Direitos humanos</b>Direitos que todas as pessoas têm, só por serem pessoas, em qualquer país.</p>
+        <p class="definicao"><b>Direitos humanos</b>Direitos que todas as pessoas têm, só por serem pessoas, em qualquer país.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Mas…</time>Um papel não liberta ninguém. Em 1948, Portugal vivia em ditadura.</p>
-        <p class="nota aviso" data-em="PT" data-t="2" data-lado="esq">ditadura até 1974</p>
+        <p class="pequena">A ditadura só acaba em 1974.</p>
       </div>
+    </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42h40M8 42V16l7 6 4-14 6 12 5-4v26M36 42V26l4 4v12"/></svg><b>Acaba a guerra</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h20l7 7v31H11Z"/><path d="M17 17h14M17 24h14"/><circle cx="30" cy="34" r="4"/></svg><b>Uma declaração</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>Para todas as pessoas</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36v36H6ZM15 6v36M24 6v36M33 6v36"/></svg><b>Mas em Portugal…</b></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d claro" id="aljube" data-lugar="lado" data-src="a7-aljube" data-nav="Animação: o que acontecia no Aljube?" data-cap="O Aljube">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div class="mensagem">
+    <h2>Que direitos humanos eram violados no Aljube?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Lisboa · a cadeia do Aljube</time>Até 1965, a polícia política da ditadura prendeu aqui milhares de pessoas que se opunham ao regime.</p>
+        <p class="nota" data-em="cela.preso" data-t="2" data-lado="cima">preso político</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Presos sem julgamento</time>Muitos eram levados de casa sem acusação e ficavam meses à espera.</p>
+        <p class="definicao artigo"><b>Artigo 9.º</b>«Ninguém pode ser arbitrariamente preso, detido ou exilado.»</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Interrogatórios</time>Nos interrogatórios havia espancamentos, privação do sono e dias seguidos de isolamento.</p>
+        <p class="definicao artigo"><b>Artigo 5.º</b>«Ninguém será submetido a tortura nem a penas ou tratamentos cruéis, desumanos ou degradantes.»</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Censura</time>Jornais, livros e filmes passavam pela censura antes de chegarem ao público. O que não agradava era cortado.</p>
+        <p class="definicao artigo"><b>Artigo 19.º</b>«Todo o indivíduo tem direito à liberdade de opinião e de expressão.»</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Reuniões proibidas</time>Juntar-se para discutir política, criar um partido ou fazer greve era crime.</p>
+        <p class="definicao artigo"><b>Artigo 20.º</b>«Toda a pessoa tem direito à liberdade de reunião e de associação pacíficas.»</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>25 de Abril de 1974</time>A ditadura cai e os presos políticos são libertados. Hoje, o Aljube é um museu: <b>Resistência e Liberdade</b>.</p>
+      </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="aljube" data-src="a7-aljube" data-nav="Animação: o que acontecia no Aljube?" data-cap="O Aljube">
+<article class="slide cine dg claro" id="direitos" data-lugar="lado" data-src="a7-direitos" data-nav="Esquema: que artigo era violado?" data-cap="O ato e o artigo">
   <div class="cine-corpo">
-    <div class="palco"></div>
-    <div><p class="kicker">Aula 7 · Animação</p>
-    <h2>Que direitos humanos eram violados no Aljube?</h2></div>
+    <div class="mensagem">
+    <h2>Que direito violava cada ato da ditadura?</h2>
     <div class="stack falas">
       <div class="cena">
-        <p class="fala"><time>Lisboa · a cadeia do Aljube</time>Até 1965, a polícia política da ditadura prendeu aqui milhares de pessoas que se opunham ao regime.</p>
-        <p class="nota" data-em="cela.preso" data-t="2">preso político</p>
+        <p class="fala"><time>Prender</time>Presos sem acusação e sem julgamento.</p>
       </div>
       <div class="cena" data-step="1">
-        <p class="fala"><time>Presos sem julgamento</time>Muitos eram levados de casa sem acusação e ficavam meses à espera.</p>
-        <p class="nota conceito artigo" data-em="@dir" data-t="2"><b>Artigo 9.º</b>«Ninguém pode ser arbitrariamente preso, detido ou exilado.»</p>
+        <p class="fala"><time>Torturar</time>Espancados e impedidos de dormir.</p>
       </div>
       <div class="cena" data-step="2">
-        <p class="fala"><time>Interrogatórios</time>Nos interrogatórios havia espancamentos, privação do sono e dias seguidos de isolamento.</p>
-        <p class="nota" data-em="pide" data-t="2">polícia política</p>
-        <p class="nota conceito artigo" data-em="@dir" data-t="3.5"><b>Artigo 5.º</b>«Ninguém será submetido a tortura nem a penas ou tratamentos cruéis, desumanos ou degradantes.»</p>
+        <p class="fala"><time>Censurar</time>O que não agradava ao regime era cortado.</p>
       </div>
       <div class="cena" data-step="3">
-        <p class="fala"><time>Censura</time>Jornais, livros e filmes passavam pela censura antes de chegarem ao público. O que não agradava era cortado.</p>
-        <p class="nota" data-em="jor" data-t="2" data-lado="esq">o «lápis azul» da censura</p>
-        <p class="nota conceito artigo" data-em="@dir" data-t="3.5"><b>Artigo 19.º</b>«Todo o indivíduo tem direito à liberdade de opinião e de expressão.»</p>
-      </div>
-      <div class="cena" data-step="4">
-        <p class="fala"><time>Reuniões proibidas</time>Juntar-se para discutir política, criar um partido ou fazer greve era crime.</p>
-        <p class="nota" data-em="grp" data-t="2" data-lado="dir">uma reunião</p>
-        <p class="nota conceito artigo" data-em="@esq" data-t="3.5"><b>Artigo 20.º</b>«Toda a pessoa tem direito à liberdade de reunião e de associação pacíficas.»</p>
-      </div>
-      <div class="cena" data-step="5">
-        <p class="fala"><time>25 de Abril de 1974</time>A ditadura cai e os presos políticos são libertados. Hoje, o Aljube é um museu: <b>Resistência e Liberdade</b>.</p>
-        <p class="nota" data-em="c1" data-t="2.5">o cravo do 25 de Abril</p>
+        <p class="fala"><time>Proibir</time>Quem se reunia ou fazia greve arriscava a prisão. <b>Quatro atos, quatro artigos violados.</b></p>
       </div>
     </div>
+    </div>
+    <div class="dg-palco" data-dg="direitos"></div>
   </div>
 </article>
 
@@ -1348,7 +1583,7 @@
 <!-- ======================= AULA 8 · AS ORGANIZAÇÕES NÃO GOVERNAMENTAIS ======================= -->
 <section class="lesson" data-title="Aula 8 · As organizações não governamentais">
 
-<article class="slide cine abertura" id="aula-8" data-src="a8" data-nav="Abertura da aula 8" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-8" data-src="a8" data-nav="Abertura da aula 8" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 8</p>
     <h2 class="display">Sem exército e sem leis: como se muda o mundo?</h2>
@@ -1362,79 +1597,97 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="ong" data-src="a8-ong" data-nav="Animação: três organizações não governamentais" data-cap="Três causas">
+<article class="slide cine tabuleiro m3d claro" id="ong" data-lugar="lado" data-src="a8-ong" data-nav="Animação: três organizações não governamentais" data-cap="Três causas">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 8 · Animação</p>
-    <h2>Quem defende uma causa sem ser governo?</h2></div>
+    <div class="mensagem">
+    <h2>Quem defende uma causa sem ser governo?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Direitos humanos · Londres, 1961</time>Nasce a <b>Amnistia Internacional</b>: pessoas comuns escrevem cartas a governos para pedir a libertação de quem está preso pelas suas ideias.</p>
-        <p class="nota" data-em="ai" data-t="1.5" data-lado="esq">Amnistia Internacional</p>
-        <p class="nota" data-em="@dir" data-t="4.5">Hoje: um movimento de milhões de pessoas, em mais de 150 países.</p>
+        <p class="pequena">Hoje é um movimento de milhões de pessoas, em mais de 150 países.</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Ambiente · Vancouver, 1971</time>Doze ecologistas, jornalistas e <i>hippies</i> alugam um barco de pesca para protestar contra testes nucleares dos Estados Unidos no Alasca.</p>
-        <p class="nota" data-em="vancouver" data-t="1.5" data-lado="dir">partida</p>
-        <p class="nota" data-em="amchitka" data-t="3" data-lado="dir">zona dos testes</p>
+        <p class="nota" data-em="vancouver" data-t="1.5" data-lado="baixo">Vancouver</p>
+        <p class="nota" data-em="amchitka" data-t="3" data-lado="baixo">testes nucleares</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Intercetados, mas…</time>A Guarda Costeira trava-os. Só que a viagem já era notícia no mundo inteiro. Nasce a <b>Greenpeace</b>.</p>
-        <p class="nota" data-em="amchitka" data-t="3" data-lado="dir">A zona dos testes acabou transformada em santuário de aves.</p>
+        <p class="pequena">A zona dos testes acabou transformada em santuário de aves.</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Saúde · França, 1971</time>Jovens médicos e jornalistas que tinham sido voluntários no Biafra, na Nigéria, criam os <b>Médicos Sem Fronteiras</b>.</p>
-        <p class="nota" data-em="hosp" data-t="2" data-lado="dir">cuidados de saúde em crises humanitárias</p>
-        <p class="nota" data-em="@esq" data-t="4.5">Prémio Nobel da Paz em 1999</p>
+        <p class="pequena">Recebem o Prémio Nobel da Paz em 1999.</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>O que têm em comum?</time>Nenhuma pertence a um governo. Nenhuma existe para dar lucro. Todas defendem uma causa.</p>
-        <p class="nota conceito" data-em="@esq" data-t="2.5"><b>Organização não governamental</b>Organização <em>sem fins lucrativos</em> e <em>independente dos governos</em>, que defende causas: direitos humanos, ambiente, saúde, educação, combate à pobreza…</p>
+        <p class="definicao"><b>Organização não governamental</b>Organização <em>sem fins lucrativos</em> e <em>independente dos governos</em>, que defende causas: direitos humanos, ambiente, saúde, educação, combate à pobreza…</p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>Quem paga?</time>Vivem de quotas e donativos, da venda de materiais próprios e de apoios de governos e de entidades privadas.</p>
-        <p class="nota" data-em="ai" data-t="2.5" data-lado="esq">o dinheiro de quem as apoia</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="pressao" data-src="a8-pressao" data-nav="Animação: a força da opinião pública" data-cap="A opinião pública">
+<article class="slide cine tabuleiro m3d claro" id="pressao" data-lugar="lado" data-src="a8-pressao" data-nav="Animação: a força da opinião pública" data-cap="A opinião pública">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 8 · Animação</p>
-    <h2>Como é que uma organização sem poder muda as coisas?</h2></div>
+    <div class="mensagem">
+    <h2>Como é que uma organização sem poder muda as coisas?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>O problema</time>Um Estado viola os direitos humanos. A organização não tem polícia, nem tribunais, nem exército.</p>
-        <p class="nota" data-em="gov" data-t="1.5">o Estado</p>
-        <p class="nota" data-em="cela" data-t="2.8" data-lado="esq">um preso político</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>1 · Investigar e denunciar</time>Recolhe provas e publica-as.</p>
-        <p class="nota" data-em="ong" data-t="1.2">a organização</p>
-        <p class="nota" data-em="rel" data-t="2.6" data-lado="baixo">relatório</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>2 · Informar</time>A notícia chega às pessoas, no país e no estrangeiro. Forma-se a <b>opinião pública</b>.</p>
-        <p class="nota" data-em="tv" data-t="1.2">jornais, televisão, redes sociais</p>
-        <p class="nota conceito" data-em="@dir" data-t="3.5"><b>Opinião pública</b>O que a maioria das pessoas pensa sobre um assunto. Os governos não a podem ignorar.</p>
+        <p class="definicao"><b>Opinião pública</b>O que a maioria das pessoas pensa sobre um assunto. Os governos não a podem ignorar.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>3 · Pressionar</time>As pessoas protestam, assinam petições, deixam de comprar. O Estado fica exposto.</p>
-        <p class="nota" data-em="pub" data-t="2.5" data-lado="baixo">pressão</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>4 · O Estado cede</time>Nem sempre, e raramente depressa. Mas é assim que muitas leis mudam e muitos presos são libertados.</p>
-        <p class="nota" data-em="cela.preso" data-t="2">livre</p>
       </div>
-      <div class="cena" data-step="5">
+      <div class="cena" data-step="5" data-lugar="topo">
         <p class="fala"><time>E também no terreno</time>Além de pressionar, muitas organizações atuam diretamente: socorro em catástrofes, saúde, educação, combate à pobreza e às desigualdades.</p>
-        <p class="nota" data-em="hosp" data-t="1.2">saúde</p>
-        <p class="nota" data-em="com" data-t="2" data-lado="baixo">alimentação</p>
-        <p class="nota" data-em="esc" data-t="2.8" data-lado="dir">educação</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h20l7 7v31H11Z"/><path d="M17 17h14M17 24h14"/><circle cx="30" cy="34" r="4"/></svg><b>Investigar</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9h30v32H10c-3 0-4-2-4-4ZM36 17h6v20c0 5-6 5-6 0"/><path d="M12 16h18M12 24h8M12 31h8M25 24h5v7h-5Z"/></svg><b>Informar</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19v10h8l20 10V9L14 19ZM14 29l3 11h6l-3-9M39 18c4 3 4 9 0 12"/></svg><b>Pressionar</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 7h19v34H22"/><path d="M4 24h24M20 15l9 9-9 9"/></svg><b>O Estado cede</b></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine dg claro" id="volta" data-lugar="lado" data-src="a8-volta" data-nav="Esquema: a volta mais longa" data-cap="A volta mais longa">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Se não pode mandar no Estado, o que faz?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>O caminho direto</time>Uma organização não governamental não pode obrigar um Estado a mudar.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Denunciar</time>Por isso conta o que descobriu aos meios de comunicação.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Informar</time>A notícia chega a milhões de pessoas: forma-se a <b>opinião pública</b>.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Pressionar</time>E essas pessoas, juntas, o Estado já não pode ignorar.</p>
+      </div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="volta"></div>
   </div>
 </article>
 
@@ -1502,7 +1755,7 @@
 <!-- ======================= AULA 9 · A ONU NO TERRENO: FOME, CRIANÇAS E SAÚDE ======================= -->
 <section class="lesson" data-title="Aula 9 · A ONU no terreno: fome, crianças e saúde">
 
-<article class="slide cine abertura" id="aula-9" data-src="a9" data-nav="Abertura da aula 9" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-9" data-src="a9" data-nav="Abertura da aula 9" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 9</p>
     <h2 class="display">O que faz a ONU quando falta comida?</h2>
@@ -1516,111 +1769,130 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="ods" data-src="a9-ods" data-nav="Animação: os Objetivos de Desenvolvimento Sustentável" data-cap="17 objetivos">
+<article class="slide cine tabuleiro m3d claro" id="ods" data-lugar="lado" data-src="a9-ods" data-nav="Animação: os Objetivos de Desenvolvimento Sustentável" data-cap="17 objetivos">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 9 · Animação</p>
-    <h2>Qual é o plano da ONU para o mundo?</h2></div>
+    <div class="mensagem">
+    <h2>Qual é o plano da ONU para o mundo?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>2000 a 2015</time>A ONU fixa oito metas para o mundo: os Objetivos de Desenvolvimento do Milénio.</p>
-        <p class="nota num" data-em="o.t2" data-t="2"><b>8</b>objetivos</p>
+        <p class="numero"><b>8</b>objetivos</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>2015 · Agenda 2030</time>Novo compromisso, mais ambicioso: 17 <b>Objetivos de Desenvolvimento Sustentável</b>, para cumprir até 2030.</p>
-        <p class="nota num" data-em="@dir" data-t="2.5"><b>17</b>objetivos</p>
-        <p class="nota" data-em="@esq" data-t="4">Para todos: países desenvolvidos e países em desenvolvimento.</p>
+        <p class="numero"><b>17</b>objetivos</p>
+        <p class="pequena">Para todos: países desenvolvidos e países em desenvolvimento.</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>As pessoas</time>Acabar com a pobreza e com a fome; saúde e educação para todos.</p>
-        <p class="nota" data-em="o.t1" data-t="1" data-lado="esq">1 · erradicar a pobreza</p>
-        <p class="nota" data-em="o.t2" data-t="1.8">2 · erradicar a fome</p>
-        <p class="nota" data-em="o.t3" data-t="2.6">3 · saúde</p>
-        <p class="nota" data-em="o.t4" data-t="3.4" data-lado="dir">4 · educação</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>O planeta</time>Travar as alterações climáticas, proteger os oceanos e a vida na Terra.</p>
-        <p class="nota" data-em="o.t13" data-t="1" data-lado="esq">13 · ação climática</p>
-        <p class="nota" data-em="o.t14" data-t="1.8" data-lado="baixo">14 · vida marinha</p>
-        <p class="nota" data-em="o.t15" data-t="2.6" data-lado="dir">15 · vida terrestre</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Quem acompanha?</time>O <b>Programa das Nações Unidas para o Desenvolvimento</b> avalia todos os anos o caminho feito. O lema: ninguém deve ser deixado para trás.</p>
-        <p class="nota conceito" data-em="@dir" data-t="2.5"><b>Desenvolvimento sustentável</b>Melhorar a vida das pessoas de hoje <em>sem comprometer</em> a das gerações futuras.</p>
+        <p class="definicao"><b>Desenvolvimento sustentável</b>Melhorar a vida das pessoas de hoje <em>sem comprometer</em> a das gerações futuras.</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="fome" data-src="a9-fome" data-nav="Animação: a fome: duas respostas" data-cap="A fome">
+<article class="slide cine tabuleiro m3d claro" id="fome" data-lugar="topo" data-src="a9-fome" data-nav="Animação: a fome: duas respostas" data-cap="A fome">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 9 · Animação</p>
-    <h2>Quem trata da fome no mundo?</h2></div>
+    <div class="mensagem">
+    <h2>Quem trata da fome no mundo?</h2>
     <div class="stack falas">
       <div class="cena">
-        <p class="fala"><time>2025</time>645 milhões de pessoas passaram fome: uma em cada treze.</p>
-        <p class="nota num" data-em="@esq" data-t="1.5"><b>645 milhões</b>de pessoas com fome</p>
-        <p class="nota" data-em="20,6" data-t="3.5">África: pela primeira vez, o continente com mais pessoas com fome</p>
+        <p class="fala"><time>2025</time><b>645 milhões</b> de pessoas passaram fome: uma em cada treze. Pela primeira vez, África é o continente com mais pessoas com fome.</p>
+        <p class="numero"><b>1 em 13</b>pessoas</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="lado">
         <p class="fala"><time>O longo prazo</time>A <b>FAO</b>, Organização das Nações Unidas para a Alimentação e a Agricultura, ensina a produzir mais sem esgotar a terra, o mar e as florestas.</p>
-        <p class="nota" data-em="fao" data-t="1.5" data-lado="esq">sede em Roma<small>criada em 1945</small></p>
-        <p class="nota" data-em="c2" data-t="3.5" data-lado="dir">agricultura, pescas e florestas</p>
+        <p class="pequena">Criada em 1945, tem sede em Roma.</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>A emergência</time>O <b>Programa Mundial de Alimentação</b> leva comida onde ela falta agora: guerras, secas, cheias.</p>
-        <p class="nota num" data-em="@esq" data-t="2"><b>121 milhões</b>de pessoas ajudadas em 2025</p>
-        <p class="nota" data-em="s1" data-t="3" data-lado="esq">Níger</p>
-        <p class="nota" data-em="s2" data-t="3.8" data-lado="dir">Sudão</p>
-        <p class="nota" data-em="gaza" data-t="4.6" data-lado="dir">Gaza</p>
+        <p class="numero"><b>121 milhões</b><small>de pessoas ajudadas em 2025</small></p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>As pressões</time>A ajuda nem sempre chega: há guerras que fecham estradas e doadores que cortam o dinheiro.</p>
-        <p class="nota aviso" data-em="gaza" data-t="1.5" data-lado="esq"><b>sem acesso</b> às zonas de guerra</p>
-        <p class="nota aviso" data-em="@dir" data-t="3.5">Sem dinheiro, as <b>rações são cortadas</b>.</p>
+        <p class="pequena">Sem dinheiro, as <b>rações são cortadas</b>.</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Duas respostas</time>Uma mata a fome de hoje. A outra tenta que amanhã não seja preciso.</p>
-        <p class="nota" data-em="fao" data-t="1.2" data-lado="esq">FAO: ensinar a produzir</p>
-        <p class="nota" data-em="s2" data-t="2.4" data-lado="dir">Programa Mundial de Alimentação: socorrer na emergência</p>
+        <p class="nota" data-em="la" data-t="1.2" data-lado="cima">FAO: ensinar a produzir</p>
+        <p class="nota" data-em="co2" data-t="2.4" data-lado="cima" data-longe="16">Programa Mundial de Alimentação: socorrer</p>
       </div>
+    </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/></svg><b>A fome</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V20M24 28C12 28 8 20 8 12c10 0 16 6 16 16ZM24 22c0-10 6-15 16-15 0 9-5 15-16 15Z"/></svg><b>Ensinar a produzir</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12h24v22H3ZM27 19h9l8 8v7H27Z"/><circle cx="12" cy="36" r="4"/><circle cx="35" cy="36" r="4"/></svg><b>Levar comida agora</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M12 12l24 24"/></svg><b>Nem sempre chega</b></li>
+    </ol>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d claro" id="criancas" data-lugar="lado" data-src="a9-criancas" data-nav="Animação: as crianças e a saúde" data-cap="Crianças e saúde">
+  <div class="cine-corpo">
+    <div class="palco"></div>
+    <div class="mensagem">
+    <h2>Quem protege as crianças e a saúde de todos?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>UNICEF</time>O Fundo das Nações Unidas para a Infância é a única organização mundial dedicada só às crianças.</p>
+        <p class="pequena">Tem sede em Nova Iorque e trabalha sobretudo em países em desenvolvimento.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>20 de novembro de 1989</time>A ONU adota a <b>Convenção sobre os Direitos da Criança</b>: 54 artigos. É o tratado de direitos humanos mais ratificado de sempre.</p>
+        <p class="numero"><b>54</b>artigos</p>
+        <p class="pequena">Só os Estados Unidos não a ratificaram.</p>
+      </div>
+      <div class="cena" data-step="2" data-lugar="topo">
+        <p class="fala"><time>Quatro pilares</time>Todas as crianças, sem exceção; primeiro o que é melhor para elas; crescer com saúde; e ser ouvidas.</p>
+      </div>
+      <div class="cena" data-step="3" data-lugar="topo">
+        <p class="fala"><time>A saúde</time>A <b>Organização Mundial da Saúde</b>, com sede em Genebra, coordena a resposta às doenças, que não respeitam fronteiras.</p>
+        <p class="definicao"><b>Saúde</b>«Um estado de completo bem-estar físico, mental e social.»<small>Definição da Organização Mundial da Saúde</small></p>
+      </div>
+      <div class="cena" data-step="4" data-lugar="topo">
+        <p class="fala"><time>Tudo ligado</time>Uma criança com fome adoece mais; uma criança doente falta à escola. Por isso os organismos da ONU trabalham juntos.</p>
+        <p class="nota" data-em="pr" data-t="1" data-lado="cima">fome</p>
+        <p class="nota" data-em="do" data-t="2.2" data-lado="cima">doença</p>
+        <p class="nota" data-em="ca" data-t="3.4" data-lado="cima">falta à escola</p>
+      </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="criancas" data-src="a9-criancas" data-nav="Animação: as crianças e a saúde" data-cap="Crianças e saúde">
+<article class="slide cine dg claro" id="ciclo" data-lugar="lado" data-src="a9-ciclo" data-nav="Esquema: porque trabalham juntos os organismos da ONU?" data-cap="O círculo da fome">
   <div class="cine-corpo">
-    <div class="palco"></div>
-    <div><p class="kicker">Aula 9 · Animação</p>
-    <h2>Quem protege as crianças e a saúde de todos?</h2></div>
+    <div class="mensagem">
+    <h2>Porque é que não basta dar comida?</h2>
     <div class="stack falas">
       <div class="cena">
-        <p class="fala"><time>UNICEF</time>O Fundo das Nações Unidas para a Infância é a única organização mundial dedicada só às crianças.</p>
-        <p class="nota" data-em="un" data-t="1.5">sede em Nova Iorque</p>
-        <p class="nota" data-em="k1" data-t="3" data-lado="dir">sobretudo em países em desenvolvimento</p>
+        <p class="fala"><time>A fome</time>Uma criança com fome…</p>
       </div>
       <div class="cena" data-step="1">
-        <p class="fala"><time>20 de novembro de 1989</time>A ONU adota a <b>Convenção sobre os Direitos da Criança</b>: 54 artigos. É o tratado de direitos humanos mais ratificado de sempre.</p>
-        <p class="nota num" data-em="conv" data-t="1.5" data-lado="dir"><b>54</b>artigos</p>
-        <p class="nota" data-em="US" data-t="4" data-lado="baixo">Só os Estados Unidos não a ratificaram.</p>
+        <p class="fala"><time>A doença</time>…tem o corpo mais fraco e adoece mais.</p>
       </div>
       <div class="cena" data-step="2">
-        <p class="fala"><time>Quatro pilares</time>Todas as crianças, sem exceção; primeiro o que é melhor para elas; crescer com saúde; e ser ouvidas.</p>
-        <p class="nota" data-em="@dir" data-t="1">1 · não discriminação</p>
-        <p class="nota" data-em="@dir" data-t="2">2 · interesse superior da criança</p>
-        <p class="nota" data-em="@dir" data-t="3">3 · sobrevivência e desenvolvimento</p>
-        <p class="nota" data-em="@dir" data-t="4">4 · opinião da criança</p>
+        <p class="fala"><time>A escola</time>Doente, falta às aulas e aprende menos.</p>
       </div>
       <div class="cena" data-step="3">
-        <p class="fala"><time>A saúde</time>A <b>Organização Mundial da Saúde</b>, com sede em Genebra, coordena a resposta às doenças, que não respeitam fronteiras.</p>
-        <p class="nota" data-em="oms" data-t="1.5" data-lado="esq">sede em Genebra</p>
-        <p class="nota conceito" data-em="@esq" data-t="4"><b>Saúde</b>«Um estado de completo bem-estar físico, mental e social.»<small>Definição da Organização Mundial da Saúde</small></p>
+        <p class="fala"><time>A pobreza</time>Sem escola, mais tarde ganha menos. E a fome volta.</p>
       </div>
       <div class="cena" data-step="4">
-        <p class="fala"><time>Tudo ligado</time>Uma criança com fome adoece mais; uma criança doente falta à escola. Por isso os organismos da ONU trabalham juntos.</p>
+        <p class="fala"><time>A resposta</time>Por isso cada organismo da ONU <b>corta o círculo</b> num ponto diferente.</p>
       </div>
     </div>
+    </div>
+    <div class="dg-palco" data-dg="ciclo"></div>
   </div>
 </article>
 
@@ -1664,7 +1936,7 @@
 <!-- ======================= AULA 10 · A ONU NO TERRENO: REFUGIADOS, POPULAÇÃO, AMBIENTE E CULTURA ======================= -->
 <section class="lesson" data-title="Aula 10 · A ONU no terreno: refugiados, população, ambiente e cultura">
 
-<article class="slide cine abertura" id="aula-10" data-src="a10" data-nav="Abertura da aula 10" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-10" data-src="a10" data-nav="Abertura da aula 10" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 10</p>
     <h2 class="display">Quantas pessoas tiveram de fugir de casa?</h2>
@@ -1694,98 +1966,125 @@
   <p class="take" data-step="2">Quem são, para onde vão e quem as protege?</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="refugiados" data-src="a10-refugiados" data-nav="Animação: os refugiados" data-cap="Refugiados">
+<article class="slide cine tabuleiro m3d claro" id="refugiados" data-lugar="topo" data-src="a10-refugiados" data-nav="Animação: os refugiados" data-cap="Refugiados">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 10 · Animação</p>
-    <h2>Quem protege quem tem de fugir?</h2></div>
+    <div class="mensagem">
+    <h2>Quem protege quem tem de fugir?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Porque se foge?</time>Guerra, perseguição, violência, violações dos direitos humanos.</p>
-        <p class="nota conceito" data-em="@esq" data-t="2.5"><b>Refugiado</b>Pessoa obrigada a sair do seu país por causa de guerra, perseguição ou violência, e que não pode regressar em segurança.</p>
+        <p class="definicao"><b>Refugiado</b>Pessoa obrigada a sair do seu país por causa de guerra, perseguição ou violência, e que não pode regressar em segurança.</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="lado">
         <p class="fala"><time>Para onde?</time>Quase sempre para o país do lado. São os países vizinhos, muitos deles pobres, que acolhem a maioria.</p>
-        <p class="nota num" data-em="@dir" data-t="3"><b>65%</b>dos refugiados vivem em países vizinhos do seu</p>
+        <p class="numero"><b>65%</b><small>dos refugiados vivem em países vizinhos do seu</small></p>
+        <p class="nota" data-em="PL" data-t="1" data-lado="cima">Polónia</p>
+        <p class="nota" data-em="TR" data-t="1.8" data-lado="baixo">Turquia</p>
+        <p class="nota" data-em="TD" data-t="2.6" data-lado="baixo">Chade</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Quantos?</time>No fim de 2025 havia 117,8 milhões de pessoas deslocadas à força. Pela primeira vez em dez anos, o número desceu.</p>
-        <p class="nota num" data-em="@esq" data-t="1.5"><b>117,8 milhões</b>uma em cada 70 pessoas</p>
+        <p class="numero"><b>1 em 70</b>pessoas</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="lado">
         <p class="fala"><time>Quem ajuda?</time>O <b>Alto Comissariado das Nações Unidas para os Refugiados</b> protege e apoia quem fugiu.</p>
-        <p class="nota" data-em="ac" data-t="1.5" data-lado="esq">sede em Genebra<small>criado em 1950</small></p>
-        <p class="nota" data-em="t2" data-t="3.5" data-lado="esq">campos de refugiados</p>
+        <p class="pequena">Criado em 1950, tem sede em Genebra.</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Três saídas</time>Regressar a casa quando for seguro, ficar a viver no país que acolheu, ou recomeçar num terceiro país.</p>
-        <p class="nota" data-em="damasco" data-t="1.5" data-lado="baixo">1 · repatriamento</p>
-        <p class="nota" data-em="loc" data-t="2.8" data-lado="cima">2 · integração local</p>
-        <p class="nota" data-em="otava" data-t="4.1">3 · reinstalação noutro país</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>Fugir</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8v34M40 14v28M8 18h32M8 27h32"/><path d="M16 18l-4 9M26 18l-4 9M36 18l-4 9"/></svg><b>O país vizinho</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 44 40H4ZM24 20l8 20H16Z"/></svg><b>Proteção</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 7h19v34H22"/><path d="M4 24h24M20 15l9 9-9 9"/></svg><b>Três saídas</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="populacao" data-src="a10-populacao" data-nav="Animação: oito mil milhões de pessoas" data-cap="Oito mil milhões">
+<article class="slide cine dg claro" id="saidas" data-lugar="lado" data-src="a10-saidas" data-nav="Esquema: as três saídas de um refugiado" data-cap="Três saídas">
+  <div class="cine-corpo">
+    <div class="mensagem">
+    <h2>Que caminho tem quem fugiu?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>O começo</time>Fugiu e está em segurança, mas não pode viver sempre numa tenda.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>A primeira pergunta</time>A guerra acabou? Já é seguro voltar?</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Repatriamento</time>Se sim, regressa a casa.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>A segunda pergunta</time>Se não, pode ficar no país que o acolheu?</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Integração local</time>Se sim, fica: casa, trabalho, escola.</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>Reinstalação</time>Se não, recomeça num <b>terceiro país</b> que o aceite.</p>
+      </div>
+    </div>
+    </div>
+    <div class="dg-palco" data-dg="saidas"></div>
+  </div>
+</article>
+
+<article class="slide cine tabuleiro m3d claro" id="populacao" data-lugar="topo" data-src="a10-populacao" data-nav="Animação: oito mil milhões de pessoas" data-cap="Oito mil milhões">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 10 · Animação</p>
-    <h2>Quantos somos, e quantos vamos ser?</h2></div>
+    <div class="mensagem">
+    <h2>Quantos somos, e quantos vamos ser?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1804</time>O mundo chega aos primeiros mil milhões de pessoas. Tinha demorado toda a história da humanidade.</p>
-        <p class="nota" data-em="pop.b0" data-t="1.5">mil milhões<small>1804</small></p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>1927</time>O segundo milhar de milhões demorou 123 anos.</p>
-        <p class="nota" data-em="pop.b1" data-t="1.5">2 mil milhões<small>123 anos depois</small></p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>2022</time>Depois, cada degrau foi mais rápido. De 7 para 8 mil milhões bastaram 11 anos.</p>
-        <p class="nota" data-em="pop.b6" data-t="2.5" data-lado="esq">7 mil milhões<small>2011</small></p>
-        <p class="nota" data-em="pop.b7" data-t="3.5">8 mil milhões<small>2022</small></p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>E agora?</time>O crescimento está a abrandar. A ONU prevê um pico de cerca de 10 mil milhões nos anos 2080, e depois uma descida.</p>
-        <p class="nota" data-em="pop.b9" data-t="2.5">previsão<small>anos 2080</small></p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Quem acompanha?</time>O <b>Fundo de População das Nações Unidas</b> ajuda os países a preparar-se: saúde das mães, igualdade entre mulheres e homens, combate à pobreza.</p>
-        <p class="nota" data-em="hosp" data-t="1.5" data-lado="esq">partos acompanhados</p>
-        <p class="nota" data-em="fam" data-t="2.8" data-lado="dir">políticas justas para todos</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="planeta" data-src="a10-planeta" data-nav="Animação: ambiente, cultura e voluntários" data-cap="Ambiente e cultura">
+<article class="slide cine tabuleiro m3d claro" id="planeta" data-lugar="lado" data-src="a10-planeta" data-nav="Animação: ambiente, cultura e voluntários" data-cap="Ambiente e cultura">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 10 · Animação</p>
-    <h2>Quem cuida do planeta e do que é de todos?</h2></div>
+    <div class="mensagem">
+    <h2>Quem cuida do planeta e do que é de todos?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Ambiente · Nairobi, 1972</time>O <b>Programa das Nações Unidas para o Meio Ambiente</b> vigia o estado do planeta e defende uma economia verde.</p>
-        <p class="nota" data-em="pn" data-t="1.5" data-lado="dir">sede em Nairobi</p>
-        <p class="nota conceito" data-em="@esq" data-t="3.5"><b>Economia verde</b>Economia de baixas emissões de carbono, que usa bem os recursos e não deixa ninguém de fora.</p>
+        <p class="definicao"><b>Economia verde</b>Economia de baixas emissões de carbono, que usa bem os recursos e não deixa ninguém de fora.</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Um problema sem fronteiras</time>Todos os dias chegam aos oceanos milhares de toneladas de plástico. Desde 2022 negoceia-se um tratado mundial; em 2026 ainda não havia acordo.</p>
-        <p class="nota aviso" data-em="@esq" data-t="3"><b>Sem acordo</b>: um tratado precisa de que os países o aceitem.</p>
+        <p class="pequena"><b>Sem acordo</b>: um tratado precisa de que os países o aceitem.</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Cultura · Paris, 1945</time>A <b>UNESCO</b>, Organização das Nações Unidas para a Educação, a Ciência e a Cultura, protege o que é de todos: o Património Mundial.</p>
-        <p class="nota" data-em="un" data-t="1.5">sede em Paris</p>
-        <p class="nota" data-em="tb" data-t="3" data-lado="baixo">Torre de Belém e Mosteiro dos Jerónimos<small>Património Mundial desde 1983</small></p>
+        <p class="pequena">A Torre de Belém e o Mosteiro dos Jerónimos são Património Mundial desde 1983.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Voluntários · Bona</time>O <b>Programa de Voluntários das Nações Unidas</b> recruta pessoas com experiência profissional. Cerca de 70% trabalham fora do seu país.</p>
-        <p class="nota" data-em="unv" data-t="1.5" data-lado="esq">sede em Bona, na Alemanha</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>Uma só família</time>Fome, crianças, saúde, refugiados, população, ambiente, cultura: tudo isto é a ONU a trabalhar no terreno.</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
@@ -1831,7 +2130,7 @@
 <!-- ======================= AULA 11 · REVISÃO: SÓ JOGOS ======================= -->
 <section class="lesson" data-title="Aula 11 · Revisão: só jogos">
 
-<article class="slide cine abertura" id="aula-11" data-src="a11" data-nav="Abertura da aula 11" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-11" data-src="a11" data-nav="Abertura da aula 11" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 11</p>
     <h2 class="display">Tudo o que sabes, em quatro jogos</h2>
@@ -1942,6 +2241,10 @@
     <li>Varíola, o que a doença fazia: Centros de Controlo e Prevenção de Doenças dos Estados Unidos (cdc.gov, sinais e sintomas) e «Assessment of Future Scientific Needs for Live Variola Virus», Institute of Medicine, 1999 (nap.edu).</li>
     <li>Varíola, o vírus dentro da célula: «Poxvirus DNA Replication», Moss, Cold Spring Harbor Perspectives in Biology, 2013, e o capítulo 2 da obra do Institute of Medicine acima.</li>
     <li>Erradicação (programa de 1967, 31 países, 10 a 15 milhões de doentes por ano, agulha de duas pontas, vacinação em anel, declaração de 8 de maio de 1980): Organização Mundial da Saúde, «Smallpox» e «Smallpox vaccines» (who.int), e «Smallpox and its Eradication», Fenner e outros, Organização Mundial da Saúde, 1988.</li>
+    <li>Carta das Nações Unidas (50 assinaturas a 26 de junho de 1945; a Polónia assinou a 15 de outubro) e regra do veto (artigo 27.º): Nações Unidas (research.un.org, «Founding Members», e un.org).</li>
+    <li>Obrigação de comunicar uma doença nova à Organização Mundial da Saúde: Regulamento Sanitário Internacional, artigo 6.º (who.int).</li>
+    <li>União Telegráfica Internacional (Paris, 1865; sede em Berna) e o que acontecia aos telegramas na fronteira: União Internacional de Telecomunicações (itu.int, «ITU history»).</li>
+    <li>Linha do tempo de 1865 até hoje: sítios oficiais da União Postal Universal (upu.int), das Nações Unidas (ungeneva.org, sobre a Sociedade das Nações, e research.un.org), da NATO (nato.int), do Eurostat (Tratados de Roma), da Organização Mundial do Comércio (wto.org), da União Africana (au.int), da Amnistia Internacional (amnesty.org), da Greenpeace (greenpeace.org) e dos Médicos Sem Fronteiras (msf.org); datas das guerras: Imperial War Museum (iwm.org.uk).</li>
     <li>Convenção de Albufeira (assinada a 30 de novembro de 1998, em vigor desde 17 de janeiro de 2000): Resolução da Assembleia da República n.º 66/99 e Agência Portuguesa do Ambiente.</li>
     <li>Varíola (cerca de 300 milhões de mortes no século XX; erradicada em 1980) e covid-19: Organização Mundial da Saúde (who.int).</li>
     <li>Membros: Nações Unidas (193), União Europeia (27), NATO (32), FIFA (211 federações): sítios oficiais de cada organização.</li>
@@ -2125,83 +2428,85 @@
   <p class="take" data-step="1">Guardem as três maiores: vamos encontrá-las ao longo do tema.</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="ordem" data-src="a1-ordem" data-nav="Animação: a nova ordem mundial" data-cap="A nova ordem">
+<article class="slide cine tabuleiro m3d claro" id="ordem" data-lugar="topo" data-src="a1-ordem" data-nav="Animação: a nova ordem mundial" data-cap="A nova ordem">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Animação</p>
-    <h2>O que mudou no mundo no fim do século XX?</h2></div>
+    <div class="mensagem">
+    <h2>O que mudou no mundo no fim do século XX?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Fim do século XX</time>Mercadorias, dinheiro e informação passam a circular por todo o planeta.</p>
-        <p class="nota" data-em="70,-6" data-t="1.5" data-lado="baixo">mercadorias</p>
-        <p class="nota" data-em="novaiorque" data-t="2.5">dinheiro</p>
-        <p class="nota" data-em="california" data-t="3.5" data-lado="esq">informação</p>
-        <p class="nota conceito" data-em="@esq" data-t="5.5"><b>Globalização</b>Processo pelo qual fenómenos técnicos, socioeconómicos e culturais se relacionam e se difundem <em>por todo o planeta</em>.</p>
+        <p class="definicao"><b>Globalização</b>Processo pelo qual fenómenos técnicos, socioeconómicos e culturais se relacionam e se difundem <em>por todo o planeta</em>.</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>As grandes empresas</time>Uma só empresa tem fábricas, lojas e investimentos em dezenas de países: é uma <b>multinacional</b>.</p>
-        <p class="nota" data-em="sede" data-t="1.5">sede<small>aqui decide-se</small></p>
-        <p class="nota" data-em="f8" data-t="4" data-lado="baixo">fábricas e lojas<small>noutros países</small></p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>E os governos?</time>Um governo só faz leis para o seu território. A empresa e o dinheiro atravessam as fronteiras.</p>
-        <p class="nota" data-em="gov" data-t="1.8" data-lado="esq">governo de um país</p>
-        <p class="nota aviso" data-em="@dir" data-t="3.6">Os Estados ficam com <b>menos poder</b> para intervir e para responder.</p>
+        <p class="pequena">Os Estados ficam com <b>menos poder</b> para intervir e para responder.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Problemas sem fronteiras</time>Uma crise financeira, a poluição ou uma doença que começam num país chegam depressa a todos.</p>
-        <p class="nota aviso" data-em="@esq" data-t="2.5">Nenhum país resolve isto <b>sozinho</b>.</p>
+        <p class="pequena">Nenhum país resolve isto <b>sozinho</b>.</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>A resposta</time>Para não ficarem isolados, os países sentam-se à mesma mesa e combinam regras comuns: <b>cooperam</b>.</p>
-        <p class="nota" data-em="mr" data-t="3">cooperação</p>
       </div>
-      <div class="cena" data-step="5">
+      <div class="cena" data-step="5" data-lugar="lado">
         <p class="fala"><time>Assim nascem…</time>…as <b>organizações internacionais</b>. Há-as para quase tudo.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.5"><b>Organização internacional</b>Associação <em>voluntária</em> de Estados, criada por um <em>tratado</em>, que atua para lá das fronteiras e promove a cooperação entre os seus membros.</p>
-        <p class="nota" data-em="@esq" data-t="5">Objetivos: humanitários, políticos, económicos, sociais, culturais, desportivos…</p>
+        <p class="definicao"><b>Organização internacional</b>Associação <em>voluntária</em> de Estados, criada por um <em>tratado</em>, que atua para lá das fronteiras e promove a cooperação entre os seus membros.</p>
+        <p class="pequena">Objetivos: humanitários, políticos, económicos, sociais, culturais, desportivos…</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>Globalização</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V22h10v20M16 42V8h14v34M30 42V18h12v24M3 42h42M21 15h4M21 23h4M21 31h4"/></svg><b>Multinacionais</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>Governos com menos poder</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>Problemas de todos</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="20" rx="18" ry="7"/><path d="M24 27v14M15 41h18"/></svg><b>Cooperação</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="bolsa" data-src="a1-bolsa" data-nav="Animação: como funciona a Bolsa" data-cap="A Bolsa">
+<article class="slide cine tabuleiro m3d claro" id="bolsa" data-lugar="lado" data-src="a1-bolsa" data-nav="Animação: como funciona a Bolsa" data-cap="A Bolsa">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Animação</p>
-    <h2>Quem são os donos das grandes empresas?</h2></div>
+    <div class="mensagem">
+    <h2>Quem são os donos das grandes empresas?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Uma empresa precisa de dinheiro</time>Para crescer, a empresa divide-se em pequenas partes, as <b>ações</b>, e põe-nas à venda.</p>
-        <p class="nota" data-em="emp" data-t="1.2">empresa</p>
-        <p class="nota" data-em="ac" data-t="2.8" data-lado="baixo">ações<small>cada uma é um pedaço da empresa</small></p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>A Bolsa de Valores</time>Os investidores compram as ações na <b>Bolsa</b>. A empresa recebe o dinheiro; eles ficam donos de uma parte dela.</p>
-        <p class="nota" data-em="bol" data-t="1.2">Bolsa de Valores</p>
-        <p class="nota" data-em="inv" data-t="2.4" data-lado="baixo">investidores</p>
-        <p class="nota" data-em="din" data-t="4" data-lado="baixo">dinheiro para investir</p>
+        <p class="nota" data-em="inv" data-t="2" data-lado="cima">investidores</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>O preço muda todos os dias</time>Se muita gente quer comprar uma ação, o preço sobe. Se muita gente quer vender, o preço desce.</p>
-        <p class="nota" data-em="@dir" data-t="2.5">Cada barra é o preço da ação num dia.</p>
+        <p class="pequena">Cada barra é o preço da ação num dia.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Comprar barato…</time>Um investidor compra quando o preço está baixo.</p>
-        <p class="nota num" data-em="gr.compra" data-t="1.6"><b>14 €</b>compra</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>…vender caro</time>E vende quando o preço sobe. Ganhou 25 euros por ação <b>sem produzir nada</b>.</p>
-        <p class="nota num" data-em="gr.venda" data-t="1.6"><b>39 €</b>vende</p>
       </div>
-      <div class="cena" data-step="5">
+      <div class="cena" data-step="5" data-lugar="topo">
         <p class="fala"><time>Sem fronteiras</time>As Bolsas do mundo estão ligadas. Quem tem dinheiro compra partes de empresas de qualquer país, em segundos.</p>
-        <p class="nota" data-em="b1" data-t="1.5">Nova Iorque</p>
-        <p class="nota" data-em="b2" data-t="2.2">Londres</p>
-        <p class="nota" data-em="b3" data-t="2.9">Tóquio</p>
-        <p class="nota" data-em="@esq" data-t="4.5">Os mercados e o sistema financeiro passam para as mãos de <b>grandes empresas e consórcios internacionais</b>.</p>
+        <p class="pequena">Os mercados e o sistema financeiro passam para as mãos de <b>grandes empresas e consórcios internacionais</b>.</p>
+        <p class="nota" data-em="b1" data-t="1.5" data-lado="esq">Nova Iorque</p>
+        <p class="nota" data-em="b2" data-t="2.2" data-lado="cima">Londres</p>
+        <p class="nota" data-em="b3" data-t="2.9" data-lado="dir">Tóquio</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14l19-8 19 8v22l-19 8-19-8ZM5 14l19 8 19-8M24 22v22"/></svg><b>Dividir em ações</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>Vender na Bolsa</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 36l12-12 8 7 17-19M31 11h11v11"/></svg><b>O preço muda</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>Ganhar com a diferença</b></li>
+    </ol>
   </div>
 </article>
 </section>
@@ -2209,7 +2514,7 @@
 <!-- ======================= CONTEÚDO EXTRA: A VARÍOLA E A ORGANIZAÇÃO MUNDIAL DA SAÚDE ======================= -->
 <section class="lesson extra" data-title="Conteúdo extra · A varíola e a Organização Mundial da Saúde">
 
-<article class="slide cine abertura" id="var-abertura" data-src="var" data-nav="Abertura: a varíola" data-cap="Abertura">
+<article class="slide cine abertura claro" id="var-abertura" data-src="var" data-nav="Abertura: a varíola" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Conteúdo extra · cerca de 25 minutos</p>
     <h2 class="display">A doença que o mundo apagou</h2>
@@ -2222,12 +2527,12 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro v3d" id="var-corpo" data-src="var-corpo" data-nav="Animação: o que a varíola fazia a uma pessoa" data-cap="Numa pessoa">
+<article class="slide cine tabuleiro v3d claro" id="var-corpo" data-lugar="lado" data-src="var-corpo" data-nav="Animação: o que a varíola fazia a uma pessoa" data-cap="Numa pessoa">
   <div class="cine-corpo">
     <div class="palco" data-cena="corpo"></div>
-    <div><p class="kicker">Animação · o corpo</p>
-    <h2>O que a varíola fazia a uma pessoa</h2></div>
     <p class="escala">Os vírus estão desenhados milhões de vezes maiores do que são.</p>
+    <div class="mensagem">
+    <h2>O que a varíola fazia a uma pessoa</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Dia 0</time>Alguém com varíola tosse ao nosso lado. O vírus viaja em gotículas e entra pela boca e pelo nariz.</p>
@@ -2236,8 +2541,8 @@
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Dias 0 a 3</time>O vírus entra nas células que revestem a garganta e começa a multiplicar-se. A pessoa não sente nada e ainda não contagia ninguém.</p>
+        <p class="definicao"><b>Vírus</b>Partícula que só se consegue multiplicar <em>dentro</em> de uma célula viva. Sozinho, não faz nada.</p>
         <p class="nota" data-em="garganta" data-t="1.4" data-lado="dir">revestimento da garganta<small>é aqui que tudo começa</small></p>
-        <p class="nota conceito" data-em="@esq" data-t="3.8"><b>Vírus</b>Partícula que só se consegue multiplicar <em>dentro</em> de uma célula viva. Sozinho, não faz nada.</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Dias 3 a 4</time>É levado até aos gânglios linfáticos do pescoço e multiplica-se outra vez. Continua tudo em silêncio.</p>
@@ -2245,13 +2550,13 @@
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Dias 4 a 8</time>Passa ao sangue e chega ao baço e à medula dos ossos, onde se multiplica mais. A pessoa ainda se sente bem.</p>
+        <p class="definicao"><b>Período de incubação</b>Tempo entre apanhar o vírus e aparecerem os primeiros sintomas: <em>7 a 19 dias</em>. Durante este tempo a pessoa não contagia ninguém.</p>
         <p class="nota" data-em="baco" data-t="1.4" data-lado="esq">baço</p>
         <p class="nota" data-em="medula" data-t="2.8" data-lado="esq">medula dos ossos</p>
-        <p class="nota conceito" data-em="@dir" data-t="4.6"><b>Período de incubação</b>Tempo entre apanhar o vírus e aparecerem os primeiros sintomas: <em>7 a 19 dias</em>. Durante este tempo a pessoa não contagia ninguém.</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Dias 8 a 12</time>Agora o vírus invade o sangue em força e espalha-se por todo o corpo. Começam a febre alta, a dor de cabeça e as dores nas costas.</p>
-        <p class="nota num" data-em="@dir" data-t="1.6"><b>39-40 °C</b>febre alta<small>a pessoa fica de cama</small></p>
+        <p class="numero"><b>39-40 °C</b>febre alta<small>a pessoa fica de cama</small></p>
         <p class="nota" data-em="sangue" data-t="3.6" data-lado="esq">o sangue leva o vírus a todo o lado</p>
       </div>
       <div class="cena" data-step="5">
@@ -2265,24 +2570,32 @@
       </div>
       <div class="cena" data-step="7">
         <p class="fala"><time>Semanas seguintes</time>As borbulhas enchem-se de pus e secam em crostas. A pessoa contagia até cair a última crosta.</p>
-        <p class="nota num" data-em="@dir" data-t="1.6"><b>3 em 10</b>doentes morriam<small>entre as pessoas não vacinadas</small></p>
-        <p class="nota" data-em="pele" data-t="4"></p>
+        <p class="numero"><b>3 em 10</b>doentes morriam<small>entre as pessoas não vacinadas</small></p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H22l-10 9v-9H6Z"/><path d="M14 17h20M14 24h13"/></svg><b>Entra</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10"/><path d="M24 4v10M24 34v10M4 24h10M34 24h10M10 10l7 7M31 31l7 7M38 10l-7 7M17 31l-7 7"/></svg><b>Faz cópias</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16c7-6 13 6 20 0s13 6 20 0M4 26c7-6 13 6 20 0s13 6 20 0M4 36c7-6 13 6 20 0s13 6 20 0"/></svg><b>Chega ao sangue</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>Febre</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19v10h8l20 10V9L14 19ZM14 29l3 11h6l-3-9M39 18c4 3 4 9 0 12"/></svg><b>Contagia</b></li>
+      <li data-step="6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12l12 12 8-7 17 19M31 37h11V26"/></svg><b>Borbulhas e crostas</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro v3d" id="var-celula" data-src="var-celula" data-nav="Animação: dentro de uma célula" data-cap="Numa célula">
+<article class="slide cine tabuleiro v3d claro" id="var-celula" data-lugar="lado" data-src="var-celula" data-nav="Animação: dentro de uma célula" data-cap="Numa célula">
   <div class="cine-corpo">
     <div class="palco" data-cena="celula"></div>
-    <div><p class="kicker">Animação · a célula</p>
-    <h2>Dentro de uma célula</h2></div>
     <p class="escala">A célula está desenhada mil vezes maior; o vírus, cem mil vezes.</p>
+    <div class="mensagem">
+    <h2>Dentro de uma célula</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>A partícula</time>Ao microscópio, o vírus da varíola é um tijolo. Lá dentro traz o seu <b>ADN</b> e as suas próprias ferramentas.</p>
-        <p class="nota" data-em="virus" data-t="1.4" data-lado="cima">vírus da varíola<small>um dos maiores vírus que se conhecem, e mesmo assim invisível ao microscópio comum</small></p>
-        <p class="nota conceito" data-em="@esq" data-t="4"><b>ADN</b>O manual de instruções do vírus: diz como se fazem novas cópias dele.</p>
+        <p class="definicao"><b>ADN</b>O manual de instruções do vírus: diz como se fazem novas cópias dele.</p>
+        <p class="nota" data-em="virus" data-t="1.4" data-lado="cima">vírus da varíola</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>A entrada</time>O vírus encosta a uma célula da garganta e atravessa a membrana. Já está lá dentro.</p>
@@ -2296,22 +2609,30 @@
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Porquê?</time>Quase todos os vírus de ADN têm de usar as máquinas que estão no núcleo. Este não precisa: trouxe as suas de casa.</p>
+        <p class="definicao"><b>Enzima</b>Proteína que faz um trabalho dentro da célula, como copiar ADN. O vírus da varíola traz as suas já prontas.</p>
         <p class="nota" data-em="enzimas" data-t="1.4" data-lado="esq">as ferramentas do vírus<small>vinham dentro da partícula</small></p>
-        <p class="nota conceito" data-em="@esq" data-t="3.4"><b>Enzima</b>Proteína que faz um trabalho dentro da célula, como copiar ADN. O vírus da varíola traz as suas já prontas.</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>A fábrica</time>Forma-se uma fábrica dentro do citoplasma. Lá dentro, o ADN do vírus é copiado vezes sem conta.</p>
-        <p class="nota" data-em="fabrica" data-t="1.6" data-lado="esq">fábrica de vírus<small>ao microscópio vê-se mesmo, como uma mancha dentro da célula</small></p>
+        <p class="nota" data-em="fabrica" data-t="1.6" data-lado="esq">fábrica de vírus</p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>A montagem</time>Cada cópia do ADN recebe a sua casca e as suas ferramentas. Uma só célula chega a montar milhares de partículas novas.</p>
-        <p class="nota num" data-em="@dir" data-t="1.8"><b>milhares</b>de partículas numa única célula</p>
+        <p class="numero"><b>milhares</b>de partículas numa única célula</p>
       </div>
       <div class="cena" data-step="6">
         <p class="fala"><time>E recomeça</time>A célula morre e larga-as. Cada partícula pode infetar outra célula. É por isto que a doença avança tão depressa dentro do corpo.</p>
         <p class="nota" data-em="novos" data-t="1.8" data-lado="baixo">vírus novos<small>cada um pode começar tudo outra vez</small></p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 7h19v34H22"/><path d="M4 24h24M20 15l9 9-9 9"/></svg><b>Entra</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14l19-8 19 8v22l-19 8-19-8ZM5 14l19 8 19-8M24 22v22"/></svg><b>Abre-se</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11C18 6 10 6 4 8v31c6-2 14-2 20 3 6-5 14-5 20-3V8c-6-2-14-2-20 3ZM24 11v31"/></svg><b>Copia o ADN</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20 24 6l9 9-14 14ZM26 22l17 17M4 42h20"/></svg><b>Monta</b></li>
+      <li data-step="6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 20h20a9 9 0 0 1 0 19H16M20 11l-9 9 9 9"/></svg><b>Sai e recomeça</b></li>
+    </ol>
   </div>
 </article>
 
@@ -2327,34 +2648,32 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="var-erradicacao" data-src="var-erradicacao" data-nav="Animação: como o mundo apagou a varíola" data-cap="A erradicação">
+<article class="slide cine tabuleiro m3d claro" id="var-erradicacao" data-lugar="topo" data-src="var-erradicacao" data-nav="Animação: como o mundo apagou a varíola" data-cap="A erradicação">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Animação · o mundo</p>
-    <h2>Como é que o mundo apagou uma doença?</h2></div>
+    <div class="mensagem">
+    <h2>Como é que o mundo apagou uma doença?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="lado">
         <p class="fala"><time>1796 · Inglaterra</time>Edward Jenner repara que quem ordenha vacas apanha uma doença fraca das vacas e depois nunca apanha varíola. Usa isso para proteger as pessoas.</p>
-        <p class="nota" data-em="vaca" data-t="1.6" data-lado="cima">a doença das vacas<small>fraca nas pessoas</small></p>
-        <p class="nota conceito" data-em="@dir" data-t="3.6"><b>Vacina</b>Preparação que ensina as defesas do corpo a reconhecer uma doença <em>antes</em> de a apanhar. O nome vem de <em>vacca</em>, vaca em latim.</p>
+        <p class="definicao"><b>Vacina</b>Preparação que ensina as defesas do corpo a reconhecer uma doença <em>antes</em> de a apanhar. O nome vem de <em>vacca</em>, vaca em latim.</p>
       </div>
       <div class="cena" data-step="1">
-        <p class="fala"><time>1967</time>Cento e setenta anos depois, a varíola ainda matava. Era comum em 31 países e fazia 10 a 15 milhões de doentes por ano.</p>
-        <p class="nota num" data-em="@dir" data-t="1.6"><b>31</b>países<small>10 a 15 milhões de doentes por ano</small></p>
-        <p class="nota" data-em="@esq" data-t="3.8">A vermelho, as regiões onde a doença era comum.</p>
+        <p class="fala"><time>1967</time>Cento e setenta anos depois, a varíola ainda era comum em 31 países e fazia 10 a 15 milhões de doentes por ano.</p>
+        <p class="numero"><b>31</b>países</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>1967 · Genebra</time>A Organização Mundial da Saúde lança um programa intensivo: um plano só, para todos os países ao mesmo tempo.</p>
-        <p class="nota" data-em="oms" data-t="1.6" data-lado="cima">sede da Organização Mundial da Saúde<small>envia vacinas, dinheiro e equipas</small></p>
+        <p class="nota" data-em="oms" data-t="1.6" data-lado="cima">Genebra</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Duas ferramentas</time>Uma vacina seca, que aguenta o calor sem frigorífico, e uma agulha de duas pontas, que gasta um quarto da vacina e que qualquer pessoa aprende a usar em minutos.</p>
-        <p class="nota" data-em="fr" data-t="1.6" data-lado="baixo">vacina seca<small>chega a aldeias sem eletricidade</small></p>
-        <p class="nota" data-em="ag" data-t="3.4" data-lado="baixo">agulha de duas pontas<small>gasta quatro vezes menos vacina</small></p>
+        <p class="nota" data-em="fr" data-t="1.6" data-lado="esq">vacina seca</p>
+        <p class="nota" data-em="ag" data-t="3.4" data-lado="dir">agulha de duas pontas</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="lado">
         <p class="fala"><time>A ideia que mudou tudo</time>Vacinar toda a gente era impossível. Em vez disso: encontrar cada doente e vacinar todos à sua volta, para fechar o cerco ao vírus.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.6"><b>Vacinação em anel</b>Em vez de vacinar um país inteiro, vacina-se toda a gente à volta de cada doente. O vírus fica <em>sem ninguém novo</em> para infetar.</p>
+        <p class="definicao"><b>Vacinação em anel</b>Em vez de vacinar um país inteiro, vacina-se toda a gente à volta de cada doente. O vírus fica <em>sem ninguém novo</em> para infetar.</p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>País a país</time>O vermelho começa a desaparecer do mapa: primeiro as Américas, em 1971, depois a Ásia, em 1975.</p>
@@ -2363,10 +2682,18 @@
       </div>
       <div class="cena" data-step="6">
         <p class="fala"><time>26 de outubro de 1977</time>O último doente do mundo, na Somália. A 8 de maio de 1980, a Assembleia Mundial da Saúde declara a varíola extinta em todo o planeta.</p>
+        <p class="pequena">É a única doença humana alguma vez erradicada.</p>
         <p class="nota" data-em="SO" data-t="1.6" data-lado="dir">Somália<small>o último caso natural</small></p>
-        <p class="nota num" data-em="@dir" data-t="3.6"><b>1980</b>a única doença humana alguma vez erradicada</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h12v12h12v12H30v12H18V30H6V18h12Z"/></svg><b>A vacina</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 40H4Z"/><path d="M24 18v11M24 34v1"/></svg><b>31 países</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>Um plano só</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 5c0 16-4 26-16 33C12 36 8 26 8 10Z"/></svg><b>Fechar o cerco</b></li>
+      <li data-step="6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25l11 11 23-25"/></svg><b>Extinta</b></li>
+    </ol>
   </div>
 </article>
 
@@ -2419,7 +2746,11 @@
 <!-- the 3D board of the world: three.js (kept in the repository), the outlines of the countries, and the board itself -->
 <script src="assets/vendor/three.min.js"></script>
 <script src="mundo-mapa.js"></script>
+<script src="modelos3d.js"></script>
+<script src="estudio3d.js"></script>
 <script src="mundo3d.js"></script>
+<script src="fluxos.js"></script>
+<script src="esquemas.js"></script>
 <script src="crise2008.js"></script>
 <script src="corpo-malha.js"></script>
 <script src="variola3d.js"></script>

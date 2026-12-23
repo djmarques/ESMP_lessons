@@ -11,7 +11,7 @@ const PAI = new Function('return ' + src.match(/const PAISES = (\{[\s\S]*?\n  \}
 const html = fs.readFileSync(process.argv[2] + '/index.html', 'utf8');
 let bad = 0;
 for (const art of html.split('<article').slice(1)) {
-  if (!/class="slide cine tabuleiro m3d"/.test(art)) continue;
+  if (!/class="slide cine tabuleiro m3d( claro)?"/.test(art)) continue;
   const id = art.match(/id="([^"]+)"/)[1], cenas = art.split('<div class="cena"').slice(1);
   if (!CAP[id]) { console.log('NO CHAPTER', id); bad++; continue; }
   if (CAP[id].length !== cenas.length) { console.log('BUILDS', id, CAP[id].length, 'vs scenes', cenas.length); bad++; }

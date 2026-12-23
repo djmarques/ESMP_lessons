@@ -4,7 +4,7 @@
 
    A scene lives in <div class="palco3d" data-cena="NAME"> inside a slide:
 
-     caixa      the «black box» opens: skull → cortex → prefrontal → deep structures
+     caixa      the «black box» opens: stimulus and response → cortex → prefrontal → deep structures
      memoria    how a memory is stored: areas of the cortex, real fibre bundles, the hippocampus, consolidation
      piramidal  two neurons of the cortex: dendrites, spines, cell body, axon; three signals are not enough, seven are
      sinapse    one synapse, very close: vesicles, transmitter, receptors, sodium coming in
@@ -28,15 +28,20 @@
    Anatomy is real, not drawn: cortex and deep structures (FreeSurfer fsaverage) and skull (BodyParts3D)
    come from cp4/cerebro3d-dados.js, the fibre bundles (HCP1065 tractography atlas) from neuro-feixes.js;
    all in millimetres of the MNI305 template (x → right, y → front, z → up). The firing of the «neurons»,
-   the pyramidal cells, the synapse, the membrane, the sea slug, the animals, the people and Kolb's ring are models.
+   the pyramidal cells, the synapse, the membrane, the sea slug, the animals, the people and the four scenes of Kolb's cycle are models.
 
    How scenes follow the lesson: app.js puts the classes ge1, ge2… on the slide as the teacher
    clicks («step is at least n»). Every frame a scene reads the step and eases towards what
    that step shows, so going back, or opening the slide at any step, always works.
-   Buttons and sliders are plain HTML in the slide (data-act, data-ctl); captions are the
-   <p data-step> inside .leg3d (over the stage) or .leg3d.fora (under it, when a panel sits beside the stage).
+   Buttons and sliders are plain HTML in the slide (data-act, data-ctl). The message of each step is a
+   <p data-step> inside .leg3d: beside the stage or above it, as <div class="n3-corpo" data-lugar="lado|topo"> says
+   (.leg3d.fora is above a split with a plot).
 
-   Other lessons reuse these scenes and add their own (section 26b): cp4/index.html loads this file for its closing lesson.
+   The light look (22 December 2026): pastel colours (COR), studio light with soft shadows, no background and no
+   floor. Animals, people and objects are in neuro-modelos.js, loaded before this file: each one is a word of the
+   sentence it illustrates.
+
+   Other lessons reuse these scenes and add their own (section 26b): cp4/index.html loads this file for Phineas Gage and for its closing lesson.
 
    Code comments in English; every text students read is in European Portuguese.
    ===================================================================== */
@@ -57,10 +62,13 @@
   /** Millimetres (MNI305: x right, y front, z up) → scene units (y up). */
   const W = p => new T.Vector3(p[0] * S, p[2] * S, -p[1] * S);
   const COR = {
-    tecido: 0xD7B2A4, osso: 0xE9E0C9, prefrontal: 0xB8501C, cerebelo: 0x9C7E9A, tronco: 0xA7B0B8,
-    talamo: 0xF2C14E, hipocampo: 0xC57BA6, amigdala: 0xE0603A, sinal: 0xFFE28A, laranja: 0xF0A673, azul: 0x7FB0D0, creme: 0xF6F3EC,
+    tecido: 0xE6BDB0, osso: 0xF0E7D3, prefrontal: 0xE08D5F, cerebelo: 0xCDAFCB, tronco: 0xBAC6CF,
+    talamo: 0xEFC75E, hipocampo: 0xCB86B3, amigdala: 0xDC6B55, sinal: 0xE0731A, laranja: 0xEBA377, azul: 0x86AED0, creme: 0xF7F1E4,
+    navy: 0x22384C, verde: 0x97BF92, ceu: 0x9FCBE0, rosa: 0xE3A3B4, lilas: 0xB39FD2, madeira: 0xC9A980,
   };
-  const mat = (color, extra) => new T.MeshStandardMaterial(Object.assign({ color, roughness: 0.7, metalness: 0, transparent: true }, extra || {}));
+  const mat = (color, extra) => new T.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0, transparent: true, envMapIntensity: 0.7 }, extra || {}));
+  /** Painted or varnished material: a thin clear layer over the colour, which catches the light like real plastic, skin or lacquer. */
+  const laca = (color, extra) => new T.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.22, transparent: true, envMapIntensity: 0.75 }, extra || {}));
 
   /* ---------- 1. Decoding the anatomy (same format as cp4/cerebro3d.js) ---------- */
   function bytes(b64) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
@@ -74,7 +82,7 @@
     g.setAttribute('position', new T.BufferAttribute(pos, 3));
     g.setIndex(new T.BufferAttribute(m.i32 ? new Uint32Array(bytes(m.i)) : new Uint16Array(bytes(m.i)), 1));
     g.computeVertexNormals(); g.computeBoundingBox();
-    if (m.lobe) g.userData = { flag: new Uint8Array(bytes(m.flag)), sulc: new Int8Array(bytes(m.sulc)) };
+    if (m.lobe) g.userData = { lobe: new Uint8Array(bytes(m.lobe)), flag: new Uint8Array(bytes(m.flag)), sulc: new Int8Array(bytes(m.sulc)) };
     return (geoCache[name] = g);
   }
   /** Middle of a mesh, in millimetres (where its label and its signals go). */
@@ -97,7 +105,7 @@
   function buildHead() {
     const group = new T.Group(); group.rotation.x = -Math.PI / 2; group.scale.setScalar(S);
     const h = { group, cortex: [], mats: {} };
-    h.mats.cortex = mat(0xffffff, { vertexColors: true, roughness: 0.62 });
+    h.mats.cortex = laca(0xffffff, { vertexColors: true, roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.4 });      // moist, like real tissue
     for (const side of ['lh', 'rh']) {
       const g = geometry(side).clone(); g.userData = geometry(side).userData;
       g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.getAttribute('position').count * 3), 3));
@@ -118,7 +126,8 @@
     return h;
   }
   /**
-   * Colour the cortex. `base(prefrontal)` gives the colour of the tissue ([r, g, b], 0…1; null = natural);
+   * Colour the cortex. `base(prefrontal, lobe, lesion)` gives the colour of the tissue ([r, g, b], 0…1; null = natural):
+   * prefrontal = is it prefrontal cortex, lobe = its number (see cp4/cerebro3d.js), lesion = was it destroyed by Gage's bar;
    * `glows` is a list of { c: [x, y, z] mm, r: radius mm, a: strength 0…1, cor: [r, g, b] } that light up
    * the cortex around a point (activity). Folds are shaded from the depth map, as on a real brain.
    */
@@ -129,7 +138,7 @@
     for (const m of h.cortex) {
       const g = m.geometry, pos = g.getAttribute('position').array, col = g.getAttribute('color'), u = g.userData, n = col.count;
       for (let i = 0; i < n; i++) {
-        let c = (base && base((u.flag[i] & 1) === 1)) || TECIDO;
+        let c = (base && base((u.flag[i] & 1) === 1, u.lobe[i], (u.flag[i] & 2) === 2)) || TECIDO;
         let r = c[0], gg = c[1], b = c[2];
         if (glows) for (const gl of glows) {
           if (gl.a < 0.01) continue;
@@ -137,7 +146,7 @@
           const k = gl.a * Math.exp(-(dx * dx + dy * dy + dz * dz) / (gl.r * gl.r));
           if (k > 0.01) { r += (gl.cor[0] - r) * k; gg += (gl.cor[1] - gg) * k; b += (gl.cor[2] - b) * k; }
         }
-        const shade = 1 - 0.38 * clamp((u.sulc[i] / 127 + 0.25) / 1.1);
+        const shade = 1 - 0.46 * clamp((u.sulc[i] / 127 + 0.25) / 1.1);
         col.setXYZ(i, r * shade, gg * shade, b * shade);
       }
       col.needsUpdate = true;
@@ -170,20 +179,43 @@
       shared = new T.WebGLRenderer({ antialias: true, alpha: true, stencil: true });
       shared.localClippingEnabled = true;                              // the cortex scene cuts the brain with a plane
       shared.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      shared.shadowMap.enabled = true; shared.shadowMap.type = T.PCFSoftShadowMap;
       shared.domElement.className = 'c3d';
       // if the graphics card resets, let the browser give the context back instead of leaving a dead canvas
       shared.domElement.addEventListener('webglcontextlost', e => e.preventDefault());
     } catch (e) { shared = null; }
     return shared;
   }
+  /** A white studio with bright panels, seen only as reflections on the pieces: it is what makes them look solid. Built once. */
+  let studio = null;
+  function studioLight(renderer) {
+    if (studio) return studio;
+    const room = new T.Scene(), plain = (r, g, b, side) => new T.MeshBasicMaterial({ color: new T.Color(r, g, b), side });
+    room.add(new T.Mesh(new T.BoxGeometry(20, 12, 20), plain(0.42, 0.41, 0.39, T.BackSide)));
+    for (const [w, h, k, x, y, z] of [[8, 8, 1.7, 0, 5.8, 0], [4, 7, 4.2, -9, 2, 4], [3, 6, 2.2, 9, 2, -3], [8, 2, 1.8, 0, 3, -9]]) { const p = new T.Mesh(new T.PlaneGeometry(w, h), plain(k, k * 0.98, k * 0.94, T.DoubleSide)); p.position.set(x, y, z); p.lookAt(0, 0, 0); room.add(p); }
+    const pm = new T.PMREMGenerator(renderer); studio = pm.fromScene(room, 0.03).texture; pm.dispose();
+    return studio;
+  }
   function makeStage(box, update) {
     const slide = box.closest('.slide'), renderer = sharedRenderer();
     if (!renderer) { box.classList.add('sem-3d'); return null; }
     const canvas = renderer.domElement;
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 0.05, 400);
-    scene.add(new T.HemisphereLight(0xffffff, 0x2a3540, 1.5));
-    const key = new T.DirectionalLight(0xfff0dc, 2.2); key.position.set(-4, 6, 6); scene.add(key);
-    const rim = new T.DirectionalLight(0x9ec3e6, 1.1); rim.position.set(4, 3, -6); scene.add(rim);
+    scene.environment = studioLight(renderer);
+    scene.add(new T.HemisphereLight(0xffffff, 0xD9CDBB, 0.95));
+    const key = new T.DirectionalLight(0xFFF3E2, 1.9); key.position.set(-4, 7, 6); scene.add(key);
+    const rim = new T.DirectionalLight(0xDCEBF5, 0.6); rim.position.set(4, 3, -6); scene.add(rim);
+    /**
+     * The pieces of `world` stand on the page: they throw a soft shadow on it, and on one another. There is no floor to see.
+     * r = half the width of the area with shadows (scene units), y = the height of the page.
+     */
+    function ground(world, r, y) {
+      world.traverse(o => { if (o.isMesh && !o.material.isMeshBasicMaterial && !o.material.isShaderMaterial && !(o.material.opacity < 0.6)) o.castShadow = o.receiveShadow = true; });
+      key.castShadow = true; key.position.set(-r * 0.7, r * 1.5, r * 0.9); key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+      Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.5, far: r * 4 }); key.shadow.camera.updateProjectionMatrix();
+      const page = new T.Mesh(new T.PlaneGeometry(160, 160), new T.ShadowMaterial({ color: 0x4A4438, opacity: 0.22 })); page.rotation.x = -Math.PI / 2; page.position.y = y || 0; page.receiveShadow = true; scene.add(page);
+      return page;
+    }
     const labels = [], p = new T.Vector3(), tip = new T.Vector3(), SVG = 'http://www.w3.org/2000/svg';
     let arrows = null;
     /**
@@ -209,9 +241,9 @@
     function resize() {
       if (!mine()) return;                                              // a hidden stage must not resize the canvas another slide is using
       width = box.clientWidth || 1; height = box.clientHeight || 1; renderer.setSize(width, height, false); camera.aspect = width / height;
-      // the caption covers the bottom of the stage: the picture is drawn a little higher than the middle
-      // (data-dy replaces that 14%; data-dx="0.2" moves the picture 20% of the width to the left, away from a card on the right, except on phones)
-      const dy = box.dataset.dy !== undefined ? Number(box.dataset.dy) : box.querySelector('.leg3d') ? 0.14 : 0;
+      // data-dy="0.1" draws the picture 10% higher than the middle; data-dx="0.2" moves it 20% of the width to the left,
+      // away from a card on the right (except on phones). The message is outside the stage, so most scenes need neither.
+      const dy = Number(box.dataset.dy || 0);
       camera.setViewOffset(width, height, width * Number(box.dataset.dx || 0) * (width < 700 ? 0 : 1), height * dy, width, height); camera.updateProjectionMatrix();
     }
     const currentStep = () => { let k = 0; while (slide.classList.contains('ge' + (k + 1))) k++; return k; };
@@ -222,17 +254,18 @@
       const s = currentStep();
       if (s !== step) {
         step = s; stepAt = time;
-        // an element with data-em="2 3" is shown only in steps 2 and 3 (cards and plots laid over the stage)
-        box.querySelectorAll('[data-em]').forEach(el => el.classList.toggle('agora', el.dataset.em.split(' ').includes(String(s))));
+        // an element with data-em="2 3" is shown only in steps 2 and 3 (cards and plots over the stage or in the column beside it)
+        slide.querySelectorAll('.n3-corpo [data-em], .palco3d [data-em]').forEach(el => el.classList.toggle('agora', el.dataset.em.split(' ').includes(String(s))));
       }
       update(step, dt, time / 1000, (time - stepAt) / 1000);
       renderer.render(scene, camera);
       for (const item of labels) {
         item.target.getWorldPosition(p); p.project(camera);
-        const shown = item.when(step) && p.z < 1, ly = ((1 - p.y) / 2) * height; let lx = ((p.x + 1) / 2) * width;
+        const shown = item.when(step) && p.z < 1; let ly = ((1 - p.y) / 2) * height, lx = ((p.x + 1) / 2) * width;
         item.el.classList.toggle('visivel', shown);
-        const w = item.aim ? item.el.offsetWidth : 0, h = item.aim ? item.el.offsetHeight : 0, c = item.el.classList;
-        if (item.aim && !c.contains('lado') && w < width - 8) lx = clamp(lx, w / 2 + 4, width - w / 2 - 4);   // a label with an arrow never leaves the stage sideways
+        const w = shown || item.aim ? item.el.offsetWidth : 0, h = item.aim ? item.el.offsetHeight : 0, c = item.el.classList;
+        if (!c.contains('lado') && !c.contains('livre') && w && w < width - 8 && (item.aim || (lx > -20 && lx < width + 20))) lx = clamp(lx, w / 2 + 4, width - w / 2 - 4);   // a label is never cut by the edge of the picture (class «livre»: it may be)
+        if (item.aim && !c.contains('livre')) ly = c.contains('baixo') ? clamp(ly, 0, height - 1.2 * h - 2) : clamp(ly, h + 3, height - 3);
         item.el.style.transform = `translate(-50%, -100%) translate(${lx}px, ${ly}px)`;
         if (!item.aim) continue;
         // the arrow: from the edge of the label nearest to the place, to the place itself
@@ -256,7 +289,7 @@
     const ctl = name => { const el = slide.querySelector(`[data-ctl="${name}"]`); return el ? Number(el.value) : 0; };
     /** Run fn when a button of this slide (data-act="name") is pressed. */
     const on = (name, fn) => slide.querySelectorAll(`[data-act="${name}"]`).forEach(b => b.addEventListener('click', fn));
-    return { scene, camera, label, slide, ctl, on, box, pixels: () => height * renderer.getPixelRatio() };
+    return { scene, camera, label, slide, ctl, on, box, ground, pixels: () => height * renderer.getPixelRatio() };
   }
   /**
    * Camera that eases towards shots[step] = { at, from } (already in scene units), with a slow sway.
@@ -309,19 +342,26 @@
   /* ---------- 5. caixa: the black box opens ---------- */
   SCENES.caixa = box => {
     if (!D) return box.classList.add('sem-3d');
-    const head = buildHead(); let painted = -1;
+    const head = buildHead(), black = MOD.caixaNegra(3.9); let painted = -1, open = 0;
+    head.osso.forEach(m => (m.visible = false)); black.position.y = 0.35;
+    // what goes in and what comes out: two arrows, one on each side of the box
+    const flow = [-1, 1].map(s => { const m = laca(s < 0 ? COR.azul : COR.laranja), g = new T.Group(), tip = new T.Mesh(new T.ConeGeometry(0.3, 0.6, 28), m), rod = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 1.1, 20), m); rod.rotation.z = Math.PI / 2; tip.rotation.z = -Math.PI / 2; tip.position.x = 0.8; g.add(rod, tip); g.position.set(s * 3.2, 0.35, 0); return { g, m, s }; });
     const stage = makeStage(box, (step, dt, time) => {
       cam(step, dt, time);
-      fade(head.mats.osso, step === 0 ? 1 : 0, dt, head.osso);
+      // step 0: the box is closed; step 1: its walls fall open and it fades, and the brain was inside
+      open = toward(open, step >= 1 ? 1 : 0, dt, 2.4); black.userData.abre(open); black.userData.mat.opacity = clamp((0.96 - open) * 5); black.visible = open < 0.96;
+      for (const o of flow) { o.m.opacity = toward(o.m.opacity, step === 0 ? 1 : 0, dt, 5); o.g.visible = o.m.opacity > 0.02; o.g.position.x = o.s * 3.2 + Math.sin(time * 2.4) * 0.12; }
+      head.group.visible = step >= 1;
       fade(head.mats.cortex, step >= 3 ? 0.1 : 1, dt, head.cortex);
       for (const k of ['talamo', 'hipocampo', 'amigdala']) fade(head.mats[k], step >= 3 ? 1 : 0, dt, head[k]);
       const want = step === 2 ? 1 : 0;
       if (want !== painted) { painted = want; paint(head, want ? pf => (pf ? rgb(COR.prefrontal) : null) : null); }
     });
     if (!stage) return;
-    stage.scene.add(head.group);
-    const cam = director(stage.camera, shotsMm([[[0, -5, 2], [-460, 460, 100]], [[0, -15, 26], [-370, 215, 100]], [[0, 5, 20], [-215, 385, 100]], [[0, -30, 2], [-350, -25, 25]]]));
-    stage.label('<b>caixa negra</b>só se vê o que entra e o que sai', head.anchor([0, 0, 70]), s => s === 0);
+    stage.scene.add(head.group, black, ...flow.map(o => o.g));
+    const cam = director(stage.camera, shotsMm([[[0, 0, 24], [-235, -700, 260]], [[0, -15, 26], [-370, 215, 100]], [[0, 5, 20], [-215, 385, 100]], [[0, -30, 2], [-350, -25, 25]]]));
+    stage.label('<b>caixa negra</b>o que se passa lá dentro?', spot(black, 0, 2.5, 0), s => s === 0, 'conceito');
+    stage.label('<b>estímulo</b>o que entra', spot(flow[0].g, 0, 0.7, 0), s => s === 0); stage.label('<b>resposta</b>o que sai', spot(flow[1].g, 0, 0.7, 0), s => s === 0);
     stage.label('<b>córtex</b>2 a 4 mm de espessura', head.anchor([-35, -10, 78]), s => s === 1);
     stage.label('<b>córtex pré-frontal</b>planear, decidir, travar impulsos', head.anchor([-22, 62, 30]), s => s === 2);
     const at = (name, dz) => { const c = centre(name); return head.anchor([c[0], c[1], c[2] + dz]); };
@@ -344,10 +384,13 @@
   /** Rises in the first quarter, holds until x = 1, then dies away (the shape of a burst of activity). */
   const burst = x => x < 0 ? 0 : x < 0.25 ? x / 0.25 : x < 1 ? 1 : Math.exp(-(x - 1) * 2.6);
 
+  /** The animals, people and objects (neuro-modelos.js). Every function of MOD makes one model. */
+  const MOD = window.NEURO_MODELOS ? window.NEURO_MODELOS({ T, mat, laca, V, ball, lcg, clamp }) : null;
+
   /* ---------- 7. Real fibre bundles (neuro-feixes.js) and paths drawn the same way ---------- */
   const FX = window.NEURO_FEIXES;
   const FIBRE_VS = 'attribute float u; varying float vu; void main(){ vu = u; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
-  const FIBRE_FS = 'uniform vec3 cor; uniform float base, pulso, forca; varying float vu; void main(){ float d = (vu - pulso) / 0.13; float p = forca * exp(-d * d); gl_FragColor = vec4(mix(cor, vec3(1.0, 0.95, 0.72), clamp(p, 0.0, 1.0)), base + p); }';
+  const FIBRE_FS = 'uniform vec3 cor; uniform float base, pulso, forca; varying float vu; void main(){ float d = (vu - pulso) / 0.13; float p = forca * exp(-d * d); gl_FragColor = vec4(mix(cor, vec3(0.86, 0.36, 0.07), clamp(p, 0.0, 1.0)), min(1.0, base * 1.25 + p)); }';
   /**
    * Thin lines (millimetres) on which a pulse of light can travel. `lines` = array of arrays of [x, y, z].
    * Returns { obj, u, first, last }: u.base = how visible the fibres are at rest; u.pulso = where the pulse is
@@ -361,7 +404,7 @@
       for (let i = 0; i < l.length - 1; i++) for (let e = 0; e < 2; e++) { const p = l[i + e]; pos[j * 3] = p[0]; pos[j * 3 + 1] = p[1]; pos[j * 3 + 2] = p[2]; u[j++] = (i + e) / (l.length - 1); }
     }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('u', new T.BufferAttribute(u, 1));
-    const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: FIBRE_VS, fragmentShader: FIBRE_FS,
+    const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: FIBRE_VS, fragmentShader: FIBRE_FS,
       uniforms: { cor: { value: new T.Color(color) }, base: { value: 0 }, pulso: { value: -1 }, forca: { value: 0 } } });
     const obj = new T.LineSegments(g, m); obj.renderOrder = 6; obj.frustumCulled = false; parent.add(obj);
     return { obj, u: m.uniforms, first, last };
@@ -406,10 +449,10 @@
       cloud.pos = new Float32Array(P); cloud.rate = new Float32Array(n); cloud.glow = new Float32Array(n);
       g.setAttribute('position', new T.BufferAttribute(cloud.pos, 3));
       cloud.attr = new T.BufferAttribute(cloud.glow, 1); cloud.attr.setUsage(T.DynamicDrawUsage); g.setAttribute('glow', cloud.attr);
-      cloud.mat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-        uniforms: { px: { value: 6 }, size: { value: size || 1 }, dim: { value: 0.07 }, alpha: { value: 1 } },
+      cloud.mat = new T.ShaderMaterial({ transparent: true, depthWrite: false,
+        uniforms: { px: { value: 6 }, size: { value: size || 1 }, dim: { value: 0.16 }, alpha: { value: 1 } },
         vertexShader: 'attribute float glow; uniform float px, size; varying float vg; void main(){ vg = glow; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = max(1.3, size * (1.0 + 1.5 * glow) * px / -mv.z); gl_Position = projectionMatrix * mv; }',
-        fragmentShader: 'uniform float dim, alpha; varying float vg; void main(){ vec2 d = gl_PointCoord - 0.5; float r = dot(d, d); if (r > 0.25) discard; vec3 c = mix(vec3(0.40, 0.56, 0.78), vec3(1.0, 0.78, 0.34), vg); gl_FragColor = vec4(c, alpha * (dim + (0.8 - dim) * vg) * (1.0 - r * 4.0)); }' });
+        fragmentShader: 'uniform float dim, alpha; varying float vg; void main(){ vec2 d = gl_PointCoord - 0.5; float r = dot(d, d); if (r > 0.25) discard; vec3 c = mix(vec3(0.44, 0.60, 0.74), vec3(0.88, 0.40, 0.08), min(1.0, vg * 1.6)); gl_FragColor = vec4(c, alpha * (dim + (0.95 - dim) * vg) * (1.0 - r * 4.0)); }' });
       cloud.obj = new T.Points(g, cloud.mat); cloud.obj.renderOrder = 7; cloud.obj.frustumCulled = false; parent.add(cloud.obj);
     };
     /** Points of a group within reach of a centre, with a weight that falls with distance: { idx, w }. */
@@ -536,7 +579,7 @@
       const rad = makePath(head.group, [16 * s, -27, -5], [44 * s, -20, 8], 46, 9, 0x8FC4E8, 4);         // thalamus → auditory cortex (simplified path)
       fibres.push({ f: nerve, from: 1, to: 12.5, every: 2.2 }, { f: rad, from: 8.5, to: 20, every: 3 });
       for (let k = 0; k < 3; k++) {                                                                      // three arcs of sound outside each ear
-        const sp = new T.Sprite(new T.SpriteMaterial({ map: arcTexture(), color: 0xFFE28A, transparent: true, opacity: 0, depthTest: false }));
+        const sp = new T.Sprite(new T.SpriteMaterial({ map: arcTexture(), color: COR.sinal, transparent: true, opacity: 0, depthTest: false }));
         sp.position.set((84 + k * 10) * s, -20, -36); sp.scale.set(9 + k * 3, 18 + k * 6, 1); sp.renderOrder = 8; head.group.add(sp); waves.push({ sp, k, s });
       }
     }
@@ -571,7 +614,7 @@
   /* ---------- 10. medir: EEG and fMRI; som: a sound followed through thousands of neurons, with the spikes of the model plotted beside ---------- */
   SCENES.medir = box => {
     if (!D) return box.classList.add('sem-3d');
-    const head = buildHead(), eeg = box.querySelector('canvas.eeg'), real = (name, hint) => head.anchor(onMesh(name, hint));
+    const head = buildHead(), eeg = box.closest('.slide').querySelector('canvas.eeg'), real = (name, hint) => head.anchor(onMesh(name, hint));
     head.cerebelo.forEach(m => (m.visible = false));
     for (const k of ['tronco', 'talamo', 'amigdala', 'hipocampo']) head.mats[k].depthWrite = false;
     // electrodes: points on the skull, found by shooting rays outwards from the middle of the head
@@ -605,7 +648,7 @@
       } else if (painted) { paint(head, null); painted = ''; }
       if (eeg) {
         eeg.style.opacity = step === 0 ? 1 : 0; eegT += dt;
-        const g = eeg.getContext('2d'); g.clearRect(0, 0, eeg.width, eeg.height); g.strokeStyle = '#F0A673'; g.lineWidth = 2;
+        const g = eeg.getContext('2d'); g.clearRect(0, 0, eeg.width, eeg.height); g.strokeStyle = '#C8642F'; g.lineWidth = 2;
         for (let r = 0; r < 4; r++) { g.beginPath(); for (let x = 0; x < eeg.width; x += 2) { const t = time - (eeg.width - x) * 0.012, y = 18 + r * 30 - Math.sin(t * 2 * Math.PI * 0.9 + r * 0.25) * 9 + Math.sin(t * 31 + r * 2) * 2.5 + Math.sin(t * 57 + r) * 1.5; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
       }
     });
@@ -744,7 +787,7 @@
     });
     if (!stage) return;
     stage.scene.add(head.group);
-    const cam = director(stage.camera, shotsMm([[[0, -14, 22], [-400, 120, 70]], [[0, -14, 30], [-480, 40, 90]]]));
+    const cam = director(stage.camera, shotsMm([[[0, -14, 14], [-300, 90, 55]], [[0, -14, 20], [-350, 30, 66]]]));
     const hipReal = head.anchor(onMesh('hipocampo_e'));
     stage.label('<b>hipocampo</b>um de cada lado, dentro do lobo temporal', head.anchor([-40, 118, -8]), s => s === 0, '', hipReal);
     stage.label('fórnix: a saída do hipocampo', head.anchor([-10, -96, 30]), s => s === 0, 'peq', head.anchor([-6, -24, 16]));
@@ -857,7 +900,7 @@
     const world = new T.Group(), A = makePyramidal(0x7FB0D0, 5), B = makePyramidal(0xF0A673, 23);
     A.group.position.set(-2.7, 0.2, 0); B.group.position.set(2.5, -0.1, 0); world.add(A.group, B.group);
     // the cortex around them: many more cells, far away and out of focus
-    const far = new T.InstancedMesh(new T.ConeGeometry(0.3, 0.7, 8), mat(0x3B4A57, { opacity: 0.55 }), 46), M4 = new T.Matrix4(), rnd = lcg(9);
+    const far = new T.InstancedMesh(new T.ConeGeometry(0.3, 0.7, 8), mat(0xC3CFD8, { opacity: 0.45 }), 46), M4 = new T.Matrix4(), rnd = lcg(9);
     for (let i = 0; i < 46; i++) { M4.makeTranslation((rnd() - 0.5) * 22, (rnd() - 0.5) * 9, -4 - rnd() * 7); far.setMatrixAt(i, M4); } world.add(far);
     // the axon of A: leaves the base, runs down, and one branch reaches a dendrite of B
     const inB = p => p.clone().add(B.group.position), target = B.spines.map(inB).reduce((best, s) => (s.distanceTo(V(1.2, -0.9, 0.2)) < best.distanceTo(V(1.2, -0.9, 0.2)) ? s : best));
@@ -882,8 +925,7 @@
     });
     if (!stage) return;
     stage.scene.add(world);
-    // the caption covers the lower third of the stage, so every shot is framed for the band above it
-    const cam = director(stage.camera, [{ at: V(-0.2, 0.95, 0), from: V(-0.2, 1.5, 19.5) }, { at: V(-1.6, 1.35, 0), from: V(-1.6, 1.8, 16.5) }, { at: V(-0.8, 0.95, 0), from: V(-0.8, 1.5, 19) }, { at: V(1.5, -0.75, 0), from: V(1.5, -0.4, 8) }], 1.9);
+    const cam = director(stage.camera, [{ at: V(-0.2, 0.75, 0), from: V(-0.2, 1.3, 15.5) }, { at: V(-1.6, 1.2, 0), from: V(-1.6, 1.7, 13.5) }, { at: V(-0.8, 0.75, 0), from: V(-0.8, 1.3, 15.5) }, { at: V(1.5, -0.75, 0), from: V(1.5, -0.4, 7.6) }], 1.9);
     const spot2 = (x, y, z) => spot(world, x, y, z), near = (x, y) => inA(A.spines.reduce((m, q) => (q.distanceTo(V(x, y, 0)) < m.distanceTo(V(x, y, 0)) ? q : m))), left = near(-1.0, 2.3), soma = spot2(-2.95, 0.15);
     stage.label('<b>dendrites</b>recebem sinais de milhares de neurónios', spot2(-6.6, 3.3), s => s === 0, '', spot(world, left.x, left.y, left.z));
     stage.label('<b>espinhas</b>onde chegam os sinais', spot2(-5.9, 3.1), s => s === 1, '', spot(world, inputs[1].x, inputs[1].y, inputs[1].z));
@@ -905,7 +947,7 @@
    */
   function makeSynapse(colA, colB, short) {
     const g = new T.Group(), rnd = lcg(31);
-    const shellA = mat(colA, { opacity: 0.3, depthWrite: false, side: T.DoubleSide }), solidA = mat(colA), shellB = mat(colB, { opacity: 0.34, depthWrite: false, side: T.DoubleSide, emissive: 0xFFD34E, emissiveIntensity: 0 }), solidB = mat(colB);
+    const shellA = mat(colA, { opacity: 0.3, depthWrite: false, side: T.DoubleSide }), solidA = mat(colA), shellB = mat(colB, { opacity: 0.34, depthWrite: false, side: T.DoubleSide, emissive: 0xF2A32C, emissiveIntensity: 0 }), solidB = mat(colB);
     // above: a bulb cut flat underneath (the membrane that faces the cleft), hanging from its axon
     const bulb = new T.Mesh(new T.SphereGeometry(1.5, 40, 24, 0, Math.PI * 2, 0, 2.62), shellA); bulb.position.y = 1.75;
     const faceA = new T.Mesh(new T.CircleGeometry(0.75, 32), mat(colA, { opacity: 0.75, side: T.DoubleSide })); faceA.rotation.x = Math.PI / 2; faceA.position.y = 0.45;
@@ -914,19 +956,19 @@
     const head = new T.Mesh(new T.SphereGeometry(1.3, 40, 24, 0, Math.PI * 2, 0.52, Math.PI - 0.52), shellB); head.position.y = -1.18;
     g.add(head, tube(short ? [V(0, -2.4, 0), V(-0.05, -3.0, 0), V(0, -3.6, 0)] : [V(0, -2.4, 0), V(-0.1, -3.2, 0), V(0.15, -4.4, 0)], 0.24, solidB, 12));
     // receptors: channels across the lower membrane, closed until the transmitter binds
-    const recM = mat(0xF6F3EC, { roughness: 0.4 }), receptors = [[-0.42, 0.1], [0, -0.28], [0.42, 0.1], [-0.18, 0.36], [0.2, 0.4]].map(([x, z]) => {
+    const recM = laca(0xB39FD2), receptors = [[-0.42, 0.1], [0, -0.28], [0.42, 0.1], [-0.18, 0.36], [0.2, 0.4]].map(([x, z]) => {
       const r = new T.Group(); r.position.set(x, -0.08, z);
       const halves = [0, Math.PI].map(a => { const h = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 0.3, 14, 1, false, a + 0.25, Math.PI - 0.5), recM); r.add(h); return h; });
       const plug = ball(0.075, recM); r.add(plug); g.add(r); return { r, halves, plug, x, z };
     });
     // vesicles full of transmitter, and the transmitter itself once it is out
-    const vesM = mat(0xBFEFC2, { opacity: 0.9 }), vesicles = Array.from({ length: 10 }, (_, i) => {
+    const vesM = laca(0xA9D9AE, { opacity: 0.92 }), vesicles = Array.from({ length: 10 }, (_, i) => {
       const home = V((rnd() - 0.5) * 1.5, 0.95 + rnd() * 1.6, (rnd() - 0.5) * 1.1), v = ball(0.19, vesM, home.x, home.y, home.z); g.add(v);
       return { v, home, dock: V((i % 5 - 2) * 0.26, 0.62, ((i / 5 | 0) - 0.5) * 0.4), t: -1 };
     });
-    const bits = makeSparks(g, 80, 0.05, 0x7BE38A).map(s => ({ s, t: -1, from: V(0, 0, 0), to: V(0, 0, 0) }));
+    const bits = makeSparks(g, 80, 0.05, 0x3FA558).map(s => ({ s, t: -1, from: V(0, 0, 0), to: V(0, 0, 0) }));
     // sodium waiting in the cleft; it enters when the receptors open
-    const na = makeSparks(g, 14, 0.065, 0xFF9F2E).map((s, i) => ({ s, home: V((i % 2 ? 1 : -1) * (0.95 + rnd() * 0.5), 0.15 + rnd() * 0.25, (rnd() - 0.5) * 1.2), in: V((rnd() - 0.5) * 1.2, -0.7 - rnd() * 0.9, (rnd() - 0.5) * 0.8), k: 0, rec: receptors[i % 5] }));
+    const na = makeSparks(g, 14, 0.065, 0xE8781E).map((s, i) => ({ s, home: V((i % 2 ? 1 : -1) * (0.95 + rnd() * 0.5), 0.15 + rnd() * 0.25, (rnd() - 0.5) * 1.2), in: V((rnd() - 0.5) * 1.2, -0.7 - rnd() * 0.9, (rnd() - 0.5) * 0.8), k: 0, rec: receptors[i % 5] }));
     const syn = { group: g, bound: 0, charge: 0, full: 24 };       // full = how many molecules on the receptors count as «all of them»
     syn.release = n => vesicles.filter(v => !v.go).slice(0, n).forEach((v, i) => { v.go = true; v.spilt = false; v.t = -i * 0.07; });
     syn.update = (dt, time) => {
@@ -968,7 +1010,7 @@
 
   SCENES.sinapse = box => {
     const world = new T.Group(), syn = makeSynapse(0x7FB0D0, 0xF0A673); world.add(syn.group);
-    const calcium = makeSparks(world, 8, 0.06, 0xCFE6FF), impulse = makeSparks(world, 1, 0.2, COR.sinal)[0];
+    const calcium = makeSparks(world, 8, 0.06, 0x3F7FB0), impulse = makeSparks(world, 1, 0.2, COR.sinal)[0];
     let fired = -1, mv = null, shownMv = '';
     const stage = makeStage(box, (step, dt, time, since) => {
       cam(step, dt, time);
@@ -1006,23 +1048,23 @@
     // the membrane: two layers of lipids, seen from the side; outside the cell is above, the inside of the axon below
     const CH = [[-3.6, 'na', 0], [-2.3, 'k', 0], [-0.6, 'na', 1], [0.7, 'k', 1], [2.4, 'na', 2], [3.7, 'k', 2]];
     const heads = []; for (let x = -5.6; x <= 5.6; x += 0.27) for (let z = -0.95; z <= 0.95; z += 0.27) if (!CH.some(c => Math.abs(c[0] - x) < 0.42 && Math.abs(z) < 0.42)) heads.push([x, z]);
-    for (const y of [0.3, -0.3]) { const inst = new T.InstancedMesh(new T.SphereGeometry(0.115, 10, 8), mat(0xE9D7B8, { roughness: 0.5 }), heads.length); heads.forEach(([x, z], i) => { M4.makeTranslation(x, y, z); inst.setMatrixAt(i, M4); }); world.add(inst); }
-    world.add(box3(11.4, 0.42, 2.1, mat(0xB58E63, { opacity: 0.55 }), 0, 0, 0));
-    const inside = box3(11.4, 3.2, 2.1, mat(0x4A6A8A, { opacity: 0.22, depthWrite: false }), 0, -2.0, 0); world.add(inside);
-    const cold = new T.Color(0x4A6A8A), warm = new T.Color(0xF0A040);
+    for (const y of [0.3, -0.3]) { const inst = new T.InstancedMesh(new T.SphereGeometry(0.115, 10, 8), laca(0xF0DDBD, { roughness: 0.5 }), heads.length); heads.forEach(([x, z], i) => { M4.makeTranslation(x, y, z); inst.setMatrixAt(i, M4); }); world.add(inst); }
+    world.add(box3(11.4, 0.42, 2.1, mat(0xE2C9A4, { opacity: 0.6 }), 0, 0, 0));
+    const inside = box3(11.4, 3.2, 2.1, mat(0xA9C6DC, { opacity: 0.4, depthWrite: false }), 0, -2.0, 0); world.add(inside);
+    const cold = new T.Color(0xA9C6DC), warm = new T.Color(0xF2A45E);
     // channels: sodium (orange) and potassium (violet), each with a gate that closes the pore
-    const COL = { na: 0xF08A3C, k: 0x9C8CFF }, channels = CH.map(([x, kind, group]) => {
+    const COL = { na: 0xF0A56C, k: 0xB4A8EC }, channels = CH.map(([x, kind, group]) => {
       const g = new T.Group(); g.position.set(x, 0, 0); const m = mat(COL[kind], { roughness: 0.45, side: T.DoubleSide });
       const halves = [0, Math.PI].map(a => { const h = new T.Mesh(new T.CylinderGeometry(0.36, 0.3, 1.05, 18, 1, true, a + 0.2, Math.PI - 0.4), m); g.add(h); return h; });
       const gate = ball(0.22, m, 0, -0.1, 0); g.add(gate); world.add(g); return { g, halves, gate, kind, group, x, open: 0 };
     });
     // ions: sodium mostly outside, potassium mostly inside; each one knows the channel it will cross by
     const ions = [];
-    for (const kind of ['na', 'k']) { const sp = makeSparks(world, 46, 0.12, kind === 'na' ? 0xFF9F2E : 0xA99BFF), chs = channels.filter(c => c.kind === kind);
+    for (const kind of ['na', 'k']) { const sp = makeSparks(world, 46, 0.12, kind === 'na' ? 0xE8781E : 0x7A66D8), chs = channels.filter(c => c.kind === kind);
       sp.forEach((s, i) => { const out = kind === 'na' ? i < 40 : i >= 40, side = out ? 1 : -1, home = V((rnd() - 0.5) * 10.6, side * (0.9 + rnd() * 1.9), (rnd() - 0.5) * 1.6);
         const ch = chs.reduce((b, c) => (Math.abs(c.x - home.x) < Math.abs(b.x - home.x) ? c : b)), moves = (kind === 'na') === out && Math.abs(ch.x - home.x) < 1.5 && rnd() < 0.75;
         s.visible = true; ions.push({ s, kind, home, ch, moves, lag: rnd() * 0.3, far: V(ch.x + (rnd() - 0.5) * 1.6, -side * (1.0 + rnd() * 1.5), (rnd() - 0.5) * 1.4), side }); }); }
-    const band = box3(0.9, 3.1, 2.0, new T.MeshBasicMaterial({ color: 0xFFD98A, transparent: true, opacity: 0, depthWrite: false }), 0, -2.0, 0); world.add(band);
+    const band = box3(0.9, 3.1, 2.0, new T.MeshBasicMaterial({ color: 0xF2B45E, transparent: true, opacity: 0, depthWrite: false }), 0, -2.0, 0); world.add(band);
     /* --- the plot beside the stage: the voltage inside the axon, drawn as the cycle goes --- */
     function draw(step, t) {
       if (!plot) return;
@@ -1090,6 +1132,7 @@
     // one group of neurons for each place on the way
     PLACES.forEach((p, a) => { p.c = V(-4.2 + a * 2.8, a % 2 ? 0.9 : -0.7, 0); p.cells = []; p.fire = 0;
       for (let i = 0; i < 11; i++) { const pos = p.c.clone().add(V((rnd() - 0.5) * 1.7, (rnd() - 0.5) * 1.7, (rnd() - 0.5) * 1.5)), m = mat(p.cor, { roughness: 0.45, emissive: p.cor, emissiveIntensity: 0 }), s = ball(0.17, m, pos.x, pos.y, pos.z); world.add(s); const c = { pos, m, s, a, lit: 0 }; cells.push(c); p.cells.push(c); } });
+    if (MOD) PLACES.forEach((p, a) => { const m = MOD[['casa', 'cafe', 'arvore', 'escola'][a]](); m.position.set(p.c.x + (a % 2 ? 0.1 : 0), p.c.y + (a % 2 ? 1.05 : -2.35), 0); m.scale.setScalar(a === 3 ? 0.85 : 1); m.rotation.y = -0.35; world.add(m); p.model = m; });
     // connections: within a group (already there), from one group to the next (weak at first), and a few stray ones
     const edge = (a, b, kind, k) => { const m = mat(0x8A929A, { opacity: 0.5 }), mesh = new T.Mesh(new T.CylinderGeometry(1, 1, a.pos.distanceTo(b.pos), 6), m);
       mesh.position.copy(a.pos).lerp(b.pos, 0.5); mesh.quaternion.setFromUnitVectors(V(0, 1, 0), b.pos.clone().sub(a.pos).normalize()); world.add(mesh); links.push({ a, b, kind, k, mesh, m, show: 0 }); };
@@ -1097,7 +1140,7 @@
       if (a < 3) for (let i = 0; i < 9; i++) edge(p.cells[i], PLACES[a + 1].cells[(i * 4 + a) % 11], 'caminho', a); });
     for (let i = 0; i < 7; i++) edge(PLACES[i % 2 ? 0 : 1].cells[i], PLACES[i % 2 ? 2 : 3].cells[i + 2], 'solta', i);
     const w = [0.12, 0.12, 0.12], sparks = makeSparks(world, 9, 0.09, COR.sinal); let stray = 1, walks = 0, run = null;
-    const grey = new T.Color(0x8A929A), hot = new T.Color(0xFFB45A);
+    const grey = new T.Color(0xB4BEC6), hot = new T.Color(0xE58A4E);
     const report = s => { say(s); if (state) state.textContent = `feito ${walks} ${walks === 1 ? 'vez' : 'vezes'} · ligações a ${Math.round((w[0] + w[1] + w[2]) / 3 * 100)}\u00A0%`; };
     function stageless() { report('Façam o caminho, de casa até à escola.'); }
     slide.querySelector('[data-act="andar"]').addEventListener('click', () => { if (!run) run = { kind: 'andar', t: 0 }; });
@@ -1133,7 +1176,7 @@
         where = Math.min(reach, run.t / 0.9);
         if (run.t > 0.9 * reach + 1.4) { run = null; where = 0; report(reach === 3 ? 'Lembrou-se de tudo: <b>já sabe o caminho</b>.' : reach === 0 ? 'Não veio mais nada: ainda não sabe o caminho.' : `Lembrou-se até ${reach === 1 ? 'ao café' : 'ao jardim'}; depois perdeu-se.`); }
       }
-      for (const p of PLACES) p.fire = toward(p.fire, p.want, dt, 9);
+      for (const p of PLACES) { p.fire = toward(p.fire, p.want, dt, 9); if (p.model) p.model.scale.setScalar((p === PLACES[3] ? 0.85 : 1) * (1 + p.fire * 0.12)); }
       for (const c of cells) { c.lit = Math.random() < PLACES[c.a].fire * dt * 9 ? 1 : Math.max(0, c.lit - dt * 5); c.m.emissiveIntensity = c.lit * 0.9; c.s.scale.setScalar(1 + c.lit * 0.35); }
       links.forEach((l, i) => {
         const goal = l.kind === 'dentro' ? 0.5 : l.kind === 'caminho' ? w[l.k] : 0.18 * stray; l.show = toward(l.show, goal, dt, 5);
@@ -1146,8 +1189,8 @@
     if (!stage) return;
     stage.scene.add(world);
     const cam = director(stage.camera, [{ at: V(0, 0.15, 0), from: V(0, 1.2, 14) }], 1.55);
-    PLACES.forEach((p, a) => stage.label(`<b>${p.nome}</b>`, spot(world, p.c.x + (a % 2 ? 0.9 : 0), p.c.y + (a % 2 ? 1.2 : -1.25), 0), () => true, a % 2 ? '' : 'baixo'));
-    stage.label('<b>disparam juntos → ligam-se</b>', spot(world, 0, 2.7, 0), () => !!run && run.kind === 'andar', 'conceito');
+    PLACES.forEach((p, a) => stage.label(`<b>${p.nome}</b>`, spot(world, p.c.x + (a % 2 ? 1.05 : 0.95), p.c.y + (a % 2 ? 1.75 : -1.7), 0), () => true));
+    stage.label('<b>disparam juntos → ligam-se</b>', spot(world, -2.9, 2.35, 0), () => !!run && run.kind === 'andar', 'conceito');
   };
   /* ---------- 16. lesma: Kandel's sea slug (Aplysia) at three scales: the animal, the circuit, the synapse ---------- */
   /** A canvas painted with blotches, used as skin (and as its relief). */
@@ -1167,7 +1210,7 @@
   SCENES.lesma = box => {
     const slide = box.closest('.slide'), bars = slide.querySelector('.sustos'), say = sayIn(slide);
     const world = new T.Group(), animal = new T.Group(); world.add(animal);
-    const skinTex = blotchTexture('#6E4B3C', '#2E1B17', '#B98F6C', 3), phys = (extra) => new T.MeshPhysicalMaterial(Object.assign({ map: skinTex, bumpMap: skinTex, bumpScale: 0.6, roughness: 0.42, clearcoat: 0.75, clearcoatRoughness: 0.3, transparent: true }, extra));
+    const skinTex = blotchTexture('#A97F68', '#6B4636', '#DDBE9E', 3), phys = (extra) => new T.MeshPhysicalMaterial(Object.assign({ map: skinTex, bumpMap: skinTex, bumpScale: 0.6, roughness: 0.42, clearcoat: 0.75, clearcoatRoughness: 0.3, transparent: true }, extra));
     const skin = phys({}), flap = phys({ color: 0xE9C9B4, side: T.DoubleSide }), mantleM = phys({ color: 0xD9A7A0 }), gillM = mat(0xE98FA0, { roughness: 0.45, side: T.DoubleSide }), fades = [skin, flap, mantleM, gillM];
     /* --- the animal: head to the left, tail to the right, about 5 units long (a real one: some 15 centimetres) --- */
     const wrinkle = (x, z) => 1 + 0.035 * Math.sin(x * 23 + z * 7) + 0.025 * Math.sin(z * 31 - x * 11);
@@ -1186,15 +1229,11 @@
     const gill = new T.Group(); gill.position.set(0.55, 0.86, 0.34); animal.add(gill);
     for (let i = 0; i < 13; i++) { const a = (i - 6) * 0.17, leaf = shaped((x, y, z) => [x * 0.07, y * 0.34 + 0.3, z * 0.035 + 0.05 * Math.sin(y * 6)], gillM); leaf.rotation.set(0.5 + (i % 2) * 0.15, 0, -a); leaf.position.set(Math.sin(a) * 0.55, 0, (i % 3 - 1) * 0.06); gill.add(leaf); }
     const siphon = new T.Mesh(new T.LatheGeometry([[0.13, 0], [0.15, 0.25], [0.19, 0.5], [0.27, 0.66]].map(p => new T.Vector2(p[0], p[1])), 24), phys({ color: 0xD9A7A0, side: T.DoubleSide })); siphon.position.set(1.25, 0.86, 0); siphon.rotation.z = -0.75; animal.add(siphon); fades.push(siphon.material);
-    /* --- the sea floor, a few plants, things drifting in the water --- */
-    const sandTex = blotchTexture('#8D8573', '#5E5848', '#B9B19C', 8); sandTex.repeat.set(7, 7);
-    const sand = new T.Mesh(new T.CircleGeometry(16, 48), new T.MeshStandardMaterial({ map: sandTex, bumpMap: sandTex, bumpScale: 0.5, roughness: 1, color: 0x9FB0AE, transparent: true })); sand.rotation.x = -Math.PI / 2; sand.position.y = 0.02; world.add(sand);
-    const weeds = [[-5.2, -2.2], [-4.6, -2.8], [4.9, -2.4], [5.4, -1.6], [3.2, -3.4]].map(([x, z], i) => { const w = new T.Mesh(new T.PlaneGeometry(0.22, 2.2 + (i % 3) * 0.5, 1, 6), mat(0x4F8F5C, { side: T.DoubleSide, opacity: 0.9 })); w.geometry.translate(0, 1.2, 0); w.position.set(x, 0, z); world.add(w); return w; });
-    const drift = makeSparks(world, 40, 0.025, 0xCFE8E8); const dr = lcg(12); drift.forEach(d => { d.userData.p = V((dr() - 0.5) * 14, dr() * 5, (dr() - 0.5) * 6); d.visible = true; d.material.opacity = 0.35; d.material.depthTest = true; });
-    const rod = new T.Group(); rod.add(new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 2.6, 8), mat(0xDDE6E8, { opacity: 0.8 }))); rod.add(ball(0.06, mat(0xF6F3EC), 0, -1.3, 0)); rod.rotation.z = -0.45; world.add(rod);
+    /* --- the glass rod that touches the siphon --- */
+    const rod = new T.Group(); rod.add(new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 2.6, 8), laca(0x86AED0))); rod.add(ball(0.075, laca(COR.laranja), 0, -1.3, 0)); rod.rotation.z = -0.45; world.add(rod);
     /* --- the circuit of the reflex, inside the animal: one sensory neuron, one motor neuron (schematic) --- */
     const circuit = new T.Group(); world.add(circuit);
-    const blue = mat(0x8FC4E8, { emissive: 0x8FC4E8, emissiveIntensity: 0.25 }), orange = mat(0xF0A040, { emissive: 0xF0A040, emissiveIntensity: 0.25 }), bag = mat(0xF2C14E, { opacity: 0.22, depthWrite: false });
+    const blue = laca(0x5F98C2), orange = laca(0xE8914A), bag = mat(0xF2C97A, { opacity: 0.22, depthWrite: false });
     const SYN = V(-0.52, 0.5, 0.05), sensPts = [V(1.55, 1.25, 0), V(1.2, 0.8, 0.05), V(0.5, 0.5, 0.12), V(-0.25, 0.52, 0.1), SYN.clone().add(V(0.06, 0.02, 0))], motPts = [SYN.clone().add(V(-0.06, -0.02, 0)), V(-0.75, 0.42, 0), V(-0.4, 0.62, 0.22), V(0.2, 0.74, 0.32), V(0.55, 0.9, 0.34)];
     const sensC = new T.CatmullRomCurve3(sensPts), motC = new T.CatmullRomCurve3(motPts);
     circuit.add(tube(sensPts, 0.025, blue, 40), ball(0.1, blue, -0.25, 0.52, 0.1), tube(motPts, 0.03, orange, 40), ball(0.13, orange, -0.75, 0.42, 0));
@@ -1204,13 +1243,13 @@
     const pulses = makeSparks(circuit, 2, 0.07, COR.sinal);
     /* --- the synapse between the two, hugely magnified --- */
     const LENS = V(-0.7, 2.75, 1.2), LR = 2.0, SC = 0.47;
-    const syn = makeSynapse(0x8FC4E8, 0xF0A040, true); syn.full = 64; syn.group.position.copy(LENS).add(V(0, -0.14, 0)); world.add(syn.group);
-    const glass = new T.Mesh(new T.CircleGeometry(1, 64), new T.MeshBasicMaterial({ color: 0x0E2730, transparent: true, depthWrite: false })); glass.position.copy(LENS).add(V(0, 0, -0.9)); world.add(glass);
-    const zoomM = new T.MeshBasicMaterial({ color: 0xF6F3EC, transparent: true }), zoomLine = new T.Group(); world.add(zoomLine);
+    const syn = makeSynapse(COR.azul, COR.laranja, true); syn.full = 64; syn.group.position.copy(LENS).add(V(0, -0.14, 0)); world.add(syn.group);
+    const glass = new T.Mesh(new T.CircleGeometry(1, 64), new T.MeshBasicMaterial({ color: 0xFDFCF8, transparent: true, depthWrite: false })); glass.position.copy(LENS).add(V(0, 0, -0.9)); world.add(glass);
+    const zoomM = new T.MeshBasicMaterial({ color: COR.navy, transparent: true }), zoomLine = new T.Group(); world.add(zoomLine);
     for (const side of [-1, 1]) zoomLine.add(tube([SYN, LENS.clone().add(V(side * LR * 0.72, -LR * 0.69, -0.9))], 0.01, zoomM, 4));       // the two lines of a magnifier call-out
-    const lens = new T.Mesh(new T.TorusGeometry(1, 0.012, 8, 64), new T.MeshBasicMaterial({ color: 0xF6F3EC, transparent: true })); world.add(lens);
+    const lens = new T.Mesh(new T.TorusGeometry(1, 0.012, 8, 64), new T.MeshBasicMaterial({ color: COR.navy, transparent: true })); world.add(lens);
     /* --- what the class does --- */
-    let n = 0, boost = 1, touchT = 9, r = 0, shown = 0, see = 0, micro = 0, shockT = 9;
+    let n = 0, boost = 1, touchT = 9, r = 0, shown = 0, see = 0, micro = 0, shockT = 9, page = null;
     const response = k => Math.max(0.07, Math.pow(0.7, k - 1));                 // illustrative: about 30% less on each touch
     function bar(cls) { if (!bars) return; const b = document.createElement('span'); b.className = cls; b.style.setProperty('--h', Math.round(Math.min(1, r) * 100) + '%'); b.dataset.n = cls === 'apito' ? 'choque' : n + '.º'; bars.append(b); if (bars.children.length > 10) bars.firstChild.remove(); }
     slide.querySelector('[data-act="tocar"]').addEventListener('click', () => {
@@ -1221,7 +1260,7 @@
     });
     slide.querySelector('[data-act="choque"]').addEventListener('click', () => { boost = 1.7; n = 0; shockT = 0; som.choque(); say('Choque na cauda! Agora toca outra vez no sifão.'); });
     slide.querySelector('[data-act="repor"]').addEventListener('click', () => { n = 0; boost = 1; r = 0; if (bars) bars.innerHTML = ''; say('Descansou umas horas: a resposta volta ao início. Toca no sifão.'); });
-    const tail = makeSparks(world, 1, 0.3, 0xFFF1A8)[0];
+    const tail = makeSparks(world, 1, 0.3, 0xF2A32C)[0];
     const stage = makeStage(box, (step, dt, time) => {
       cam(step, dt, time); touchT += dt; shockT += dt;
       // the touch, and the gill pulling in (less each time)
@@ -1231,20 +1270,18 @@
       tail.visible = shockT < 0.5; if (tail.visible) { tail.position.set(2.5, 0.4, 0); tail.material.opacity = 1 - shockT * 2; }
       // inside: the same signal in the sensory neuron every time; a weaker one in the motor neuron as the synapse weakens
       see = toward(see, step >= 1 ? 1 : 0, dt, 3); micro = toward(micro, step >= 2 ? 1 : 0, dt, 2.5);
-      const bodyA = lerp(1, 0.2, see) * lerp(1, 0.6, micro); fades.forEach(m => { m.opacity = bodyA; m.depthWrite = bodyA > 0.9; }); sand.material.opacity = lerp(1, 0.35, micro);
+      const bodyA = lerp(1, 0.2, see) * lerp(1, 0.6, micro); fades.forEach(m => { m.opacity = bodyA; m.depthWrite = bodyA > 0.9; }); if (page) page.material.opacity = 0.22 * bodyA;
       circuit.visible = see > 0.02; circuit.scale.setScalar(1); [blue, orange].forEach(m => { m.opacity = see * lerp(1, 0.55, micro); }); bag.opacity = 0.22 * see * (1 - micro);
       const k1 = (touchT - 0.25) / 0.45, k2 = (touchT - 0.75) / 0.4;
       pulses[0].visible = see > 0.5 && k1 > 0 && k1 < 1; if (pulses[0].visible) pulses[0].position.copy(sensC.getPoint(k1));
       pulses[1].visible = see > 0.5 && k2 > 0 && k2 < 1; if (pulses[1].visible) { pulses[1].position.copy(motC.getPoint(k2)); pulses[1].scale.setScalar(0.35 + Math.min(1.2, r)); }
       // the magnified synapse grows out of the point where the two neurons meet
       const sc = 0.001 + SC * ease(micro); syn.group.scale.setScalar(sc); syn.group.visible = micro > 0.02; syn.update(dt, time);
-      zoomLine.visible = lens.visible = glass.visible = micro > 0.05; zoomM.opacity = micro * 0.8; glass.material.opacity = micro * 0.88; lens.material.opacity = micro;
+      zoomLine.visible = lens.visible = glass.visible = micro > 0.05; zoomM.opacity = micro * 0.8; glass.material.opacity = micro * 0.94; lens.material.opacity = micro;
       lens.position.copy(LENS); lens.scale.setScalar(LR * ease(micro)); glass.scale.setScalar(LR * ease(micro)); lens.quaternion.copy(stage.camera.quaternion); glass.quaternion.copy(stage.camera.quaternion);
-      weeds.forEach((w, i) => { w.rotation.z = Math.sin(time * 0.8 + i) * 0.12; });
-      drift.forEach((d, i) => { const p = d.userData.p; d.position.set(p.x + Math.sin(time * 0.2 + i) * 0.4, (p.y + time * 0.05 * (1 + i % 3)) % 5, p.z); });
     });
     if (!stage) return;
-    stage.scene.add(world); stage.scene.fog = new T.FogExp2(0x15343D, 0.028);
+    stage.scene.add(world); page = stage.ground(animal, 5);
     const cam = director(stage.camera, [{ at: V(-0.3, 0.8, 0), from: V(-0.7, 2.9, 10.6) }, { at: V(0.45, 0.75, 0), from: V(0.55, 1.8, 7.6) }, { at: V(-0.2, 2.4, 1.2), from: V(-0.2, 2.7, 11.6) }, { at: V(-0.2, 2.4, 1.2), from: V(-0.2, 2.7, 11.6) }], 1.25);
     const at = (x, y, z) => spot(world, x, y, z);
     stage.label('<b>brânquia</b>por onde respira', at(-0.3, 2.6, 0.3), s => s === 0, '', at(0.55, 1.2, 0.34));
@@ -1264,11 +1301,10 @@
   const cyl = (r1, r2, h, m, x, y, z) => { const c = new T.Mesh(new T.CylinderGeometry(r1, r2, h, 18), m); c.position.set(x || 0, y || 0, z || 0); return c; };
   /** A sphere stretched into an ellipsoid: s = half-sizes, p = centre. */
   const blob = (m, s, p) => { const b = ball(1, m, p[0], p[1], p[2]); b.scale.set(s[0], s[1], s[2]); return b; };
-  const ground = (r, color, y) => { const g = new T.Mesh(new T.CircleGeometry(r, 48), mat(color, { roughness: 1 })); g.rotation.x = -Math.PI / 2; g.position.y = y || 0; return g; };
   /** Invisible point of a group, for labels to follow. */
   const spot = (parent, x, y, z) => { const o = new T.Object3D(); o.position.set(x, y, z || 0); parent.add(o); return o; };
   /** Flat ring that faces the camera of the schematic scenes (used for sound waves). */
-  const ringMesh = (r, color) => new T.Mesh(new T.TorusGeometry(r, 0.025, 8, 40), new T.MeshBasicMaterial({ color, transparent: true, opacity: 0 }));
+  const ringMesh = (r, color) => new T.Mesh(new T.TorusGeometry(r, 0.022, 8, 48), new T.MeshBasicMaterial({ color, transparent: true, opacity: 0 }));
   /**
    * Signals for the brain scenes. `legs` = [[from, to, start, duration, colour, size]] (millimetres, seconds);
    * the returned function shows where every signal is at time t.
@@ -1287,17 +1323,6 @@
     const m = new T.Mesh(new T.CylinderGeometry(1, 1, A.distanceTo(B), 10), mat(color));
     m.position.copy(A).lerp(B, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B.clone().sub(A).normalize()); parent.add(m); return m;
   }
-  /** A small schematic rat, nose towards +x, feet on y = 0. */
-  function makeRat() {
-    const g = new T.Group(), fur = mat(0xD3CCC0, { roughness: 0.85 }), pink = mat(0xE7A6A0), dark = mat(0x1E2A33);
-    g.add(blob(fur, [0.5, 0.3, 0.3], [0, 0.32, 0]));
-    const head = new T.Group(); head.position.set(0.5, 0.38, 0); g.add(head);
-    head.add(blob(fur, [0.26, 0.2, 0.2], [0.04, 0, 0]), blob(pink, [0.05, 0.05, 0.05], [0.3, -0.02, 0]));
-    for (const z of [0.15, -0.15]) head.add(blob(pink, [0.09, 0.11, 0.035], [-0.06, 0.2, z]), blob(dark, [0.035, 0.035, 0.035], [0.17, 0.08, z * 0.8]));
-    g.add(tube([V(-0.46, 0.26, 0), V(-0.8, 0.14, 0.12), V(-1.15, 0.2, -0.06)], 0.03, pink, 10));
-    for (const [x, z] of [[0.28, 0.2], [0.28, -0.2], [-0.28, 0.2], [-0.28, -0.2]]) g.add(blob(pink, [0.08, 0.05, 0.06], [x, 0.05, z]));
-    return g;
-  }
   /** Makes a group walk on the floor towards a target, turning its nose to where it goes. */
   function walker(g, speed) {
     const w = { g, x: 0, z: 0, tx: 0, tz: 0, moving: false };
@@ -1314,24 +1339,6 @@
     };
     return w;
   }
-  /**
-   * A schematic person, facing +x, feet on y = 0, about 2.5 units tall before scaling.
-   * Arms hang from pivots at the shoulders: arm.rotation.z = 0 hangs down, π/2 points forwards, π points up.
-   */
-  function makePerson(scale, shirt) {
-    const g = new T.Group(), mats = [mat(0xE2B48C), mat(shirt), mat(0x34424E)], [skin, cloth, legs] = mats;
-    g.add(cyl(0.3, 0.34, 0.95, cloth, 0, 1.45, 0), ball(0.27, skin, 0, 2.25, 0), cyl(0.13, 0.12, 1.0, legs, 0, 0.5, 0.16), cyl(0.13, 0.12, 1.0, legs, 0, 0.5, -0.16));
-    const arm = z => { const a = new T.Group(); a.position.set(0, 1.85, z); a.add(cyl(0.085, 0.075, 0.8, cloth, 0, -0.4, 0), ball(0.1, skin, 0, -0.84, 0)); g.add(a); return a; };
-    const p = { group: g, mats, armR: arm(0.4), armL: arm(-0.4) };
-    g.scale.setScalar(scale);
-    return p;
-  }
-  /** A mallet held in a hand: it continues the arm. */
-  function makeMallet(arm) {
-    const wood = mat(0xC9A26B), g = new T.Group(); g.position.y = -0.84;
-    g.add(cyl(0.035, 0.035, 0.7, wood, 0, -0.3, 0)); const headM = cyl(0.13, 0.13, 0.42, wood, 0, -0.68, 0); headM.rotation.z = Math.PI / 2; g.add(headM);
-    arm.add(g); return g;
-  }
   /** Small HTML helpers of the interactive scenes. */
   const sayIn = slide => { const out = slide.querySelector('.ctl3d output'); return s => { if (out) out.innerHTML = s; }; };
   som.sino = () => { tone(1320, 0, 0.5, 'sine', 0.2); tone(1760, 0.05, 0.45, 'sine', 0.1); };
@@ -1347,36 +1354,24 @@
   /* ---------- 18. pavlov: teach the dog to salivate at the bell (degrau 2) ---------- */
   SCENES.pavlov = box => {
     const slide = box.closest('.slide'), say = sayIn(slide);
-    const world = new T.Group(), fur = mat(0xC2925F, { roughness: 0.85 }), furDark = mat(0x7A5234, { roughness: 0.85 }), dark = mat(0x1E2A33), wood = mat(0x8A6B4A);
-    const metal = mat(0xE6B84C, { roughness: 0.35, metalness: 0.45, side: T.DoubleSide });
-    world.add(ground(9, 0x46525D, 0));
+    const world = new T.Group(), dark = mat(0x3A3230), wood = laca(0xB98F66);
     /* --- the dog, nose towards the bowl (+x) --- */
-    const dog = new T.Group(); world.add(dog);
-    dog.add(blob(fur, [1.05, 0.55, 0.5], [0, 1.25, 0]));
-    for (const [x, z] of [[-0.7, 0.28], [-0.7, -0.28], [0.7, 0.28], [0.7, -0.28]]) dog.add(cyl(0.13, 0.11, 0.9, fur, x, 0.45, z));
-    const tail = new T.Group(); tail.position.set(-1.0, 1.45, 0); const tailCone = new T.Mesh(new T.ConeGeometry(0.09, 0.8, 10), furDark); tailCone.position.y = 0.4; tail.add(tailCone); dog.add(tail);
-    const headG = new T.Group(); headG.position.set(1.05, 1.8, 0); dog.add(headG);
-    headG.add(blob(fur, [0.46, 0.42, 0.42], [0, 0, 0]), blob(fur, [0.34, 0.2, 0.22], [0.5, -0.1, 0]), blob(dark, [0.08, 0.07, 0.08], [0.82, -0.05, 0]));
-    const ears = [1, -1].map(side => { const e = new T.Group(); e.position.set(-0.1, 0.3, side * 0.36); e.add(blob(furDark, [0.14, 0.3, 0.08], [0, -0.22, 0])); headG.add(e); return { e, side }; });
-    for (const z of [0.2, -0.2]) headG.add(blob(dark, [0.055, 0.055, 0.055], [0.33, 0.12, z]));
-    const mouth = spot(headG, 0.62, -0.3, 0);
+    const { group: dog, head: headG, ears, tail, mouth } = MOD.cao(); world.add(dog);
     /* --- the bell on its post, the bowl and the food --- */
-    world.add(cyl(0.07, 0.09, 3.1, wood, -3.3, 1.55, 0), box3(1.5, 0.12, 0.12, wood, -2.65, 3.05, 0));
-    const bell = new T.Group(); bell.position.set(-2.0, 3.0, 0); world.add(bell);
-    const dome = new T.Mesh(new T.SphereGeometry(0.42, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), metal); dome.position.y = -0.62; dome.scale.y = 1.25;
-    const rim = new T.Mesh(new T.TorusGeometry(0.43, 0.04, 8, 24), metal); rim.rotation.x = Math.PI / 2; rim.position.y = -0.62;
-    bell.add(cyl(0.02, 0.02, 0.2, dark, 0, -0.1, 0), dome, rim, ball(0.09, dark, 0, -0.7, 0));
+    const { rbox, cyl: rod, membro } = MOD.tools;
+    world.add(rod(0.07, 0.09, 3.1, wood, -3.3, 1.55, 0), rod(0.36, 0.42, 0.12, wood, -3.3, 0.06, 0), rbox(1.62, 0.12, 0.13, wood, -2.6, 3.0, 0, 0.03), membro([[-3.25, 2.45, 0, 0.045], [-2.75, 3.0, 0, 0.045]], wood, 6));
+    const bell = MOD.sino(); bell.position.set(-2.0, 3.0, 0); world.add(bell);
     const rings = [0, 1, 2].map(() => { const r = ringMesh(0.5, COR.sinal); r.position.set(-2.0, 2.4, 0); world.add(r); return r; });
-    world.add(cyl(0.55, 0.4, 0.26, mat(0x7FB0D0), 2.45, 0.13, 0));
-    const food = [[-0.18, 0], [0.16, 0.1], [0, -0.16], [0.05, 0.2], [-0.05, 0.02]].map(([x, z], i) => { const f = ball(0.13, mat(0x8A4B2A), 2.45 + x, 0.3 + (i === 4 ? 0.12 : 0), z); world.add(f); return f; });
-    const drops = makeSparks(world, 10, 0.05, 0xBFE3FF), mouthAt = new T.Vector3();
+    const bowl = MOD.taca(); bowl.position.set(2.45, 0, 0); world.add(bowl);
+    const meat = laca(0xB5654B, { roughness: 0.5 }), food = [[-0.18, 0], [0.16, 0.1], [0, -0.16], [0.05, 0.2], [-0.05, 0.02]].map(([x, z], i) => { const f = rbox(0.24, 0.17, 0.2, meat, 2.45 + x, 0, z, 0.05); f.rotation.y = i * 1.3; world.add(f); return f; });
+    const drops = makeSparks(world, 10, 0.055, 0x6FAFD8), mouthAt = new T.Vector3();
     /* --- «inside the head»: the two paths that lead to salivating (schematic) --- */
     const net = new T.Group(); world.add(net);
-    const nB = V(4.0, 3.45), nC = V(4.0, 2.25), nS = V(5.7, 2.85), cell = mat(0x7FB0D0, { roughness: 0.5 }), cellS = mat(COR.creme, { roughness: 0.5 });
-    net.add(ball(0.24, cell, nB.x, nB.y, 0), ball(0.24, mat(COR.laranja, { roughness: 0.5 }), nC.x, nC.y, 0), ball(0.28, cellS, nS.x, nS.y, 0));
+    const nB = V(4.0, 3.45), nC = V(4.0, 2.25), nS = V(5.7, 2.85), cell = laca(COR.azul), cellS = laca(0xE4E9EE);
+    net.add(ball(0.24, cell, nB.x, nB.y, 0), ball(0.24, laca(COR.laranja), nC.x, nC.y, 0), ball(0.28, cellS, nS.x, nS.y, 0));
     const born = link(net, [nC.x, nC.y, 0], [nS.x, nS.y, 0], COR.laranja); born.scale.set(0.075, 1, 0.075);
     const learned = link(net, [nB.x, nB.y, 0], [nS.x, nS.y, 0], 0x7FB0D0);
-    for (let i = 1; i <= 3; i++) net.add(ball(0.04 + i * 0.025, mat(COR.creme), 1.75 + i * 0.5, 2.25 + i * 0.16, 0));
+    for (let i = 1; i <= 3; i++) net.add(ball(0.04 + i * 0.025, laca(0xD5DEE5), 1.75 + i * 0.5, 2.45 + i * 0.13, 0));
     const pulses = makeSparks(net, 2, 0.13, COR.sinal);
     /* --- what the class does --- */
     let assoc = 0, shown = 0, pairs = 0, solo = 0, tBell = 9, tFood = 9, tAct = 9, goal = 0, drool = 0, kind = '', netShow = 0;
@@ -1401,12 +1396,12 @@
       rings.forEach((r, i) => { const k = (tBell - i * 0.22) / 1.1; r.material.opacity = k > 0 && k < 1 ? (1 - k) * 0.8 : 0; r.scale.setScalar(1 + clamp(k) * 5); });
       // food: drops into the bowl, then is eaten bite by bite
       const fed = tFood >= 0 && tFood < 3;
-      food.forEach((f, i) => { f.visible = fed && tFood < 1.3 + i * 0.3; f.position.y = (i === 4 ? 0.42 : 0.3) + Math.max(0, 0.9 - tFood * 4); });
+      food.forEach((f, i) => { f.visible = fed && tFood < 1.3 + i * 0.3; f.position.y = (i === 4 ? 0.3 : 0.16) + Math.max(0, 0.9 - tFood * 4); });
       const eat = fed && tFood > 0.5 ? ease((tFood - 0.5) / 0.4) * (1 - ease((tFood - 2.5) / 0.5)) : 0;
-      headG.rotation.z = toward(headG.rotation.z, -0.75 * eat + (eat > 0.5 ? Math.sin(time * 14) * 0.05 : 0), dt, 10);
+      headG.rotation.z = toward(headG.rotation.z, -1.0 * eat + (eat > 0.5 ? Math.sin(time * 14) * 0.05 : 0), dt, 10);
       const perk = tBell < 1.6 ? ease(tBell / 0.15) * (1 - ease((tBell - 1.1) / 0.5)) : 0;
       ears.forEach(o => { o.e.rotation.x = -o.side * (0.2 + perk * 1.15); });
-      tail.rotation.z = 0.9 + Math.sin(time * (4 + 14 * Math.max(eat, drool))) * (0.15 + 0.4 * Math.max(eat, drool));
+      tail.rotation.z = 0.55; tail.rotation.x = Math.sin(time * (4 + 12 * Math.max(eat, drool))) * (0.12 + 0.5 * Math.max(eat, drool));
       // saliva
       const wet = tAct > (kind === 'ambos' ? 0.9 : 0.4) && tAct < 3.2;
       drool = toward(drool, wet ? goal : 0, dt, 5);
@@ -1419,12 +1414,12 @@
       const kB = (tBell - 0.15) / 0.6, kC = (tFood - 0.3) / 0.6;
       pulses[0].visible = kB > 0 && kB < 1 && shown > 0.12; if (pulses[0].visible) { pulses[0].position.copy(nB).lerp(nS, kB); pulses[0].scale.setScalar(0.5 + shown); }
       pulses[1].visible = kC > 0 && kC < 1; if (pulses[1].visible) pulses[1].position.copy(nC).lerp(nS, kC);
-      cellS.color.setHex(COR.creme).lerp(tmp.setHex(0xBFE3FF), drool);
+      cellS.color.setHex(0xE4E9EE).lerp(tmp.setHex(0x6FAFD8), drool);
       box.style.setProperty('--saliva', drool.toFixed(3)); box.style.setProperty('--assoc', shown.toFixed(3));
     });
     if (!stage) return;
-    stage.scene.add(world);
-    const cam = director(stage.camera, [{ at: V(1.3, 1.95, 0), from: V(1.3, 2.3, 11.2) }], 2.3);
+    stage.scene.add(world); stage.ground(world, 7);
+    const cam = director(stage.camera, [{ at: V(1.3, 1.7, 0), from: V(0.5, 2.7, 9.2) }], 2.5);
     const bellTag = stage.label('', spot(world, -2.0, 3.25), () => true);
     const pairsOut = box.querySelector('.n-pares');
     function tags() {
@@ -1433,7 +1428,7 @@
       if (pairsOut) pairsOut.textContent = pairs;
     }
     stage.label('<b>comida</b>estímulo incondicionado', spot(world, 2.45, 0.75), () => tFood >= 0 && tFood < 3);
-    const wetTag = stage.label('', spot(world, 0.9, 2.75), () => { wetTag.innerHTML = kind === 'campainha' ? '<b>saliva</b>resposta condicionada' : '<b>saliva</b>resposta incondicionada'; wetTag.classList.toggle('conceito', kind === 'campainha'); return drool > 0.12; });
+    const wetTag = stage.label('', spot(world, 0.9, 2.95), () => { wetTag.innerHTML = kind === 'campainha' ? '<b>saliva</b>resposta condicionada' : '<b>saliva</b>resposta incondicionada'; wetTag.classList.toggle('conceito', kind === 'campainha'); return drool > 0.12; });
     stage.label('ouve a campainha', spot(net, nB.x, nB.y + 0.3), s => s >= 1, 'peq');
     stage.label('sente a comida', spot(net, nC.x, nC.y - 0.3), s => s >= 1, 'peq baixo');
     stage.label('<b>salivar</b>', spot(net, nS.x + 0.2, nS.y + 0.35), s => s >= 1);
@@ -1454,9 +1449,12 @@
     // the rat is seen (eye → thalamus → visual cortex); the noise is heard (ear → brainstem → thalamus → auditory cortex and amygdala)
     const SEE = [[eye, thal, 0.25, 0.45], [thal, vis, 0.7, 0.45]], HEAR = [[ear, stem, 0, 0.4], [stem, thal, 0.4, 0.3], [thal, aud, 0.7, 0.35], [thal, amy, 0.7, 0.3]];
     const LEARNED = [thal, amy, 0.7, 0.3], BRAKE = [pf, amy, 0.35, 0.6, 0x8FC4E8, 1.6];
+    // what the little Albert sees and hears: a real white rat in front of the eyes, a hammer on a steel bar beside the ear (models in units, turned to the millimetres of the head)
+    const rat = MOD.rato(), bang = MOD.barra(), put = (o, p, turn, k) => { const g = new T.Group(); g.rotation.x = Math.PI / 2; g.position.set(p[0], p[1], p[2]); g.scale.setScalar(k); o.rotation.y = turn; g.add(o); head.group.add(g); return g; };
+    const ratG = put(rat, [34, 104, -66], -Math.PI / 2 - 0.55, 36), bangG = put(bang, [100, -62, -74], Math.PI * 0.32, 36);
     const play = makeSignals(head, 8), bond = link(head.group, thal, amy, COR.laranja);
-    const glows = [{ c: vis, r: 30, a: 0, cor: rgb(0xFFD34E) }, { c: [-14, -92, 6], r: 30, a: 0, cor: rgb(0xFFD34E) }, { c: aud, r: 26, a: 0, cor: rgb(0xFFD34E) }];
-    const calmCol = new T.Color(COR.amigdala), hot = new T.Color(0xFFF1A8), blue = rgb(0x6FA8D2), T0 = 3.6;
+    const glows = [{ c: vis, r: 30, a: 0, cor: rgb(0xF2A32C) }, { c: [-14, -92, 6], r: 30, a: 0, cor: rgb(0xF2A32C) }, { c: aud, r: 26, a: 0, cor: rgb(0xF2A32C) }];
+    const calmCol = new T.Color(COR.amigdala), hot = new T.Color(0xE8481C), blue = rgb(0x6FA8D2), T0 = 3.6;
     let w = 0, alarm = 0, banged = '';
     const stage = makeStage(box, (step, dt, time, since) => {
       cam(step, dt, time);
@@ -1464,6 +1462,7 @@
       play([].concat(sees ? SEE : [], hears ? HEAR : [], step >= 2 && sees ? [LEARNED] : [], step >= 4 ? [BRAKE] : []), t);
       w = toward(w, step < 2 ? 0 : step === 2 ? 0.15 + 0.85 * clamp(since / 7) : 1, dt, 3);       // the rat → alarm connection grows with every pairing
       bond.visible = w > 0.03; bond.scale.set(0.6 + 3 * w, 1, 0.6 + 3 * w);
+      ratG.visible = sees; rat.position.y = Math.abs(Math.sin(time * 2.2)) * 0.03; bangG.visible = hears; bang.userData.bate(hears ? (t < 0.12 ? t / 0.12 : 1 - ease((t - 0.25) / 1.2)) : 0);
       const power = step === 0 ? 0 : step === 4 ? 0.22 : 1, hit = t > 1.0 ? Math.exp(-(t - 1.0) * 1.2) : 0;
       alarm = toward(alarm, hit * power, dt, 12);
       head.mats.amigdala.color.copy(calmCol).lerp(hot, alarm); head.amigdala.forEach(m => m.scale.setScalar(1 + alarm * 0.3));
@@ -1475,17 +1474,17 @@
     });
     if (!stage) return;
     stage.scene.add(head.group);
-    const cam = director(stage.camera, shotsMm([[[8, -14, -12], [262, 164, 84]], [[8, -14, -12], [262, 164, 84]], [[8, -14, -12], [262, 164, 84]], [[8, -14, -12], [262, 164, 84]], [[8, 2, -8], [205, 245, 84]]]));
-    const inFront = head.anchor([eye[0] + 12, eye[1] + 34, eye[2] + 6]);
+    const cam = director(stage.camera, shotsMm([[[14, 20, -14], [336, 176, 96]], [[14, 8, -14], [348, 172, 100]], [[14, 8, -14], [348, 172, 100]], [[14, 20, -14], [336, 176, 96]], [[14, 26, -14], [300, 262, 96]]]));
+    const inFront = head.anchor([34, 104, -36]);
     stage.label('<b>rato</b>estímulo neutro', inFront, s => s === 0);
     stage.label('<b>rato</b>', inFront, s => s === 2);
     stage.label('<b>rato</b>estímulo condicionado', inFront, s => s >= 3, 'conceito');
-    stage.label('<b>ruído forte</b>estímulo incondicionado', head.anchor([104, -8, 6]), s => s === 1 || s === 2);
+    stage.label('<b>ruído forte</b>estímulo incondicionado', head.anchor([100, -62, -42]), s => s === 1 || s === 2);
     const real = (name, hint) => head.anchor(onMesh(name, hint)), amyReal = real('amigdala_d');
     stage.label('<b>tálamo</b>', head.anchor([thal[0], thal[1], thal[2] + 26]), () => true, '', real('talamo_d'));
     stage.label('córtex visual', head.anchor([20, -100, 30]), s => s !== 1, 'peq', real('rh', vis));
     stage.label('córtex auditivo', head.anchor([78, -34, 36]), s => s === 1, 'peq', real('rh', aud));
-    const amyAt = head.anchor([amy[0] + 4, amy[1] + 4, amy[2] - 20]);
+    const amyAt = head.anchor([amy[0] + 4, amy[1] + 26, amy[2] - 24]);
     stage.label('<b>amígdala</b>calma', amyAt, s => s === 0, 'baixo', amyReal);
     stage.label('<b>amígdala</b>alarme: medo', amyAt, s => s >= 1 && s <= 3, 'baixo conceito', amyReal);
     stage.label('<b>amígdala</b>alarme mais fraco', amyAt, s => s >= 4, 'baixo', amyReal);
@@ -1495,19 +1494,19 @@
   /* ---------- 20. skinner: the box, the lever and four consequences (degrau 3) ---------- */
   SCENES.skinner = box => {
     const slide = box.closest('.slide'), say = sayIn(slide), bars = slide.querySelector('.sustos'), runBtn = slide.querySelector('[data-act="correr"]');
-    const world = new T.Group(), steel = mat(0x9AA4AD, { roughness: 0.45, metalness: 0.3 }), wall = mat(0xC9D1D8, { roughness: 0.6 }), dark = mat(0x1E2A33);
-    const glass = mat(0xBFE3FF, { opacity: 0.1, depthWrite: false }), grid = mat(0x6F7880, { roughness: 0.4, metalness: 0.4, emissive: 0x000000 });
-    world.add(box3(6.6, 0.12, 3.8, dark, 0, -0.1, 0), box3(0.16, 3.1, 3.8, wall, -3.3, 1.5, 0), box3(6.6, 3.1, 0.1, wall, 0, 1.5, -1.9), box3(0.06, 3.1, 3.8, glass, 3.3, 1.5, 0), box3(6.6, 3.1, 0.06, glass, 0, 1.5, 1.9));
+    const world = new T.Group(), steel = laca(0xB9C4CC, { metalness: 0.45, roughness: 0.3 }), wall = laca(0xDCE6EC, { roughness: 0.5 }), dark = laca(0x3A4F62);
+    const glass = laca(0xBFDDEE, { opacity: 0.16, depthWrite: false, roughness: 0.05 }), grid = laca(0xAEB9C2, { roughness: 0.3, metalness: 0.6, emissive: 0x000000 });
+    world.add(box3(6.6, 0.06, 3.8, wall, 0, -0.16, 0), box3(0.16, 3.1, 3.8, wall, -3.3, 1.5, 0), box3(6.6, 3.1, 0.1, wall, 0, 1.5, -1.9), box3(0.06, 3.1, 3.8, glass, 3.3, 1.5, 0), box3(6.6, 3.1, 0.06, glass, 0, 1.5, 1.9));
     for (let i = 0; i < 17; i++) { const b = cyl(0.035, 0.035, 3.7, grid, -3.1 + i * 0.39, 0, 0); b.rotation.x = Math.PI / 2; world.add(b); }
-    const lever = new T.Group(); lever.position.set(-3.2, 1.0, 0.75); lever.add(box3(0.75, 0.1, 0.4, mat(COR.prefrontal), 0.38, 0, 0)); world.add(lever);
-    const lamp = ball(0.13, new T.MeshBasicMaterial({ color: 0x55606A }), -3.18, 1.95, 0.75); world.add(lamp);
+    const lever = new T.Group(); lever.position.set(-3.2, 1.0, 0.75); lever.add(box3(0.75, 0.1, 0.4, laca(0xD9695A), 0.38, 0, 0)); world.add(lever);
+    const lamp = ball(0.13, new T.MeshBasicMaterial({ color: 0xC3CDD5 }), -3.18, 1.95, 0.75); world.add(lamp);
     world.add(box3(0.75, 0.3, 0.9, steel, -2.85, 0.15, -0.75), box3(0.6, 0.02, 0.75, dark, -2.85, 0.31, -0.75));
     const chute = cyl(0.13, 0.13, 1.3, steel, -3.05, 1.2, -0.75); chute.rotation.z = -0.25; world.add(chute);
-    const pelletMat = mat(0x8A4B2A), pellet = ball(0.09, pelletMat), stock = [[-0.12, 0.1], [0.1, -0.08], [0, 0.22]].map(([x, z]) => { const s = ball(0.09, pelletMat, -2.85 + x, 0.4, -0.75 + z); world.add(s); return s; });
+    const pelletMat = laca(0xA8683F), pellet = ball(0.09, pelletMat), stock = [[-0.12, 0.1], [0.1, -0.08], [0, 0.22]].map(([x, z]) => { const s = ball(0.09, pelletMat, -2.85 + x, 0.4, -0.75 + z); world.add(s); return s; });
     world.add(pellet);
     const speaker = cyl(0.3, 0.3, 0.08, dark, 1.9, 2.3, -1.82); speaker.rotation.x = Math.PI / 2; world.add(speaker);
     const waves = [0, 1].map(() => { const r = ringMesh(0.3, 0xFF7A30); r.position.set(1.9, 2.3, -1.75); world.add(r); return r; });
-    const rat = makeRat(), legs = walker(rat, 3.2); world.add(rat); legs.put(1.4, 0.3);
+    const rat = MOD.rato(), legs = walker(rat, 3.2); world.add(rat); legs.put(1.4, 0.3);
     const LEVER = [-1.95, 0.75], TRAY = [-1.95, -0.75];
     const MODES = {
       rp: { nome: 'reforço positivo', texto: 'acrescenta comida · carrega mais', frase: 'Cada vez que carrega, cai comida no comedouro: acrescenta-se algo agradável.' },
@@ -1553,7 +1552,7 @@
       rat.position.y = hop * 0.55 + (legs.moving ? Math.abs(Math.sin(time * 18)) * 0.04 : 0);
       /* --- the box reacts --- */
       const down = st === 'press' && tSt > 0.3 && tSt < 1.0 ? 1 : 0;
-      lever.rotation.z = toward(lever.rotation.z, -0.5 * down, dt, 18); lamp.material.color.setHex(down ? 0xFFD34E : 0x55606A);
+      lever.rotation.z = toward(lever.rotation.z, -0.5 * down, dt, 18); lamp.material.color.setHex(down ? 0xF2A32C : 0xC3CDD5);
       const fall = st === 'press' ? clamp((tSt - 0.5) / 0.4) : 1;             // the pellet drops into the tray and waits to be eaten
       pellet.visible = fed && !(st === 'eat' && tSt > 0.6); pellet.position.set(-2.9 + 0.05 * fall, lerp(1.0, 0.4, fall * fall), -0.75);
       const has = mode === 'pn' && taken > 2.4;                                 // free food in the tray, taken away after a press
@@ -1561,11 +1560,11 @@
       const noise = mode === 'rn' && quiet <= 0;
       waves.forEach((r, i) => { const k = (time * 1.4 + i * 0.5) % 1; r.material.opacity = noise ? (1 - k) * 0.9 : 0; r.scale.setScalar(1 + k * 3); });
       if (noise) { buzz -= dt; if (buzz <= 0) { buzz = 0.8; som.zumbido(); } }
-      grid.emissive.setHex(0xFFD34E).multiplyScalar(flash);
+      grid.emissive.setHex(0xF28A1C).multiplyScalar(flash);
     });
     if (!stage) return;
-    stage.scene.add(world);
-    const cam = director(stage.camera, [{ at: V(0.7, 1.25, 0), from: V(1.9, 3.6, 13.2) }], 1.9);
+    stage.scene.add(world); stage.ground(world, 6, -0.19);
+    const cam = director(stage.camera, [{ at: V(0.1, 1.35, 0), from: V(1.6, 3.6, 11.6) }], 1.45);
     tag = stage.label('', spot(world, -1.6, 2.5, 0.75), () => true, 'conceito');
     stage.label('alavanca', spot(world, -2.6, 1.15, 0.75), () => true, 'peq');
     stage.label('comedouro', spot(world, -2.6, 0.1, -0.2), () => true, 'peq baixo');
@@ -1579,7 +1578,7 @@
 
   /* ---------- 21. dopamina: what Skinner could not see (degrau 3) ---------- */
   SCENES.dopamina = box => {
-    const traco = box.querySelector('canvas.traco');
+    const traco = box.closest('.slide').querySelector('canvas.traco');
     const CUE = 1.2, REW = 3.0, T0 = 5;
     // per step of the slide: bursts (times), pause after the expected juice, and which signs are drawn
     const PLAN = [{}, { bursts: [REW], sumo: 1 }, { bursts: [CUE], luz: 1, sumo: 1 }, { bursts: [CUE], luz: 1, falta: 1 }, { bursts: [CUE], luz: 1, sumo: 1 }];
@@ -1597,12 +1596,12 @@
       traco.style.opacity = step >= 1 ? 1 : 0; g.clearRect(0, 0, 720, 300);
       g.font = 'bold 30px Carlito, Calibri, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4;
       const sign = (x, color, text, hollow) => { g.beginPath(); g.arc(x, 78, 20, 0, 7); g.setLineDash(hollow ? [7, 7] : []); g.strokeStyle = g.fillStyle = color; hollow ? g.stroke() : g.fill(); g.setLineDash([]); g.fillText(text, x, 38); };
-      if (plan.luz) sign(X(CUE), '#FFD34E', 'luz');
-      if (plan.sumo) sign(X(REW), '#8FC4E8', 'sumo');
-      if (plan.falta) sign(X(REW), '#8FC4E8', 'sem sumo', true);
-      for (const [s, strong] of TRAINS[Math.min(step, PLAN.length - 1)]) if (s < t) { g.strokeStyle = strong ? '#FFE28A' : '#F0A673'; g.beginPath(); g.moveTo(X(s), 130); g.lineTo(X(s), 222); g.stroke(); }
-      g.strokeStyle = 'rgba(246,243,236,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(40, 232); g.lineTo(680, 232); g.stroke();
-      g.font = '24px Carlito, Calibri, sans-serif'; g.fillStyle = '#F1CDB0'; g.fillText('disparos de um neurónio da dopamina · tempo →', 360, 270);
+      if (plan.luz) sign(X(CUE), '#E9B437', 'luz');
+      if (plan.sumo) sign(X(REW), '#5F98C2', 'sumo');
+      if (plan.falta) sign(X(REW), '#5F98C2', 'sem sumo', true);
+      for (const [s, strong] of TRAINS[Math.min(step, PLAN.length - 1)]) if (s < t) { g.strokeStyle = strong ? '#D9621E' : '#9FB0BE'; g.beginPath(); g.moveTo(X(s), 130); g.lineTo(X(s), 222); g.stroke(); }
+      g.strokeStyle = '#22384C'; g.lineWidth = 2; g.beginPath(); g.moveTo(40, 232); g.lineTo(680, 232); g.stroke();
+      g.font = '24px Carlito, Calibri, sans-serif'; g.fillStyle = '#22384C'; g.fillText('disparos de um neurónio da dopamina · tempo →', 360, 270);
     }
     if (!D) { draw(0, 0); return box.classList.add('sem-3d'); }
     const head = buildHead(); head.osso.forEach(m => (m.visible = false));
@@ -1611,7 +1610,7 @@
     const striMat = mat(0x7FB0D0); for (const n of ['caudado_e', 'caudado_d', 'putamen_e', 'putamen_d']) head.group.add(new T.Mesh(geometry(n), striMat));
     const vta = [0, -16, -14], accE = [-12, 10, -8], accD = [12, 10, -8], pf = [-22, 54, 10];
     const source = new T.Mesh(new T.SphereGeometry(5.5, 16, 12), new T.MeshBasicMaterial({ color: COR.sinal, transparent: true, depthTest: false })); source.position.set(vta[0], vta[1], vta[2]); source.renderOrder = 8; head.group.add(source);
-    const play = makeSignals(head, 9), cool = new T.Color(0x7FB0D0), hot = new T.Color(0xFFF1A8);
+    const play = makeSignals(head, 9), cool = new T.Color(0x86AED0), hot = new T.Color(0xEE8A2E);
     let ticked = '';
     const stage = makeStage(box, (step, dt, time, since) => {
       cam(0, dt, time); head.group.rotation.z = Math.sin(time / 5) * 0.25;
@@ -1629,7 +1628,7 @@
     });
     if (!stage) return;
     stage.scene.add(head.group);
-    const cam = director(stage.camera, shotsMm([[[0, 12, 26], [-330, 95, 95]]]));      // almost from the side: prefrontal cortex, striatum and midbrain do not hide one another
+    const cam = director(stage.camera, shotsMm([[[0, -4, 12], [-292, 78, 76]]]));      // almost from the side: prefrontal cortex, striatum and midbrain do not hide one another
     stage.label('<b>área tegmental ventral</b>neurónios da dopamina', head.anchor([0, -22, -32]), () => true, 'baixo', head.anchor(vta));
     stage.label('<b>estriado</b>recebe a dopamina', head.anchor([-36, 4, 44]), () => true, '', head.anchor(onMesh('putamen_e', [-30, 6, 6])));
     stage.label('<b>córtex pré-frontal</b>', head.anchor([-24, 66, 44]), () => true, '', head.anchor(onMesh('lh', pf)));
@@ -1637,22 +1636,15 @@
 
   /* ---------- 22. kohler: the chimpanzee, the stick and the banana (degrau 4) ---------- */
   SCENES.kohler = box => {
-    const world = new T.Group(), fur = mat(0x3A2E28, { roughness: 0.9 }), skin = mat(0xC49A7A), dark = mat(0x1E2A33), iron = mat(0x8A929A, { roughness: 0.4, metalness: 0.4 });
-    world.add(ground(10, 0x46525D, -0.02), box3(5.7, 0.1, 4, mat(0x6A5A4A, { roughness: 1 }), -1.35, 0.03, 0));
-    for (let i = 0; i < 9; i++) world.add(cyl(0.05, 0.05, 3.2, iron, 1.5, 1.6, -1.9 + i * 0.475));                 // the bars between the chimpanzee and the banana
-    world.add(box3(0.12, 0.12, 4, iron, 1.5, 3.2, 0), box3(0.12, 0.12, 4, iron, 1.5, 0.1, 0));
-    const faint = mat(0x8A929A, { opacity: 0.35, depthWrite: false }); for (let i = 0; i < 12; i++) world.add(cyl(0.035, 0.035, 3.2, faint, -4.1 + i * 0.5, 1.6, -1.95));
+    const world = new T.Group(), iron = laca(0xB7C5D0, { roughness: 0.3, metalness: 0.5 }), { cyl: rod, membro } = MOD.tools;
+    /* --- the cage: bars on four sides (the near side is open, so that we can see), standing on the page; a little straw --- */
+    const bars = (x0, z0, x1, z1, n) => { for (let i = 0; i <= n; i++) world.add(rod(0.045, 0.045, 3.2, iron, lerp(x0, x1, i / n), 1.6, lerp(z0, z1, i / n), 14)); for (const y of [0.1, 3.2]) world.add(membro([[x0, y, z0, 0.06], [x1, y, z1, 0.06]], iron, 2)); };
+    bars(1.5, -1.9, 1.5, 1.9, 8); bars(-4.1, -1.9, 1.5, -1.9, 11); bars(-4.1, -1.9, -4.1, 1.9, 8); world.add(membro([[-4.1, 3.2, 1.9, 0.06], [1.5, 3.2, 1.9, 0.06]], iron, 2));
+    const straw = mat(0xE3C98C), sr = lcg(23); for (let i = 0; i < 46; i++) { const x = -3.9 + sr() * 5, z = -1.7 + sr() * 3, a = sr() * 3.1; world.add(membro([[x, 0.02, z, 0.012], [x + Math.cos(a) * 0.32, 0.03, z + Math.sin(a) * 0.32, 0.01]], straw, 2)); }
     /* --- the chimpanzee, facing +x --- */
-    const ape = new T.Group(); world.add(ape);
-    ape.add(blob(fur, [0.55, 0.72, 0.5], [0, 1.0, 0]), cyl(0.15, 0.14, 0.6, fur, 0.1, 0.3, 0.26), cyl(0.15, 0.14, 0.6, fur, 0.1, 0.3, -0.26));
-    const apeHead = new T.Group(); apeHead.position.set(0.15, 1.98, 0); ape.add(apeHead);
-    apeHead.add(blob(fur, [0.38, 0.38, 0.36], [0, 0, 0]), blob(skin, [0.2, 0.25, 0.27], [0.24, -0.05, 0]), blob(skin, [0.06, 0.12, 0.1], [0, 0.02, 0.38]), blob(skin, [0.06, 0.12, 0.1], [0, 0.02, -0.38]));
-    for (const z of [0.12, -0.12]) apeHead.add(blob(dark, [0.04, 0.04, 0.04], [0.4, 0.06, z]));
-    const arm = z => { const a = new T.Group(); a.position.set(0.1, 1.5, z); a.add(cyl(0.1, 0.09, 1.1, fur, 0, -0.55, 0), ball(0.12, skin, 0, -1.12, 0)); ape.add(a); return a; };
-    const armR = arm(0.52), armL = arm(-0.52);
-    const stick = cyl(0.04, 0.04, 1.9, mat(0xC9A26B)), bananaMat = mat(0xF2C14E, { roughness: 0.5 });
-    const banana = tube([V(-0.3, 0.0, 0), V(-0.12, -0.1, 0), V(0.12, -0.1, 0), V(0.3, 0.0, 0)], 0.075, bananaMat, 12); world.add(banana, stick);
-    const bulb = ball(0.2, new T.MeshBasicMaterial({ color: 0xFFE28A, transparent: true, opacity: 0 })); world.add(bulb);
+    const { group: ape, head: apeHead, armR, armL } = MOD.chimpanze(); world.add(ape);
+    const stick = rod(0.038, 0.045, 1.9, laca(0xC9A26B)), banana = MOD.banana(); world.add(banana, stick);
+    const bulb = ball(0.2, new T.MeshBasicMaterial({ color: 0xF2B53C, transparent: true, opacity: 0 })); world.add(bulb);
     const body = walker(ape, 2.6); body.put(0.75, 0);
     let held = null, bx = 3.3, by = 0.12, bz = 0.2, reach = 0.15, rake = 0;
     const stage = makeStage(box, (step, dt, time, since) => {
@@ -1672,7 +1664,7 @@
       }
       // arm: stretching for the banana (step 0), resting (1), carrying the stick (2), raking (3), holding the banana (4)
       const goal = step === 0 ? 1.15 + Math.sin(time * 3.2) * 0.1 : step === 1 ? 0.12 : step === 2 ? (hold ? 0.75 : 0.25) : step === 3 ? 1.02 : 2.0;
-      reach = toward(reach, goal, dt, 7); armR.rotation.z = reach; armL.rotation.z = step === 0 ? 0.5 : 0.12;
+      apeHead.rotation.y = toward(apeHead.rotation.y, step === 1 ? Math.sin(time * 1.3) * 0.7 : 0, dt, 5); reach = toward(reach, goal, dt, 7); armR.rotation.z = reach; armL.rotation.z = step === 0 ? 0.5 : 0.12;
       ape.position.y = body.moving ? Math.abs(Math.sin(time * 9)) * 0.06 : 0;
       // the banana: out of reach, then raked in, then in the hand
       const got = step >= 4;
@@ -1683,19 +1675,19 @@
       bulb.material.opacity = idea; bulb.position.set(ape.position.x + 0.15, 2.95 + Math.sin(time * 5) * 0.04, 0); bulb.scale.setScalar(0.8 + idea * 0.5);
     });
     if (!stage) return;
-    stage.scene.add(world);
-    const cam = director(stage.camera, [{ at: V(0.6, 1.35, 0), from: V(1.2, 3.3, 12.5) }, { at: V(0.2, 1.35, 0), from: V(0.4, 3.3, 12.5) }, { at: V(-0.8, 1.35, 0), from: V(-0.6, 3.6, 12.5) }, { at: V(0.9, 1.3, 0), from: V(1.6, 3.2, 11.5) }, { at: V(0.6, 1.4, 0), from: V(1.2, 3.3, 12.5) }], 1.9);
+    stage.scene.add(world); stage.ground(world, 7);
+    const cam = director(stage.camera, [{ at: V(0.6, 1.35, 0), from: V(1.2, 3.0, 9.8) }, { at: V(0.2, 1.35, 0), from: V(0.4, 3.0, 9.8) }, { at: V(-0.8, 1.35, 0), from: V(-0.6, 3.2, 9.8) }, { at: V(0.9, 1.3, 0), from: V(1.6, 2.9, 9.0) }, { at: V(0.6, 1.4, 0), from: V(1.2, 3.0, 9.8) }], 1.9);
     stage.label('<b>banana</b>fora do alcance', spot(world, 3.3, 0.55), s => s < 3);
     stage.label('<b>vara</b>ao fundo da jaula', spot(world, -3.3, 0.5, 0.6), s => s < 2 || (s === 2 && !held));
-    stage.label('o braço não chega', spot(world, 2.1, 2.0), s => s === 0, 'peq');
-    stage.label('para e olha em volta', spot(world, 0.2, 2.95), s => s === 1, 'peq');
+    stage.label('o braço não chega', spot(world, 2.35, 2.05), s => s === 0, 'peq');
+    stage.label('para e olha em volta', spot(world, 0.2, 2.65), s => s === 1, 'peq');
     stage.label('<b>insight</b>compreensão súbita', bulb, s => s === 2, 'conceito');
-    stage.label('<b>vara + banana</b>partes do mesmo problema', spot(world, 2.4, 1.5), s => s === 3, 'conceito');
+    stage.label('<b>vara + banana</b>partes do mesmo problema', spot(world, 3.0, 1.35), s => s === 3, 'conceito');
   };
 
   /* ---------- 23. tolman: a maze to explore with and without cheese (degrau 4) ---------- */
   SCENES.tolman = box => {
-    const slide = box.closest('.slide'), say = sayIn(slide), log = box.querySelector('.registo ol');
+    const slide = box.closest('.slide'), say = sayIn(slide), log = slide.querySelector('.registo ol');
     const N = 6, DX = [0, 1, 0, -1], DZ = [-1, 0, 1, 0];                      // directions: 0 = away from us, 1 = right, 2 = towards us, 3 = left
     const START = [0, N - 1], EXIT = [N - 1, 0], id = (c, r) => c + r * N;
     /* --- the maze: always the same one (seeded), with a single path between any two cells and several blind alleys --- */
@@ -1718,10 +1710,10 @@
       return dist[id(EXIT[0], EXIT[1])];
     })();
     const px = c => c - (N - 1) / 2, pz = r => r - (N - 1) / 2;
-    const world = new T.Group(), UNKNOWN = new T.Color(0x36444F), KNOWN = new T.Color(0xE9E0C9), TRAIL = new T.Color(0xF0A673);
-    const tiles = [], walls = [], wallMat = mat(0xA44A16, { roughness: 0.7 });
+    const world = new T.Group(), UNKNOWN = new T.Color(0xB4C2CD), KNOWN = new T.Color(0xEBD7AE), TRAIL = new T.Color(0xEBA377);
+    const tiles = [], walls = [], wallMat = laca(0xD08B68);
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-      const m = mat(0x36444F, { roughness: 0.9 }); tiles[id(c, r)] = { m, shade: 0 }; world.add(box3(0.95, 0.08, 0.95, m, px(c), -0.04, pz(r)));
+      const m = mat(0xDCE3E8, { roughness: 0.9 }); tiles[id(c, r)] = { m, shade: 0 }; world.add(box3(0.95, 0.08, 0.95, m, px(c), -0.04, pz(r)));
       // every closed side gets a wall; shared walls are made once (from the cell above or on the left)
       for (let d = 0; d < 4; d++) {
         const c2 = c + DX[d], r2 = r + DZ[d], inside = c2 >= 0 && r2 >= 0 && c2 < N && r2 < N;
@@ -1730,8 +1722,8 @@
         walls.push({ w, cells: inside ? [id(c, r), id(c2, r2)] : [id(c, r)] });
       }
     }
-    const rat = makeRat(); rat.scale.setScalar(0.55); world.add(rat); const legs = walker(rat, 6);
-    const cheese = new T.Mesh(new T.CylinderGeometry(0.3, 0.3, 0.24, 3), mat(0xF2C14E, { roughness: 0.5 })); cheese.position.set(px(EXIT[0]), 0.14, pz(EXIT[1])); world.add(cheese);
+    const rat = MOD.rato(); rat.scale.setScalar(0.5); world.add(rat); const legs = walker(rat, 6);
+    const cheese = MOD.queijo(); cheese.position.set(px(EXIT[0]), 0.02, pz(EXIT[1])); world.add(cheese);
     let known, trail, cell, phase, steps, blind, knownAtStart, runs = 0, bump = 0, bumpDir = 0;
     const nKnown = () => known.filter(Boolean).length;
     function reveal() { const k = id(cell[0], cell[1]); known[k] = true; if (phase === 'queijo') trail[k] = true; for (const w of walls) if (w.cells.includes(k)) w.w.visible = true; }
@@ -1757,8 +1749,8 @@
       cheese.visible = phase === 'queijo'; cheese.rotation.y = time * 0.8;
     });
     if (!stage) return;
-    stage.scene.add(world);
-    const cam = director(stage.camera, [{ at: V(0, 0, 0.15), from: V(0, 11.6, 6.4) }]);
+    stage.scene.add(world); stage.ground(world, 5, -0.08);
+    const cam = director(stage.camera, [{ at: V(0, 0, 0.1), from: V(0, 11.4, 6.6) }]);
     stage.label('partida', spot(world, px(START[0]) - 0.75, 0.2, pz(START[1])), () => true, 'peq');
     stage.label('<b>saída</b>', spot(world, px(EXIT[0]) + 0.9, 0.3, pz(EXIT[1])), () => true);
     stage.label('<b>mapa cognitivo</b>o que já conhece do labirinto', spot(world, 0, 0.3, -3.3), s => s >= 1 && nKnown() > 6, 'conceito');
@@ -1779,12 +1771,12 @@
   SCENES.regiao = box => {
     if (!D) return box.classList.add('sem-3d');
     const head = buildHead(); head.osso.forEach(m => (m.visible = false));
-    const place = box.dataset.regiao === 'hipocampo', arena = box.querySelector('canvas.arena');
+    const place = box.dataset.regiao === 'hipocampo', arena = box.closest('.slide').querySelector('canvas.arena');
     if (place) {
       /* --- place cells: each lights up when the rat is in «its» corner of the arena (O'Keefe and Dostrovsky, 1971) --- */
       head.mats.cortex.opacity = 0.12; head.mats.cortex.depthWrite = false;
       for (const k of ['talamo', 'amigdala', 'cerebelo']) head[k].forEach(m => (m.visible = false));
-      const FIELDS = [{ x: 0.25, y: 0.27, cor: 0xF0A673 }, { x: 0.74, y: 0.3, cor: 0xFFD34E }, { x: 0.7, y: 0.75, cor: 0x8FC4E8 }, { x: 0.27, y: 0.72, cor: 0xE58FB5 }];
+      const FIELDS = [{ x: 0.25, y: 0.27, cor: 0xE58A4E }, { x: 0.74, y: 0.3, cor: 0xE9B437 }, { x: 0.7, y: 0.75, cor: 0x5F98C2 }, { x: 0.27, y: 0.72, cor: 0xD1719B }];
       // four real points of the surface of the right hippocampus (the one nearer to the camera), from front to back
       const cells = [];
       for (const name of ['hipocampo_d']) {
@@ -1798,9 +1790,9 @@
         cells.forEach(c => { c.s.material.opacity = step >= 1 ? 0.12 + 0.88 * fire[c.i] : 0; c.s.scale.setScalar(0.7 + fire[c.i] * 1.1); });
         if (arena) {
           const g = arena.getContext('2d'), S2 = arena.width; arena.style.opacity = step >= 1 ? 1 : 0; g.clearRect(0, 0, S2, S2);
-          g.strokeStyle = 'rgba(246,243,236,.8)'; g.lineWidth = 6; g.strokeRect(14, 14, S2 - 28, S2 - 28);
+          g.strokeStyle = '#22384C'; g.lineWidth = 6; g.strokeRect(14, 14, S2 - 28, S2 - 28);
           FIELDS.forEach((f, i) => { g.globalAlpha = 0.25 + 0.75 * fire[i]; g.fillStyle = '#' + f.cor.toString(16).padStart(6, '0'); g.beginPath(); g.arc(14 + f.x * (S2 - 28), 14 + f.y * (S2 - 28), S2 * 0.15, 0, 7); g.fill(); });
-          g.globalAlpha = 1; g.fillStyle = '#fff'; g.beginPath(); g.arc(14 + rx * (S2 - 28), 14 + ry * (S2 - 28), 13, 0, 7); g.fill();
+          g.globalAlpha = 1; g.fillStyle = '#22384C'; g.beginPath(); g.arc(14 + rx * (S2 - 28), 14 + ry * (S2 - 28), 13, 0, 7); g.fill();
           g.font = 'bold 26px Carlito, Calibri, sans-serif'; g.textAlign = 'center'; g.fillText('rato', 14 + rx * (S2 - 28), 14 + ry * (S2 - 28) - 20);
         }
       });
@@ -1813,19 +1805,25 @@
     } else {
       /* --- doing and watching: the same areas answer (premotor and inferior parietal cortex) --- */
       const spots = [[-50, 8, 30], [50, 8, 30], [-54, -36, 42], [54, -36, 42]].map(c => ({ c, r: 24, a: 0, cor: rgb(0xFF8A30) }));
-      const eyes = [[-16, -94, 6], [16, -94, 6]].map(c => ({ c, r: 28, a: 0, cor: rgb(0xFFD34E) }));
+      const eyes = [[-16, -94, 6], [16, -94, 6]].map(c => ({ c, r: 28, a: 0, cor: rgb(0xF2A32C) }));
+      // what the slide talks about, in front of the eyes: someone picks up a ball. Step 0: it is you; step 1: you watch another person do it.
+      const who = [MOD.pessoa({ camisola: 0xEBA377 }), MOD.pessoa({ camisola: 0x86AED0, cabelo: 0x3A2E2A, longo: true })], ball0 = MOD.bola(0.24), act = new T.Group();
+      act.rotation.x = Math.PI / 2; act.position.set(-34, 124, -50); act.scale.setScalar(38); act.add(who[0].group, who[1].group, ball0); head.group.add(act); who.forEach(p => { p.group.rotation.y = -0.5; });
       const stage = makeStage(box, (step, dt, time) => {
         cam(step, dt, time);
+        const lift = 0.5 - 0.5 * Math.cos(time * 1.6), p = who[step === 1 ? 1 : 0]; who[0].group.visible = step !== 1; who[1].group.visible = step === 1;
+        const reach = 0.75 + lift * 0.75; p.armR.rotation.z = p.armL.rotation.z = reach; ball0.position.set(Math.cos(0.5) * (0.86 * Math.sin(reach) + 0.16), 1.82 - 0.86 * Math.cos(reach), Math.sin(0.5) * (0.86 * Math.sin(reach) + 0.16));
         const beat = 0.55 + 0.4 * Math.sin(time * 3.2);
         spots.forEach(s => { s.a = toward(s.a, beat, dt, 8); }); eyes.forEach(s => { s.a = toward(s.a, step === 1 ? beat : 0, dt, 5); });
         paint(head, null, spots.concat(eyes));
       });
       if (!stage) return;
       stage.scene.add(head.group);
-      const cam = director(stage.camera, shotsMm([[[0, -16, 16], [-400, 110, 150]], [[0, -26, 16], [-390, -40, 170]], [[0, -16, 16], [-400, 110, 150]]]));
+      const cam = director(stage.camera, shotsMm([[[0, 22, 12], [-440, 110, 110]], [[0, 16, 12], [-450, 40, 120]], [[0, 22, 12], [-440, 110, 110]]]));
       const real = hint => head.anchor(onMesh('lh', hint));
       stage.label('<b>córtex pré-motor</b>prepara o gesto', head.anchor([-62, 40, -4]), () => true, 'baixo', real([-50, 8, 30]));
       stage.label('<b>córtex parietal inferior</b>', head.anchor([-62, -14, 88]), () => true, '', real([-54, -36, 42]));
+      stage.label('<b>tu</b>agarras a bola', head.anchor([-34, 122, 52]), s => s !== 1); stage.label('<b>outra pessoa</b>agarra a bola', head.anchor([-34, 122, 52]), s => s === 1);
       stage.label('córtex visual', head.anchor([-22, -112, 34]), s => s === 1, 'peq', real([-16, -94, 6]));
     }
   };
@@ -1837,15 +1835,13 @@
     const PLAN = late
       ? [{ adult: 1 }, { hit: 0.85, near: 1 }, { adult: 1 }, { near: 1 }, { hit: 0.7, near: 1 }]
       : [{ adult: 1 }, { hit: 0.7, near: 1 }, { hit: 0.7, near: 1 }];
-    const world = new T.Group(); world.add(ground(10, 0x46525D, 0), box3(7.5, 0.06, 4.4, mat(0xC9B79A, { roughness: 1 }), -0.9, 0.03, 0));
-    /* --- the doll: a weighted base makes it get up again --- */
-    const doll = new T.Group(); world.add(doll);
-    const white = mat(0xF6F3EC, { roughness: 0.4 }), red = mat(0xC8452C, { roughness: 0.4 }), dark = mat(0x1E2A33);
-    doll.add(blob(dark, [0.5, 0.22, 0.5], [0, 0.2, 0]), blob(white, [0.62, 0.95, 0.62], [0, 1.1, 0]), blob(white, [0.42, 0.42, 0.42], [0, 2.15, 0]), blob(red, [0.11, 0.11, 0.11], [-0.4, 2.12, 0]));
-    const belt = new T.Mesh(new T.TorusGeometry(0.6, 0.06, 8, 30), red); belt.rotation.x = Math.PI / 2; belt.position.y = 1.25; doll.add(belt);
-    for (const z of [0.16, -0.16]) doll.add(blob(dark, [0.045, 0.06, 0.045], [-0.36, 2.28, z]));
-    const adult = makePerson(1, 0x2F6E9E), child = makePerson(0.58, 0xB8501C); world.add(adult.group, child.group);
-    adult.group.position.set(-1.55, 0, 0); makeMallet(adult.armR); const childMallet = makeMallet(child.armR);
+    const world = new T.Group(), doll = MOD.bobo(); world.add(doll);                         // a weighted base makes the doll get up again
+    const adult = MOD.pessoa({ camisola: 0x86AED0, calcas: 0x51677B, cabelo: 0x5A4030 }), child = MOD.pessoa({ escala: 0.6, camisola: 0xEBA377, calcas: 0x7E97AB, cabelo: 0x8A5F3E }); world.add(adult.group, child.group);
+    adult.group.position.set(-1.7, 0, 0); const mallet = MOD.martelo(adult.armR), childMallet = MOD.martelo(child.armR);
+    // 1965: after the blows somebody comes in and rewards the model (sweets, praise) or tells it off
+    const other = MOD.pessoa({ camisola: 0xB39FD2, calcas: 0x3E5468, cabelo: 0x8C8580 }), treats = MOD.doces(), otherWalk = walker(other.group, 3); world.add(other.group, treats); otherWalk.put(2.6, 1.6); other.group.visible = treats.visible = false;
+    /** In 1965 the model hits for 4.2 s and then gets the consequence, until the cycle starts again. */
+    const CYCLE = 9.5, HITS = 4.2;
     const kid = walker(child.group, 2.4); kid.put(-4.6, 1.3);
     let wobble = 9, lastHit = -1, fadeA = 1, swingA = 0, swingK = 0;
     /** Arm angle of a hit that lands at phase 0.5 of each cycle (raised → down → raised). */
@@ -1853,25 +1849,32 @@
     const stage = makeStage(box, (step, dt, time, since) => {
       const plan = PLAN[Math.min(step, PLAN.length - 1)]; wobble += dt;
       cam(plan.adult ? 0 : 1, dt, time);
-      fadeA = toward(fadeA, plan.adult ? 1 : 0, dt, 4); adult.mats.forEach(m => { m.opacity = fadeA; }); adult.group.visible = fadeA > 0.02;
+      fadeA = toward(fadeA, plan.adult ? 1 : 0, dt, 4); adult.mats.forEach(m => { m.opacity = fadeA; }); mallet.visible = fadeA > 0.5; adult.group.visible = fadeA > 0.02;
       // the adult hits every 1.7 s; the child, when it imitates, at its own rate
-      const phA = plan.adult ? (since % 1.7) / 1.7 : 0; swingA = toward(swingA, plan.adult ? swing(phA) : 0.15, dt, 14); adult.armR.rotation.z = swingA;
+      const tc = since % CYCLE, judged = late && plan.adult && tc > HITS, hitting = plan.adult && !judged, phA = hitting ? ((late ? tc : since) % 1.7) / 1.7 : 0;
+      swingA = toward(swingA, hitting ? swing(phA) : 0.15, dt, 14); adult.armR.rotation.z = swingA;
+      const back = toward(adult.group.position.x, judged ? -2.35 : -1.7, dt, 4); adult.group.position.x = back; adult.head.rotation.z = toward(adult.head.rotation.z, judged && step === 2 ? -0.45 : 0, dt, 5);
+      adult.armL.rotation.z = toward(adult.armL.rotation.z, judged && step === 0 ? 1.2 : 0.1, dt, 5);
+      const show = late && plan.adult && tc > HITS - 0.6 && tc < CYCLE - 0.3; other.group.visible = !!show; if (!show) otherWalk.put(2.6, 1.6); else otherWalk.to(-0.95, 0.95); otherWalk.step(dt);
+      if (show && !otherWalk.moving) other.group.rotation.y = toward(other.group.rotation.y, Math.PI + 0.55, dt, 8);
+      other.armR.rotation.z = toward(other.armR.rotation.z, !show || otherWalk.moving ? 0.1 : step === 0 ? 1.3 : 2.1 + Math.sin(time * 9) * 0.22, dt, 9); other.armL.rotation.z = 0.08;
+      treats.visible = !!show && step === 0 && !otherWalk.moving; treats.position.set(-1.62, 1.55 + Math.sin(time * 3) * 0.03, 0.6);
       kid.to(plan.near ? -1.05 : -4.6, plan.near ? 0.25 : 1.3); kid.step(dt);
       const ready = plan.hit && !kid.moving, period = plan.hit ? 1 / plan.hit : 1, phK = ready ? (since % period) / period : 0;
       swingK = toward(swingK, ready ? swing(phK) : plan.near && !kid.moving ? 0.15 : 0.1, dt, 14); child.armR.rotation.z = swingK;
       childMallet.visible = !!plan.near;
       if (!kid.moving) child.group.rotation.y = toward(child.group.rotation.y, 0, dt, 6);
       child.group.position.y = kid.moving ? Math.abs(Math.sin(time * 10)) * 0.05 : 0;
-      const beat = plan.adult ? Math.floor(since / 1.7 + 0.5) : ready ? Math.floor(since / period + 0.5) : -1;        // a blow lands at mid-cycle
-      const hitKey = step * 1000 + beat;
-      if (hitKey !== lastHit) { lastHit = hitKey; if (beat > 0) { wobble = 0; som.pancada(); } }
+      const beat = plan.adult ? (judged ? -1 : Math.floor((late ? tc : since) / 1.7 + 0.5) + (late ? Math.floor(since / CYCLE) * 1000 : 0)) : ready ? Math.floor(since / period + 0.5) : -1;        // a blow lands at mid-cycle
+      const hitKey = step * 1e6 + beat;
+      if (hitKey !== lastHit) { lastHit = hitKey; if (beat % 1000 > 0) { wobble = 0; som.pancada(); } }
       doll.rotation.z = -0.5 * Math.exp(-wobble * 1.6) * Math.cos(wobble * 5.5) * (wobble < 4 ? 1 : 0);
     });
     if (!stage) return;
-    stage.scene.add(world);
-    const cam = director(stage.camera, [{ at: V(-1.6, 1.45, 0), from: V(-1.2, 3.4, 13) }, { at: V(-0.6, 1.3, 0), from: V(-0.4, 3.0, 10.5) }], 1.5);
-    const overAdult = spot(world, -1.75, 2.95), overKid = spot(child.group, -2.6, 3.9), step0 = s => s === 0;
-    stage.label('<b>Bobo</b>boneco insuflável', spot(world, 1.7, 2.1), step0);
+    stage.scene.add(world); stage.ground(world, 7); stage.label('<b>«Pum!»</b>', spot(world, 0.95, 3.0), () => wobble < 0.55, 'conceito azul');
+    const cam = director(stage.camera, [{ at: V(-1.6, 1.55, 0), from: V(-1.2, 3.0, 10.8) }, { at: V(-0.6, 1.5, 0), from: V(-0.4, 2.7, 8.6) }], 1.5);
+    const overAdult = spot(world, -1.95, 2.95), overKid = spot(child.group, -1.1, 3.0), step0 = s => s === 0;
+    stage.label('<b>Bobo</b>boneco insuflável', spot(world, 1.75, 1.5), step0);
     if (!late) {
       stage.label('<b>modelo</b>bate e grita', overAdult, step0);
       stage.label('<b>observa</b>', overKid, step0);
@@ -1880,8 +1883,8 @@
     } else {
       stage.label('<b>modelo premiado</b>doces e elogios', overAdult, s => s === 0, 'conceito');
       stage.label('<b>imita muito</b>reforço vicariante', overKid, s => s === 1, 'conceito');
-      stage.label('<b>modelo castigado</b>ralhete', overAdult, s => s === 2, 'conceito azul');
-      stage.label('<b>quase não imita</b>punição vicariante', overKid, s => s === 3, 'conceito azul');
+      stage.label('<b>modelo castigado</b>ralhete', overAdult, s => s === 2, 'conceito');
+      stage.label('<b>quase não imita</b>punição vicariante', overKid, s => s === 3, 'conceito');
       stage.label('<b>«Mostra-me o que viste e ganhas um autocolante»</b>', spot(world, -1.0, 3.3), s => s >= 4);
       stage.label('<b>afinal sabe fazer</b>aprender não é o mesmo que fazer', overKid, s => s >= 4, 'conceito');
       stage.label('observa', overKid, s => s === 0 || s === 2, 'peq');
@@ -1890,63 +1893,90 @@
 
   /* ---------- 26. kolb: learning goes round a cycle of four moments (lesson 8) ---------- */
   SCENES.kolb = box => {
-    const world = new T.Group(), R = 2.7;
-    const ringM = mat(0x55606A), ring = new T.Mesh(new T.TorusGeometry(R, 0.045, 10, 96), ringM); ring.rotation.x = Math.PI / 2; ring.position.y = 0.2; world.add(ring, ground(6.2, 0x3A4651, 0));
-    // the four moments, clockwise seen from above: far (top of the screen), right, near, left
+    const world = new T.Group(), R = 3.05, { membro } = MOD.tools;
+    // The four moments of the same penalty kick, clockwise seen from above: far (top of the screen), right, near, left.
+    // Each one is a small scene made of what its sentence says; vive(t) moves it.
+    const kicker = shirt => MOD.pessoa({ escala: 0.52, camisola: shirt, calcas: 0xF7F1E4, cabelo: 0x5A4030 });
+    /** A player who shoots at a goal: the ball goes to `end` (x, y, z in the scene of the moment). One shot every 4 seconds. */
+    function shot(g, end, turn) {
+      const goal = MOD.baliza(), p = kicker(0xEBA377), b = MOD.bola(0.13), from = V(0.18, 0.13, 0.55), to = V(end[0], end[1], end[2]); goal.position.z = -0.75; p.group.position.set(0.05, 0, 0.95); p.group.rotation.y = Math.PI / 2; g.add(goal, p.group, b); g.rotation.y = turn || 0;
+      return t => {
+        const k = t % 4, back = ease(k / 0.8) * (1 - ease((k - 0.8) / 0.25)), hit = ease((k - 0.8) / 0.25) * (1 - ease((k - 1.3) / 0.6)), f = clamp((k - 1.0) / 0.55);
+        p.legR.rotation.z = -0.9 * back + 1.15 * hit; p.armL.rotation.z = 0.9 * back; p.armR.rotation.z = -0.5 * back + 0.4 * hit;
+        b.position.copy(from).lerp(to, f); b.position.y += Math.sin(f * Math.PI) * 0.2; b.rotation.x = -f * 14;
+      };
+    }
+    /** A boot and a ball seen from above, for the screen and for the rule: `gap` = how far the standing foot is from the ball. */
+    function footAndBall(g, w, h, gap, color) {
+      const cx = w * 0.6, cy = h * 0.56, x = cx - 62 - gap; g.fillStyle = color; g.beginPath(); g.ellipse(x, cy, 34, 84, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, cy + 46, 28, 42, 0, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.strokeStyle = '#22384C'; g.lineWidth = 7; g.beginPath(); g.arc(cx + 24, cy, 44, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#22384C'; g.beginPath(); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 - 1.57; g.lineTo(cx + 24 + Math.cos(a) * 19, cy + Math.sin(a) * 19); } g.fill();
+      return { x, cx: cx + 24, cy };
+    }
+    const MAKE = [
+      g => shot(g, [1.15, 0.13, -1.1], 0),                                                              // the ball goes wide of the post
+      g => {                                                                                              // the same player watches the replay: the standing foot was far from the ball
+        const p = kicker(0xEBA377), tv = MOD.ecra(1.45, 0.95, (c, w, h, t) => {
+          c.fillStyle = '#BFD9B4'; c.fillRect(0, 0, w, h); const o = footAndBall(c, w, h, 130, '#E58A4E'), k = 0.5 + 0.5 * Math.sin(t * 4);
+          c.strokeStyle = `rgba(196, 72, 40, ${0.45 + 0.55 * k})`; c.lineWidth = 9; c.beginPath(); c.moveTo(o.x + 42, o.cy); c.lineTo(o.cx - 52, o.cy); c.stroke(); for (const s of [1, -1]) { const x = s > 0 ? o.x + 42 : o.cx - 52; c.beginPath(); c.moveTo(x + s * 20, o.cy - 16); c.lineTo(x, o.cy); c.lineTo(x + s * 20, o.cy + 16); c.stroke(); }
+          c.fillStyle = '#22384C'; c.beginPath(); c.moveTo(26, 24); c.lineTo(26, 64); c.lineTo(4 + 56, 44); c.fill(); c.font = 'bold 40px Carlito, Calibri, sans-serif'; c.textBaseline = 'middle'; c.fillText('repetição', 76, 46);
+        });
+        tv.position.set(0.15, 0, -0.35); tv.rotation.y = 0.12; p.group.position.set(-0.75, 0, 0.55); p.group.rotation.y = 0.75; g.add(tv, p.group);
+        return t => { tv.userData.pinta(t); p.armR.rotation.z = 0.35; p.armL.rotation.z = 1.75 + Math.sin(t * 2) * 0.05; p.head.rotation.z = Math.sin(t * 1.4) * 0.05; };
+      },
+      g => {                                                                                              // the rule, on a board
+        const p = kicker(0xEBA377), board = MOD.ecra(1.6, 1.0, (c, w, h) => {
+          c.fillStyle = '#FDFCF8'; c.fillRect(0, 0, w, h); footAndBall(c, w, h, 0, '#E58A4E'); c.fillStyle = '#22384C'; c.font = 'bold 37px Carlito, Calibri, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('pé de apoio ao lado da bola', w / 2, 38);
+          c.strokeStyle = '#4F9A5B'; c.lineWidth = 17; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(52, 176); c.lineTo(88, 214); c.lineTo(150, 128); c.stroke();
+        });
+        board.position.set(0.3, 0, -0.2); p.group.position.set(-0.95, 0, 0.1); p.group.rotation.y = -0.1; g.add(board, p.group);
+        return t => { p.armR.rotation.z = 0.2; p.armL.rotation.z = 1.55 + Math.sin(t * 2.2) * 0.12; };
+      },
+      g => shot(g, [-0.5, 0.45, -1.02], 0),                                                              // and this time it goes in
+    ];
     const STOPS = [
-      { nome: 'sentir', tipo: 'Experiência concreta', ex: 'rematas o penálti: a bola sai ao lado', cor: 0xE0603A },
-      { nome: 'observar', tipo: 'Observação reflexiva', ex: 'revês o remate: onde estava o pé de apoio?', cor: 0x7FB0D0 },
-      { nome: 'pensar', tipo: 'Conceptualização abstrata', ex: 'tiras uma regra: pé de apoio ao lado da bola', cor: 0xF2C14E },
-      { nome: 'fazer', tipo: 'Experimentação ativa', ex: 'testas a regra no remate seguinte', cor: 0x7BB98A },
-    ].map((s, i) => {
-      const a = i * Math.PI / 2, x = Math.sin(a) * R, z = -Math.cos(a) * R, m = mat(s.cor, { roughness: 0.45, emissive: s.cor, emissiveIntensity: 0 });
-      const g = new T.Group(); g.position.set(x, 0, z); g.add(cyl(0.5, 0.58, 0.4, mat(0x55606A), 0, 0.2, 0), ball(0.36, m, 0, 0.78, 0)); world.add(g);
-      return Object.assign(s, { a, g, m, lit: 0 });
+      { nome: 'sentir', tipo: 'experiência concreta', cor: 0xD9695A }, { nome: 'observar', tipo: 'observação reflexiva', cor: 0x5F98C2 },
+      { nome: 'pensar', tipo: 'conceptualização abstrata', cor: 0xD9A62E }, { nome: 'fazer', tipo: 'experimentação ativa', cor: 0x6BA56F },
+    ].map((s, i) => { const a = i * Math.PI / 2, g = new T.Group(); g.position.set(Math.sin(a) * R * 1.12, 0, -Math.cos(a) * R); world.add(g); return Object.assign(s, { a, g, vive: MAKE[i](g), size: 0.8, on: 0 }); });
+    // from one moment to the next: a curved arrow lying on the page
+    const arrows = STOPS.map((s, i) => {
+      const m = laca(0xC9D3DB), pts = []; for (let k = 0; k <= 10; k++) { const a = s.a + 0.52 + k / 10 * 0.42; pts.push(V(Math.sin(a) * R * 1.06, 0.08, -Math.cos(a) * R * 0.95)); }
+      const end = pts[10], dir = end.clone().sub(pts[9]).normalize(), tip = new T.Mesh(new T.ConeGeometry(0.2, 0.42, 24), m); tip.position.copy(end).addScaledVector(dir, 0.18); tip.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
+      world.add(tube(pts, 0.065, m, 30), tip); return { m, k: 0 };
     });
-    // the four styles sit between two moments: a quarter of the floor each
+    // the four styles sit between two moments: a quarter of the circle each, painted on the page
     const STYLES = ['Divergente', 'Assimilador', 'Convergente', 'Adaptador'].map((nome, i) => {
-      const m = mat([0xB8501C, 0x2F6E9E, 0x8A6B1E, 0x3F7A52][i], { opacity: 0, depthWrite: false, side: T.DoubleSide });
-      const wedge = new T.Mesh(new T.RingGeometry(0.5, R - 0.55, 24, 1, 0, Math.PI / 2 - 0.16), m); wedge.rotation.x = -Math.PI / 2; wedge.rotation.z = -(i * Math.PI / 2) + 0.08; wedge.position.y = 0.03; wedge.renderOrder = 2; world.add(wedge);
-      const mid = (i + 0.5) * Math.PI / 2; return { nome, m, at: spot(world, Math.sin(mid) * 1.55, 0.5, -Math.cos(mid) * 1.55) };
+      const m = new T.MeshBasicMaterial({ color: [0xF2C4AC, 0xBFD9EA, 0xF2DFA6, 0xC5DEC0][i], transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide });
+      const wedge = new T.Mesh(new T.RingGeometry(0.35, R - 0.75, 32, 1, 0, Math.PI / 2 - 0.12), m); wedge.rotation.x = -Math.PI / 2; wedge.rotation.z = -(i * Math.PI / 2) + 0.06; wedge.position.y = 0.012; wedge.renderOrder = 2; world.add(wedge);
+      const mid = (i + 0.5) * Math.PI / 2; return { nome, m, at: spot(world, Math.sin(mid) * 1.75, 0.1, -Math.cos(mid) * 1.45 + 0.2) };
     });
-    const runner = ball(0.2, new T.MeshBasicMaterial({ color: COR.sinal })); world.add(runner);
-    const turns = makeSparks(world, 14, 0.05, COR.sinal);
-    let angle = 0;
-    const stage = makeStage(box, (step, dt, time) => {
-      cam(step >= 6 ? 1 : 0, dt, time);
-      // the ball stops at one moment per step, then keeps going round
-      if (step >= 5) angle += dt * 1.1; else { const goal = Math.max(0, step - 1) * Math.PI / 2, back = Math.round((angle - goal) / (2 * Math.PI)) * 2 * Math.PI; angle = toward(angle, goal + back, dt, 4); }
-      runner.visible = step >= 1; runner.position.set(Math.sin(angle) * R, 0.2 + 0.12 * Math.abs(Math.sin(time * 4)), -Math.cos(angle) * R);
-      turns.forEach((s, i) => { const a = angle - 0.1 - i * 0.07; s.visible = step >= 5; s.position.set(Math.sin(a) * R, 0.2, -Math.cos(a) * R); s.material.opacity = 1 - i / 14; });
-      const here = ((angle / (Math.PI / 2)) % 4 + 4) % 4;
+    const grey = new T.Color(0xC9D3DB), warm = new T.Color(COR.laranja);
+    const stage = makeStage(box, (step, dt, time, since) => {
+      cam(step, dt, time);
+      // one moment per step; at step 5 the cycle keeps going round, 2.4 s in each moment
+      const turning = step >= 5 ? Math.floor(since / 2.4) % 4 : -1;
       STOPS.forEach((s, i) => {
-        const close = Math.min(Math.abs(here - i), 4 - Math.abs(here - i)) < 0.3 && step >= 1;
-        s.lit = toward(s.lit, close ? 1 : step >= i + 1 ? 0.25 : 0, dt, 6); s.m.emissiveIntensity = s.lit * 0.9; s.g.scale.setScalar(1 + 0.18 * s.lit);
-        s.g.children[1].position.y = 0.78 + s.lit * 0.15;
+        const now = step === 5 ? turning === i : i === step - 1, seen = step >= i + 1; if (now && !s.now) s.t0 = time; s.now = now;
+        s.on = toward(s.on, now ? 1 : seen ? 0.35 : 0, dt, 5); s.g.visible = s.on > 0.02 || step === 0; s.g.scale.setScalar(step === 0 ? 0.55 : 0.55 + 0.45 * Math.min(1, s.on * 1.3));
+        s.vive(now ? time - s.t0 : i === 0 || i === 3 ? 2.4 : 0);
       });
-      ringM.color.setHex(0x55606A).lerp(tmp.setHex(COR.laranja), step >= 5 ? 1 : 0);
-      STYLES.forEach(s => { s.m.opacity = toward(s.m.opacity, step >= 6 ? 0.55 : 0, dt, 4); });
+      arrows.forEach((o, i) => { const on = step === 5 ? 1 : step === 0 ? 0.35 : step >= i + 2 ? 1 : 0; o.k = toward(o.k, on, dt, 5); o.m.opacity = o.k; o.m.color.copy(grey).lerp(warm, step === 5 && turning === i ? 1 : 0.55 * clamp(o.k * 2 - 1)); });
+      STYLES.forEach(s => { s.m.opacity = toward(s.m.opacity, step >= 6 ? 0.9 : 0, dt, 4); });
     });
     if (!stage) return;
-    stage.scene.add(world);
-    const cam = director(stage.camera, [{ at: V(0, 0.95, 0), from: V(0, 6.6, 11.2) }, { at: V(0, 0.75, 0.2), from: V(0, 8.6, 9.2) }], 1.6);
+    stage.scene.add(world); stage.ground(world, 7);
+    const cam = director(stage.camera, [{ at: V(0, 0.4, 0.1), from: V(0, 6.4, 10.4) }, { at: V(0.3, 0.6, -2.4), from: V(0.5, 3.6, 4.6) }, { at: V(2.5, 0.65, -0.2), from: V(2.2, 3.4, 6.4) }, { at: V(-0.2, 0.7, 2.5), from: V(-0.3, 3.4, 9.0) }, { at: V(-2.5, 0.6, -0.3), from: V(-2.2, 3.6, 6.4) }, { at: V(0, 0.4, 0.1), from: V(0, 6.4, 10.4) }, { at: V(0, 0.2, 0.1), from: V(0, 8.4, 9.0) }], 1.35);
     STOPS.forEach((s, i) => {
-      // the nearest moment is named beside its ball, not over it; the side ones a little outwards, away from the far one
-      const top = i === 2 ? spot(s.g, 0.55, 0.8, 0.3) : spot(s.g, i === 1 ? 1.0 : i === 3 ? -0.8 : 0, 1.4, 0);
-      stage.label(`<b>${s.nome}</b>${s.tipo}`, top, st => st >= i + 1 && st !== i + 1 && st < 6, i === 2 ? 'lado' : '');
-      stage.label(`<b>${s.nome}</b>${s.tipo}<br><i>${s.ex}</i>`, top, st => st === i + 1, 'conceito' + (i === 2 ? ' lado' : ''));
-      stage.label(`<b>${s.nome}</b>`, top, st => st >= 6, i === 2 ? 'lado' : '');
+      const top = i === 2 ? spot(world, 0.2, 0, s.g.position.z + 0.45) : spot(world, s.g.position.x + (i === 1 ? 0.15 : i === 3 ? -0.1 : 0), 1.8, s.g.position.z), under = i === 2 ? ' baixo' : '';
+      stage.label(`<b>${i + 1} · ${s.nome}</b>${s.tipo}`, top, st => st === i + 1, 'conceito' + under); stage.label(`<b>${i + 1} · ${s.nome}</b>`, top, st => st === 0 || st > 4, under.trim());
     });
-    STYLES.forEach(s => stage.label(`<b>${s.nome}</b>`, s.at, st => st >= 6, 'conceito'));
-    stage.label('cada volta melhora a seguinte', spot(world, 0, 0.9, 0), st => st === 5, 'peq');
-    stage.label('<b>quatro momentos</b>um clique para cada um', spot(world, 0, 1.1, 0), st => st === 0);
+    STYLES.forEach(s => stage.label(`<b>${s.nome}</b>`, s.at, st => st >= 6, 'conceito azul'));
   };
 
   /* ---------- 26b. Scenes written in other files ----------
      Another lesson can add its own scenes without copying this file: before loading neuro3d.js it pushes a function
      to window.NEURO3D_CENAS, and that function receives the list of scenes and the building blocks of this file.
-     Used by cp4/eu3d.js (the closing lesson of «Processos identitários»). */
-  const API = { T, D, FX, S, W, COR, calm, clamp, lerp, ease, toward, mat, rgb, geometry, centre, onMesh, buildHead, paint, fade, makeStage, director, shotsMm, tone,
+     Used by cp4/cerebro3d.js (Phineas Gage, the lobes, the lobotomy) and cp4/eu3d.js (the closing lesson). */
+  const API = { T, D, FX, S, W, COR, MOD, calm, clamp, lerp, ease, toward, mat, laca, rgb, spot, geometry, centre, onMesh, buildHead, paint, fade, makeStage, director, shotsMm, tone,
     makeSparks, V, tube, ball, lcg, burst, makeFibres, makeBundle, makePath, meshPoints, makeCloud, brainCloud, DEEP, ghost };
   (window.NEURO3D_CENAS || []).forEach(add => add(SCENES, API));
 

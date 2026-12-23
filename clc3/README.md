@@ -19,3 +19,22 @@ Atividades novas no telemóvel: `registo` (registo de pesquisa), `situacao` (pon
 | `atividades.js` | As atividades para responder no telemóvel |
 | `notes.js` | Notas do formador (tecla N) |
 | `style.css`, `app.js` | Iguais aos de CLC 6, com o estilo do botão `.act-btn` |
+
+## Mensagem em cima e esquemas 2D (22 de dezembro de 2026)
+
+- A mensagem principal de um slide fica logo por baixo do título, em `<p class="msg">…</p>`, e nunca no fundo.
+- O azul-escuro fica para definições, regras e pontos de verificação; os cartões de uma lista usam as cores claras.
+- Os esquemas são desenhados por `esquemas.js` (os desenhos e as frases deste site) com as peças de `desenho.js` (pessoas, casas, setas, caixas; o mesmo ficheiro em `clc3`, `cp2` e `cp8`). Os dois têm de ser carregados antes de `app.js`.
+
+| Slide | Esquema | O que mostra |
+|---|---|---|
+| `s2-conceito` | `qualidade` | as mesmas condições, duas avaliações |
+| `s6-provas` | `ensaio` | um ensaio clínico: dois grupos, uma comparação (modelo simplificado, sem valores reais) |
+| `d2-risco` | `prevenir` | onde atua cada medida, entre o perigo e o trabalhador |
+| `d3-estado` | `providencia` | todos contribuem, todos são protegidos |
+| `d3-prevencao` | `prevencao` | os três tipos de prevenção ao longo de uma doença |
+| `d4-numeros` | `envelhecimento` | o índice de envelhecimento em pessoas; muda com os dados do INE |
+
+Para mudar uma frase de um esquema, procura-a em `esquemas.js`. Para pôr um esquema noutro slide: `<div class="esq" data-esquema="NOME" role="img" aria-label="descrição"></div>`. Dentro do desenho, `passo(n, …)` faz aparecer as peças no passo n do slide. No telemóvel, os esquemas largos deslizam para o lado.
+
+As versões anteriores de `index.html`, `style.css`, `notes.js` e `README.md` estão em `archive/`, com a data 2026-12-22.

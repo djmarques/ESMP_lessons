@@ -1,63 +1,69 @@
 /* =====================================================================
    neuro3d.css — the 3D slides of «Por dentro do cérebro», of the five degraus
    and of Kolb's cycle (drawn by neuro3d.js). Uses the tokens of style.css.
-     1. The 3D stage, its labels and its captions
-     2. Controls under the stage (buttons, response bars)
+     1. The message, the 3D picture and its labels
+     2. Controls under the picture (buttons, response bars)
      3. The cortex slide: 3D brain beside the simplified plot
      4. Degraus 2 to 5 and Kolb's cycle: concepts inside the scene, meters, cards, the maze pad
      5. Phones
+
+   The light look (22 December 2026): the message is above the picture or beside it, never below;
+   the picture stands on the page, without a frame or a dark background; navy only for definitions,
+   the current item, arrows and small details. The files of the older dark look are in archive/.
    ===================================================================== */
 
-/* ---------- 1. Stage, labels, captions ---------- */
+/* ---------- 1. Message, picture, labels ---------- */
 .slide.n3d h2 { margin-bottom: 12px; font-size: 38px; }
 .slide.n3d .lede { margin: 0 0 12px; font-size: 18px; }
-.palco3d {
-  position: relative; overflow: hidden; border-radius: 12px;
-  height: min(62vh, 620px); min-height: 340px;
-  background: radial-gradient(ellipse at 50% 42%, #2b3945, var(--navy) 78%); color: var(--cream);
-}
+.slide.n3d { --sombra: 0 2px 10px rgba(70, 50, 25, .18); --quente: #E9B594; }
+/* data-lugar says where the message goes: "lado" = a column beside the picture, "topo" = above it (wide scenes). */
+.n3-corpo { --fora: 268px; }                                    /* what the rest of the slide takes from the height of the screen */
+.n3-corpo[data-lugar="lado"] { display: grid; grid-template-columns: minmax(270px, 340px) 1fr; gap: 20px; align-items: center; }
+.n3-corpo[data-lugar="topo"] { --fora: 372px; }
+.n3d:has(> .ctl3d) .n3-corpo { --fora: 336px; } .n3d:has(> .ctl3d) .n3-corpo[data-lugar="topo"] { --fora: 432px; }
+.palco3d { position: relative; overflow: hidden; height: clamp(300px, calc(100vh - var(--fora, 268px)), 720px); color: var(--navy); }
 .palco3d > canvas.c3d { display: block; width: 100%; height: 100%; }      /* the one WebGL canvas of the page, lent to the current slide */
-.palco3d.sem-3d::after { content: "A animação 3D não está disponível neste navegador: as legendas contam a história."; position: absolute; inset: 38% 10% auto; text-align: center; color: var(--peach); }
+.palco3d.sem-3d::after { content: "A animação 3D não está disponível neste navegador: o texto conta a história."; position: absolute; inset: 38% 10% auto; text-align: center; color: var(--muted); }
 /* A label follows a point of the 3D scene (neuro3d.js moves it every frame). */
 .et3d { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .5s; pointer-events: none; white-space: nowrap; will-change: transform;
-  padding: 3px 11px; border-radius: 8px; background: rgba(18, 25, 31, .8); font-size: 15px; line-height: 1.25; color: var(--peach); text-align: center; }
-.et3d b { display: block; font: 700 17px var(--head); color: #fff; }
-.et3d.peq { font-size: 13px; padding: 1px 8px; }
+  padding: 3px 12px 4px; border-radius: 9px; background: rgba(255, 255, 255, .92); box-shadow: var(--sombra); font-size: 16px; line-height: 1.25; color: var(--navy); text-align: center; }
+.et3d b { display: block; font: 700 19px var(--head); color: var(--navy); }
+.et3d.peq { font-size: 15px; padding: 1px 9px; }
 .et3d.baixo { translate: 0 118%; }                      /* written under its point instead of above */
 .et3d.lado { translate: 50% 50%; }                        /* written to the right of its point */
 .et3d.visivel { opacity: 1; }
 /* Arrows from a label to the exact place it names (one SVG layer per stage; neuro3d.js moves the lines every frame). */
 .setas3d { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.setas3d line { stroke: #fff; stroke-width: 2.5; stroke-linecap: round; opacity: 0; transition: opacity .5s; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .9)); }
-.setas3d path { fill: #fff; }
-/* Captions: one per step, all in the same cell so the box keeps the size of the longest. */
-.leg3d { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: grid; align-items: end; max-width: min(640px, calc(100% - 32px));
-  padding: 12px 16px; border-left: 4px solid var(--orange); border-radius: 4px; background: rgba(18, 25, 31, .88); }
-.leg3d > p { grid-area: 1 / 1; margin: 0; font-size: 19px; line-height: 1.35; color: var(--cream); }
+.setas3d line { stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; opacity: 0; transition: opacity .5s; filter: drop-shadow(0 0 1.5px #fff); }
+.setas3d path { fill: var(--navy); }
+/* The message: one sentence per step, all in the same cell so that the picture does not move when the text changes. */
+.leg3d { display: grid; align-items: center; padding: 2px 0 4px 18px; border-left: 5px solid var(--quente); }
+.leg3d > p { grid-area: 1 / 1; margin: 0; font-size: 23px; line-height: 1.34; color: var(--navy); text-wrap: pretty; }
 .leg3d > p:has(~ p.on) { opacity: 0; visibility: hidden; }
-/* …or under the stage, when the stage is too small to carry it (class «fora») */
-.leg3d.fora { position: static; max-width: none; margin-top: 12px; }
-.leg3d time { display: block; margin-bottom: 3px; font: 700 13px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.leg3d b { color: #fff; }
-.palco3d canvas.eeg { position: absolute; right: 16px; top: 16px; width: 280px; height: 130px; border-radius: 8px; background: rgba(18, 25, 31, .7); transition: opacity .5s; }
+.n3-corpo[data-lugar="topo"] .leg3d, .leg3d.fora { align-items: start; margin-bottom: 10px; }
+.n3-corpo[data-lugar="topo"] .leg3d > p, .leg3d.fora > p { font-size: 21px; line-height: 1.3; }
+.leg3d time { display: block; margin-bottom: 4px; font: 700 21px/1.2 var(--head); color: var(--orange); }
+.leg3d b { color: var(--orange); }
+.n3-lado { display: grid; gap: 16px; }                         /* the message and the small plot or meter that goes with it */
+.n3-lado canvas { width: 100%; border-radius: 10px; background: var(--white); box-shadow: var(--sombra); transition: opacity .5s; }
 
 /* ---------- 2. Controls and response bars ---------- */
 .ctl3d { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
 .ctl3d output { flex: 1 1 260px; font-size: 18px; color: var(--navy); font-weight: 700; }
 .ctl3d .btn { font-size: 18px; }
-.sustos { display: flex; align-items: flex-end; gap: 6px; height: 96px; min-width: 150px; padding: 0 6px; border-bottom: 2px solid rgba(246, 243, 236, .5); }
-.sustos span { width: 20px; height: var(--h); border-radius: 4px 4px 0 0; background: var(--accent); animation: grow .5s var(--ease) both; transform-origin: bottom; }
-.sustos span.apito { background: #7FB0D0; }
-.sustos-caixa { position: absolute; right: 16px; top: 16px; z-index: 2; padding: 10px 12px 8px; border-radius: 8px; background: rgba(18, 25, 31, .8); }
-.sustos-caixa.esq { left: 16px; right: auto; }
-.sustos-caixa small { display: block; margin-top: 5px; font-size: 13px; color: var(--peach); text-align: center; }
+.sustos { display: flex; align-items: flex-end; gap: 6px; height: 96px; min-width: 150px; padding: 0 6px; border-bottom: 2px solid var(--navy); }
+.sustos span { width: 20px; height: var(--h); border-radius: 4px 4px 0 0; background: #E39468; animation: grow .5s var(--ease) both; transform-origin: bottom; }
+.sustos span.apito { background: #86AED0; }
+.sustos-caixa { padding: 10px 14px 8px; border-radius: 10px; background: var(--white); box-shadow: var(--sombra); }
+.sustos-caixa small { display: block; margin-top: 5px; font-size: 16px; color: var(--navy); text-align: center; } .sustos-caixa small br { display: none; }
+.sustos-caixa .sustos span { flex: 0 1 20px; }
 
 /* A big bar chart beside the stage (habituation slides): one tall bar per touch. */
 .hab-split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: stretch; }
-/* The caption sits under the split (.leg3d.fora), so the whole stage stays visible; the stage takes the height that is left on the screen. */
-.hab-split { height: clamp(280px, calc(100vh - 421px), 620px); } .hab-split.pot-split { height: clamp(300px, calc(100vh - 365px), 620px); }
+/* The message is above the split (.leg3d.fora); the split takes the height that is left on the screen. */
+.hab-split { height: clamp(280px, calc(100vh - 432px), 620px); } .hab-split.pot-split { height: clamp(300px, calc(100vh - 380px), 620px); }
 .hab-split .palco3d { height: 100%; min-height: 0; } .hab-split .grafico-grande { min-height: 0; overflow: hidden; }
-.hab-split + .ctl3d { margin-top: 10px; } .ctl3d + .leg3d.fora { margin-top: 10px; }
+.hab-split + .ctl3d { margin-top: 10px; }
 .grafico-grande { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
 .grafico-grande h3 { margin: 0; font-size: 26px; } .grafico-grande h3 small { display: block; font: 400 17px var(--body); color: var(--muted); }
 .sustos.grande { flex: 1; height: auto; min-height: 90px; min-width: 0; gap: 10px; padding: 0 8px; margin-bottom: 26px; border-bottom: 3px solid var(--navy); background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat; }
@@ -76,18 +82,17 @@
 .ctl3d output .relogio { display: inline-block; min-width: 1.3em; margin-right: 2px; font: 700 28px var(--head); color: var(--orange); text-align: right; vertical-align: -3px; }
 .ctl3d output small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
 .grafico-grande canvas.raster { display: block; flex: 1 1 0; min-height: 0; width: 100%; height: 100%; }
-.et3d { transition: opacity .5s, background-color .15s; } .et3d.vivo { background: var(--orange); color: #fff; }
-/* The sea slug lives under water: a blue-green stage instead of the navy one. The three scales are named along the bottom of the stage; the current one is lit. */
+.et3d { transition: opacity .5s, background-color .15s; } .et3d.vivo, .et3d.vivo b { background: #E08D5F; color: #fff; }
+/* The sea slug: the three scales are named along the bottom of the stage; the current one is lit. */
 .palco3d .escalas { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.palco3d .escalas li[data-em] { flex: 0 0 auto; opacity: 1; visibility: visible; padding: 6px 12px; background: rgba(18, 25, 31, .82); font: 700 15px var(--body); color: rgba(244, 236, 221, .6); white-space: nowrap; }
+.palco3d .escalas li[data-em] { flex: 0 0 auto; opacity: 1; visibility: visible; padding: 6px 12px; background: #E6EDF1; font: 700 15px var(--body); color: #5D7183; white-space: nowrap; }
 .palco3d .escalas li small { display: none; margin-left: 8px; font-weight: 400; font-size: 14px; }
-.palco3d .escalas li.agora { flex: 1 1 auto; background: var(--orange); color: #fff; } .palco3d .escalas li.agora small { display: inline; }
-.palco3d.mar { background: linear-gradient(#2F6F7C, #1B4450 55%, #12303A); }
+.palco3d .escalas li.agora { flex: 1 1 auto; background: var(--navy); color: #fff; } .palco3d .escalas li.agora small { display: inline; }
 #s-n-rede .ctl3d output { flex-basis: 170px; }
 
 /* ---------- 3. Cortex: brain and plot side by side ---------- */
 .cortex-split { display: grid; grid-template-columns: 1fr 1.08fr; gap: 18px; align-items: stretch; }
-.cortex-split .palco3d { height: min(46vh, 480px); }
+.cortex-split .palco3d { height: clamp(280px, calc(100vh - 420px), 520px); }
 .plot-lado { display: flex; flex-direction: column; gap: 8px; }
 .plot3d { flex: 1; border: 1px solid var(--line); border-radius: 12px; background: var(--white); padding: 6px; }
 .plot3d svg { display: block; width: 100%; height: 100%; max-height: 52vh; }
@@ -114,91 +119,80 @@
 .idade-ctl { display: flex; align-items: center; gap: 12px; font-size: 17px; color: var(--navy); font-weight: 700; }
 .idade-ctl input { flex: 1; accent-color: var(--orange); height: 28px; }
 /* the magnifier: a slab of cortex whose height is the thickness at the chosen age (enlarged 26 times) */
-.lupa { position: absolute; right: 14px; top: 14px; z-index: 2; display: grid; justify-items: center; gap: 4px; padding: 10px 14px; border-radius: 8px; background: rgba(18, 25, 31, .82); font-size: 14px; color: var(--peach); }
-.lupa i { display: block; width: 74px; height: var(--esp, 78px); border-radius: 6px 6px 0 0; background: linear-gradient(#E9B48E, #C98F6B); border-bottom: 5px solid #F6F3EC; transition: height .2s; }
-.lupa b { font: 700 18px var(--head); color: #fff; } .lupa output { font: 700 20px var(--head); color: var(--accent); }
+.lupa { position: absolute; right: 14px; top: 14px; z-index: 2; display: grid; justify-items: center; gap: 4px; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, .92); box-shadow: var(--sombra); font-size: 15px; color: var(--navy); }
+.lupa i { display: block; width: 74px; height: var(--esp, 78px); border-radius: 6px 6px 0 0; background: linear-gradient(#E9B48E, #C98F6B); border-bottom: 5px solid #D9CBB2; transition: height .2s; }
+.lupa b { font: 700 18px var(--head); color: var(--navy); } .lupa output { font: 700 20px var(--head); color: var(--orange); }
 .fig-original { margin-top: 8px; font-size: 15px; }
 .fig-original img { display: block; max-width: min(100%, 520px); margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; }
 
 /* ---------- 4. Degraus 2 to 5 and Kolb's cycle ---------- */
 /* A concept named inside the animation, on the object it belongs to (bigger than an ordinary label). */
-.et3d.conceito { padding: 5px 14px; background: var(--orange); color: #fff; font-size: 16px; box-shadow: 0 2px 12px rgba(0, 0, 0, .4); z-index: 1; }
-.et3d.conceito b { font-size: 21px; }
-.et3d.conceito.azul { background: var(--blue); }
-.et3d i { font-size: 15px; color: #fff; }
+.et3d.conceito { padding: 5px 15px 6px; background: var(--navy); color: #F6F3EC; font-size: 17px; z-index: 1; }
+.et3d.conceito b { font-size: 21px; color: #F6CDB0; }
+.et3d.conceito.azul { background: #DDEAF3; color: var(--navy); } .et3d.conceito.azul b { color: var(--navy); }
+.et3d i { font-size: 16px; }
 /* Meters laid over the stage (the scene sets --saliva and --assoc on the stage, from 0 to 1). */
-.medidores { position: absolute; left: 16px; top: 16px; z-index: 2; display: grid; gap: 8px; min-width: 220px; padding: 10px 14px; border-radius: 8px; background: rgba(18, 25, 31, .82); font-size: 15px; color: var(--peach); }
+.medidores { position: absolute; left: 16px; top: 16px; z-index: 2; display: grid; gap: 8px; min-width: 220px; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, .92); box-shadow: var(--sombra); font-size: 16px; color: var(--navy); }
 .medidores label { display: grid; gap: 3px; }
-.medidores i { display: block; height: 12px; border-radius: 6px; background: rgba(246, 243, 236, .18); overflow: hidden; }
-.medidores i::after { content: ""; display: block; height: 100%; width: calc(var(--v, 0) * 100%); border-radius: 6px; background: var(--accent); }
-.medidores .saliva { --v: var(--saliva, 0); } .medidores .saliva::after { background: #BFE3FF; }
+.medidores i { display: block; height: 12px; border-radius: 6px; background: #E4E9EE; overflow: hidden; }
+.medidores i::after { content: ""; display: block; height: 100%; width: calc(var(--v, 0) * 100%); border-radius: 6px; background: #E39468; }
+.medidores .saliva { --v: var(--saliva, 0); } .medidores .saliva::after { background: #7DB2D6; }
 .medidores .assoc { --v: var(--assoc, 0); }
-.medidores b { color: #fff; }
+.medidores b { color: var(--orange); }
 .medidores.canto { left: auto; top: auto; right: 16px; bottom: 16px; }
-#s-pav-sim .leg3d { max-width: min(560px, calc(100% - 290px)); }
 .ctl3d .btn[aria-pressed="true"] { background: var(--orange); color: #fff; border-color: var(--orange); }
 .ctl3d .btn[data-mode] { background: var(--white); color: var(--navy); border: 1px solid var(--navy); }
 .ctl3d .btn[data-mode][aria-pressed="true"] { background: var(--orange); color: #fff; border-color: var(--orange); }
 .ctl3d .btn[data-mode] small { display: block; font-size: 13px; font-weight: 400; opacity: .85; }
 .ctl3d.modos { margin-top: 8px; gap: 8px; }
 .ctl3d.modos .btn { flex: 1 1 150px; padding: 6px 10px; line-height: 1.2; }
-/* Cards and small plots that appear over the stage in some steps (data-em, switched by neuro3d.js). */
-.palco3d [data-em] { opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
-.palco3d [data-em].agora { opacity: 1; visibility: visible; }
-.cartaz3d { position: absolute; right: 16px; top: 16px; z-index: 2; max-width: 46%; padding: 10px 16px; border-radius: 8px; background: rgba(18, 25, 31, .86); font: 700 22px var(--head); color: #fff; text-align: center; }
-.cartaz3d small { display: block; font: 400 15px var(--body); color: var(--peach); }
-.cartaz3d.esq { left: 16px; right: auto; }
-#s-espelho .cartaz3d { max-width: 250px; }                     /* narrow, so that it never covers the label of the parietal cortex */
-.cartaz3d.sob-traco { top: 195px; width: 400px; max-width: none; background: var(--orange); box-shadow: 0 2px 12px rgba(0, 0, 0, .4); } .cartaz3d.sob-traco small { color: #fff; }
-.cartaz3d.sob-traco.azul { background: var(--blue); }
+/* Cards that appear in some steps, over the picture or in the column beside it (data-em, switched by neuro3d.js). */
+:is(.palco3d, .n3-lado) [data-em] { opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+:is(.palco3d, .n3-lado) [data-em].agora { opacity: 1; visibility: visible; }
+.cartaz3d { padding: 9px 16px 10px; border-radius: 10px; background: var(--navy); font: 700 23px var(--head); color: #F6CDB0; text-align: center; }
+.cartaz3d small { display: block; font: 400 17px var(--body); color: #F6F3EC; }
+.cartaz3d.azul { background: #DDEAF3; color: var(--navy); } .cartaz3d.azul small { color: var(--navy); }
+.palco3d > .cartaz3d { position: absolute; right: 16px; top: 8px; z-index: 2; background: rgba(255, 255, 255, .94); box-shadow: var(--sombra); color: var(--navy); } .palco3d > .cartaz3d small { color: var(--navy); }
+.cartazes { display: grid; } .cartazes > * { grid-area: 1 / 1; }
 .duas-curvas { display: flex; gap: 14px; }
 .duas-curvas figure { margin: 0; } .duas-curvas svg { display: block; width: 170px; height: 100px; }
-.duas-curvas path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.duas-curvas line { stroke: rgba(246, 243, 236, .6); stroke-width: 2; }
-.duas-curvas figcaption { font: 700 17px var(--head); color: #fff; } .duas-curvas figcaption small { font-weight: 400; }
-.palco3d canvas.traco { position: absolute; right: 16px; top: 16px; width: 400px; height: 167px; border-radius: 8px; background: rgba(18, 25, 31, .86); transition: opacity .5s; }
-.palco3d canvas.arena { position: absolute; right: 16px; top: 16px; width: 230px; height: 230px; border-radius: 8px; background: rgba(18, 25, 31, .86); transition: opacity .5s; }
+.duas-curvas path { fill: none; stroke: #D9753F; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.duas-curvas line { stroke: var(--navy); stroke-width: 2; }
+.duas-curvas figcaption { font: 700 18px var(--head); } .duas-curvas figcaption small { font-weight: 400; }
+.n3-corpo:has(canvas.traco) { grid-template-columns: 400px 1fr !important; }
+.n3-lado canvas.arena { width: 250px; justify-self: center; }
+#s-kolb .et3d.azul b { font-size: 18px; }
 /* The maze game: direction pad and list of runs. */
 .dpad { display: grid; grid-template: "a cima b" 46px "esq baixo dir" 46px / 52px 52px 52px; gap: 4px; }
 .dpad .btn { padding: 0; font-size: 22px; line-height: 1; }
 .dpad [data-act="cima"] { grid-area: cima; } .dpad [data-act="esq"] { grid-area: esq; } .dpad [data-act="baixo"] { grid-area: baixo; } .dpad [data-act="dir"] { grid-area: dir; }
-.registo { position: absolute; right: 16px; top: 16px; z-index: 2; min-width: 230px; padding: 10px 14px; border-radius: 8px; background: rgba(18, 25, 31, .86); font-size: 15px; color: var(--peach); }
-.registo.esq { left: 16px; right: auto; }
-.registo b { color: #fff; } .registo strong { display: block; font: 700 16px var(--head); color: #fff; }
+.registo { padding: 10px 14px; border-radius: 10px; background: var(--white); box-shadow: var(--sombra); font-size: 17px; color: var(--navy); }
+.registo b { color: var(--orange); } .registo strong { display: block; font: 700 18px var(--head); }
 .registo ol { margin: 4px 0 0; padding-left: 20px; } .registo ol:empty::after { content: "ainda sem corridas"; margin-left: -20px; font-style: italic; }
 .ctl3d kbd { font-weight: 700; }
-/* slides with two rows of controls get a shorter stage; the one without controls, a taller one */
-#s-skinner-sim .palco3d { height: min(52vh, 540px); }
-#s-pav-sim .palco3d { height: min(56vh, 580px); }
-#s-tolman-jogo .palco3d { height: min(58vh, 580px); }
-#s-tolman-jogo .leg3d { left: auto; right: 16px; max-width: 300px; }       /* beside the maze, not over it */
-#s-kolb .palco3d { height: min(66vh, 680px); }
+/* slides with two rows of controls get a shorter picture */
+#s-skinner-sim .n3-corpo { --fora: 410px; } #s-tolman-jogo .n3-corpo { --fora: 372px; }
 
 /* ---------- 5. Phones ---------- */
 @media (max-width: 860px) {
   .slide.n3d h2 { font-size: 26px; }
-  .palco3d { height: 60vh; min-height: 320px; }
-  .leg3d { left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 9px 12px; } .leg3d > p { font-size: 15px; }
-  .et3d { font-size: 12px; } .et3d b { font-size: 13px; }
+  .n3-corpo[data-lugar] { display: block; }
+  .palco3d { height: 52vh; min-height: 320px; }
+  .leg3d { margin-bottom: 10px; padding-left: 12px; } .leg3d > p, .n3-corpo[data-lugar] .leg3d > p, .leg3d.fora > p { font-size: 18px; } .leg3d time { font-size: 18px; }
+  .n3-lado { gap: 10px; margin-bottom: 8px; } .n3-lado canvas { max-width: 340px; justify-self: center; } .n3-lado canvas.arena { width: 160px; }
+  .et3d { width: max-content; max-width: min(62vw, 230px); white-space: normal; font-size: 13px; padding: 2px 8px; } .et3d b { font-size: 14px; } .et3d.peq { font-size: 12px; }
   .setas3d line { stroke-width: 1.8; }
-  #s-n-caixa .et3d:has(b), #s-n-neuronio .et3d:has(b), #s-n-sinapse .et3d:has(b), #s-n-memoria .et3d:has(b) { font-size: 0; padding: 2px 8px; }               /* five labels on a narrow screen: names only, the caption explains */
+  :is(#s-n-caixa, #s-n-neuronio, #s-n-sinapse, #s-n-memoria) .et3d:has(b) { font-size: 0; }               /* five labels on a narrow screen: names only, the message explains */
   .cortex-split { grid-template-columns: 1fr; } .cortex-split .palco3d { height: 44vh; }
   .hab-split, .hab-split.pot-split { grid-template-columns: 1fr; height: auto; } .hab-split .palco3d { height: 46vh; } .sustos.grande { min-height: 130px; } .grafico-grande h3 { font-size: 20px; }
   .grafico-grande canvas.pot, .grafico-grande canvas.mapa { flex: none; height: auto; } .grafico-grande canvas.raster { flex: none; height: 300px; }
-  .palco3d .escalas li[data-em] { padding: 5px 8px; font-size: 12px; } .palco3d .escalas li small { font-size: 12px; }
-  .palco3d canvas.eeg { width: 170px; height: 80px; }
+  .palco3d .escalas li[data-em] { padding: 5px 8px; font-size: 13px; } .palco3d .escalas li small { font-size: 12px; }
   .sustos { height: 60px; } .sustos span { width: 12px; }
-  .et3d.conceito { font-size: 12px; padding: 3px 8px; } .et3d.conceito b { font-size: 14px; } .et3d i { font-size: 12px; }
-  .medidores, .medidores.canto { left: auto; right: 8px; top: 8px; bottom: auto; min-width: 150px; padding: 7px 10px; font-size: 12px; gap: 5px; } .medidores i { height: 8px; }
-  #s-pav-sim .leg3d { max-width: calc(100% - 16px); }
-  .cartaz3d { right: 8px; top: 8px; max-width: 60%; padding: 7px 10px; font-size: 16px; } .cartaz3d small { font-size: 12px; }
+  .et3d.conceito { font-size: 13px; padding: 3px 9px; } .et3d.conceito b { font-size: 15px; } .et3d i { font-size: 13px; }
+  .medidores, .medidores.canto { left: auto; right: 0; top: 0; bottom: auto; min-width: 150px; padding: 7px 10px; font-size: 13px; gap: 5px; } .medidores i { height: 8px; }
+  .cartaz3d { padding: 7px 10px; font-size: 18px; } .cartaz3d small { font-size: 14px; } .palco3d > .cartaz3d { right: 4px; top: 4px; }
   .duas-curvas svg { width: 105px; height: 62px; } .duas-curvas figcaption { font-size: 13px; }
-  .palco3d canvas.traco { right: 8px; top: 8px; width: 230px; height: 96px; }
-  .cartaz3d.sob-traco { top: 110px; width: 230px; }
-  .registo.esq { left: 8px; }
-  #s-tolman-jogo .leg3d { display: none; }                                    /* on a phone the maze needs the whole stage */
+  .registo { padding: 7px 10px; font-size: 15px; }
   .dpad { grid-template-rows: 44px 44px; grid-template-columns: repeat(3, 56px); }
-  .palco3d canvas.arena { right: 8px; top: 8px; width: 130px; height: 130px; }
-  .registo { right: 8px; top: 8px; min-width: 0; padding: 7px 10px; font-size: 12px; } .registo strong { font-size: 13px; }
   .ctl3d.modos .btn { flex: 1 1 44%; font-size: 15px; }
 }

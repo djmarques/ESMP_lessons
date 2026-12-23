@@ -38,8 +38,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="filme.css">
-<link rel="stylesheet" href="diagramas.css">
 <link rel="stylesheet" href="crise2008.css">
+<link rel="stylesheet" href="claro.css">
+<link rel="stylesheet" href="diagramas.css">
 </head>
 <body>
 
@@ -90,7 +91,7 @@
 <!-- One story, no phones until the final game: the theme question, the journey of a phone, why so far away,
      what happens when a link fails, whether it was always like this, and only then the definition.
      The warm-up games that used to open this lesson are extra content, at the end of this file. -->
-<article class="slide cine abertura" id="aula-1" data-src="a1" data-nav="Abertura da aula 1" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-1" data-src="a1" data-nav="Abertura da aula 1" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 1</p>
     <h2 class="display">O que é a globalização?</h2>
@@ -104,110 +105,135 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="tema" data-src="tema" data-nav="A pergunta do tema" data-cap="A pergunta do tema">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="tema" data-src="tema" data-nav="A pergunta do tema" data-cap="A pergunta do tema">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">O tema-problema · a primeira pergunta</p>
-    <h2>Uma única cultura humana, ou muitas culturas que se encontram?</h2></div>
+    <div class="mensagem"><h2>Uma única cultura humana, ou muitas culturas que se encontram?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="1"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
 <!-- The four chapters below are one film on the 3D board (mundo3d.js). Each .cena is one build. -->
-<article class="slide cine tabuleiro m3d" id="viagem" data-src="a1-viagem" data-nav="Animação: a viagem do teu telemóvel" data-cap="A viagem">
+<article class="slide cine tabuleiro m3d claro" id="viagem" data-lugar="lado" data-src="a1-viagem" data-nav="Animação: a viagem do teu telemóvel" data-cap="A viagem">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 1 · A história</p>
-    <h2>Por onde andou o teu telemóvel?</h2></div>
+    <div class="mensagem">
+    <h2>Por onde andou o teu telemóvel?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Hoje · Lisboa</time>Este telemóvel já deu a volta ao mundo antes de chegar ao teu bolso. Vamos seguir-lhe o rasto.</p>
-        <p class="nota" data-em="tele" data-t="1.5" data-lado="dir">comprado numa loja, em Lisboa</p>
+        <p class="nota" data-em="loja" data-t="0.9" data-lado="cima">loja, em Lisboa</p>
+        <p class="nota" data-em="tu" data-t="1.6" data-lado="cima">tu</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>1 · A ideia</time>O projeto nasce na <b>Califórnia</b>: engenheiros desenham o aparelho e os programas.</p>
-        <p class="nota" data-em="sede" data-t="2.2">Aqui desenha-se.<small>Não se fabrica nenhuma peça.</small></p>
+        <p class="nota" data-em="proj.mesa" data-t="1.0" data-lado="cima">o desenho do aparelho</p>
+        <p class="nota" data-em="proj.pc" data-t="1.9" data-lado="cima">os programas</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>2 · As matérias-primas</time>A bateria precisa de <b>cobalto</b>, tirado de minas da República Democrática do Congo.</p>
-        <p class="nota num" data-em="mina" data-t="2.4" data-lado="dir"><b>73%</b>do cobalto do mundo saiu daqui em 2025</p>
+        <p class="numero"><b>73%</b>do cobalto do mundo saiu daqui em 2025</p>
+        <p class="nota" data-em="mina.fundo" data-t="0.9" data-lado="cima" data-longe="70">cobalto</p>
+        <p class="nota" data-em="bat" data-t="2.0" data-lado="cima">bateria</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>3 · As peças</time>O processador é fabricado em <b>Taiwan</b>; o ecrã, na <b>Coreia do Sul</b>.</p>
-        <p class="nota" data-em="chip" data-t="1.8" data-lado="baixo">processador</p>
-        <p class="nota" data-em="ecra" data-t="2.8">ecrã</p>
+        <p class="nota" data-em="chip" data-t="0.9" data-lado="cima">feito em <b>Taiwan</b></p>
+        <p class="nota" data-em="ecra" data-t="1.9" data-lado="cima">feito na <b>Coreia do Sul</b></p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>4 · A montagem</time>Tudo se junta na <b>China</b>: é aqui que as peças se tornam um telemóvel.</p>
-        <p class="nota" data-em="monta" data-t="3">fábrica de montagem<small>recebe peças de dezenas de países</small></p>
+        <p class="pequena">A fábrica recebe peças de dezenas de países.</p>
+        <p class="nota" data-em="linha.fim" data-t="2.4" data-lado="cima">telemóveis prontos</p>
       </div>
-      <div class="cena" data-step="5">
+      <div class="cena" data-step="5" data-lugar="topo">
         <p class="fala"><time>5 · A viagem</time>Um navio porta-contentores leva-o até à Europa, pelo canal do Suez. Demora cerca de um mês.</p>
-        <p class="nota" data-em="suez" data-t="2.5">canal do Suez</p>
-        <p class="nota num" data-em="70,-6" data-t="4.5" data-lado="baixo"><b>80%</b>das mercadorias do mundo viajam por mar</p>
+        <p class="numero"><b>80%</b>das mercadorias do mundo viajam por mar</p>
+        <p class="nota" data-em="suez" data-t="1.4" data-lado="baixo">canal do Suez</p>
+        <p class="nota" data-em="shenzhen" data-t="0.6" data-lado="dir">China</p>
+        <p class="nota" data-em="sines" data-t="2.0" data-lado="esq">Portugal</p>
       </div>
-      <div class="cena" data-step="6">
+      <div class="cena" data-step="6" data-lugar="topo">
         <p class="fala"><time>A cadeia</time>Cada paragem é um elo. Ao conjunto dos elos chamamos <b>cadeia de abastecimento</b>.</p>
-        <p class="nota" data-em="mina" data-t="1" data-lado="esq">1 · matérias-primas</p>
-        <p class="nota" data-em="chip" data-t="2">2 · peças</p>
-        <p class="nota" data-em="monta" data-t="3" data-lado="esq">3 · montagem</p>
-        <p class="nota" data-em="suez" data-t="4">4 · transporte</p>
-        <p class="nota" data-em="tele" data-t="5" data-lado="esq">5 · venda</p>
-        <p class="nota conceito" data-em="@esq" data-t="6.5"><b>Cadeia de abastecimento</b>Conjunto das etapas e das empresas por que um produto passa, da matéria-prima até chegar ao consumidor.</p>
+        <p class="definicao"><b>Cadeia de abastecimento</b>Conjunto das etapas e das empresas por que um produto passa, da matéria-prima até chegar ao consumidor.</p>
+        <p class="nota" data-em="mina2" data-t="0.5" data-lado="baixo">1 · matérias-primas</p>
+        <p class="nota" data-em="chip2" data-t="1.1" data-lado="dir">2 · peças</p>
+        <p class="nota" data-em="monta" data-t="1.7" data-lado="baixo">3 · montagem</p>
+        <p class="nota" data-em="suez" data-t="2.3" data-lado="baixo">4 · transporte</p>
+        <p class="nota" data-em="tele2" data-t="2.9" data-lado="cima">5 · venda</p>
       </div>
-      <div class="cena" data-step="7">
+      <div class="cena" data-step="7" data-lugar="topo">
         <p class="fala"><time>Em resumo</time>Quatro continentes para fazer um só objeto. A isto chamamos <b>globalização</b>.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.8"><b>Globalização</b>Processo através do qual fenómenos técnicos, socioeconómicos e culturais se relacionam e se difundem <em>à escala planetária</em>.</p>
+        <p class="definicao"><b>Globalização</b>Processo através do qual fenómenos técnicos, socioeconómicos e culturais se relacionam e se difundem <em>à escala planetária</em>.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l3-11L33 7l8 8-22 22ZM28 12l8 8"/></svg><b>ideia</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 14 16l12-6 14 10 2 14-14 8H14ZM14 16l8 10 18-6M22 26l-4 16"/></svg><b>matérias-primas</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 13h22v22H13ZM19 13V6M29 13V6M19 42v-7M29 42v-7M13 19H6M13 29H6M42 19h-7M42 29h-7"/></svg><b>peças</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>montagem</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>viagem</b></li>
+      <li data-step="6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20 10 7h28l4 13ZM9 20v22h30V20M19 42V29h10v13M6 20c0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0"/></svg><b>venda</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="porque" data-src="a1-porque" data-nav="Diagrama: porquê tão longe?" data-cap="Porquê tão longe?">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="porque" data-src="a1-porque" data-nav="Diagrama: porquê tão longe?" data-cap="Porquê tão longe?">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 1 · Porquê?</p>
-    <h2>Porque é que as coisas vêm do outro lado do mundo?</h2></div>
+    <div class="mensagem"><h2>Porque é que as coisas vêm do outro lado do mundo?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="cadeia" data-cadeia="porque"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="elo" data-src="a1-elo" data-nav="Animação: e se um elo falha?" data-cap="E se um elo falha?">
+<article class="slide cine tabuleiro m3d claro" id="elo" data-lugar="lado" data-src="a1-elo" data-nav="Animação: e se um elo falha?" data-cap="E se um elo falha?">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 1 · E quando corre mal?</p>
-    <h2>O que acontece se um elo da cadeia falha?</h2></div>
+    <div class="mensagem">
+    <h2>O que acontece se um elo da cadeia falha?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Rota Ásia–Europa</time>Os navios seguem em fila, da China para Roterdão. Na Europa, fábricas e lojas contam com eles no dia certo.</p>
-        <p class="nota" data-em="roterdao" data-t="2">porto de Roterdão</p>
+        <p class="nota" data-em="shenzhen" data-t="0.6" data-lado="dir">China</p>
+        <p class="nota" data-em="roterdao" data-t="1.4" data-lado="cima">porto de Roterdão</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>23 de março de 2021</time>Um porta-contentores de 400 metros, o <b>Ever Given</b>, fica atravessado no canal do Suez.</p>
-        <p class="nota aviso" data-em="ever" data-t="2.2"><b>Canal bloqueado</b> durante 6 dias</p>
+        <p class="pequena">O canal fica bloqueado durante 6 dias.</p>
+        <p class="nota" data-em="canal.navio" data-t="1.0" data-lado="cima"><b>Ever Given</b>, 400 metros</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Seis dias depois</time>Dos dois lados do canal, centenas de navios à espera.</p>
-        <p class="nota" data-em="fila3" data-t="2.5" data-lado="dir">cerca de 400 navios parados</p>
-        <p class="nota num" data-em="fila7" data-t="4.2" data-lado="baixo"><b>12%</b>do comércio mundial passa por este canal</p>
+        <p class="numero"><b>12%</b>do comércio mundial passa por este canal</p>
+        <p class="nota" data-em="canal2.fila" data-t="2.2" data-lado="cima">cerca de 400 navios parados</p>
       </div>
       <div class="cena" data-step="3">
-        <p class="fala"><time>Na Europa</time>As entregas atrasam-se: há fábricas à espera de peças e lojas à espera de produtos.</p>
-        <p class="nota aviso" data-em="f1" data-t="1.8">fábrica <b>sem peças</b></p>
-        <p class="nota aviso" data-em="f3" data-t="3" data-lado="esq">loja <b>à espera</b></p>
+        <p class="fala"><time>Na Europa</time>As entregas chegam tarde: há fábricas à espera de peças e lojas à espera de produtos.</p>
+        <p class="nota" data-em="fab" data-t="0.9" data-lado="cima">fábrica <b>sem peças</b></p>
+        <p class="nota" data-em="prat" data-t="1.8" data-lado="cima">loja <b>sem produtos</b></p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>O que isto mostra</time>Um navio parado no Egito sente-se em Lisboa. Os países <b>dependem uns dos outros</b>.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.6"><b>Globalização económica</b>Crescente <em>interligação e interdependência</em> entre os países, graças à liberalização dos mercados, aos transportes e à revolução tecnológica.</p>
+        <p class="definicao"><b>Globalização económica</b>Crescente <em>interligação e interdependência</em> entre os países, graças à liberalização dos mercados, aos transportes e à revolução tecnológica.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>navio atravessado</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28l8-8M17 21l-6 6c-6 6 4 16 10 10l6-6M31 27l6-6c6-6-4-16-10-10l-6 6"/></svg><b>canal fechado</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>fábricas sem peças</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20 10 7h28l4 13ZM9 20v22h30V20M19 42V29h10v13M6 20c0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0"/></svg><b>lojas sem produtos</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="antes" data-src="a1-antes" data-nav="Diagrama: sempre foi assim?" data-cap="Sempre foi assim?">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="antes" data-src="a1-antes" data-nav="Diagrama: sempre foi assim?" data-cap="Sempre foi assim?">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 1 · Sempre foi assim?</p>
-    <h2>O mundo esteve sempre assim tão ligado?</h2></div>
+    <div class="mensagem"><h2>O mundo esteve sempre assim tão ligado?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="cadeia" data-cadeia="antes"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -253,7 +279,7 @@
 <!-- ======================= AULA 2 ======================= -->
 <section class="lesson" data-title="Aula 2 · Um estreito e três dimensões">
 
-<article class="slide cine abertura" id="aula-2" data-src="a2" data-nav="Abertura da aula 2" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-2" data-src="a2" data-nav="Abertura da aula 2" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 2</p>
     <h2 class="display">Um estreito e três dimensões</h2>
@@ -268,10 +294,10 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-2" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-2" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 2 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="2"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -279,10 +305,16 @@
 
 <!-- Where the Persian Gulf is: a labelled map with a locator, then two labelled satellite views (one per click).
      The labels are plain SVG text, in the 1200 × 700 units of the diagrams; the pictures are in assets/golfo/. -->
-<article class="slide cine dg golfo" id="golfo" data-src="a2-golfo" data-nav="Mapa: onde fica o Golfo Pérsico?" data-cap="O Golfo Pérsico">
+<article class="slide cine dg claro diagrama golfo" data-lugar="topo" id="golfo" data-src="a2-golfo" data-nav="Mapa: onde fica o Golfo Pérsico?" data-cap="O Golfo Pérsico">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 2 · Mapa</p>
-    <h2>Onde fica o Golfo Pérsico?</h2></div>
+    <div class="mensagem">
+    <h2>Onde fica o Golfo Pérsico?</h2>
+    <div class="stack falas">
+      <div class="cena"><p class="fala">O Golfo Pérsico fica no Médio Oriente, entre o Irão e a Península Arábica.</p></div>
+      <div class="cena" data-step="1"><p class="fala">Visto do espaço, é um mar quase fechado, entre montanhas a norte e deserto a sul.</p></div>
+      <div class="cena" data-step="2"><p class="fala">A única saída por mar é o <b>estreito de Ormuz</b>.</p></div>
+    </div>
+    </div>
     <div class="dg-palco stack">
       <svg viewBox="0 0 1200 700" role="img" aria-label="Mapa do Golfo Pérsico com os países e as cidades à volta, e um mapa pequeno que mostra onde fica em relação a Portugal">
         <image href="assets/golfo/mapa-golfo.svg" width="830" height="700"/>
@@ -314,20 +346,17 @@
         <text class="t1 b f-alperce" x="1108" y="142">Golfo</text>
         <text class="t1 b f-alperce" x="1108" y="166">Pérsico</text>
         <text class="t1 meio" x="945" y="185">África</text>
-        <text class="t2 b f-alperce" x="850" y="306">Onde?</text>
-        <text class="t1" x="850" y="336">Médio Oriente, entre o Irão</text>
-        <text class="t1" x="850" y="362">e a Península Arábica</text>
-        <text class="t2 b f-alperce" x="850" y="409">A que distância?</text>
-        <text class="t1" x="850" y="439">Ormuz fica a cerca de 6000 km</text>
-        <text class="t1" x="850" y="465">de Lisboa, em linha reta</text>
-        <text class="t2 b f-alperce" x="850" y="512">8 países na costa</text>
-        <text class="t1" x="850" y="542">Irão, Iraque, Kuwait, Arábia Saudita,</text>
-        <text class="t1" x="850" y="568">Barém, Catar, Emirados e Omã</text>
-        <text class="t2 b f-alperce" x="850" y="615">Uma só saída por mar</text>
-        <text class="t1" x="850" y="645">o estreito de Ormuz,</text>
-        <text class="t1" x="850" y="671">com poucas dezenas de km de largura</text>
+        <text class="t2 b f-alperce lado" x="850" y="409">A que distância?</text>
+        <text class="t1 lado" x="850" y="439">Ormuz fica a cerca de 6000 km</text>
+        <text class="t1 lado" x="850" y="465">de Lisboa, em linha reta</text>
+        <text class="t2 b f-alperce lado" x="850" y="512">8 países na costa</text>
+        <text class="t1 lado" x="850" y="542">Irão, Iraque, Kuwait, Arábia Saudita,</text>
+        <text class="t1 lado" x="850" y="568">Barém, Catar, Emirados e Omã</text>
+        <text class="t2 b f-alperce lado" x="850" y="615">Uma só saída por mar</text>
+        <text class="t1 lado" x="850" y="645">o estreito de Ormuz,</text>
+        <text class="t1 lado" x="850" y="671">com poucas dezenas de km de largura</text>
       </svg>
-      <svg data-step="1" viewBox="0 0 1200 700" role="img" aria-label="Imagem de satélite do Golfo Pérsico com os nomes dos países e do estreito de Ormuz">
+      <svg class="foto" data-step="1" viewBox="0 0 1200 700" role="img" aria-label="Imagem de satélite do Golfo Pérsico com os nomes dos países e do estreito de Ormuz">
         <image href="assets/golfo/satelite-golfo.jpg" width="982" height="700"/>
         <text class="nome-pais meio" x="698" y="207">IRÃO</text>
         <text class="nome-pais meio" x="68" y="31">IRAQUE</text>
@@ -341,17 +370,17 @@
         <g transform="translate(431 376) rotate(40)"><text class="mar grande meio" x="0" y="0">Golfo Pérsico</text></g>
         <circle class="alvo" cx="914" cy="420" r="32"/><path class="guia forte" d="M889 395 L851 347"/>
         <text class="t2 b f-alperce meio" x="802" y="327">Estreito de Ormuz</text>
-        <text class="t2 b f-alperce" x="1004" y="60">A norte</text>
-        <text class="t1" x="1004" y="90">montanhas</text>
-        <text class="t1" x="1004" y="120">(Irão)</text>
-        <text class="t2 b f-alperce" x="1004" y="210">A sul</text>
-        <text class="t1" x="1004" y="240">deserto</text>
-        <text class="t1" x="1004" y="270">(Arábia)</text>
-        <text class="t2 b f-alperce" x="1004" y="360">No meio</text>
-        <text class="t1" x="1004" y="390">um mar quase</text>
-        <text class="t1" x="1004" y="420">fechado</text>
+        <text class="t2 b f-alperce lado" x="1004" y="60">A norte</text>
+        <text class="t1 lado" x="1004" y="90">montanhas</text>
+        <text class="t1 lado" x="1004" y="120">(Irão)</text>
+        <text class="t2 b f-alperce lado" x="1004" y="210">A sul</text>
+        <text class="t1 lado" x="1004" y="240">deserto</text>
+        <text class="t1 lado" x="1004" y="270">(Arábia)</text>
+        <text class="t2 b f-alperce lado" x="1004" y="360">No meio</text>
+        <text class="t1 lado" x="1004" y="390">um mar quase</text>
+        <text class="t1 lado" x="1004" y="420">fechado</text>
       </svg>
-      <svg data-step="2" viewBox="0 0 1200 700" role="img" aria-label="Imagem de satélite do estreito de Ormuz, entre o Irão e Omã">
+      <svg class="foto" data-step="2" viewBox="0 0 1200 700" role="img" aria-label="Imagem de satélite do estreito de Ormuz, entre o Irão e Omã">
         <image href="assets/golfo/satelite-ormuz.jpg" width="982" height="687"/>
         <text class="nome-pais meio" x="251" y="98">IRÃO</text>
         <text class="nome-pais meio" x="764" y="327">IRÃO</text>
@@ -368,15 +397,15 @@
         <text class="t3 b f-alperce" x="611" y="253">Estreito</text>
         <text class="t3 b f-alperce" x="611" y="288">de Ormuz</text>
         <path class="guia forte" d="M602 273 L504 319"/>
-        <text class="t2 b f-alperce" x="1004" y="60">Tracejado</text>
-        <text class="t1" x="1004" y="90">o caminho dos</text>
-        <text class="t1" x="1004" y="120">petroleiros</text>
-        <text class="t2 b f-alperce" x="1004" y="210">Margens</text>
-        <text class="t1" x="1004" y="240">Irão a norte,</text>
-        <text class="t1" x="1004" y="270">Omã a sul</text>
-        <text class="t2 b f-alperce" x="1004" y="360">Depois</text>
-        <text class="t1" x="1004" y="390">golfo de Omã e</text>
-        <text class="t1" x="1004" y="420">oceano Índico</text>
+        <text class="t2 b f-alperce lado" x="1004" y="60">Tracejado</text>
+        <text class="t1 lado" x="1004" y="90">o caminho dos</text>
+        <text class="t1 lado" x="1004" y="120">petroleiros</text>
+        <text class="t2 b f-alperce lado" x="1004" y="210">Margens</text>
+        <text class="t1 lado" x="1004" y="240">Irão a norte,</text>
+        <text class="t1 lado" x="1004" y="270">Omã a sul</text>
+        <text class="t2 b f-alperce lado" x="1004" y="360">Depois</text>
+        <text class="t1 lado" x="1004" y="390">golfo de Omã e</text>
+        <text class="t1 lado" x="1004" y="420">oceano Índico</text>
       </svg>
     </div>
     <div class="dg-rodape"></div>
@@ -384,133 +413,154 @@
 </article>
 
 <!-- Three more chapters of the same film on the 3D board. -->
-<article class="slide cine tabuleiro m3d" id="ormuz" data-src="a2-ormuz" data-nav="Animação: o estreito de Ormuz" data-cap="O estreito de Ormuz">
+<article class="slide cine tabuleiro m3d claro" id="ormuz" data-lugar="lado" data-src="a2-ormuz" data-nav="Animação: o estreito de Ormuz" data-cap="O estreito de Ormuz">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 2 · Animação</p>
-    <h2>Porque é que um estreito tão longe mexe no preço da gasolina?</h2></div>
+    <div class="mensagem">
+    <h2>Porque é que um estreito tão longe mexe no preço da gasolina?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1 · Extração</time>À volta do Golfo Pérsico estão algumas das maiores reservas de petróleo e de gás do mundo. É o primeiro elo da cadeia.</p>
-        <p class="nota" data-em="t1" data-t="2.6" data-lado="esq">poços de petróleo</p>
+        <p class="nota" data-em="t1" data-t="0.6" data-lado="baixo">Arábia Saudita</p>
+        <p class="nota" data-em="t4" data-t="1.2" data-lado="cima">Irão</p>
+        <p class="nota" data-em="t2" data-t="1.8" data-lado="esq">Iraque</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>2 · Transporte</time>Para chegar ao oceano, os petroleiros só têm uma saída: o <b>estreito de Ormuz</b>, entre o Irão e Omã.</p>
-        <p class="nota" data-em="ormuz" data-t="3">estreito de Ormuz<small>poucas dezenas de quilómetros de largura</small></p>
-        <p class="nota num" data-em="@esq" data-t="5"><b>1/5</b>do petróleo consumido no mundo passava aqui todos os dias</p>
+        <p class="numero"><b>1/5</b>do petróleo consumido no mundo passava aqui todos os dias</p>
+        <p class="nota" data-em="ormuz" data-t="1.0" data-lado="cima">estreito de Ormuz<small>poucas dezenas de quilómetros</small></p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Para onde vai?</time>A maior parte segue para a Ásia: China, Índia, Japão e Coreia do Sul. Uma parte menor vem para a Europa.</p>
-        <p class="nota num" data-em="~78,-3" data-t="3.5" data-lado="baixo"><b>80%</b>segue para a Ásia</p>
+        <p class="numero"><b>80%</b>segue para a Ásia</p>
+        <p class="nota" data-em="ormuz" data-t="0.6" data-lado="baixo">Ormuz</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>3, 4 e 5 · Refinar, distribuir, consumir</time>Na refinaria, o petróleo torna-se gasolina, gasóleo e matéria-prima para plásticos e adubos. Segue depois para postos de combustível e fábricas.</p>
-        <p class="nota" data-em="ref" data-t="1.2" data-lado="dir">3 · refinaria</p>
-        <p class="nota" data-em="pst" data-t="3">4 · distribuição<small>postos de combustível</small></p>
-        <p class="nota" data-em="fab" data-t="4.6" data-lado="baixo">5 · consumo<small>fábricas, transportes, casas</small></p>
+        <p class="nota" data-em="ref" data-t="0.7" data-lado="cima">3 · refinaria</p>
+        <p class="nota" data-em="pst" data-t="2.0" data-lado="cima">4 · posto de combustível</p>
+        <p class="nota" data-em="fab" data-t="3.2" data-lado="cima">5 · fábrica</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>28 de fevereiro de 2026</time>Começa uma guerra entre os Estados Unidos e Israel, de um lado, e o Irão, do outro. O Irão fecha o estreito aos navios estrangeiros.</p>
-        <p class="nota aviso" data-em="ormuz" data-t="1.5"><b>passagem fechada</b></p>
-        <p class="nota num" data-em="@esq" data-t="3.6"><b>1000 navios</b>e 20 mil tripulantes retidos no Golfo</p>
+        <p class="numero"><b>1000 navios</b>e 20 mil tripulantes retidos no Golfo</p>
+        <p class="nota" data-em="ormuz" data-t="1.2" data-lado="cima"><b>passagem fechada</b></p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>O efeito em cadeia</time>O petróleo que não sai faz falta em todo o lado. E como o preço do barril é mundial, a gasolina fica mais cara em todos os países, Portugal incluído.</p>
-        <p class="nota aviso" data-em="r1" data-t="1.6">refinarias <b>à espera</b></p>
-        <p class="nota aviso" data-em="r4" data-t="3" data-lado="baixo">gasolina <b>mais cara</b></p>
-        <p class="nota num" data-em="~70,-2" data-t="4.5" data-lado="baixo"><b>+60%</b>subida máxima do preço do barril (abril de 2026)</p>
+        <p class="numero"><b>+60%</b>subida máxima do preço do barril (abril de 2026)</p>
+        <p class="nota" data-em="ref2" data-t="0.8" data-lado="cima">refinaria <b>à espera</b></p>
+        <p class="nota" data-em="pst2.preco" data-t="1.9" data-lado="cima">gasolina <b>mais cara</b></p>
       </div>
       <div class="cena" data-step="6">
         <p class="fala"><time>As respostas</time>Dois oleodutos contornam o estreito, e os países consumidores foram buscar petróleo às reservas de emergência. Ajuda, mas não substitui tudo.</p>
-        <p class="nota" data-em="yanbu" data-t="2.6" data-lado="baixo">oleoduto até ao mar Vermelho</p>
-        <p class="nota" data-em="fujairah" data-t="3.8" data-lado="baixo">oleoduto até ao golfo de Omã</p>
-        <p class="nota num" data-em="@esq" data-t="5.4"><b>400 milhões</b>de barris das reservas de emergência (março de 2026)</p>
+        <p class="numero"><b>400 milhões</b>de barris das reservas de emergência (março de 2026)</p>
+        <p class="nota" data-em="yanbu" data-t="1.0" data-lado="cima">oleoduto até ao mar Vermelho</p>
+        <p class="nota" data-em="fujairah" data-t="2.0" data-lado="baixo" data-longe="90">oleoduto até ao golfo de Omã</p>
       </div>
-      <div class="cena" data-step="7">
+      <div class="cena" data-step="7" data-lugar="topo">
         <p class="fala"><time>O que isto mostra</time>O comércio do mundo passa por meia dúzia de passagens estreitas. Quando uma fecha, todos sentem.</p>
-        <p class="nota" data-em="c1" data-t="1">Ormuz</p>
-        <p class="nota" data-em="c2" data-t="1.6" data-lado="esq">Suez</p>
-        <p class="nota" data-em="c3" data-t="2.2">Malaca</p>
-        <p class="nota" data-em="c4" data-t="2.8">Panamá</p>
-        <p class="nota conceito" data-em="@esq" data-t="4.2"><b>Ponto de estrangulamento</b>Passagem estreita, numa rota marítima muito usada, de que depende o abastecimento de muitos países.</p>
-        <p class="nota aviso" data-em="@dir" data-t="6.5">Dezembro de 2026: a passagem por Ormuz continua <b>muito condicionada</b>.</p>
+        <p class="definicao"><b>Ponto de estrangulamento</b>Passagem estreita, numa rota marítima muito usada, de que depende o abastecimento de muitos países.</p>
+        <p class="pequena">Dezembro de 2026: a passagem por Ormuz continua muito condicionada.</p>
+        <p class="nota" data-em="c1" data-t="0.5" data-lado="dir">Ormuz</p>
+        <p class="nota" data-em="c2" data-t="0.9" data-lado="esq">Suez</p>
+        <p class="nota" data-em="c3" data-t="1.3" data-lado="baixo">Malaca</p>
+        <p class="nota" data-em="c4" data-t="1.7" data-lado="baixo">Panamá</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 11 13 17 13 24a13 13 0 0 1-26 0c0-7 5-13 13-24Z"/></svg><b>extração</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>transporte</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>refinação</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V8h20v34ZM5 42h26M12 13h12v9H12ZM28 20h6v14c0 5 7 5 7 0V18l-6-6"/></svg><b>distribuição</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5"/></svg><b>consumo</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="preco" data-src="a2-preco" data-nav="Diagrama: oferta, procura e preço" data-cap="O preço">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="preco" data-src="a2-preco" data-nav="Diagrama: oferta, procura e preço" data-cap="O preço">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 2 · Diagrama</p>
-    <h2>O que acontece ao preço quando o estreito fecha?</h2></div>
+    <div class="mensagem"><h2>O que acontece ao preço quando o estreito fecha?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="preco"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="dimensoes" data-src="a2-dimensoes" data-nav="Animação: três dimensões da globalização" data-cap="Três dimensões">
+<article class="slide cine tabuleiro m3d claro" id="dimensoes" data-lugar="lado" data-src="a2-dimensoes" data-nav="Animação: três dimensões da globalização" data-cap="Três dimensões">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 2 · Animação</p>
-    <h2>O que é que circula pelo mundo?</h2></div>
+    <div class="mensagem">
+    <h2>O que é que circula pelo mundo?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Três dimensões</time>A globalização não são só mercadorias. Tem três dimensões: vamos acendê-las uma a uma.</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>1 · Económica</time>Circulam <b>mercadorias</b>: o que se produz num país vende-se em todos os outros.</p>
-        <p class="nota conceito" data-em="@dir" data-t="2"><b>Globalização económica</b>Globalização dos <em>mercados</em>, da <em>produção</em> e do <em>consumo</em>.</p>
+        <p class="definicao"><b>Globalização económica</b>Globalização dos <em>mercados</em>, da <em>produção</em> e do <em>consumo</em>.</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>2 · Financeira</time>Circula <b>dinheiro</b>: as bolsas de todo o mundo estão ligadas e os capitais mudam de país em segundos.</p>
-        <p class="nota" data-em="b1" data-t="1.5">Bolsa de Nova Iorque</p>
-        <p class="nota" data-em="b3" data-t="2.2">Bolsa de Tóquio</p>
-        <p class="nota conceito" data-em="@esq" data-t="3.4"><b>Globalização financeira</b>Financeirização da economia: <em>interconexão e integração</em> dos mercados de capitais.</p>
+        <p class="definicao"><b>Globalização financeira</b><em>Interconexão e integração</em> dos mercados de capitais: a economia depende cada vez mais das finanças.</p>
+        <p class="nota" data-em="b1" data-t="0.8" data-lado="baixo">Bolsa de Nova Iorque</p>
+        <p class="nota" data-em="b3" data-t="1.5" data-lado="baixo">Bolsa de Tóquio</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>3 · Cultural</time>Circulam <b>valores e práticas culturais</b>: música, filmes, comida, maneiras de vestir.</p>
-        <p class="nota" data-em="hollywood" data-t="1.5" data-lado="baixo">cinema de Hollywood</p>
-        <p class="nota" data-em="lisboa" data-t="2.4" data-lado="baixo">fado</p>
-        <p class="nota conceito" data-em="@dir" data-t="3.6"><b>Globalização cultural</b>Intercâmbio de valores e práticas culturais: <em>diversidade</em> e/ou <em>uniformização</em>.</p>
+        <p class="definicao"><b>Globalização cultural</b>Intercâmbio de valores e práticas culturais: <em>diversidade</em> e/ou <em>uniformização</em>.</p>
+        <p class="nota" data-em="cine" data-t="0.8" data-lado="esq">cinema de Hollywood</p>
+        <p class="nota" data-em="fado" data-t="1.5" data-lado="cima">fado</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>A pergunta do tema</time>As três andam juntas. E a terceira deixa uma dúvida: temos <b>uma cultura global</b> ou uma <b>globalização das culturas</b>?</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>económica</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>financeira</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8c10 4 22 4 32 0 2 18-4 30-16 34C12 38 6 26 8 8ZM15 20h6M27 20h6M17 29c4 4 10 4 14 0"/></svg><b>cultural</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="multinacionais" data-src="a2-multinacionais" data-nav="Animação: empresas sem fronteiras" data-cap="Multinacionais">
+<article class="slide cine tabuleiro m3d claro" id="multinacionais" data-lugar="lado" data-src="a2-multinacionais" data-nav="Animação: empresas sem fronteiras" data-cap="Multinacionais">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 2 · Animação</p>
-    <h2>Quem organiza estas viagens todas?</h2></div>
+    <div class="mensagem">
+    <h2>Quem organiza estas viagens todas?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Uma empresa</time>Uma empresa nasce num país. Aqui fica a <b>sede</b>, onde se tomam as decisões.</p>
-        <p class="nota" data-em="sede" data-t="1.6">sede</p>
+        <p class="nota" data-em="sede" data-t="0.8" data-lado="cima">sede</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Cresce para fora</time>Abre <b>filiais e sucursais</b> noutros países: fábricas onde produzir sai mais barato, lojas onde há clientes.</p>
-        <p class="nota conceito" data-em="@dir" data-t="3.6"><b>Empresa multinacional</b>Opera em vários países, através de sucursais e filiais, ultrapassando as fronteiras do país de origem.<small>Exemplos: Apple, Microsoft, Nestlé, McDonald's.</small></p>
+        <p class="definicao"><b>Empresa multinacional</b>Opera em vários países, através de sucursais e filiais, ultrapassando as fronteiras do país de origem.</p>
+        <p class="pequena">Exemplos: Apple, Microsoft, Nestlé, McDonald’s.</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Os lucros</time>O dinheiro ganho em cada país volta, em grande parte, para a sede e para os donos da empresa.</p>
-        <p class="nota" data-em="cofre" data-t="3.2" data-lado="dir">lucro</p>
+        <p class="nota" data-em="cofre" data-t="2.0" data-lado="esq">lucro</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>O motor</time>Porque é que a empresa faz tudo isto? Para ter <b>lucro</b>. Este sistema económico tem um nome.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.8"><b>Capitalismo</b>Sistema económico com <em>propriedade privada</em> dos meios de produção e <em>mercado livre</em>, orientado para o <em>lucro</em> e a acumulação de riqueza.</p>
-        <p class="nota" data-em="@esq" data-t="5">Como nasceu? É a história das próximas três aulas.</p>
+        <p class="definicao"><b>Capitalismo</b>Sistema económico com <em>propriedade privada</em> dos meios de produção e <em>mercado livre</em>, orientado para o <em>lucro</em> e a acumulação de riqueza.</p>
+        <p class="pequena">Como nasceu? É a história das próximas três aulas.</p>
+        <p class="nota" data-em="luc.dono" data-t="1.0" data-lado="cima">dono da fábrica</p>
+        <p class="nota" data-em="luc.monte" data-t="2.6" data-lado="baixo" data-longe="95">lucro</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine dg" id="marcas" data-src="a2-marcas" data-nav="Diagrama: de onde são as marcas?" data-cap="As marcas">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="marcas" data-src="a2-marcas" data-nav="Diagrama: de onde são as marcas?" data-cap="As marcas">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 2 · Adivinhem</p>
-    <h2>De onde são as marcas que usamos todos os dias?</h2></div>
+    <div class="mensagem"><h2>De onde são as marcas que usamos todos os dias?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="marcas"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -547,7 +597,7 @@
 <!-- ======================= AULA 2 ======================= -->
 <section class="lesson" data-title="Aula 3 · Capitalismo comercial">
 
-<article class="slide cine abertura" id="aula-3" data-src="a3" data-nav="Abertura da aula 3" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-3" data-src="a3" data-nav="Abertura da aula 3" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 3 · Séculos XV a XVIII</p>
     <h2 class="display">Capitalismo comercial</h2>
@@ -561,118 +611,140 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-3" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-3" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 3 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="3"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="especiarias" data-src="a3-especiarias" data-nav="Animação: a rota das especiarias" data-cap="As especiarias">
+<article class="slide cine tabuleiro m3d claro" id="especiarias" data-lugar="lado" data-src="a3-especiarias" data-nav="Animação: a rota das especiarias" data-cap="As especiarias">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 3 · Animação</p>
-    <h2>Como chegava a pimenta à Europa?</h2></div>
+    <div class="mensagem">
+    <h2>Como chegava a pimenta à Europa?</h2>
     <div class="stack falas">
-      <div class="cena">
-        <p class="fala"><time>Século XV</time>A pimenta e a canela vêm da Índia. Chegam à Europa pelo mar Vermelho e pelo Mediterrâneo, passando de mão em mão.</p>
-        <p class="nota" data-em="pim" data-t="1.5" data-lado="baixo">pimenta e canela</p>
-        <p class="nota" data-em="alx" data-t="3" data-lado="baixo">intermediários<small>cada um acrescenta o seu lucro</small></p>
-        <p class="nota" data-em="ven" data-t="4.6">Veneza<small>vende à Europa, muito mais caro</small></p>
+      <div class="cena" data-lugar="topo">
+        <p class="fala"><time>Século XV</time>A pimenta e a canela vêm da <b>Índia</b>. Chegam à Europa pelo mar Vermelho e pelo Mediterrâneo.</p>
+        <p class="nota" data-em="calecute" data-t="0.6" data-lado="baixo">Índia: pimenta e canela</p>
+        <p class="nota" data-em="alexandria" data-t="1.4" data-lado="baixo">Alexandria</p>
+        <p class="nota" data-em="veneza" data-t="2.2" data-lado="cima">Veneza</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
+        <p class="fala"><time>De mão em mão</time>Cada <b>intermediário</b> acrescenta o seu lucro. Em Veneza, a pimenta já custa muito mais.</p>
+        <p class="nota" data-em="maos.a" data-t="1.0" data-lado="cima" data-longe="110">barata</p>
+        <p class="nota" data-em="maos.z" data-t="6.4" data-lado="cima">muito mais cara</p>
+      </div>
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>1498 · Portugal</time>Os portugueses procuram um caminho sem intermediários. <b>Vasco da Gama</b> contorna África e chega a Calecute.</p>
-        <p class="nota" data-em="cabo" data-t="3.5" data-lado="baixo">cabo da Boa Esperança</p>
-        <p class="nota" data-em="@dir" data-t="5.5">Dois objetivos: uma rota alternativa ao Mediterrâneo e evangelizar os povos não cristãos.</p>
+        <p class="pequena">Dois objetivos: uma rota sem passar pelo Mediterrâneo e evangelizar os povos não cristãos.</p>
+        <p class="nota" data-em="cabo" data-t="1.6" data-lado="baixo">cabo da Boa Esperança</p>
+        <p class="nota" data-em="lisboa" data-t="0.6" data-lado="cima">Lisboa</p>
+        <p class="nota" data-em="calecute" data-t="2.4" data-lado="dir">Calecute</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>1492 · Espanha</time>Os espanhóis navegam para oeste. <b>Colombo</b> procura a Índia e encontra um continente que os europeus não conheciam.</p>
-        <p class="nota" data-em="caraibas" data-t="3">Caraíbas, 1492</p>
+        <p class="nota" data-em="caraibas" data-t="1.8" data-lado="cima">Caraíbas, 1492</p>
+        <p class="nota" data-em="sevilha" data-t="0.7" data-lado="dir">Espanha</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>Séculos XVI a XVIII</time>Portugueses e espanhóis fundam <b>colónias e entrepostos comerciais</b> em África, no Oriente e nas Américas.</p>
-        <p class="nota" data-em="e1" data-t="1.4" data-lado="baixo">São Jorge da Mina</p>
-        <p class="nota" data-em="e2" data-t="2.2">Goa</p>
-        <p class="nota" data-em="e4" data-t="3">Macau</p>
-        <p class="nota" data-em="@esq" data-t="4.5"><b>Entreposto</b>: lugar onde se guardam e trocam mercadorias.</p>
+        <p class="pequena"><b>Entreposto</b>: lugar onde se guardam e trocam mercadorias.</p>
+        <p class="nota" data-em="e1" data-t="0.8" data-lado="baixo">São Jorge da Mina</p>
+        <p class="nota" data-em="e2" data-t="1.4" data-lado="baixo">Goa</p>
+        <p class="nota" data-em="e4" data-t="2.0" data-lado="dir">Macau</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="5" data-lugar="topo">
         <p class="fala"><time>Novos produtos</time>Chegam à Europa produtos que quase ninguém conhecia. É a primeira etapa da <b>mundialização do comércio</b>.</p>
-        <p class="nota" data-em="p1" data-t="0.8">açúcar</p>
-        <p class="nota" data-em="p2" data-t="1.3" data-lado="baixo">chá</p>
-        <p class="nota" data-em="p3" data-t="1.8" data-lado="dir">café</p>
-        <p class="nota" data-em="p4" data-t="2.3">tabaco</p>
-        <p class="nota" data-em="p5" data-t="2.8" data-lado="baixo">cacau</p>
-        <p class="nota" data-em="p6" data-t="3.3">algodão</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28l8-8M17 21l-6 6c-6 6 4 16 10 10l6-6M31 27l6-6c6-6-4-16-10-10l-6 6"/></svg><b>muitos intermediários</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 33h38l-6 9H11ZM24 33V5M22 8C12 12 9 20 9 28h13ZM27 12c8 3 11 9 11 16H27Z"/></svg><b>rota do Cabo</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 33h38l-6 9H11ZM24 33V5M22 8C12 12 9 20 9 28h13ZM27 12c8 3 11 9 11 16H27Z"/></svg><b>rota do oeste</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>colónias e entrepostos</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5"/></svg><b>comércio mundial</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="ciclo" data-src="a3-ciclo" data-nav="Diagrama: o ciclo do lucro" data-cap="O ciclo do lucro">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="ciclo" data-src="a3-ciclo" data-nav="Diagrama: o ciclo do lucro" data-cap="O ciclo do lucro">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 3 · Diagrama</p>
-    <h2>Como é que o comércio faz crescer o dinheiro?</h2></div>
+    <div class="mensagem"><h2>Como é que o comércio faz crescer o dinheiro?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="cadeia" data-cadeia="comercial"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="triangulo" data-src="a3-triangulo" data-nav="Animação: o comércio triangular" data-cap="O lado escuro">
+<article class="slide cine tabuleiro m3d claro" id="triangulo" data-lugar="lado" data-src="a3-triangulo" data-nav="Animação: o comércio triangular" data-cap="O lado escuro">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 3 · Animação</p>
-    <h2>Quem pagou o preço deste comércio?</h2></div>
+    <div class="mensagem">
+    <h2>Quem pagou o preço deste comércio?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1 · Da Europa para África</time>Os navios europeus levam tecidos, armas e aguardente para a costa africana.</p>
-        <p class="nota" data-em="g1" data-t="1.5" data-lado="esq">tecidos, armas, aguardente</p>
+        <p class="nota" data-em="g1" data-t="0.9" data-lado="esq">tecidos, armas, aguardente</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>2 · De África para as Américas</time>Em troca, compram <b>pessoas escravizadas</b>, levadas à força para as plantações e minas da América.</p>
-        <p class="nota num" data-em="-30,-22" data-t="2.4" data-lado="baixo"><b>12,5 milhões</b>de africanos embarcados à força, de 1501 a 1866</p>
-        <p class="nota aviso" data-em="-40,12" data-t="5"><b>1,8 milhões</b> morreram na travessia</p>
+        <p class="numero"><b>12,5 milhões</b>de africanos embarcados à força, de 1501 a 1866</p>
+        <p class="numero"><b>1,8 milhões</b>morreram na travessia</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>3 · Das Américas para a Europa</time>O açúcar, o tabaco e o algodão produzidos pelo trabalho escravo seguem para a Europa, onde são vendidos com grande lucro.</p>
-        <p class="nota" data-em="s1" data-t="1.5" data-lado="esq">açúcar e tabaco</p>
-        <p class="nota" data-em="s3" data-t="2.4">algodão</p>
-        <p class="nota" data-em="@dir" data-t="4.5">Três viagens, três lucros: é o <b>comércio triangular</b>.</p>
+        <p class="pequena">Três viagens, três lucros: é o <b>comércio triangular</b>.</p>
+        <p class="nota" data-em="s1" data-t="0.8" data-lado="esq">açúcar e tabaco</p>
+        <p class="nota" data-em="s3" data-t="1.6" data-lado="cima">algodão</p>
       </div>
       <div class="cena" data-step="3">
-        <p class="fala"><time>Impérios coloniais</time>As potências europeias dominam as rotas dos oceanos: exploram a mão de obra dos povos nativos e extraem os recursos naturais dos seus territórios.</p>
-        <p class="nota" data-em="m1" data-t="1.8" data-lado="esq">minas de prata de Potosí<small>trabalho forçado dos povos nativos</small></p>
-        <p class="nota conceito" data-em="@dir" data-t="4"><b>Monopólio comercial</b>Só um reino, ou uma companhia autorizada por ele, pode fazer comércio numa rota ou com uma colónia.</p>
+        <p class="fala"><time>Impérios coloniais</time>As potências europeias dominam as rotas dos oceanos. Exploram os povos nativos e levam os recursos naturais dos seus territórios.</p>
+        <p class="definicao"><b>Monopólio comercial</b>Só um reino, ou uma companhia autorizada por ele, pode fazer comércio numa rota ou com uma colónia.</p>
+        <p class="nota" data-em="mina.fundo" data-t="1.0" data-lado="cima" data-longe="70">minas de prata de Potosí<small>trabalho forçado dos povos nativos</small></p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 33h38l-6 9H11ZM24 33V5M22 8C12 12 9 20 9 28h13ZM27 12c8 3 11 9 11 16H27Z"/></svg><b>Europa → África</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28l8-8M17 21l-6 6c-6 6 4 16 10 10l6-6M31 27l6-6c6-6-4-16-10-10l-6 6"/></svg><b>África → Américas</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 33h38l-6 9H11ZM24 33V5M22 8C12 12 9 20 9 28h13ZM27 12c8 3 11 9 11 16H27Z"/></svg><b>Américas → Europa</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36V14l-10 9-8-15-8 15-10-9Z"/></svg><b>monopólio</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="burguesia" data-src="a3-burguesia" data-nav="Animação: quem ficou rico?" data-cap="Quem ficou rico?">
+<article class="slide cine tabuleiro m3d claro" id="burguesia" data-lugar="lado" data-src="a3-burguesia" data-nav="Animação: quem ficou rico?" data-cap="Quem ficou rico?">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 3 · Animação</p>
-    <h2>Quem ficou rico com o comércio?</h2></div>
+    <div class="mensagem">
+    <h2>Quem ficou rico com o comércio?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Antes</time>Durante séculos, ser rico era ter <b>terra</b>. E a terra pertencia à nobreza.</p>
-        <p class="nota" data-em="bal.esq" data-t="1.6">nobreza<small>riqueza = propriedade da terra</small></p>
+        <p class="nota" data-em="bal.esq" data-t="0.9" data-lado="cima">nobreza: a terra</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Com o comércio</time>Surge um novo grupo, os mercadores das cidades: a <b>burguesia</b>. Não tem terra; tem navios, mercadorias e <b>papéis de crédito</b>.</p>
-        <p class="nota" data-em="bal.dir" data-t="1.6">burguesia<small>riqueza = comércio</small></p>
-        <p class="nota conceito" data-em="@esq" data-t="4"><b>Papéis de crédito</b>Letras, títulos de empréstimo e de hipoteca: papéis que valem dinheiro e permitem fazer negócios sem transportar ouro.</p>
+        <p class="definicao"><b>Papéis de crédito</b>Letras, títulos de empréstimo e de hipoteca: papéis que valem dinheiro e permitem fazer negócios sem transportar ouro.</p>
+        <p class="nota" data-em="bal.dir" data-t="1.8" data-lado="dir">burguesia: o comércio</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>A balança muda</time>A balança da riqueza pende para o lado do comércio: é a <b>ascensão da burguesia</b> e o declínio da nobreza.</p>
-        <p class="nota" data-em="bal.dir" data-t="2.5">mais riqueza, mais poder</p>
+        <p class="nota" data-em="bal.esq" data-t="0.6" data-lado="cima">nobreza</p>
+        <p class="nota" data-em="bal.dir" data-t="1.4" data-lado="dir">burguesia: mais riqueza, mais poder</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Em resumo</time>Na primeira fase do capitalismo, enriquece quem compra longe e barato para vender perto e caro.</p>
-        <p class="nota conceito" data-em="@esq" data-t="1.5"><b>Capitalismo comercial</b>Primeira fase do capitalismo (séculos XV a XVIII): o lucro vem do <em>comércio</em> a longa distância.<small>Manufatura (oficinas) · mercantilismo · moeda e letras de câmbio · escravatura · colonialismo</small></p>
+        <p class="definicao"><b>Capitalismo comercial</b>Primeira fase do capitalismo (séculos XV a XVIII): o lucro vem do <em>comércio</em> a longa distância.</p>
+        <p class="pequena">Manufatura (oficinas) · mercantilismo · moeda e letras de câmbio · escravatura · colonialismo</p>
+        <p class="nota" data-em="lojas.barato" data-t="0.9" data-lado="cima">barato</p>
+        <p class="nota" data-em="lojas.caro" data-t="1.8" data-lado="cima">caro</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
@@ -709,7 +781,7 @@
 <!-- ======================= AULA 3 ======================= -->
 <section class="lesson" data-title="Aula 4 · Capitalismo industrial">
 
-<article class="slide cine abertura" id="aula-4" data-src="a4" data-nav="Abertura da aula 4" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-4" data-src="a4" data-nav="Abertura da aula 4" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 4 · Do fim do século XVIII ao século XIX</p>
     <h2 class="display">Capitalismo industrial</h2>
@@ -724,129 +796,160 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-4" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-4" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 4 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="4"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="revolucoes" data-src="a4-revolucoes" data-nav="Animação: duas revoluções" data-cap="Duas revoluções">
+<article class="slide cine tabuleiro m3d claro" id="revolucoes" data-lugar="lado" data-src="a4-revolucoes" data-nav="Animação: duas revoluções" data-cap="Duas revoluções">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Como chegou a burguesia ao poder?</h2></div>
+    <div class="mensagem">
+    <h2>Como chegou a burguesia ao poder?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1776 · Revolução Americana</time>As colónias inglesas da América do Norte declaram a independência: nascem os Estados Unidos.</p>
-        <p class="nota" data-em="r1" data-t="1.6">Declaração de Independência<small>Filadélfia, 4 de julho de 1776</small></p>
+        <p class="pequena">Declaração de Independência: Filadélfia, 4 de julho de 1776.</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>1789 · Revolução Francesa</time>Em França acabam os privilégios da nobreza e do clero. A <b>burguesia</b> ganha direitos políticos e torna-se a classe dominante.</p>
-        <p class="nota" data-em="r2" data-t="1.8" data-lado="dir">«Liberdade, igualdade, fraternidade»</p>
+        <p class="pequena">O lema da revolução: «Liberdade, igualdade, fraternidade».</p>
       </div>
-      <div class="cena" data-step="2">
-        <p class="fala"><time>Uma nova regra do jogo</time>O Estado deixa de dirigir o comércio. Passam a mandar a <b>livre concorrência</b> e a iniciativa privada.</p>
-        <p class="nota conceito" data-em="@esq" data-t="2"><b>Liberalismo económico</b>O mercado regula-se pela <em>lei da oferta e da procura</em>, com livre concorrência e iniciativa privada. Substitui o <em>mercantilismo</em>, em que o Estado centralizava a economia.</p>
+      <div class="cena" data-step="2" data-lugar="topo">
+        <p class="fala"><time>Uma nova regra do jogo</time>O Estado deixa de dirigir o comércio. Passa a mandar a <b>livre concorrência</b>.</p>
+        <p class="definicao"><b>Liberalismo económico</b>O mercado regula-se pela <em>lei da oferta e da procura</em>, com livre concorrência e iniciativa privada. Substitui o <em>mercantilismo</em>, em que o Estado dirigia a economia.</p>
+        <p class="nota" data-em="conc.estado" data-t="3.6" data-lado="cima">o Estado afasta-se</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 20l14-2Z"/></svg><b>independência</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36V14l-10 9-8-15-8 15-10-9Z"/></svg><b>fim dos privilégios</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20 10 7h28l4 13ZM9 20v22h30V20M19 42V29h10v13M6 20c0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0"/></svg><b>livre concorrência</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="vapor" data-src="a4-vapor" data-nav="Animação: a máquina a vapor" data-cap="A máquina a vapor">
+<article class="slide cine tabuleiro m3d claro" id="vapor" data-lugar="topo" data-src="a4-vapor" data-nav="Animação: a máquina a vapor" data-cap="A máquina a vapor">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Como é que o carvão faz andar uma fábrica?</h2></div>
+    <div class="mensagem">
+    <h2>Como é que o carvão faz andar uma fábrica?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1 · O combustível</time>Tudo começa com <b>carvão</b>, queimado numa fornalha.</p>
-        <p class="nota" data-em="maq.carvao" data-t="1.5">carvão<small>a nova fonte de energia</small></p>
+        <p class="nota" data-em="maq.carvao" data-t="1.0" data-lado="cima" data-longe="120">carvão</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>2 · A caldeira</time>O fogo aquece a água da caldeira até ferver. A água transforma-se em <b>vapor</b> sob pressão.</p>
-        <p class="nota" data-em="maq.caldeira" data-t="1.6">caldeira<small>água → vapor</small></p>
+        <p class="nota" data-em="maq.caldeira" data-t="0.9" data-lado="cima">caldeira: a água passa a vapor</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>3 · O pistão e a roda</time>O vapor empurra o <b>pistão</b>, e o pistão faz girar a <b>roda</b>. O calor transformou-se em movimento.</p>
-        <p class="nota" data-em="maq.pistao" data-t="1.4">pistão</p>
-        <p class="nota" data-em="maq.roda" data-t="2.4">roda</p>
-        <p class="nota" data-em="@dir" data-t="4.5">James Watt aperfeiçoa a máquina a vapor a partir de 1769.</p>
+        <p class="pequena">James Watt aperfeiçoa a máquina a vapor a partir de 1769.</p>
+        <p class="nota" data-em="maq.pistao" data-t="0.9" data-lado="cima" data-longe="30">pistão</p>
+        <p class="nota" data-em="maq.roda" data-t="1.8" data-lado="cima">roda</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>4 · A fábrica</time>A roda move os teares. A fábrica precisa de muitas matérias-primas e de muita mão de obra: nasce o <b>operariado</b>.</p>
-        <p class="nota" data-em="maq.tear" data-t="1.4">tear mecânico</p>
-        <p class="nota" data-em="op" data-t="3.5" data-lado="baixo">operários<small>trabalham por um salário</small></p>
-        <p class="nota conceito" data-em="@esq" data-t="5.5"><b>Maquinofatura</b>Produção com máquinas, em fábricas. Substitui a manufatura, feita à mão em oficinas.</p>
+        <p class="definicao"><b>Maquinofatura</b>Produção com máquinas, em fábricas. Substitui a manufatura, feita à mão em oficinas.</p>
+        <p class="nota" data-em="maq.tear" data-t="1.0" data-lado="cima">tear mecânico</p>
+        <p class="nota" data-em="maq.operarios" data-t="2.0" data-lado="esq" data-longe="90">operários</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>Duas classes</time>De um lado, os donos das fábricas; do outro, quem lá trabalha. Os operários organizam-se: surge o <b>movimento socialista</b>.</p>
-        <p class="nota" data-em="dono" data-t="1.6">burguesia industrial<small>dona das fábricas e das máquinas</small></p>
-        <p class="nota" data-em="op" data-t="3.4" data-lado="baixo">movimento socialista<small>defende os interesses dos trabalhadores e a justiça social</small></p>
+        <p class="nota" data-em="cl.dono" data-t="0.8" data-lado="cima">burguesia industrial<small>dona das fábricas e das máquinas</small></p>
+        <p class="nota" data-em="cl.op" data-t="1.9" data-lado="cima">movimento socialista<small>defende os trabalhadores e a justiça social</small></p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M25 4c2 9 13 14 13 25a14 14 0 0 1-28 0c0-6 4-9 6-14 2 3 4 5 5 5 3-4 5-9 4-16Z"/></svg><b>carvão</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 11 13 17 13 24a13 13 0 0 1-26 0c0-7 5-13 13-24Z"/></svg><b>água em vapor</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5"/></svg><b>movimento</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 6v36M41 6v36M7 12h34M7 36h34M14 12v24M21 12v24M28 12v24M35 12v24"/></svg><b>fábrica</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>duas classes</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="mercados" data-src="a4-mercados" data-nav="Animação: matérias-primas e mercados" data-cap="Mercados">
+<article class="slide cine tabuleiro m3d claro" id="mercados" data-lugar="lado" data-src="a4-mercados" data-nav="Animação: matérias-primas e mercados" data-cap="Mercados">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>De onde vem o algodão e para onde vão os tecidos?</h2></div>
+    <div class="mensagem">
+    <h2>De onde vem o algodão e para onde vão os tecidos?</h2>
     <div class="stack falas">
       <div class="cena">
-        <p class="fala"><time>Inglaterra, século XIX</time>As fábricas inglesas produzem mais tecidos do que nunca. Precisam de duas coisas: matérias-primas e compradores.</p>
-        <p class="nota" data-em="fab" data-t="1.6" data-lado="dir">fábricas de tecidos de algodão</p>
+        <p class="fala"><time>Inglaterra, século XIX</time>As fábricas inglesas produzem mais tecidos do que nunca. Precisam de <b>matérias-primas</b> e de <b>compradores</b>.</p>
+        <p class="nota" data-em="tec" data-t="1.0" data-lado="cima">tecidos de algodão</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Matérias-primas</time>O algodão chega de longe, em <b>navios a vapor</b>: da Índia e do sul dos Estados Unidos.</p>
-        <p class="nota" data-em="a1" data-t="1.5">algodão</p>
-        <p class="nota" data-em="a2" data-t="2.2">algodão</p>
+        <p class="nota" data-em="a1" data-t="0.9" data-lado="baixo">algodão da Índia</p>
+        <p class="nota" data-em="a2" data-t="1.6" data-lado="baixo">algodão dos Estados Unidos</p>
+        <p class="nota" data-em="manchester" data-t="0.4" data-lado="cima">fábricas inglesas</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Mercados</time>Os tecidos vendem-se no país e nas colónias. Desenvolvem-se os transportes e ampliam-se os <b>mercados</b>: o nacional e o colonial.</p>
-        <p class="nota" data-em="t1" data-t="3.4">tecidos ingleses</p>
-        <p class="nota" data-em="@dir" data-t="5">O caminho de ferro e o navio a vapor encurtam as distâncias.</p>
+        <p class="nota" data-em="t1" data-t="1.6" data-lado="baixo">Índia</p>
+        <p class="nota" data-em="t2" data-t="2.2" data-lado="baixo">Brasil</p>
+        <p class="nota" data-em="t3" data-t="2.8" data-lado="baixo">África</p>
+      </div>
+      <div class="cena" data-step="3" data-lugar="topo">
+        <p class="fala"><time>Transportes</time>O <b>caminho de ferro</b> e o navio a vapor encurtam as distâncias: o mercado passa a ser o país inteiro e as colónias.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V20M24 28C12 28 8 20 8 12c10 0 16 6 16 16ZM24 22c0-10 6-15 16-15 0 9-5 15-16 15Z"/></svg><b>matérias-primas</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>fábrica</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>mercados</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5"/></svg><b>transportes</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="oligopolio" data-src="a4-oligopolio" data-nav="Animação: de muitos a poucos" data-cap="De muitos a poucos">
+<article class="slide cine tabuleiro m3d claro" id="oligopolio" data-lugar="topo" data-src="a4-oligopolio" data-nav="Animação: de muitos a poucos" data-cap="De muitos a poucos">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>O que acontece quando as fábricas competem?</h2></div>
+    <div class="mensagem">
+    <h2>O que acontece quando as fábricas competem?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Livre concorrência</time>Oito fábricas vendem o mesmo produto. Para ganhar clientes, cada uma baixa o preço.</p>
-        <p class="nota" data-em="cli" data-t="1.6" data-lado="dir">os clientes escolhem a mais barata</p>
-        <p class="nota num" data-em="@dir" data-t="3"><b>10</b>preço de uma camisa (exemplo)</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>As maiores crescem</time>Quem tem mais máquinas produz mais barato. As fábricas pequenas fecham ou são compradas. Ficam três.</p>
-        <p class="nota conceito" data-em="@dir" data-t="2.5"><b>Oligopólio</b>Poucas empresas dominam o mercado. Em vez de competir, podem combinar os preços.</p>
-        <p class="nota num" data-em="@esq" data-t="4.5"><b>14</b>preço</p>
+        <p class="definicao"><b>Oligopólio</b>Poucas empresas dominam o mercado. Em vez de competir, podem combinar os preços.</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Fica só uma</time>Uma empresa compra as outras duas. Agora é ela que decide o preço.</p>
-        <p class="nota conceito" data-em="@dir" data-t="2.5"><b>Monopólio</b>Uma única empresa domina o mercado: não tem concorrência.</p>
-        <p class="nota num" data-em="@esq" data-t="4.5"><b>25</b>preço</p>
+        <p class="definicao"><b>Monopólio</b>Uma única empresa domina o mercado: não tem concorrência.</p>
       </div>
-      <div class="cena" data-step="3">
-        <p class="fala"><time>O desafio</time>A livre concorrência devia baixar os preços. Mas quem vence a concorrência pode acabar com ela: é um desafio à economia livre de mercado.</p>
-        <p class="nota" data-em="@dir" data-t="2.5">Por isso, os Estados criaram leis para defender a concorrência.<small>A primeira grande lei foi a dos Estados Unidos, em 1890.</small></p>
+      <div class="cena" data-step="3" data-lugar="lado">
+        <p class="fala"><time>O desafio</time>Quem vence a concorrência pode acabar com ela. Por isso, os Estados criaram <b>leis para defender a concorrência</b>.</p>
+        <p class="pequena">A primeira grande lei foi a dos Estados Unidos, em 1890.</p>
+        <p class="nota" data-em="lei" data-t="1.2" data-lado="cima">defende a concorrência</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>muitas empresas</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>oligopólio</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36V14l-10 9-8-15-8 15-10-9Z"/></svg><b>monopólio</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11C18 6 10 6 4 8v31c6-2 14-2 20 3 6-5 14-5 20-3V8c-6-2-14-2-20 3ZM24 11v31"/></svg><b>lei da concorrência</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="cadeia-industrial" data-src="a4-cadeia" data-nav="Diagrama: da máquina ao oligopólio" data-cap="O que liga tudo">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="cadeia-industrial" data-src="a4-cadeia" data-nav="Diagrama: da máquina ao oligopólio" data-cap="O que liga tudo">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 4 · Diagrama</p>
-    <h2>Da máquina a vapor ao oligopólio: o que liga tudo?</h2></div>
+    <div class="mensagem"><h2>Da máquina a vapor ao oligopólio: o que liga tudo?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="cadeia" data-cadeia="industrial"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -884,7 +987,7 @@
 <!-- ======================= AULA 4 ======================= -->
 <section class="lesson" data-title="Aula 5 · Capitalismo financeiro">
 
-<article class="slide cine abertura" id="aula-5" data-src="a5" data-nav="Abertura da aula 5" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-5" data-src="a5" data-nav="Abertura da aula 5" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 5 · Séculos XX e XXI</p>
     <h2 class="display">Capitalismo financeiro</h2>
@@ -898,116 +1001,132 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-5" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-5" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 5 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="5"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="bolsa" data-src="a5-bolsa" data-nav="Animação: como funciona a Bolsa" data-cap="A Bolsa">
+<article class="slide cine tabuleiro m3d claro" id="bolsa" data-lugar="lado" data-src="a5-bolsa" data-nav="Animação: como funciona a Bolsa" data-cap="A Bolsa">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
-    <h2>Como se ganha dinheiro na Bolsa?</h2></div>
+    <div class="mensagem">
+    <h2>Como se ganha dinheiro na Bolsa?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Uma empresa precisa de dinheiro</time>Para crescer, a empresa divide-se em pequenas partes, as <b>ações</b>, e põe-nas à venda.</p>
-        <p class="nota" data-em="emp" data-t="1.2">empresa</p>
-        <p class="nota" data-em="ac" data-t="2.8" data-lado="baixo">ações<small>cada uma é um pedaço da empresa</small></p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>A Bolsa de Valores</time>Os investidores compram as ações na <b>Bolsa</b>. A empresa recebe o dinheiro; eles ficam donos de uma parte dela.</p>
-        <p class="nota" data-em="bol" data-t="1.2">Bolsa de Valores</p>
-        <p class="nota" data-em="inv" data-t="2.4" data-lado="baixo">investidores</p>
-        <p class="nota" data-em="din" data-t="4" data-lado="baixo">dinheiro para investir</p>
+        <p class="nota" data-em="inv" data-t="2" data-lado="cima">investidores</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>O preço muda todos os dias</time>Se muita gente quer comprar uma ação, o preço sobe. Se muita gente quer vender, o preço desce.</p>
-        <p class="nota" data-em="@dir" data-t="2.5">Cada barra é o preço da ação num dia.</p>
+        <p class="pequena">Cada barra é o preço da ação num dia.</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Comprar barato…</time>Um investidor compra quando o preço está baixo.</p>
-        <p class="nota num" data-em="gr.compra" data-t="1.6"><b>14 €</b>compra</p>
       </div>
       <div class="cena" data-step="4">
         <p class="fala"><time>…vender caro</time>E vende quando o preço sobe. Ganhou 25 euros por ação <b>sem produzir nada</b>.</p>
-        <p class="nota num" data-em="gr.venda" data-t="1.6"><b>39 €</b>vende</p>
-        <p class="nota conceito" data-em="@dir" data-t="4"><b>Especulação</b>Comprar para vender mais caro pouco depois, aproveitando as subidas e descidas dos preços de ações, moedas, matérias-primas ou imóveis.</p>
+        <p class="definicao"><b>Especulação</b>Comprar para vender mais caro pouco depois, aproveitando as subidas e descidas dos preços de ações, moedas, matérias-primas ou imóveis.</p>
       </div>
-      <div class="cena" data-step="5">
+      <div class="cena" data-step="5" data-lugar="topo">
         <p class="fala"><time>Uma nova fase</time>No <b>capitalismo financeiro</b>, quem domina já não é a fábrica: são os bancos, as instituições financeiras e a Bolsa.</p>
-        <p class="nota" data-em="gr.topo" data-t="2">todos querem comprar: o preço dispara</p>
-        <p class="nota aviso" data-em="@dir" data-t="4.5">E se, um dia, <b>todos quiserem vender</b>?</p>
+        <p class="pequena">E se, um dia, <b>todos quiserem vender</b>?</p>
+        <p class="nota" data-em="cot.topo" data-t="2.4" data-lado="cima">o preço dispara</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h20l7 7v31H11Z"/><path d="M17 17h14M17 24h14"/><circle cx="30" cy="34" r="4"/></svg><b>dividir em ações</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V18l6-6 4 4 4-10 4 10 4-4 6 6v24ZM20 42V30h8v12"/></svg><b>vender na Bolsa</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 36l12-12 8 7 17-19M31 11h11v11"/></svg><b>o preço muda</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>ganhar com a diferença</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="crash" data-src="a5-crash" data-nav="Animação: a crise de 1929" data-cap="1929">
+<article class="slide cine tabuleiro m3d claro" id="crash" data-lugar="lado" data-src="a5-crash" data-nav="Animação: a crise de 1929" data-cap="1929">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
-    <h2>O que acontece quando todos querem vender?</h2></div>
+    <div class="mensagem">
+    <h2>O que acontece quando todos querem vender?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Nova Iorque, anos 1920</time>Milhões de americanos compram ações, muitos com dinheiro emprestado. Os preços não param de subir.</p>
-        <p class="nota" data-em="ny" data-t="1.6">Bolsa de Nova Iorque<small>Wall Street</small></p>
+        <p class="nota" data-em="bol" data-t="1.0" data-lado="cima">Bolsa de Nova Iorque</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Outubro de 1929</time>De repente, todos querem vender e ninguém quer comprar. O preço das ações cai a pique.</p>
-        <p class="nota aviso" data-em="ny" data-t="1.8"><b>crise bolsista de 1929</b></p>
+        <p class="pequena">É a <b>crise bolsista de 1929</b>.</p>
+        <p class="nota" data-em="cot2.topo" data-t="1.8" data-lado="cima">o preço cai a pique</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>A Grande Depressão</time>A crise espalha-se pelo mundo: bancos vão à falência, fábricas fecham, milhões de pessoas ficam sem trabalho.</p>
-        <p class="nota aviso" data-em="d4" data-t="2.4" data-lado="baixo"><b>desemprego</b></p>
-        <p class="nota aviso" data-em="d2" data-t="3.6"><b>fábricas paradas</b></p>
-        <p class="nota" data-em="@esq" data-t="5.5">Porque se espalhou? Porque as economias já dependiam umas das outras.</p>
+        <p class="pequena">Espalhou-se porque as economias já dependiam umas das outras.</p>
+        <p class="nota" data-em="fil" data-t="2.4" data-lado="cima">milhões sem trabalho</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Segunda metade do século XX</time>As <b>novas tecnologias de informação e comunicação</b> ligam as bolsas do mundo inteiro. O capitalismo financeiro consolida-se com a globalização.</p>
-        <p class="nota" data-em="b3" data-t="2.5">o dinheiro circula 24 horas por dia</p>
-        <p class="nota conceito" data-em="@esq" data-t="4.5"><b>Capitalismo financeiro</b>Os lucros vêm de <em>ações, investimentos e especulação</em> e são gerados a curto prazo. Dominam os bancos, as instituições financeiras e a Bolsa de Valores.</p>
+        <p class="definicao"><b>Capitalismo financeiro</b>Os lucros vêm de <em>ações, investimentos e especulação</em> e são gerados a curto prazo. Dominam os bancos, as instituições financeiras e a Bolsa de Valores.</p>
+        <p class="nota" data-em="b3" data-t="1.6" data-lado="baixo">o dinheiro circula 24 horas por dia</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 36l12-12 8 7 17-19M31 11h11v11"/></svg><b>todos compram</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12l12 12 8-7 17 19M31 37h11V26"/></svg><b>todos vendem</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>bancos e fábricas fecham</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 20v22M16 42h16M24 20a3 3 0 1 0 0-1M15 28a13 13 0 0 1 0-18M33 10a13 13 0 0 1 0 18M9 34a22 22 0 0 1 0-30M39 4a22 22 0 0 1 0 30"/></svg><b>bolsas ligadas</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="deslocalizar" data-src="a5-deslocalizar" data-nav="Animação: a fábrica muda de país" data-cap="Deslocalização">
+<article class="slide cine tabuleiro m3d claro" id="deslocalizar" data-lugar="topo" data-src="a5-deslocalizar" data-nav="Animação: a fábrica muda de país" data-cap="Deslocalização">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5 · Animação</p>
-    <h2>Porque é que as fábricas mudam de país?</h2></div>
+    <div class="mensagem">
+    <h2>Porque é que as fábricas mudam de país?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Uma fábrica na Europa</time>Uma empresa produz no seu país de origem e dá trabalho a centenas de pessoas.</p>
-        <p class="nota" data-em="trab" data-t="1.6" data-lado="baixo">trabalhadores</p>
-        <p class="nota" data-em="sede" data-t="2.6" data-lado="esq">sede</p>
+        <p class="nota" data-em="mud.sede" data-t="0.9" data-lado="cima">sede</p>
+        <p class="nota" data-em="mud.trab" data-t="1.6" data-lado="baixo" data-longe="85">trabalhadores</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>As novas tecnologias</time>Com a internet, a sede consegue dirigir uma fábrica do outro lado do mundo.</p>
-        <p class="nota" data-em="106,16" data-t="2.6" data-lado="baixo">aqui, produzir custa menos</p>
+        <p class="nota" data-em="mud.sede" data-t="0.6" data-lado="cima">a sede dá ordens</p>
+        <p class="nota" data-em="mud.custo" data-t="1.8" data-lado="cima">aqui, produzir custa menos</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>A fábrica muda de país</time>A empresa fecha a fábrica na Europa e abre-a onde os custos são mais baixos.</p>
-        <p class="nota aviso" data-em="trab" data-t="2" data-lado="baixo">ficam <b>sem emprego</b></p>
-        <p class="nota" data-em="novos" data-t="4" data-lado="baixo">novos trabalhadores<small>salários mais baixos</small></p>
-        <p class="nota conceito" data-em="@centro" data-t="5.5"><b>Deslocalização</b>Mudança de uma empresa do país de origem para outro. Razões: <em>custos de trabalho</em> mais baixos, <em>incentivos</em> do país de acolhimento e <em>regras</em> laborais, fiscais e ambientais menos exigentes.</p>
+        <p class="definicao"><b>Deslocalização</b>Mudança de uma empresa do país de origem para outro. Razões: <em>custos de trabalho</em> mais baixos, <em>incentivos</em> do país de acolhimento e <em>regras</em> menos exigentes.</p>
+        <p class="nota" data-em="mud.trab" data-t="2.6" data-lado="cima">ficam <b>sem emprego</b></p>
+        <p class="nota" data-em="mud.novos" data-t="3.8" data-lado="cima" data-longe="90">salários mais baixos</p>
       </div>
       <div class="cena" data-step="3">
         <p class="fala"><time>Cadeias globais</time>Os produtos voltam de navio para serem vendidos na Europa. É a cadeia do teu telemóvel: desenhado num país, fabricado noutro, vendido em todos.</p>
-        <p class="nota" data-em="sede" data-t="2.5" data-lado="esq">a sede e os lucros ficam</p>
+        <p class="nota" data-em="mud.lucro" data-t="1.4" data-lado="cima" data-longe="120">os lucros ficam na sede</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>fábrica na Europa</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 20v22M16 42h16M24 20a3 3 0 1 0 0-1M15 28a13 13 0 0 1 0-18M33 10a13 13 0 0 1 0 18M9 34a22 22 0 0 1 0-30M39 4a22 22 0 0 1 0 30"/></svg><b>ordens à distância</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12h24v22H3ZM27 19h9l8 8v7H27Z"/><circle cx="12" cy="36" r="4"/><circle cx="35" cy="36" r="4"/></svg><b>a fábrica muda</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>os produtos voltam</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="fases" data-src="a5-fases" data-nav="Diagrama: três fases, um objetivo" data-cap="Três fases">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fases" data-src="a5-fases" data-nav="Diagrama: três fases, um objetivo" data-cap="Três fases">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aulas 3 a 5 · A que fase pertence?</p>
-    <h2>Três fases do capitalismo: a que fase pertence cada caso?</h2></div>
+    <div class="mensagem"><h2>Três fases do capitalismo: a que fase pertence cada caso?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="colunas" data-colunas="fases"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -1049,7 +1168,7 @@
      crisis left the United States: finance, trade, confidence) and the class game «A Bolsa» (comum/jogos.js). -->
 <section class="lesson" data-title="Aula 5B · A crise de 2008: a bolha">
 
-<article class="slide cine abertura" id="aula-5b" data-src="a5b" data-nav="Abertura da aula 5B" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-5b" data-src="a5b" data-nav="Abertura da aula 5B" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 5B · Estados Unidos, 2000 a 2008</p>
     <h2 class="display">A crise de 2008: a bolha</h2>
@@ -1063,10 +1182,10 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="banco" data-src="a5b-banco" data-nav="Diagrama: como ganha dinheiro um banco?" data-cap="O banco">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="banco" data-src="a5b-banco" data-nav="Diagrama: como ganha dinheiro um banco?" data-cap="O banco">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 5B · Diagrama</p>
-    <h2>Antes de mais: como é que um banco ganha dinheiro?</h2></div>
+    <div class="mensagem"><h2>Antes de mais: como é que um banco ganha dinheiro?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="cadeia" data-cadeia="banco"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -1187,7 +1306,7 @@
 
 <section class="lesson" data-title="Aula 5C · A crise de 2008: o contágio">
 
-<article class="slide cine abertura" id="aula-5c" data-src="a5c" data-nav="Abertura da aula 5C" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-5c" data-src="a5c" data-nav="Abertura da aula 5C" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 5C · De 2008 a 2013</p>
     <h2 class="display">A crise de 2008: o contágio</h2>
@@ -1255,66 +1374,79 @@
 <p class="src">Preços: índice S&P/Case-Shiller nacional (S&P Indices, comunicado de 28 de fevereiro de 2012: menos 33,8% desde o máximo do 2.º trimestre de 2006). Cronologia: Federal Reserve History, «Subprime Mortgage Crisis»; FDIC, <i>Crisis and Response: An FDIC History, 2008–2013</i>. O valor de 2004 é aproximado.</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="contagio" data-src="a5c-contagio" data-nav="Animação: a crise dá a volta ao mundo" data-cap="O contágio">
+<article class="slide cine tabuleiro m3d claro" id="contagio" data-lugar="lado" data-src="a5c-contagio" data-nav="Animação: a crise dá a volta ao mundo" data-cap="O contágio">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 5C · Animação</p>
-    <h2>Como é que a crise saiu dos Estados Unidos?</h2></div>
+    <div class="mensagem">
+    <h2>Como é que a crise saiu dos Estados Unidos?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>15 de setembro de 2008</time>Vai à falência o <b>Lehman Brothers</b>, um dos maiores bancos dos Estados Unidos. É o dominó da animação anterior a chegar aos bancos.</p>
-        <p class="nota aviso" data-em="leh" data-t="1.6" data-ate="2"><b>Lehman Brothers</b><small>Nova Iorque</small></p>
-        <p class="nota" data-em="@esq" data-t="3.2">Tinha comprado milhares de milhões em pacotes de hipotecas.</p>
+        <p class="pequena">Tinha comprado milhares de milhões em pacotes de hipotecas.</p>
+        <p class="nota" data-em="leh" data-t="2.6" data-lado="cima"><b>falência</b></p>
+        <p class="nota" data-em="pac" data-t="1.0" data-lado="cima">pacotes de hipotecas</p>
       </div>
-      <div class="cena" data-step="1">
-        <p class="fala"><time>1.º caminho · as finanças</time>Os pacotes de hipotecas americanas tinham sido vendidos a <b>bancos de todo o mundo</b>. Quando perdem valor, as perdas aparecem em Londres, em Frankfurt, em Tóquio.</p>
-        <p class="nota" data-em="b1" data-t="1.6" data-lado="cima" data-ate="2">banco em Londres</p>
-        <p class="nota" data-em="b2" data-t="2.4" data-lado="baixo" data-ate="2">banco em Frankfurt</p>
-        <p class="nota" data-em="b3" data-t="3.2" data-ate="2">banco em Tóquio</p>
-        <p class="nota conceito" data-em="@esq" data-t="5"><b>Globalização financeira</b>O dinheiro circula entre países em segundos. <em>As perdas também.</em></p>
+      <div class="cena" data-step="1" data-lugar="topo">
+        <p class="fala"><time>1.º caminho · as finanças</time>Os pacotes tinham sido vendidos a <b>bancos de todo o mundo</b>. Quando perdem valor, perdem todos.</p>
+        <p class="definicao"><b>Globalização financeira</b>O dinheiro circula entre países em segundos. <em>As perdas também.</em></p>
+        <p class="nota" data-em="b0" data-t="1.6" data-lado="esq">Londres</p>
+        <p class="nota" data-em="b1" data-t="2.4" data-lado="dir">Frankfurt</p>
+        <p class="nota" data-em="b4" data-t="3.2" data-lado="baixo">Tóquio</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>O crédito seca</time>Nenhum banco sabe quais dos outros têm pacotes maus. Com medo, os bancos <b>deixam de emprestar</b> uns aos outros, às empresas e às famílias.</p>
-        <p class="nota aviso" data-em="~78,-14" data-t="2.2">Sem crédito, uma empresa não consegue comprar matérias-primas nem pagar salários.</p>
+        <p class="pequena">Sem crédito, uma empresa não consegue comprar matérias-primas nem pagar salários.</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>2.º caminho · o comércio</time>Sem crédito e com medo, americanos e europeus compram menos. As fábricas que exportam ficam <b>sem encomendas</b>.</p>
-        <p class="nota" data-em="fab" data-t="1.6" data-lado="baixo">fábrica na China<small>produz para exportar</small></p>
-        <p class="nota" data-em="roterdao" data-t="2.8" data-lado="cima">porto de Roterdão<small>a porta da Europa</small></p>
-        <p class="nota num" data-em="60,12" data-t="4.2" data-lado="baixo"><b>−12 %</b>comércio mundial em 2009</p>
+        <p class="numero"><b>−12%</b>comércio mundial em 2009</p>
+        <p class="nota" data-em="shenzhen" data-t="1.2" data-lado="dir" data-longe="30">fábrica na China <b>parada</b></p>
+        <p class="nota" data-em="roterdao" data-t="2.0" data-lado="cima">porto de Roterdão</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>3.º caminho · a confiança</time>Em todo o lado, famílias e empresas adiam compras e investimentos. Em 2009, o mundo vive a <b>pior recessão desde a Segunda Guerra Mundial</b>.</p>
-        <p class="nota" data-em="@esq" data-t="1.8">A vermelho: países onde a economia <b>encolheu</b> em 2009.</p>
-        <p class="nota" data-em="~112,-8" data-t="3.4">A amarelo: China e Índia<small>continuam a crescer, mas menos</small></p>
-        <p class="nota conceito" data-em="@dir" data-t="5"><b>Recessão</b>Quando a economia <em>encolhe</em>: produz-se menos riqueza e perdem-se empregos.</p>
+        <p class="definicao"><b>Recessão</b>Quando a economia <em>encolhe</em>: produz-se menos riqueza e perdem-se empregos.</p>
+        <p class="nota" data-em="US" data-t="1.4" data-lado="baixo">a vermelho: a economia <b>encolheu</b> em 2009</p>
+        <p class="nota" data-em="CN" data-t="2.6" data-lado="baixo">a amarelo: cresce, mas menos</p>
       </div>
       <div class="cena" data-step="5">
         <p class="fala"><time>2010 · a crise chega aos Estados</time>Para salvar bancos e empregos, os Estados gastam mais e recebem menos impostos: as <b>dívidas públicas</b> disparam. Quem lhes empresta exige juros cada vez mais altos.</p>
-        <p class="nota aviso" data-em="GR" data-t="1.8" data-lado="dir">Grécia<small>pede ajuda em maio de 2010</small></p>
-        <p class="nota aviso" data-em="IE" data-t="2.8" data-lado="cima">Irlanda<small>novembro de 2010</small></p>
-        <p class="nota aviso" data-em="PT" data-t="3.8" data-lado="esq">Portugal<small>abril de 2011</small></p>
+        <p class="nota" data-em="g1" data-t="1.4" data-lado="baixo">Grécia<small>maio de 2010</small></p>
+        <p class="nota" data-em="g2" data-t="2.2" data-lado="cima">Irlanda<small>novembro de 2010</small></p>
+        <p class="nota" data-em="g3" data-t="3.0" data-lado="baixo">Portugal<small>abril de 2011</small></p>
       </div>
-      <div class="cena" data-step="6">
-        <p class="fala"><time>2011 a 2014 · Portugal</time>Portugal recebe <b>78 mil milhões de euros</b> da União Europeia e do FMI, em troca de cortes: são os anos da <b>troika</b>. O desemprego sobe e muitos jovens emigram.</p>
-        <p class="nota num" data-em="des" data-t="1.8" data-lado="esq"><b>16,3 %</b>de desemprego em 2013</p>
-        <p class="nota num" data-em="paris" data-t="3.4" data-lado="dir"><b>120 mil</b>pessoas saíram de Portugal em 2013</p>
+      <div class="cena" data-step="6" data-lugar="topo">
+        <p class="fala"><time>2011 · Portugal</time>Portugal recebe <b>78 mil milhões de euros</b> da União Europeia e do FMI, em troca de cortes: são os anos da <b>troika</b>.</p>
       </div>
-      <div class="cena" data-step="7">
+      <div class="cena" data-step="7" data-lugar="topo">
+        <p class="fala"><time>2011 a 2014 · Portugal</time>O desemprego sobe e muitos jovens <b>emigram</b>.</p>
+        <p class="numero"><b>16,3%</b>de desemprego em 2013</p>
+        <p class="numero"><b>120 mil</b>pessoas saíram de Portugal em 2013</p>
+      </div>
+      <div class="cena" data-step="8" data-lugar="topo">
         <p class="fala"><time>O que fica</time>Os mesmos fios que levam mercadorias, dinheiro e notícias a todo o mundo levaram a crise. Numa economia global, <b>ninguém fica de fora</b>.</p>
-        <p class="nota" data-em="US" data-t="1.4" data-lado="baixo">onde começou<small>casas e bancos</small></p>
-        <p class="nota" data-em="CN" data-t="2.4" data-lado="baixo">onde as fábricas pararam</p>
-        <p class="nota" data-em="PT" data-t="3.4" data-lado="baixo">onde chegou a troika</p>
-        <p class="nota conceito" data-em="@centro" data-t="5"><b>Contágio</b>Quando a crise de um país passa para os outros: pelos <em>bancos</em>, pelo <em>comércio</em> e pela <em>confiança</em>.</p>
+        <p class="definicao"><b>Contágio</b>Quando a crise de um país passa para os outros: pelos <em>bancos</em>, pelo <em>comércio</em> e pela <em>confiança</em>.</p>
+        <p class="nota" data-em="US" data-t="0.8" data-lado="baixo">onde começou</p>
+        <p class="nota" data-em="CN" data-t="1.6" data-lado="baixo">onde as fábricas pararam</p>
+        <p class="nota" data-em="PT" data-t="2.4" data-lado="esq">onde chegou a troika</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>um banco cai</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>as finanças</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>o comércio</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>a confiança</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V18l6-6 4 4 4-10 4 10 4-4 6 6v24ZM20 42V30h8v12"/></svg><b>os Estados</b></li>
+      <li data-step="7"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 15h38v26H5ZM17 15V7h14v8M15 15v26M33 15v26"/></svg><b>as famílias</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="crise" data-src="a5-crise" data-nav="Diagrama: a crise de 2008" data-cap="A crise de 2008">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="crise" data-src="a5-crise" data-nav="Diagrama: a crise de 2008" data-cap="A crise de 2008">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 5C · O resumo em seis passos</p>
-    <h2>Como é que casas na América tiram empregos em Portugal?</h2></div>
+    <div class="mensagem"><h2>Como é que casas na América tiram empregos em Portugal?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="cadeia" data-cadeia="crise"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -1360,7 +1492,7 @@
 <!-- ======================= AULA 5 ======================= -->
 <section class="lesson" data-title="Aula 6 · A aldeia global">
 
-<article class="slide cine abertura" id="aula-6" data-src="a6" data-nav="Abertura da aula 6" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-6" data-src="a6" data-nav="Abertura da aula 6" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 6 · O que favorece a globalização cultural</p>
     <h2 class="display">A aldeia global</h2>
@@ -1374,101 +1506,116 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-6" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-6" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 6 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="6"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="corrida" data-src="a6-corrida" data-nav="Animação: o mundo encolhe" data-cap="O mundo encolhe">
+<article class="slide cine tabuleiro m3d claro" id="corrida" data-lugar="lado" data-src="a6-corrida" data-nav="Animação: o mundo encolhe" data-cap="O mundo encolhe">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 6 · Animação</p>
-    <h2>Quanto tempo demora a viagem de Lisboa ao Brasil?</h2></div>
+    <div class="mensagem">
+    <h2>Quanto tempo demora a viagem de Lisboa ao Brasil?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>1500 · À vela</time>A armada de Pedro Álvares Cabral demora <b>44 dias</b> de Lisboa ao Brasil.</p>
-        <p class="nota num" data-em="-34,24" data-t="2" data-lado="esq" data-ate="2"><b>44 dias</b>nau, 1500</p>
+        <p class="numero"><b>44 dias</b>nau, em 1500</p>
       </div>
       <div class="cena" data-step="1">
         <p class="fala"><time>Cerca de 1900 · A vapor</time>Um navio a vapor faz a mesma viagem em cerca de <b>duas semanas</b>.</p>
-        <p class="nota num" data-em="-34,4" data-t="2" data-lado="esq" data-ate="2"><b>14 dias</b>navio a vapor, cerca de 1900</p>
+        <p class="numero"><b>14 dias</b>navio a vapor, cerca de 1900</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Hoje · De avião</time>Um avião liga Lisboa ao Rio de Janeiro em cerca de <b>10 horas</b>.</p>
-        <p class="nota num" data-em="-18,-12" data-t="2" data-lado="dir"><b>10 horas</b>avião, hoje</p>
-        <p class="nota" data-em="@dir" data-t="4.5">A distância é a mesma. A viagem ficou cem vezes mais curta.</p>
+        <p class="numero"><b>10 horas</b>avião, hoje</p>
+        <p class="pequena">A distância é a mesma. A viagem ficou cem vezes mais curta.</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Revolução dos transportes</time>Com o caminho de ferro e o navio a vapor, o comércio mundial dispara. Os produtos de longe mudam os <b>hábitos e costumes</b> de todos.</p>
-        <p class="nota" data-em="c1" data-t="1.4">chá da China</p>
-        <p class="nota" data-em="c2" data-t="2.2" data-lado="esq">café</p>
-        <p class="nota" data-em="c3" data-t="3">lã da Austrália</p>
-        <p class="nota" data-em="c4" data-t="3.8">vinho do Porto</p>
+        <p class="nota" data-em="c1" data-t="0.5" data-lado="baixo">chá da China</p>
+        <p class="nota" data-em="c2" data-t="1.0" data-lado="baixo">café</p>
+        <p class="nota" data-em="c3" data-t="1.5" data-lado="cima">lã da Austrália</p>
+        <p class="nota" data-em="c4" data-t="2.0" data-lado="cima">vinho do Porto</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 33h38l-6 9H11ZM24 33V5M22 8C12 12 9 20 9 28h13ZM27 12c8 3 11 9 11 16H27Z"/></svg><b>à vela</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4"/></svg><b>a vapor</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c3 0 3 5 3 13l17 10v5l-17-5-1 10 6 4v3l-8-2-8 2v-3l6-4-1-10-17 5v-5l17-10c0-8 0-13 3-13Z"/></svg><b>de avião</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>mais comércio</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="noticia" data-src="a6-noticia" data-nav="Animação: a notícia viaja" data-cap="A notícia viaja">
+<article class="slide cine tabuleiro m3d claro" id="noticia" data-lugar="lado" data-src="a6-noticia" data-nav="Animação: a notícia viaja" data-cap="A notícia viaja">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 6 · Animação</p>
-    <h2>E uma notícia, quanto tempo demora?</h2></div>
+    <div class="mensagem">
+    <h2>E uma notícia, quanto tempo demora?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>1500 · Por carta</time>A notícia da chegada ao Brasil segue numa carta, de navio. Viaja à velocidade do vento: demora <b>semanas</b>.</p>
-        <p class="nota" data-em="baia" data-t="1.6" data-lado="esq">carta de Pero Vaz de Caminha</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>1866 · Telégrafo</time>Um cabo pousado no fundo do Atlântico liga a Europa à América. A mensagem passa em <b>minutos</b>.</p>
-        <p class="nota" data-em="-32,50.5" data-t="2">cabo submarino<small>da Irlanda à Terra Nova</small></p>
+        <p class="nota" data-em="-32,50.5" data-t="1.4" data-lado="baixo">cabo submarino<small>da Irlanda à Terra Nova</small></p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Século XX · Rádio e televisão</time>Uma só emissão chega a milhões de pessoas ao mesmo tempo.</p>
-        <p class="nota" data-em="a0" data-t="2.4">rádio, televisão, jornais<small>poucos emitem, muitos recebem</small></p>
+        <p class="nota" data-em="em.emite" data-t="1.0" data-lado="cima">poucos emitem</p>
+        <p class="nota" data-em="em.recebe" data-t="2.0" data-lado="baixo" data-longe="45">muitos recebem</p>
       </div>
-      <div class="cena" data-step="3">
-        <p class="fala"><time>Hoje · Internet</time>Qualquer pessoa recebe e também publica, em tempo real. A rádio, a televisão e os jornais perderam a exclusividade.</p>
-        <p class="nota num" data-em="@dir" data-t="2"><b>6 mil milhões</b>de pessoas usam a internet (2025): três em cada quatro</p>
-        <p class="nota conceito" data-em="@esq" data-t="4.5"><b>Novas tecnologias de informação e comunicação</b>Dão acesso à informação em tempo real e permitem comunicar e trabalhar com pessoas de qualquer parte do mundo.</p>
+      <div class="cena" data-step="3" data-lugar="topo">
+        <p class="fala"><time>Hoje · Internet</time>Qualquer pessoa recebe e também <b>publica</b>, em tempo real.</p>
+        <p class="definicao"><b>Novas tecnologias de informação e comunicação</b>Dão acesso à informação em tempo real e permitem comunicar e trabalhar com pessoas de qualquer parte do mundo.</p>
+        <p class="pequena">6 mil milhões de pessoas usam a internet (2025): três em cada quatro.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11h38v27H5ZM5 11l19 16 19-16"/></svg><b>carta: semanas</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 20v22M16 42h16M24 20a3 3 0 1 0 0-1M15 28a13 13 0 0 1 0-18M33 10a13 13 0 0 1 0 18M9 34a22 22 0 0 1 0-30M39 4a22 22 0 0 1 0 30"/></svg><b>telégrafo: minutos</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9h30v32H10c-3 0-4-2-4-4ZM36 17h6v20c0 5-6 5-6 0"/><path d="M12 16h18M12 24h8M12 31h8M25 24h5v7h-5Z"/></svg><b>rádio e televisão: ao mesmo tempo</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4h20v40H14ZM20 38h8"/></svg><b>internet: todos publicam</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="aldeia" data-src="a6-aldeia" data-nav="Animação: a aldeia global" data-cap="A aldeia global">
+<article class="slide cine tabuleiro m3d claro" id="aldeia" data-lugar="lado" data-src="a6-aldeia" data-nav="Animação: a aldeia global" data-cap="A aldeia global">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 6 · Animação</p>
-    <h2>Em que é que o mundo se parece com uma aldeia?</h2></div>
+    <div class="mensagem">
+    <h2>Em que é que o mundo se parece com uma aldeia?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Numa aldeia</time>O que acontece de manhã, à tarde já todos sabem. A notícia corre de boca em boca.</p>
-        <p class="nota" data-em="g1" data-t="1.6">«Já sabes o que aconteceu?»</p>
+        <p class="nota" data-em="al.fala" data-t="1.0" data-lado="cima">«Já sabes o que aconteceu?»</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Hoje, à escala do planeta</time>Um vídeo publicado num ponto do mundo é visto, comentado e imitado em todos os continentes, em poucas horas.</p>
-        <p class="nota" data-em="ev" data-t="1.4">um vídeo publicado aqui…</p>
-        <p class="nota" data-em="saopaulo" data-t="5">…é imitado aqui</p>
+        <p class="nota" data-em="ev" data-t="1.0" data-lado="cima">um vídeo publicado aqui…</p>
+        <p class="nota" data-em="saopaulo" data-t="2.6" data-lado="cima">…é imitado aqui</p>
       </div>
       <div class="cena" data-step="2">
         <p class="fala"><time>Anos 1960 · Marshall McLuhan</time>Um filósofo canadiano deu um nome a este mundo em que todos sabem o que se passa em todo o lado.</p>
-        <p class="nota conceito" data-em="@dir" data-t="1.8"><b>Aldeia global</b>O progresso dos meios de comunicação encurta as distâncias e aproxima pessoas de territórios distantes: a informação circula como numa aldeia.<small>Marshall McLuhan, filósofo e teórico da comunicação</small></p>
+        <p class="definicao"><b>Aldeia global</b>O progresso dos meios de comunicação encurta as distâncias e aproxima pessoas de territórios distantes: a informação circula como numa aldeia.</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Mais trocas, mais choques</time>As trocas culturais aumentaram, mas não são iguais para todos. Há três dificuldades.</p>
-        <p class="nota aviso" data-em="US" data-t="1.6"><b>Assimetria</b> Os grandes centros produtores de cultura dominam as trocas.</p>
-        <p class="nota aviso" data-em="adisabeba" data-t="3.6" data-lado="dir"><b>Identidade</b> Como proteger as culturas minoritárias e mais vulneráveis?</p>
-        <p class="nota aviso" data-em="@esq" data-t="5.6"><b>Exclusão</b> Quem não tem internet nem competências digitais fica de fora: 2,2 mil milhões de pessoas (infoexclusão).</p>
+        <p class="pequena"><b>Assimetria</b>: poucos centros produtores dominam as trocas.<br><b>Identidade</b>: como proteger as culturas minoritárias?<br><b>Exclusão</b>: 2,2 mil milhões de pessoas não têm internet.</p>
+        <p class="nota" data-em="hollywood" data-t="1.0" data-lado="baixo">a cultura sai daqui…</p>
+        <p class="nota" data-em="lagos" data-t="2.2" data-lado="baixo">…e quase nada volta</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>A resposta</time>Reconhecer que existem muitas culturas (<b>multiculturalismo</b>) não chega. As trocas têm de ser respeitosas e nos dois sentidos.</p>
-        <p class="nota conceito" data-em="@dir" data-t="2"><b>Interculturalidade</b>Intercâmbios culturais respeitosos, para que a globalização não subalternize as culturas locais nem imponha a cultura ocidental a todas as outras.</p>
+        <p class="definicao"><b>Interculturalidade</b>Intercâmbios culturais respeitosos, para que a globalização não subalternize as culturas locais nem imponha a cultura ocidental a todas as outras.</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
@@ -1504,7 +1651,7 @@
 <!-- ======================= AULA 6 ======================= -->
 <section class="lesson" data-title="Aula 7 · Pessoas em movimento">
 
-<article class="slide cine abertura" id="aula-7" data-src="a7" data-nav="Abertura da aula 7" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-7" data-src="a7" data-nav="Abertura da aula 7" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 7 · O terceiro fator</p>
     <h2 class="display">Pessoas em movimento</h2>
@@ -1518,92 +1665,81 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-7" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-7" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 7 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="7"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="populacao" data-src="a7-populacao" data-nav="Animação: oito mil milhões" data-cap="Oito mil milhões">
+<article class="slide cine tabuleiro m3d claro" id="populacao" data-lugar="lado" data-src="a7-populacao" data-nav="Animação: oito mil milhões" data-cap="Oito mil milhões">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 7 · Animação</p>
-    <h2>Quantos somos e onde vivemos?</h2></div>
+    <div class="mensagem">
+    <h2>Quantos somos e onde vivemos?</h2>
     <div class="stack falas">
-      <div class="cena">
-        <p class="fala"><time>2022</time>Somos <b>oito mil milhões</b> de pessoas. Cada luz é uma grande concentração de população.</p>
-        <p class="nota num" data-em="@dir" data-t="1.8"><b>8 mil milhões</b>em novembro de 2022 (ONU)</p>
+      <div class="cena" data-lugar="topo">
+        <p class="fala"><time>2022</time>Somos <b>oito mil milhões</b> de pessoas. Cada barra é o ano em que chegámos a mais mil milhões.</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>O futuro</time>A população continua a crescer, mas cada vez mais devagar.</p>
-        <p class="nota num" data-em="@dir" data-t="1.5"><b>9 mil milhões</b>em 2037</p>
-        <p class="nota num" data-em="@dir" data-t="3.2"><b>10,3 mil milhões</b>por volta de 2080</p>
+        <p class="numero"><b>10,3 mil milhões</b>em meados da década de 2080</p>
       </div>
-      <div class="cena" data-step="2">
-        <p class="fala"><time>Mal distribuídos</time>Não estamos espalhados por igual. Conta as luzes acima e abaixo da linha do Equador.</p>
-        <p class="nota num" data-em="@dir" data-t="2.5"><b>mais de 90%</b>vive a norte do Equador</p>
-        <p class="nota num" data-em="@esq" data-t="4.5"><b>80%</b>vive em apenas 10% da superfície da Terra</p>
+      <div class="cena" data-step="2" data-lugar="topo">
+        <p class="fala"><time>Mal distribuídos</time>Não estamos espalhados por igual. Compara as pessoas acima e abaixo da linha do <b>Equador</b>.</p>
+        <p class="numero"><b>mais de 90%</b>vive a norte do Equador</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Onde?</time>As pessoas concentram-se nas áreas atrativas, onde há melhores condições de vida: no <b>litoral</b> e nas <b>grandes cidades</b>.</p>
-        <p class="nota" data-em="toquio" data-t="1.5">Tóquio</p>
-        <p class="nota" data-em="deli" data-t="2.3">Deli</p>
-        <p class="nota" data-em="lagos" data-t="3.1" data-lado="baixo">Lagos</p>
+        <p class="numero"><b>80%</b>vive em apenas 10% da superfície da Terra</p>
+        <p class="nota" data-em="li.costa" data-t="1.0" data-lado="cima">litoral e grandes cidades</p>
+        <p class="nota" data-em="li.interior" data-t="1.8" data-lado="cima">interior</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
 
-<article class="slide cine dg" id="emigrar" data-src="a7-emigrar" data-nav="Diagrama: emigrante ou imigrante?" data-cap="Emigrar ou imigrar">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="emigrar" data-src="a7-emigrar" data-nav="Diagrama: emigrante ou imigrante?" data-cap="Emigrar ou imigrar">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 7 · Diagrama</p>
-    <h2>Emigrante ou imigrante? Depende de quem conta a viagem</h2></div>
+    <div class="mensagem"><h2>Emigrante ou imigrante? Depende de quem conta a viagem</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="migra"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="migrar" data-src="a7-migrar" data-nav="Animação: porque se parte?" data-cap="Porque se parte?">
+<article class="slide cine tabuleiro m3d claro" id="migrar" data-lugar="lado" data-src="a7-migrar" data-nav="Animação: porque se parte?" data-cap="Porque se parte?">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 7 · Animação</p>
-    <h2>Porque é que as pessoas migram?</h2></div>
+    <div class="mensagem">
+    <h2>Porque é que as pessoas migram?</h2>
     <div class="stack falas">
       <div class="cena">
         <p class="fala"><time>Dois tipos</time>Mudar de região dentro do mesmo país é uma migração <b>interna</b>. Mudar de país é uma migração <b>internacional</b>.</p>
-        <p class="nota" data-em="-7.8,41.3" data-t="1.5" data-lado="esq">interna<small>do interior para Lisboa</small></p>
-        <p class="nota" data-em="paris" data-t="3">internacional<small>de Portugal para França</small></p>
-        <p class="nota conceito" data-em="@dir" data-t="5"><b>Migração</b>Deslocação de populações de uma região para outra, ou de um país para outro, geralmente por motivos económicos, políticos, sociais ou ambientais.</p>
+        <p class="definicao"><b>Migração</b>Deslocação de populações de uma região para outra, ou de um país para outro, geralmente por motivos económicos, políticos, sociais ou ambientais.</p>
+        <p class="nota" data-em="-7.8,41.3" data-t="1.0" data-lado="esq">interna<small>do interior para Lisboa</small></p>
+        <p class="nota" data-em="paris" data-t="2.0" data-lado="cima">internacional<small>de Portugal para França</small></p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>O que empurra</time>Na maior parte dos casos, quem parte é forçado pelas condições em que vive.</p>
-        <p class="nota aviso" data-em="o1" data-t="1.2" data-lado="baixo"><b>guerra</b></p>
-        <p class="nota aviso" data-em="o2" data-t="1.9"><b>guerra</b></p>
-        <p class="nota aviso" data-em="o3" data-t="2.6"><b>pobreza</b>, crise política</p>
-        <p class="nota aviso" data-em="o4" data-t="3.3"><b>pobreza</b>, cheias</p>
-        <p class="nota aviso" data-em="o5" data-t="4" data-lado="baixo"><b>seca</b>, conflitos</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>O que atrai</time>Procuram segurança, trabalho, educação e saúde: <b>melhores condições de vida</b>. Muitos ficam logo no país vizinho.</p>
-        <p class="nota" data-em="TR" data-t="2.5" data-lado="baixo">país vizinho</p>
-        <p class="nota" data-em="SA" data-t="3.5" data-lado="baixo">trabalho</p>
-        <p class="nota" data-em="DE" data-t="4.5">segurança e trabalho</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Quantos são?</time>Em 2024, <b>304 milhões</b> de pessoas viviam fora do país onde nasceram.</p>
-        <p class="nota num" data-em="@dir" data-t="1.5"><b>304 milhões</b>de migrantes internacionais (ONU, 2024)</p>
-        <p class="nota num" data-em="@dir" data-t="3.2"><b>3,7%</b>da população mundial</p>
-        <p class="nota" data-em="@esq" data-t="5">Ou seja: 96 em cada 100 pessoas vivem no país onde nasceram.</p>
+        <p class="numero"><b>3,7%</b>da população mundial</p>
+        <p class="pequena">Ou seja: 96 em cada 100 pessoas vivem no país onde nasceram.</p>
+        <p class="nota" data-em="um" data-t="1.4" data-lado="cima">cerca de 1 em cada 27</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>O que levam consigo</time>Quem parte leva a língua, a comida, a música, a religião. O encontro de culturas pode ser pacífico, mas também pode gerar <b>tensões</b>.</p>
-        <p class="nota" data-em="cheg" data-t="3" data-lado="baixo">chegam com a sua cultura</p>
-        <p class="nota" data-em="l1" data-t="5">novos sabores, novas músicas</p>
-        <p class="nota" data-em="@dir" data-t="6.5">Efeitos económicos e culturais nos países de acolhimento.</p>
+        <p class="pequena">Há efeitos económicos e culturais nos países de acolhimento.</p>
       </div>
+    </div>
     </div>
   </div>
 </article>
@@ -1666,7 +1802,7 @@
 <!-- ======================= AULA 7 ======================= -->
 <section class="lesson" data-title="Aula 8 · Cultura global ou globalização das culturas?">
 
-<article class="slide cine abertura" id="aula-8" data-src="a8" data-nav="Abertura da aula 8" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-8" data-src="a8" data-nav="Abertura da aula 8" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 8 · A pergunta do tema</p>
     <h2 class="display">Cultura global ou globalização das culturas?</h2>
@@ -1680,10 +1816,10 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-8" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-8" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 8 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="8"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -1704,114 +1840,134 @@
   <p class="src">Top global do Spotify, 2024, como apresentado no manual refletE! (Areal Editores)</p>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="america" data-src="a8-america" data-nav="Animação: um restaurante conquista o mundo" data-cap="O estilo americano">
+<article class="slide cine tabuleiro m3d claro" id="america" data-lugar="lado" data-src="a8-america" data-nav="Animação: um restaurante conquista o mundo" data-cap="O estilo americano">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 8 · Animação · a azul: países onde a cadeia tem restaurantes</p>
-    <h2>Como é que uma cultura chega a todo o lado?</h2></div>
+    <div class="mensagem">
+    <h2>Como é que uma cultura chega a todo o lado?</h2>
     <div class="stack falas">
-      <div class="cena">
-        <p class="fala"><time>Estados Unidos · século XX</time>Depois da I Guerra Mundial, a indústria dos Estados Unidos cresce a grande velocidade. Nasce um estilo de vida assente no consumo: o <b>american way of life</b>.</p>
-        <p class="nota" data-em="r0" data-t="2" data-lado="esq">1940, Califórnia<small>abre um restaurante de hambúrgueres: o primeiro McDonald's</small></p>
-        <p class="nota" data-em="cons" data-t="3.6" data-lado="baixo">consumidores<small>automóvel, eletrodomésticos, cinema, comida rápida</small></p>
+      <div class="cena" data-lugar="topo">
+        <p class="fala"><time>Estados Unidos · século XX</time>Nasce um estilo de vida assente no consumo: automóvel, eletrodomésticos, cinema e comida rápida. É o <b>american way of life</b>.</p>
+        <p class="nota" data-em="ev.rest" data-t="1.0" data-lado="cima">1940, Califórnia: o primeiro McDonald’s</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>1967 a 1979 · Guerra Fria</time>Os Estados Unidos promovem este estilo de vida, em oposição à União Soviética. A cadeia abre restaurantes noutros países, mas só no bloco capitalista.</p>
-        <p class="nota" data-em="CA" data-t="1.2">Canadá<small>1967</small></p>
-        <p class="nota" data-em="JP" data-t="2.2" data-lado="baixo">Japão<small>1971</small></p>
-        <p class="nota" data-em="DE" data-t="3.2" data-lado="baixo">Europa ocidental<small>desde 1971</small></p>
-        <p class="nota" data-em="BR" data-t="4.2" data-lado="dir">Brasil<small>1979</small></p>
-        <p class="nota aviso" data-em="RU" data-t="5.4">União Soviética<small>comunismo: aqui não entra</small></p>
+        <p class="nota" data-em="CA" data-t="0.6" data-lado="baixo">Canadá, 1967</p>
+        <p class="nota" data-em="JP" data-t="1.2" data-lado="baixo">Japão, 1971</p>
+        <p class="nota" data-em="DE" data-t="1.8" data-lado="baixo">Europa ocidental, desde 1971</p>
+        <p class="nota" data-em="BR" data-t="2.4" data-lado="baixo">Brasil, 1979</p>
+        <p class="nota" data-em="moscovo" data-t="3.0" data-lado="cima">União Soviética: aqui não entra</p>
       </div>
-      <div class="cena" data-step="2">
-        <p class="fala"><time>1990 · Fim da Guerra Fria</time>Cai o Muro de Berlim. A 31 de janeiro de 1990 abre o primeiro restaurante em Moscovo: 30 mil clientes no primeiro dia.</p>
-        <p class="nota num" data-em="moscovo" data-t="1.4"><b>1990</b>Moscovo<small>30 mil clientes no primeiro dia</small></p>
-        <p class="nota" data-em="CN" data-t="3" data-lado="baixo">China<small>1990</small></p>
-        <p class="nota" data-em="PT" data-t="4.2" data-lado="baixo">Portugal<small>1991</small></p>
+      <div class="cena" data-step="2" data-lugar="topo">
+        <p class="fala"><time>1990 · Fim da Guerra Fria</time>Cai o <b>Muro de Berlim</b>. A 31 de janeiro de 1990 abre o primeiro restaurante em Moscovo: 30 mil clientes no primeiro dia.</p>
+        <p class="pequena">No mesmo ano abre na China; em 1991, em Portugal.</p>
+        <p class="nota" data-em="mu" data-t="1.0" data-lado="cima">Berlim, 1989</p>
+        <p class="nota" data-em="ham" data-t="2.4" data-lado="cima">Moscovo, 1990</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Hoje</time>Mais de 45 mil restaurantes em mais de 100 países. O que comemos, o que vestimos e o que ouvimos é cada vez mais parecido em todo o mundo.</p>
-        <p class="nota conceito" data-em="@dir" data-t="2"><b>Homogeneização cultural</b>Uniformização dos padrões de consumo e de produção culturais.</p>
-        <p class="nota" data-em="20,2" data-t="4.4" data-lado="baixo">quase toda a África fica de fora</p>
-        <p class="nota" data-em="95,62" data-t="5.6">saiu da Rússia em 2022</p>
+        <p class="definicao"><b>Homogeneização cultural</b>Uniformização dos padrões de consumo e de produção culturais.</p>
+        <p class="nota" data-em="20,2" data-t="1.2" data-lado="baixo">quase toda a África fica de fora</p>
+        <p class="nota" data-em="95,62" data-t="2.0" data-lado="cima">saiu da Rússia em 2022</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>Igual em todo o lado?</time>Nem tudo é igual: para vender em cada país, a cadeia adapta-se à cultura local. Então as culturas locais desaparecem, ou respondem?</p>
-        <p class="nota" data-em="IN" data-t="1.6" data-lado="baixo">Índia<small>sem carne de vaca: o Maharaja Mac é de frango</small></p>
-        <p class="nota" data-em="PT" data-t="3.2" data-lado="baixo">Portugal<small>sopa e pastel de nata no menu</small></p>
+        <p class="nota" data-em="me.india" data-t="1.0" data-lado="cima">Maharaja Mac: de frango, sem carne de vaca</p>
+        <p class="nota" data-em="me.sopa" data-t="2.0" data-lado="cima" data-longe="50">sopa</p>
+        <p class="nota" data-em="me.nata" data-t="2.6" data-lado="cima" data-longe="20">pastel de nata</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 20l14-2Z"/></svg><b>nasce nos Estados Unidos</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8v34M40 14v28M8 18h32M8 27h32"/><path d="M16 18l-4 9M26 18l-4 9M36 18l-4 9"/></svg><b>só no bloco capitalista</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 7h19v34H22"/><path d="M4 24h24M20 15l9 9-9 9"/></svg><b>o muro cai</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>quase todo o mundo</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/></svg><b>adapta-se</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="consumo" data-src="a8-consumo" data-nav="Animação: a sociedade de consumo" data-cap="Sociedade de consumo">
+<article class="slide cine tabuleiro m3d claro" id="consumo" data-lugar="lado" data-src="a8-consumo" data-nav="Animação: a sociedade de consumo" data-cap="Sociedade de consumo">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 8 · Animação</p>
-    <h2>Porque é que acabamos todos a comprar o mesmo?</h2></div>
+    <div class="mensagem">
+    <h2>Porque é que acabamos todos a comprar o mesmo?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Oito lugares, oito maneiras de viver</time>Cada cor é uma maneira própria de vestir, comer e ouvir música.</p>
-        <p class="nota conceito" data-em="@centro" data-t="2.2"><b>Padrão de consumo</b>Hábitos, preferências e comportamentos dos consumidores, influenciados pela idade, o género, o rendimento, os valores, a publicidade e o marketing.</p>
+        <p class="definicao"><b>Padrão de consumo</b>Hábitos, preferências e comportamentos dos consumidores, influenciados pela idade, o género, o rendimento, os valores, a publicidade e o marketing.</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Sociedade de consumo</time>Nos países industrializados, muita gente tem rendimento para comprar mais do que o essencial. Há lojas e produtos por todo o lado.</p>
-        <p class="nota conceito" data-em="@centro" data-t="3"><b>Sociedade de consumo</b>Sociedade numa etapa avançada do capitalismo industrial, marcada pelo consumo massivo de bens e serviços.</p>
+        <p class="definicao"><b>Sociedade de consumo</b>Sociedade numa etapa avançada do capitalismo industrial, marcada pelo consumo massivo de bens e serviços.</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Publicidade e marketing</time>O mesmo produto é anunciado ao mesmo tempo em todos os países. Pouco a pouco, todos compram o mesmo.</p>
-        <p class="nota" data-em="pub" data-t="1.2" data-lado="baixo">o mesmo anúncio, em todo o mundo</p>
-        <p class="nota conceito" data-em="@centro" data-t="5.5"><b>Homogeneização do consumo</b>Uniformização dos padrões de consumo: pessoas de lugares diferentes vestem, ouvem e veem o mesmo.</p>
+        <p class="definicao"><b>Homogeneização do consumo</b>Uniformização dos padrões de consumo: pessoas de lugares diferentes vestem, ouvem e veem o mesmo.</p>
       </div>
-      <div class="cena" data-step="3">
-        <p class="fala"><time>Consumismo</time>Consumir mais do que é preciso tem um preço: extraem-se mais recursos naturais, agrava-se a crise ambiental e aumentam as desigualdades entre países.</p>
-        <p class="nota aviso" data-em="m1" data-t="1.6"><b>extração de recursos</b></p>
-        <p class="nota" data-em="@dir" data-t="3.5"><b>Consumo</b>: usar bens e serviços.<br><b>Consumismo</b>: consumir sem necessidade.</p>
+      <div class="cena" data-step="3" data-lugar="topo">
+        <p class="fala"><time>Consumismo</time>Consumir mais do que é preciso tem um preço: extraem-se mais recursos naturais e agrava-se a crise ambiental.</p>
+        <p class="pequena"><b>Consumo</b>: usar bens e serviços. <b>Consumismo</b>: consumir sem necessidade. As desigualdades entre países também aumentam.</p>
+        <p class="nota" data-em="cons.mina" data-t="0.9" data-lado="cima" data-longe="55">extração de recursos</p>
+        <p class="nota" data-em="cons.monte" data-t="2.6" data-lado="cima" data-longe="60">coisas de que ninguém precisa</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>muitas maneiras de viver</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20 10 7h28l4 13ZM9 20v22h30V20M19 42V29h10v13M6 20c0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0"/></svg><b>mais lojas</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19v10h8l20 10V9L14 19ZM14 29l3 11h6l-3-9M39 18c4 3 4 9 0 12"/></svg><b>a mesma publicidade</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14l19-8 19 8v22l-19 8-19-8ZM5 14l19 8 19-8M24 22v22"/></svg><b>consumir a mais</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro m3d" id="hibrido" data-src="a8-hibrido" data-nav="Animação: as culturas respondem" data-cap="As culturas respondem">
+<article class="slide cine tabuleiro m3d claro" id="hibrido" data-lugar="lado" data-src="a8-hibrido" data-nav="Animação: as culturas respondem" data-cap="As culturas respondem">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 8 · Animação</p>
-    <h2>As culturas locais desaparecem?</h2></div>
+    <div class="mensagem">
+    <h2>As culturas locais desaparecem?</h2>
     <div class="stack falas">
-      <div class="cena">
+      <div class="cena" data-lugar="topo">
         <p class="fala"><time>Estilos de vida</time>Cada pessoa escolhe como se veste, o que ouve, como passa o tempo livre. Mas escolhe sob a influência de uma cultura dominante.</p>
-        <p class="nota conceito" data-em="@centro" data-t="2.4"><b>Estilo de vida</b>Prática quotidiana e forma de consumo que envolve escolhas pessoais e identitárias.</p>
-        <p class="nota" data-em="a1" data-t="1" data-lado="baixo">Índia</p>
-        <p class="nota" data-em="a2" data-t="1.3" data-lado="baixo">Brasil</p>
-        <p class="nota" data-em="a3" data-t="1.6" data-lado="baixo">Japão</p>
+        <p class="definicao"><b>Estilo de vida</b>Prática quotidiana e forma de consumo que envolve escolhas pessoais e identitárias.</p>
       </div>
-      <div class="cena" data-step="1">
+      <div class="cena" data-step="1" data-lugar="topo">
         <p class="fala"><time>Aculturação</time>Em contacto contínuo com a cultura dominante, um grupo vai adotando os valores dela. As diferenças esbatem-se.</p>
-        <p class="nota conceito" data-em="@centro" data-t="2.6"><b>Aculturação</b>Conjunto de fenómenos que leva um grupo humano, em contacto contínuo com outro de cultura diferente, a adotar os valores culturais desse outro grupo.</p>
+        <p class="definicao"><b>Aculturação</b>Conjunto de fenómenos que leva um grupo humano, em contacto contínuo com outro de cultura diferente, a adotar os valores culturais desse outro grupo.</p>
       </div>
-      <div class="cena" data-step="2">
+      <div class="cena" data-step="2" data-lugar="topo">
         <p class="fala"><time>Mas a Índia responde</time>O cinema indiano usa as técnicas de Hollywood e junta-lhes dança, música e histórias locais. Nasce <b>Bollywood</b>.</p>
-        <p class="nota" data-em="bw" data-t="1.8" data-lado="esq">Bollywood<small>Bombaim + Hollywood</small></p>
+        <p class="pequena">O nome junta <b>Bombaim</b> e <b>Hollywood</b>.</p>
       </div>
-      <div class="cena" data-step="3">
+      <div class="cena" data-step="3" data-lugar="topo">
         <p class="fala"><time>Do local para o global</time>A cozinha japonesa conquista o Ocidente. O fado, tipicamente português, é ouvido e apreciado noutros países.</p>
-        <p class="nota" data-em="a3" data-t="1.6">culinária japonesa</p>
-        <p class="nota" data-em="pt" data-t="2.8" data-lado="baixo">fado<small>World Music: músicas locais ouvidas no mundo inteiro</small></p>
+        <p class="pequena"><b>World Music</b>: músicas locais ouvidas no mundo inteiro.</p>
+        <p class="nota" data-em="lg.sushi" data-t="1.0" data-lado="cima">cozinha japonesa</p>
+        <p class="nota" data-em="lg.fado" data-t="1.8" data-lado="cima" data-longe="12">fado</p>
       </div>
-      <div class="cena" data-step="4">
+      <div class="cena" data-step="4" data-lugar="topo">
         <p class="fala"><time>Nos dois sentidos</time>As culturas locais absorvem as influências de fora e transformam-nas, misturando-as com as suas tradições.</p>
-        <p class="nota conceito" data-em="@dir" data-t="2"><b>Hibridismo cultural</b>Processo de combinação de duas ou mais culturas, gerando uma nova com elementos das anteriores.</p>
-        <p class="nota" data-em="x4" data-t="3.4" data-lado="baixo">música: Portugal ⇄ Brasil<small>cada uma transforma a outra</small></p>
-        <p class="nota" data-em="@esq" data-t="6">O desafio: equilibrar as influências globais com a preservação das culturas locais.</p>
+        <p class="definicao"><b>Hibridismo cultural</b>Processo de combinação de duas ou mais culturas, gerando uma nova com elementos das anteriores.</p>
+        <p class="pequena">O desafio: equilibrar as influências globais com a preservação das culturas locais.</p>
       </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24c10-18 32-18 42 0-10 18-32 18-42 0Z"/><circle cx="24" cy="24" r="6"/></svg><b>escolher</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 20h20a9 9 0 0 1 0 19H16M20 11l-9 9 9 9"/></svg><b>ficar igual</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8c10 4 22 4 32 0 2 18-4 30-16 34C12 38 6 26 8 8ZM15 20h6M27 20h6M17 29c4 4 10 4 14 0"/></svg><b>responder</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36"/></svg><b>do local para o global</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25l11 11 23-25"/></svg><b>misturar</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="classificar" data-src="a8-classificar" data-nav="Diagrama: mais parecidos ou mais misturados?" data-cap="Classificar">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="classificar" data-src="a8-classificar" data-nav="Diagrama: mais parecidos ou mais misturados?" data-cap="Classificar">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 8 · A resposta à pergunta do tema</p>
-    <h2>Mais parecidos ou mais misturados?</h2></div>
+    <div class="mensagem"><h2>Mais parecidos ou mais misturados?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="colunas" data-colunas="cultura"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -1849,7 +2005,7 @@
 <!-- ======================= AULA 9 ======================= -->
 <section class="lesson" data-title="Aula 9 · Caso prático e revisão">
 
-<article class="slide cine abertura" id="aula-9" data-src="a9" data-nav="Abertura da aula 9" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-9" data-src="a9" data-nav="Abertura da aula 9" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 9 · Antes do teste</p>
     <h2 class="display">Caso prático e revisão</h2>
@@ -1862,28 +2018,28 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="fio-9" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="fio-9" data-src="fio" data-nav="O fio do tema: onde estamos?" data-cap="Onde estamos">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 9 · O fio do tema</p>
-    <h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2></div>
+    <div class="mensagem"><h2>Onde estamos? Cada resposta levanta a pergunta seguinte</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="9"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine dg" id="caso" data-src="a9-caso" data-nav="Caso prático: a vossa empresa" data-cap="A vossa empresa">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="caso" data-src="a9-caso" data-nav="Caso prático: a vossa empresa" data-cap="A vossa empresa">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Caso prático · 20 minutos · votem de braço no ar</p>
-    <h2>A vossa marca de sapatilhas vai conquistar o mundo</h2></div>
+    <div class="mensagem"><h2>A vossa marca de sapatilhas vai conquistar o mundo</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="empresa"></div>
     <div class="dg-rodape"></div>
   </div>
 </article>
 
-<article class="slide cine dg" id="levar" data-src="levar" data-nav="Revisão: o tema em nove respostas" data-cap="Nove respostas">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="levar" data-src="levar" data-nav="Revisão: o tema em nove respostas" data-cap="Nove respostas">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Revisão · quem se lembra da resposta?</p>
-    <h2>O tema em nove respostas</h2></div>
+    <div class="mensagem"><h2>O tema em nove respostas</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="mapa" data-aqui="10"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -1915,7 +2071,7 @@
     <li>Comércio por mar (cerca de 80% do volume) e canal do Suez: Conferência das Nações Unidas sobre Comércio e Desenvolvimento, <i>Review of Maritime Transport</i>.</li>
     <li>Estreito de Ormuz: Administração de Informação de Energia dos Estados Unidos (fluxos de 2024); Agência Internacional de Energia (crise de 2026, reservas de emergência, preços); Organização Marítima Internacional (navios e tripulantes retidos).</li>
     <li>Tráfico de pessoas escravizadas (12,5 milhões embarcados, 1501–1866): base de dados SlaveVoyages (slavevoyages.org).</li>
-    <li>População mundial: Nações Unidas, <i>World Population Prospects 2024</i>. Migrantes internacionais (304 milhões, 2024): Nações Unidas, <i>International Migrant Stock 2024</i>.</li>
+    <li>População mundial: Nações Unidas, <i>World Population Prospects 2024</i>, e a página <a href="https://www.un.org/en/global-issues/population" target="_blank" rel="noopener">«Population»</a> (8 mil milhões a 15 de novembro de 2022; 9 mil milhões em 2037; máximo de cerca de 10,3 mil milhões em meados da década de 2080). Migrantes internacionais (304 milhões, 2024): Nações Unidas, <i>International Migrant Stock 2024</i>.</li>
     <li>Utilizadores da internet (6 mil milhões, 2025): União Internacional das Telecomunicações, <i>Facts and Figures 2025</i>.</li>
     <li>Empresas (restaurantes, lojas, vendas, datas de abertura): relatórios anuais de 2025 e páginas oficiais da McDonald's, da Inditex e da Jerónimo Martins.</li>
     <li>Crise de 2008 e pedido de assistência de Portugal (78 mil milhões de euros, 2011): Comissão Europeia, <i>Programa de Ajustamento Económico para Portugal</i>.</li>
@@ -2011,6 +2167,9 @@
 <!-- the 3D board of the world: three.js (kept in the repository), the outlines of the countries, and the board itself -->
 <script src="assets/vendor/three.min.js"></script>
 <script src="mundo-mapa.js"></script>
+<script src="modelos3d.js"></script>
+<script src="modelos-tema.js"></script>
+<script src="estudio3d.js"></script>
 <script src="mundo3d.js"></script>
 <script src="crise2008.js"></script>   <!-- the 2008 crisis animations of lessons 5B and 5C (same file as the 11.º site and CLC 6) -->
 <!-- ferramentas comuns a todas as aulas: telemóvel em todos os questionários, respostas da turma, quadro, grafo, pergunta rápida (ver comum/LEIA-ME.md) -->

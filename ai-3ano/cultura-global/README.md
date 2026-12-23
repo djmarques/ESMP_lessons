@@ -3,7 +3,7 @@
 Área de Integração, 12.º ano, tema-problema 7.1. Seven lessons built from the PowerPoint deck
 `Cultura_global_ou_globalização_de_culturas.pptx` (the essential facts taken from the refletE! textbook, Areal
 Editores): the textbook content is rewritten in short form, not reproduced. Nearly every content slide is a chapter of
-one 3D film on a board of the world; each lesson also has a game and a review quiz.
+one 3D film; each lesson also has a game and a review quiz.
 
 Plain HTML, CSS and JavaScript: no build step and nothing to install. It works on GitHub Pages and also when you open
 `index.html` directly from your computer (internet is still needed for the fonts, icons and QR codes).
@@ -14,8 +14,9 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 |---|---|
 | `index.html` | All the content: one `<article class="slide">` per slide, grouped by lesson |
 | `style.css`, `app.js` | Appearance and behaviour shared with the site «Cidadania europeia» (same files) |
-| `filme.css`, `filme.js` | The dark «film» slides: chapter bar, Reproduzir button, and (section 7 of the stylesheet) the words of the 3D board. Adapted from `fundadores.css` and `fundadores.js` of «Cidadania europeia» |
-| `mundo3d.js` | The 3D board of the world, for every slide with the classes `cine tabuleiro m3d`. One canvas moves from chapter to chapter and the camera glides, so there is no cut |
+| `filme.css`, `filme.js` | The «film» slides: chapter bar, Reproduzir button, and (section 7 of the stylesheet) the words over the 3D picture. The dark look in this file is what a slide gets without the class `claro`. Adapted from `fundadores.css` and `fundadores.js` of «Cidadania europeia» |
+| `mundo3d.js` | The 3D engine and the table of the chapters, for every slide with the classes `cine tabuleiro m3d`. One canvas moves from chapter to chapter and the camera glides, so there is no cut |
+| `claro.css`, `estudio3d.js`, `modelos3d.js`, `modelos-tema.js` | The light look: see the next section |
 | `mundo-mapa.js` | The outlines of the countries: Natural Earth 1:50m (public domain), Equal Earth projection (keeps areas honest). Made by `tools/build_mundo.js` (`npm i world-atlas@2 topojson-client@3`, then `node tools/build_mundo.js mundo-mapa.js`) |
 | `assets/vendor/three.min.js` | three.js (release 160, MIT licence), the library that draws the board. Kept in the repository so the animations also work without internet |
 | `atividades.js` | The phone activities of the extra group «Aula 1 · Jogos de aquecimento» that are not multiple-choice games: a word cloud, two estimates with a slider and a vote. Shown inside a slide with `<div class="esmp-ao-vivo" data-path="../../respostas/?f=ai-3ano/cultura-global&a=NAME"></div>` |
@@ -23,6 +24,30 @@ Plain HTML, CSS and JavaScript: no build step and nothing to install. It works o
 | `diagramas.js`, `diagramas.css` | The 2D diagrams that show the logic of the theme, for every slide with the classes `cine dg`: the thread of the theme, chains of causes, cases to sort, the price of oil, the companies, the case study. Every sentence the students read is in a table at the top of its diagram |
 | `crise2008.js`, `crise2008.css` | The eight 2008 crisis animations of lessons 5B and 5C (`c08-longo` to `c08-bolha`). The same two files as `../../ai-2ano/organizacoes-internacionais/` (which came from `../../clc6/`): a fix made in one copy can be copied to the others |
 | `assets/logos/` | Empty by default: company logos are not kept in the repository. To show one on the slide `marcas`, save the image here and write its file name in the `logo` field of the table `CASOS` (diagram `marcas`, in `diagramas.js`) |
+
+## The light look (22 December 2026; all the lessons)
+
+The same look as `../../ai-2ano/organizacoes-internacionais/`. A slide uses it when its `<article>` has the class `claro` next to `cine`.
+
+| File | What it holds |
+|---|---|
+| `claro.css` | Colours, the place of the message, the strip with the logic. The same file as in `organizacoes-internacionais` |
+| `estudio3d.js`, `modelos3d.js` | Light, materials and general pieces. The same files as in `organizacoes-internacionais`: a fix made in one copy can be copied to the other |
+| `modelos-tema.js` | The pieces of this theme only (about 60), one function each, in blocks by lesson: the phone, the mine, the canal, the steam engine, the shirts, the wall… |
+
+- **Where the message goes.** `data-lugar="lado"` puts it beside the picture and `data-lugar="topo"` above it. It is written on the slide, and any
+  `<div class="cena">` can choose another. Wide pictures (the world) take `topo`; tall or compact ones take `lado`. The camera frames the space that is left by itself.
+- **Inside a scene:** `<p class="fala">` is the sentence; `<p class="definicao">` a definition; `<p class="numero"><b>73%</b>…</p>` a number that matters;
+  `<p class="pequena">` a smaller second sentence; `<p class="nota" data-em="…">` a label tied to a model.
+- **The strip** (`<ol class="trilho">`) builds the logic of the animation one idea at a time.
+- **Each model is a word of the sentence,** and the pieces stand on the page itself, with only their shadows. Nothing is there for decoration.
+- **A label that would cover its model** is moved with `data-lado` or pushed away with `data-longe="60"` (pixels).
+- **Camera:** `cam: { mesa: [width, depth, height, x, z], alto: 0.3 }` films a part of the scene; `alto` is how high it looks from.
+- **Pieces with states** take them from the table: `vapor`, `mudanca`, `camisas` and `riqueza` have `fase`, `degrausgente` has `ate` (how many bars).
+  Give a new piece a new name: a name used twice in a chapter keeps the piece it had first.
+- **Colours:** pastels, with navy for the one thing that counts now, definitions and arrows. To change them: the first lines of `claro.css`, `PALETA` in
+  `estudio3d.js`, and the first lines of `diagramas.css`.
+- The versions before this change are in `archive/`, dated 2026-12-22.
 
 ## The lessons
 
@@ -58,7 +83,7 @@ Two lessons of 50 minutes between lesson 5 and lesson 6. The other lessons keep 
   last question of `c08-bolha` now asks how the crisis reached the whole world.
 - **New context:** the diagram `banco` (table `CADEIAS.banco` in `diagramas.js`): deposits, loans, interest, profit, banks
   lending to banks, and what happens when a bank is not paid back.
-- **New for the theme of globalisation:** the chapter `contagio` of `mundo3d.js`, eight builds: the fall of Lehman Brothers,
+- **New for the theme of globalisation:** the chapter `contagio` of `mundo3d.js`, nine builds: the fall of Lehman Brothers,
   the three ways the crisis travelled (finance, trade, confidence), the world recession of 2009 (the countries of the list
   `REC09` are painted red), the public debts in Europe, Portugal from 2011 to 2014, and the definition of contagion.
 - **The game «A Bolsa: de 2006 a 2011»** is not in this folder: it is section 9 of `../../comum/jogos.js` (rules, the phone and
@@ -79,18 +104,19 @@ Words and movement are kept apart, so either can be changed without touching the
 ```html
 <div class="cena" data-step="2">
   <p class="fala"><time>2 · As matérias-primas</time>A bateria precisa de <b>cobalto</b>…</p>
-  <p class="nota num" data-em="mina" data-t="2.4" data-lado="dir"><b>73%</b>do cobalto do mundo saiu daqui em 2025</p>
+  <p class="numero"><b>73%</b>do cobalto do mundo saiu daqui em 2025</p>
+  <p class="nota" data-em="bat" data-t="2.0" data-lado="cima">bateria</p>
 </div>
 ```
 
-- `.fala` is the sentence of the moment: large type, at the bottom of the screen.
+- `.fala` is the sentence of the moment: large type, beside the picture or above it (`data-lugar`).
 - `.nota` is a note **inside the picture**. It appears `data-t` seconds after the build, so the text arrives with the
   animation and not all at once, and a dotted line ties it to what it describes. `data-em` says what it points at:
   a place (`lisboa`, `suez`… see `LUGARES` in `mundo3d.js`), a piece of that chapter (its name in `pecas`, or
   `name.part` for a part of a mechanism, such as `maq.caldeira`), a country (`PT`, `CN`…), a point (`"70,-6"` =
   longitude, latitude; `"~70,-6"` places the note there without the dotted line) or a free corner (`@dir`, `@esq`, `@centro`). `data-lado` (`cima`, `baixo`, `esq`, `dir`) is
   the side it prefers; `data-ate` is the last build in which it stays.
-- Kinds of note: plain, `conceito` (a definition card), `num` (a large figure), `aviso` (something that goes wrong).
+- Kinds of note: plain and `aviso` (something that goes wrong). Definitions and large figures now sit in the message (see «The light look»).
 - On a phone, and where 3D is not available, the notes become a list under the sentence.
 
 **What moves is in `mundo3d.js`,** in the table `CAPITULOS`, under the slide's id: one line per build, listing only
@@ -99,7 +125,7 @@ lines must equal the number of `.cena` in the slide.
 After changing either side, `node tools/check_capitulos.js .` (run in this folder) says whether every note still
 points at a place, a piece or a country that exists.
 
-Sizes of the text: section 7 of `filme.css` (`.fala`, `.m-camada .nota`, `.nota.conceito`).
+Sizes of the text: `claro.css` (`.fala`, `.definicao`, `.numero`, `.nota`).
 Seconds per build when playing by itself: `SECONDS_PER_BUILD` in `filme.js`.
 
 ## How a diagram slide is written
@@ -107,9 +133,10 @@ Seconds per build when playing by itself: `SECONDS_PER_BUILD` in `filme.js`.
 Slides in bold in the table above are 2D diagrams drawn by `diagramas.js`:
 
 ```html
-<article class="slide cine dg" id="ciclo" data-src="a3-ciclo" data-nav="Diagrama: o ciclo do lucro" data-cap="O ciclo do lucro">
+<article class="slide cine dg claro diagrama" data-lugar="topo" id="ciclo" data-src="a3-ciclo" data-nav="Diagrama: o ciclo do lucro" data-cap="O ciclo do lucro">
   <div class="cine-corpo">
-    <div class="dg-topo"><p class="kicker">Aula 3 · Diagrama</p><h2>Como é que o comércio faz crescer o dinheiro?</h2></div>
+    <div class="mensagem"><h2>Como é que o comércio faz crescer o dinheiro?</h2>
+    <div class="falas"><p class="fala dg-frase"></p></div></div>
     <div class="dg-palco" data-dg="cadeia" data-cadeia="comercial"></div>
     <div class="dg-rodape"></div>
   </div>
@@ -137,7 +164,7 @@ Nothing is on a 3D map for decoration. A colour, a piece or a line appears only 
 Cobalt mined in the Democratic Republic of the Congo (73%, 2025); internet users (6 thousand million, 2025);
 international migrants (304 million, 2024); world population projections. Sources are on the slide «Fontes» and in
 the teacher notes. The chapter `ormuz` describes a crisis that was still going on when it was written (December 2026): check the
-state of the strait on the day and change the last note of the slide (`Dezembro de 2026: …`) when it changes; its
+state of the strait on the day and change the last sentence of the slide (`Dezembro de 2026: …`) when it changes; its
 teacher note lists what each figure is and where it comes from. One figure is an order of magnitude rather than a sourced value: the two weeks of a steamship
 from Lisbon to Rio de Janeiro around 1900 (see the note of the slide `corrida`).
 Company figures (slides `marcas`, `america`, `classificar`, `caso`): restaurants and countries of McDonald's (45 356 at the end of 2025),

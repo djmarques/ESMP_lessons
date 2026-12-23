@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="vapor.css">
+<link rel="stylesheet" href="claro.css">
 </head>
 <body>
 <!--
@@ -445,78 +446,88 @@
 </section>
 <section class="slide ci i3d-slide " id="s-ci-vapor" data-lesson="4 · Civilização industrial" data-title="Animação: o comboio a vapor" data-steps="5">
 <p class="kicker">1.1 · Transformações económicas · animação 3D</p><h2>Como anda um comboio a vapor?</h2>
+<div class="i3d-corpo" data-lugar="topo">
+<div class="i3d-leg">
+ <p><time>1712</time>Thomas Newcomen constrói a primeira máquina a vapor com pistão, para tirar a água das minas de carvão. James Watt aperfeiçoa-a a partir de 1769, e ela passa a mover rodas.</p>
+ <p data-step="1"><time>1 · Fogo</time>Na fornalha arde o carvão. O calor passa para a caldeira.</p>
+ <p data-step="2"><time>2 · Caldeira</time>A água ferve e transforma-se em vapor. Fechado na caldeira, o vapor fica <b>sob pressão</b>: empurra todas as paredes.</p>
+ <p data-step="3"><time>3 · Pistão e biela</time>O vapor entra no cilindro e empurra o pistão, ora para um lado, ora para o outro. A biela transforma esse vaivém na rotação das rodas.</p>
+ <p data-step="4"><time>1830</time>Abre a linha Liverpool–Manchester: comboios a vapor levam pessoas e mercadorias. Em Portugal, o primeiro comboio circula em 1856, entre Lisboa e o Carregado.</p>
+ <p data-step="5"><time>Nas fábricas</time>A mesma máquina, fixa no chão, faz girar um veio e correias que movem dezenas de máquinas. Muda o modo de produzir: é a <b>maquinofatura</b>.</p>
+</div>
 <div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>1712</time>Thomas Newcomen constrói a primeira máquina a vapor com pistão, para tirar a água das minas de carvão. James Watt aperfeiçoa-a a partir de 1769, e ela passa a mover rodas.</p><p data-step="1"><time>1 · Fogo</time>Na fornalha arde o carvão. O calor passa para a caldeira.</p><p data-step="2"><time>2 · Caldeira</time>A água ferve e transforma-se em vapor. Fechado na caldeira, o vapor fica <b>sob pressão</b>: empurra todas as paredes.</p><p data-step="3"><time>3 · Pistão e biela</time>O vapor entra no cilindro e empurra o pistão, ora para um lado, ora para o outro. A biela transforma esse vaivém na rotação das rodas.</p><p data-step="4"><time>1830</time>Abre a linha Liverpool–Manchester: comboios a vapor levam pessoas e mercadorias. Em Portugal, o primeiro comboio circula em 1856, entre Lisboa e o Carregado.</p><p data-step="5"><time>Nas fábricas</time>A mesma máquina, fixa no chão, faz girar um veio e correias que movem dezenas de máquinas. Muda o modo de produzir: é a <b>maquinofatura</b>.</p></div>
+</div>
 <div class="i3d-barra"><div class="i3d-read" hidden></div><div class="i3d-ctl"></div></div>
 <p class="source">Fontes: Britannica, «Energy conversion: developments of the Industrial Revolution»; Science Museum Group (Rocket, 1829). Animação original, simplificada.</p>
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-ponte" data-lesson="4 · Civilização industrial" data-title="Do comboio ao esquema" data-steps="3">
 <p class="kicker">1.1 · A física da máquina a vapor · do comboio ao esquema</p><h2>O que interessa dentro do comboio?</h2>
+<div class="msg-topo pilha"><p>Um comboio a vapor tem centenas de peças.</p><p data-step="1">Para perceber porque anda, bastam <b>quatro</b>.</p><p data-step="2">Arrumadas em fila: este é o nosso <b>esquema</b>.</p><p data-step="3">Cada peça responde a uma pergunta. Vamos uma de cada vez.</p></div>
 <div class="quadro fv-q">
  <svg class="fv-svg larga" viewBox="0 0 980 400" data-fv-ponte role="img" aria-label="Uma locomotiva a vapor. Clique a clique, apagam-se as peças que não interessam e ficam a fornalha, a caldeira, o cilindro com o pistão e a roda, que se arrumam em fila"></svg>
- <div class="fv-leg pilha"><p>Um comboio a vapor tem centenas de peças.</p><p data-step="1">Para perceber porque anda, bastam <b>quatro</b>.</p><p data-step="2">Arrumadas em fila: este é o nosso <b>esquema</b>.</p><p data-step="3">Cada peça responde a uma pergunta. Vamos uma de cada vez.</p></div>
  <div class="fv-mapa" data-step="3"><div><small>caldeira</small><b>pressão</b><span class="d">Quanto empurra o vapor em cada cm²?</span></div><div><small>pistão</small><b>força</b><span class="d">Com que força o vapor empurra o pistão?</span></div><div><small>curso do pistão</small><b>trabalho</b><span class="d">Quanta energia passa num empurrão?</span></div><div><small>roda</small><b>potência</b><span class="d">Quanta energia por segundo?</span></div><div><small>do carvão à roda</small><b>rendimento</b><span class="d">Que parte do carvão se aproveita?</span></div></div>
 </div>
 <p class="source">Desenho original e simplificado, inspirado na locomotiva Rocket (1829, Science Museum Group). Na locomotiva verdadeira os cilindros estão inclinados.</p>
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-pressao" data-lesson="4 · Civilização industrial" data-title="Caldeira: temperatura e pressão" data-steps="3">
 <p class="kicker">1.1 · A física da máquina a vapor · 1 de 5 · a caldeira</p><h2>Porque é que aquecer a água dá pressão?</h2>
+<div class="msg-topo pilha"><p>As bolinhas são moléculas de água. Mexe na temperatura.</p><p data-step="3">10 N é o peso de 1 kg. 1 bar é como ter <b>1 kg em cima de cada unha</b>.</p></div>
 <div class="quadro fv-q">
  <div class="fv-onde"><span class="aqui">fornalha</span><i>→</i><span class="aqui">caldeira</span><i>→</i><span>cilindro e pistão</span><i>→</i><span>roda</span></div>
  <div class="fv-cima">
   <div class="fv-esq"><svg class="fv-svg" viewBox="0 0 640 400" data-fv-cena="caldeira" data-mano-x="470" data-mano-y="112" data-mano-r="62" data-mostra="zoom" data-passo-zoom="3" data-zoom-x="380" data-zoom-y="2" role="img" aria-label="Caldeira fechada com água e vapor, por cima de uma fornalha. As bolinhas são moléculas de água: com mais temperatura mexem-se mais, passam mais para o vapor e batem mais nas paredes; o manómetro sobe"></svg></div>
-  <div class="fv-lado"><h3>As bolinhas são moléculas de água. Mexe na temperatura.</h3><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><div class="fv-botoes"><button type="button" data-fv-set="T:20">20 °C · água fria</button><button type="button" data-fv-set="T:100">100 °C · a ferver</button><button type="button" data-fv-set="T:147">147 °C · Rocket</button></div></div><p class="fv-zero" data-fv-zero>Até aos 100 °C, o vapor não empurra mais do que o ar cá fora: o manómetro marca 0.</p></div>
+  <div class="fv-lado"><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><div class="fv-botoes"><button type="button" data-fv-set="T:20">20 °C · água fria</button><button type="button" data-fv-set="T:100">100 °C · a ferver</button><button type="button" data-fv-set="T:147">147 °C · Rocket</button></div></div><p class="fv-zero" data-fv-zero>Até aos 100 °C, o vapor não empurra mais do que o ar cá fora: o manómetro marca 0.</p></div>
  </div>
  <div class="fv-linha"><p class="fv-eq" data-step="2"><span class="v c1">p</span> = <span class="v c2">F</span> ÷ <span class="v c3">A</span><small>pressão = força ÷ área</small></p><p class="fv-conta" data-step="3">1 bar = <b>10 N</b> em cada cm² → agora: <b data-fv="pn"></b> em cada cm²</p></div>
  <div class="fv-termos n3"><div class="fv-termo"><div class="t"><span class="v c2">T</span><b>temperatura</b><output><span data-fv="T"></span></output></div><span class="d">quanto se agitam as moléculas</span></div><div class="fv-termo" data-step="1"><div class="t"><span class="v c4">✹</span><b>pancadas</b><output></output></div><span class="d">cada molécula que bate na parede dá-lhe um empurrão (clarões laranja)</span></div><div class="fv-termo" data-step="2"><div class="t"><span class="v c1">p</span><b>pressão</b><output><span data-fv="p"></span></output></div><span class="d">a força das pancadas em cada cm² de parede</span></div></div>
- <p class="fv-sig" data-step="3">10 N é o peso de 1 kg. 1 bar é como ter <b>1 kg em cima de cada unha</b>.</p>
 </div>
 <p class="source">Pressão do vapor de água saturado (tabelas de vapor), descontada a pressão do ar, como num manómetro. Rocket: 50 libras por polegada quadrada, cerca de 3,4 bar (Science Museum Group). Desenho simplificado: a velocidade das moléculas está exagerada para se ver.</p>
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-forca" data-lesson="4 · Civilização industrial" data-title="Pistão: da pressão à força" data-steps="3">
 <p class="kicker">1.1 · A física da máquina a vapor · 2 de 5 · o pistão</p><h2>Com que força o vapor empurra o pistão?</h2>
+<div class="msg-topo pilha"><p>O vapor empurra cada cm² da face do pistão.</p><p data-step="3">É como pôr <b data-fv="kg"></b> em cima do pistão. Mais pressão: mais força, e o pistão anda mais depressa.</p></div>
 <div class="quadro fv-q">
  <div class="fv-onde"><span>fornalha</span><i>→</i><span>caldeira</span><i>→</i><span class="aqui">cilindro e pistão</span><i>→</i><span>roda</span></div>
  <div class="fv-cima">
   <div class="fv-esq"><svg class="fv-svg" viewBox="0 0 770 400" data-fv-cena="pistao" data-mostra="face forca" data-passo-face="2" data-passo-forca="3" role="img" aria-label="A caldeira manda vapor para o cilindro. O vapor empurra a face do pistão. Em baixo, a face do pistão vista de frente, dividida em quadradinhos de 1 centímetro quadrado"></svg></div>
-  <div class="fv-lado"><h3>O vapor empurra cada cm² da face do pistão.</h3><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><label class="rng"><span><span class="v c3">A</span> diâmetro do pistão</span><input type="range" data-fv-in="d" min="10" max="40" step="1" value="20"><output data-fv="d"></output></label></div><p class="fv-zero" data-fv-zero>Sem pressão acima da do ar, o vapor não empurra: o pistão fica parado.</p></div>
+  <div class="fv-lado"><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><label class="rng"><span><span class="v c3">A</span> diâmetro do pistão</span><input type="range" data-fv-in="d" min="10" max="40" step="1" value="20"><output data-fv="d"></output></label></div><p class="fv-zero" data-fv-zero>Sem pressão acima da do ar, o vapor não empurra: o pistão fica parado.</p></div>
  </div>
  <div class="fv-linha"><p class="fv-eq"><span class="v c2" data-step="3">F</span> = <span class="v c1" data-step="1">p</span> × <span class="v c3" data-step="2">A</span></p><p class="fv-conta" data-step="3"><span class="v c2">F</span> = <span data-fv="pnum"></span> × <span data-fv="Anum"></span> = <b data-fv="F"></b></p></div>
  <div class="fv-termos n3"><div class="fv-termo" data-step="1"><div class="t"><span class="v c1">p</span><b>pressão</b><output><span data-fv="pn"></span></output></div><span class="d">newtons que empurram cada cm²</span></div><div class="fv-termo" data-step="2"><div class="t"><span class="v c3">A</span><b>área</b><output><span data-fv="A"></span></output></div><span class="d">quantos cm² tem a face do pistão</span></div><div class="fv-termo" data-step="3"><div class="t"><span class="v c2">F</span><b>força</b><output><span data-fv="F"></span></output></div><span class="d">o empurrão total: todos os cm² juntos</span></div></div>
- <p class="fv-sig" data-step="3">É como pôr <b data-fv="kg"></b> em cima do pistão. Mais pressão: mais força, e o pistão anda mais depressa.</p>
 </div>
 <p class="source">Rocket (1829): cilindros de 203 mm de diâmetro (Science Museum Group). Modelo simplificado: num motor verdadeiro a pressão no cilindro é um pouco menor do que na caldeira.</p>
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-trabalho" data-lesson="4 · Civilização industrial" data-title="Curso do pistão: da força ao trabalho" data-steps="3">
 <p class="kicker">1.1 · A física da máquina a vapor · 3 de 5 · o curso do pistão</p><h2>Quanta energia passa em cada empurrão?</h2>
+<div class="msg-topo pilha"><p>Empurrar ao longo de um caminho gasta energia.</p><p data-step="3"><b>1 joule (J)</b> é a energia para levantar uma maçã (100 g) a 1 metro.</p></div>
 <div class="quadro fv-q">
  <div class="fv-onde"><span>fornalha</span><i>→</i><span>caldeira</span><i>→</i><span class="aqui">cilindro e pistão</span><i>→</i><span class="aqui">roda</span></div>
  <div class="fv-cima larga">
   <div class="fv-esq"><svg class="fv-svg" viewBox="0 0 980 400" data-fv-cena="tudo" data-mostra="forca curso energia" data-passo-forca="1" data-passo-curso="2" data-passo-energia="3" role="img" aria-label="O esquema completo. O pistão percorre o curso d e, em cada empurrão, passa energia à roda"></svg></div>
-  <div class="fv-lado"><h3>Empurrar ao longo de um caminho gasta energia.</h3><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><label class="rng"><span><span class="v c3">A</span> diâmetro do pistão</span><input type="range" data-fv-in="d" min="10" max="40" step="1" value="20"><output data-fv="d"></output></label></div><p class="fv-zero" data-fv-zero>Pistão parado: não há caminho, não há trabalho.</p></div>
+  <div class="fv-lado"><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><label class="rng"><span><span class="v c3">A</span> diâmetro do pistão</span><input type="range" data-fv-in="d" min="10" max="40" step="1" value="20"><output data-fv="d"></output></label></div><p class="fv-zero" data-fv-zero>Pistão parado: não há caminho, não há trabalho.</p></div>
  </div>
  <div class="fv-linha"><p class="fv-eq"><span class="v c4" data-step="3">W</span> = <span class="v c2" data-step="1">F</span> × <span class="v c5" data-step="2">d</span></p><p class="fv-conta" data-step="3"><span class="v c4">W</span> = <span data-fv="Fnum"></span> × 0,43 = <b data-fv="W"></b></p></div>
  <div class="fv-termos n3"><div class="fv-termo" data-step="1"><div class="t"><span class="v c2">F</span><b>força</b><output><span data-fv="F"></span></output></div><span class="d">o empurrão do vapor no pistão</span></div><div class="fv-termo" data-step="2"><div class="t"><span class="v c5">d</span><b>distância</b><output>0,43 m</output></div><span class="d">o caminho do pistão num empurrão: o curso</span></div><div class="fv-termo" data-step="3"><div class="t"><span class="v c4">W</span><b>trabalho</b><output><span data-fv="W"></span></output></div><span class="d">a energia que um empurrão passa à roda («work»)</span></div></div>
- <p class="fv-sig" data-step="3"><b>1 joule (J)</b> é a energia para levantar uma maçã (100 g) a 1 metro.</p>
 </div>
 <p class="source">Rocket (1829): curso do pistão de 432 mm (Science Museum Group). Modelo simplificado: força constante ao longo de todo o curso.</p>
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-potencia" data-lesson="4 · Civilização industrial" data-title="Roda: do trabalho à potência" data-steps="3">
 <p class="kicker">1.1 · A física da máquina a vapor · 4 de 5 · a roda</p><h2>Quanta energia por segundo?</h2>
+<div class="msg-topo pilha"><p>A mesma energia em menos tempo é mais potência.</p><p data-step="3">Cerca de <b><span data-fv="cv"></span> cavalos-vapor</b> (1 cv ≈ 735 W): James Watt comparava as máquinas com cavalos para as vender.</p></div>
 <div class="quadro fv-q">
  <div class="fv-onde"><span>fornalha</span><i>→</i><span>caldeira</span><i>→</i><span>cilindro e pistão</span><i>→</i><span class="aqui">roda</span></div>
  <div class="fv-cima larga">
   <div class="fv-esq"><svg class="fv-svg" viewBox="0 0 980 400" data-fv-cena="tudo" data-mostra="energia relogio" data-passo-energia="1" data-passo-relogio="2" role="img" aria-label="O esquema completo com um cronómetro: contam-se os empurrões em cada segundo. Com mais pressão, o pistão e a roda andam mais depressa"></svg></div>
-  <div class="fv-lado"><h3>A mesma energia em menos tempo é mais potência.</h3><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><label class="rng"><span><span class="v c3">A</span> diâmetro do pistão</span><input type="range" data-fv-in="d" min="10" max="40" step="1" value="20"><output data-fv="d"></output></label></div><p class="fv-zero" data-fv-zero>Pistão parado: não há trabalho, não há potência.</p></div>
+  <div class="fv-lado"><div class="fv-ctl"><label class="rng"><span>temperatura da água</span><input type="range" data-fv-in="T" min="20" max="180" step="1" value="147"><output data-fv="T"></output></label><label class="rng"><span><span class="v c3">A</span> diâmetro do pistão</span><input type="range" data-fv-in="d" min="10" max="40" step="1" value="20"><output data-fv="d"></output></label></div><p class="fv-zero" data-fv-zero>Pistão parado: não há trabalho, não há potência.</p></div>
  </div>
  <div class="fv-linha"><p class="fv-eq"><span class="v c6" data-step="3">P</span> = <span class="v c4" data-step="1">W</span> ÷ <span class="v c7" data-step="2">t</span></p><p class="fv-conta" data-step="3"><span class="v c6">P</span> = <span data-fv="Wtnum"></span> ÷ 1 = <b data-fv="P"></b> ≈ <b data-fv="kW"></b></p></div>
  <div class="fv-termos n3"><div class="fv-termo" data-step="1"><div class="t"><span class="v c4">W</span><b>trabalho</b><output><span data-fv="Wt"></span></output></div><span class="d">a energia de todos os empurrões: <span data-fv="n"></span> × <span data-fv="W"></span></span></div><div class="fv-termo" data-step="2"><div class="t"><span class="v c7">t</span><b>tempo</b><output>1 s</output></div><span class="d">quanto tempo demoraram esses empurrões</span></div><div class="fv-termo" data-step="3"><div class="t"><span class="v c6">P</span><b>potência</b><output><span data-fv="P"></span></output></div><span class="d">energia por segundo: 1 watt (W) = 1 joule por segundo</span></div></div>
- <p class="fv-sig" data-step="3">Cerca de <b><span data-fv="cv"></span> cavalos-vapor</b> (1 cv ≈ 735 W): James Watt comparava as máquinas com cavalos para as vender.</p>
 </div>
 <p class="source">Modelo simplificado: 4 empurrões por segundo à pressão da Rocket (dois cilindros, dois empurrões por volta da roda), e proporcionais à pressão. Com a mesma carga, mais pressão dá mais força e o pistão anda mais depressa.</p>
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-rendimento" data-lesson="4 · Civilização industrial" data-title="Do carvão à roda: o rendimento" data-steps="3">
 <p class="kicker">1.1 · A física da máquina a vapor · 5 de 5 · do carvão à roda</p><h2>Que parte do combustível chega à roda?</h2>
+<div class="msg-topo pilha"><p>Queima-se combustível. Uma parte da energia chega à roda; o resto perde-se.</p><p data-step="3">Nenhuma máquina aproveita tudo: há sempre calor que se perde.</p></div>
 <div class="quadro fv-q">
  <div class="fv-onde"><span class="aqui">fornalha</span><i>→</i><span class="aqui">caldeira</span><i>→</i><span class="aqui">cilindro e pistão</span><i>→</i><span class="aqui">roda</span></div>
  <div class="fv-cima">
@@ -525,16 +536,15 @@
  </div>
  <div class="fv-linha"><p class="fv-eq"><span class="v c8" data-step="3">η</span> = <span class="v c4" data-step="2">útil</span> ÷ <span class="v c5" data-step="1">total</span></p><p class="fv-conta" data-step="3"><span class="v c8">η</span> = <span data-eta="u"></span> ÷ 100 = <b data-eta="pc"></b></p></div>
  <div class="fv-termos n3"><div class="fv-termo" data-step="1"><div class="t"><span class="v c5">total</span><b>do combustível</b><output>100 J</output></div><span class="d">toda a energia do combustível queimado</span></div><div class="fv-termo" data-step="2"><div class="t"><span class="v c4">útil</span><b>na roda</b><output><span data-eta="u"></span> J</output></div><span class="d">a parte que chega à roda como trabalho</span></div><div class="fv-termo" data-step="3"><div class="t"><span class="v c8">η</span><b>rendimento</b><output><span data-eta="pc"></span></output></div><span class="d">a parte aproveitada, em % (η lê-se «eta»)</span></div></div>
- <p class="fv-sig" data-step="3">Nenhuma máquina aproveita tudo: há sempre calor que se perde.</p>
 </div>
 <p class="source">Rendimentos aproximados. Newcomen (0,5 a 1 %) e Watt (2 a 3 %): Britannica; Visualizing Energy, «Maximum efficiencies of engines and turbines, 1700–2000». Lenoir, cerca de 4 %: Britannica, «gasoline engine». Diesel, ensaio de 1897, cerca de 26 %: IEEE Spectrum, «The Diesel Engine at 120».</p>
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-mapa" data-lesson="4 · Civilização industrial" data-title="Formulário: tudo no esquema">
 <p class="kicker">1.1 · A física da máquina a vapor · formulário</p><h2>Cinco fórmulas, uma por peça</h2>
+<div class="msg-topo"><p>O resultado de uma fórmula entra na seguinte: <b>p → F → W → P</b>.</p></div>
 <div class="quadro fv-q">
  <svg class="fv-svg larga" viewBox="0 0 980 400" data-fv-cena="tudo" data-mostra="" role="img" aria-label="O esquema completo a funcionar: fornalha, caldeira, cilindro com pistão e roda"></svg>
  <div class="fv-mapa"><div><small>caldeira</small><b>pressão</b><span class="f"><span class="v c1">p</span></span><span class="d">em bar · 1 bar = 10 N em cada cm²</span></div><div><small>pistão</small><b>força</b><span class="f"><span class="v c2">F</span> = <span class="v c1">p</span> × <span class="v c3">A</span></span><span class="d">em newton (N)</span></div><div><small>curso do pistão</small><b>trabalho</b><span class="f"><span class="v c4">W</span> = <span class="v c2">F</span> × <span class="v c5">d</span></span><span class="d">em joule (J)</span></div><div><small>roda</small><b>potência</b><span class="f"><span class="v c6">P</span> = <span class="v c4">W</span> ÷ <span class="v c7">t</span></span><span class="d">em watt (W) · 1 cv ≈ 735 W</span></div><div><small>do carvão à roda</small><b>rendimento</b><span class="f"><span class="v c8">η</span> = útil ÷ total</span><span class="d">em percentagem (%)</span></div></div>
- <p class="fv-leg">O resultado de uma fórmula entra na seguinte: <b>p → F → W → P</b>.</p>
 </div>
 </section>
 <section class="slide ci fv-prob" id="s-fv-p1" data-lesson="4 · Civilização industrial" data-title="Problema 1: a força do vapor">
@@ -616,9 +626,20 @@
 </section>
 <section class="slide ci i3d-slide " id="s-ci-motor" data-lesson="4 · Civilização industrial" data-title="Animação: o motor de explosão" data-steps="5">
 <p class="kicker">1.2 · O motor de explosão · animação 3D</p><h2>Quatro tempos, uma explosão</h2>
-<div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>1860 · 1876 · 1885–1886</time>Os primeiros motores de combustão interna aparecem por volta de 1860; Nicolaus Otto cria o motor de quatro tempos em 1876. Gottlieb Daimler e Karl Benz fazem motores a gasolina leves e os primeiros automóveis. O combustível arde <b>dentro</b> do cilindro.</p><p data-step="1"><time>1 · Admissão</time>O pistão desce e puxa para dentro do cilindro uma mistura de ar e gasolina.</p><p data-step="2"><time>2 · Compressão</time>As válvulas fecham. O pistão sobe e aperta a mistura num espaço pequeno.</p><p data-step="3"><time>3 · Explosão</time>A vela faz uma faísca: a mistura arde de repente, os gases quentes expandem-se e empurram o pistão para baixo. É o único tempo que dá força.</p><p data-step="4"><time>4 · Escape</time>O pistão sobe e empurra os gases queimados para fora. A cambota transforma o vaivém do pistão em rotação.</p><p data-step="5"><time>Diesel · 1893–1897</time>Rudolf Diesel: um motor sem vela. O ar é tão comprimido que aquece, e o gasóleo pega fogo sozinho. Experimenta os dois.</p></div>
+<div class="i3d-corpo lado-a-lado" data-lugar="lado">
+<div class="i3d-coluna">
+<div class="i3d-leg">
+ <p><time>1860 · 1876 · 1885–1886</time>Os primeiros motores de combustão interna aparecem por volta de 1860; Nicolaus Otto cria o motor de quatro tempos em 1876. Gottlieb Daimler e Karl Benz fazem motores a gasolina leves e os primeiros automóveis. O combustível arde <b>dentro</b> do cilindro.</p>
+ <p data-step="1"><time>1 · Admissão</time>O pistão desce e puxa para dentro do cilindro uma mistura de ar e gasolina.</p>
+ <p data-step="2"><time>2 · Compressão</time>As válvulas fecham. O pistão sobe e aperta a mistura num espaço pequeno.</p>
+ <p data-step="3"><time>3 · Explosão</time>A vela faz uma faísca: a mistura arde de repente, os gases quentes expandem-se e empurram o pistão para baixo. É o único tempo que dá força.</p>
+ <p data-step="4"><time>4 · Escape</time>O pistão sobe e empurra os gases queimados para fora. A cambota transforma o vaivém do pistão em rotação.</p>
+ <p data-step="5"><time>Diesel · 1893–1897</time>Rudolf Diesel: um motor sem vela. O ar é tão comprimido que aquece, e o gasóleo pega fogo sozinho. Experimenta os dois.</p>
+</div>
 <div class="i3d-barra"><div class="i3d-read" hidden></div><div class="i3d-ctl"></div></div>
+</div>
+<div class="i3d-palco"></div>
+</div>
 <p class="source">Fontes: Britannica, «internal-combustion engine»; Deutsches Museum. Animação original, simplificada (válvulas e tempos sem os ajustes dos motores reais).</p>
 </section>
 <section class="slide ci fv-prob" id="s-fv-p4" data-lesson="4 · Civilização industrial" data-title="Problema 4: o motor de explosão">
@@ -641,15 +662,15 @@
 </section>
 <section class="slide ci manim-slide fv" id="s-fv-inducao" data-lesson="4 · Civilização industrial" data-title="Indução: um íman e uma bobina" data-steps="4">
 <p class="kicker">1.2 · Eletricidade · a descoberta de Faraday (1831)</p><h2>Como é que um íman faz eletricidade?</h2>
+<div class="msg-topo pilha"><p>Só há tensão enquanto o íman se mexe.</p><p data-step="4">Íman parado: <b>ΔΦ = 0</b>, tensão zero. Mais depressa (<b>Δt</b> menor) ou mais voltas (<b>N</b> maior): mais tensão.</p></div>
 <div class="quadro fv-q">
  
  <div class="fv-cima larga">
   <div class="fv-esq"><svg class="fv-svg" viewBox="0 0 900 400" data-fv-inducao role="img" aria-label="Um íman entra e sai de uma bobina de fio ligada a um voltímetro e a uma lâmpada. Só há tensão enquanto o íman se mexe; mais depressa ou com mais voltas, mais tensão"></svg></div>
-  <div class="fv-lado"><h3>Só há tensão enquanto o íman se mexe.</h3><div class="fv-ctl"><label class="rng"><span>rapidez do íman</span><input type="range" data-ind-in="f" min="0" max="2" step="0.1" value="0.5"><output data-ind="f"></output></label><label class="rng"><span><span class="v c2">N</span> voltas da bobina</span><input type="range" data-ind-in="N" min="50" max="500" step="50" value="200"><output data-ind="N"></output></label></div></div>
+  <div class="fv-lado"><div class="fv-ctl"><label class="rng"><span>rapidez do íman</span><input type="range" data-ind-in="f" min="0" max="2" step="0.1" value="0.5"><output data-ind="f"></output></label><label class="rng"><span><span class="v c2">N</span> voltas da bobina</span><input type="range" data-ind-in="N" min="50" max="500" step="50" value="200"><output data-ind="N"></output></label></div></div>
  </div>
  <div class="fv-linha"><p class="fv-eq"><span class="v c4" data-step="4">V</span> = <span class="v c2" data-step="3">N</span> × <span class="v c1" data-step="1">ΔΦ</span> ÷ <span class="v c7" data-step="2">Δt</span></p></div>
  <div class="fv-termos n4"><div class="fv-termo" data-step="1"><div class="t"><span class="v c1">ΔΦ</span><b>variação do fluxo</b><output></output></div><span class="d">quanto mudou o campo do íman que atravessa a bobina, em weber (Δ: «quanto mudou»)</span></div><div class="fv-termo" data-step="2"><div class="t"><span class="v c7">Δt</span><b>tempo</b><output></output></div><span class="d">quanto tempo demorou essa mudança, em segundos</span></div><div class="fv-termo" data-step="3"><div class="t"><span class="v c2">N</span><b>voltas</b><output></output></div><span class="d">quantas voltas dá o fio: cada volta soma a sua parte</span></div><div class="fv-termo" data-step="4"><div class="t"><span class="v c4">V</span><b>tensão</b><output></output></div><span class="d">o «empurrão» que põe a corrente a andar, em volts</span></div></div>
- <p class="fv-sig" data-step="4">Íman parado: <b>ΔΦ = 0</b>, tensão zero. Mais depressa (<b>Δt</b> menor) ou mais voltas (<b>N</b> maior): mais tensão.</p>
 </div>
 <p class="source">Lei da indução de Faraday (Britannica, «Faraday's law of induction»). Desenho simplificado: fluxo máximo de 0,01 weber em cada volta (valor de exercício); o sinal da tensão muda quando o íman sai.</p>
 </section>
@@ -766,7 +787,12 @@
 </section>
 <section class="slide ci" id="s-ci-oficina" data-lesson="4 · Civilização industrial" data-title="Oficina ou fábrica: quem põe o quê?">
 <button class="phone-btn" data-path="../../respostas/?f=ai-2ano/o-trabalho&a=ci-oficina">Responder no telemóvel</button><p class="kicker">1.3 · Das oficinas às fábricas</p><h2>Quem põe o quê?</h2>
-<p class="ci-lead">Industrialização: as oficinas e os artesãos são substituídos pelas fábricas e pelos operários.</p>
+<div class="msg-topo pilha">
+<p>Industrialização: as oficinas e os artesãos são substituídos pelas fábricas e pelos operários.</p>
+<div class="ddef" data-step="3"><span class="term">Fábrica</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">concentra as forças produtivas</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">matérias-primas + máquinas + mão de obra</span></span><span class="pi" style="--i:2"><span class="op">→</span><span class="part">produzir o mais possível ao menor custo</span></span></div></div>
+<div class="ddef" data-step="4"><span class="term">Concentração técnica</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">os operários e as máquinas das várias tarefas</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">no mesmo edifício, para o mesmo produto</span></span></div></div>
+<p data-step="5">Na fábrica, quem trabalha não é quem investe. Quem ganhou com esta troca? E quem perdeu?</p>
+</div>
 <div class="ci-contraste">
   <div class="card ci-of" data-step="1"><p class="label">Oficina · empresa individual do artesão</p>
     <div class="ci-quem"><svg class="ci-fig" viewBox="-20 -72 40 74" aria-hidden="true"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#F0A673"/><circle cx="0" cy="-42" r="10" fill="#F0A673"/><rect x="-9" y="-24" width="18" height="16" rx="3" fill="#A44A16"/></svg><span class="ci-seta">o artesão põe <b>as ferramentas</b> e <b>o seu trabalho</b>, e fica com o que produz</span></div></div>
@@ -774,16 +800,22 @@
     <div class="ci-quem"><svg class="ci-fig" viewBox="-20 -72 40 74" aria-hidden="true"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#1E2A33"/><circle cx="0" cy="-42" r="10" fill="#1E2A33"/><rect x="-7.5" y="-68" width="15" height="17" fill="#F0A673"/><rect x="-13" y="-52" width="26" height="3.4" rx="1.5" fill="#F0A673"/></svg><span class="ci-seta">o capitalista põe <b>o capital</b>: edifício, máquinas, matérias-primas</span></div>
     <div class="ci-quem"><svg class="ci-fig" viewBox="-20 -72 40 74" aria-hidden="true"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#A44A16"/><circle cx="0" cy="-42" r="10" fill="#A44A16"/><circle cx="0" cy="-18" r="3.2" fill="#FFFFFF"/></svg><svg class="ci-fig" viewBox="-20 -72 40 74" aria-hidden="true"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#A44A16"/><circle cx="0" cy="-42" r="10" fill="#A44A16"/><circle cx="0" cy="-18" r="3.2" fill="#FFFFFF"/></svg><span class="ci-seta">os operários põem <b>o trabalho</b>, em troca de um salário</span></div></div>
 </div>
-<div class="ddef" data-step="3"><span class="term">Fábrica</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">concentra as forças produtivas</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">matérias-primas + máquinas + mão de obra</span></span><span class="pi" style="--i:2"><span class="op">→</span><span class="part">produzir o mais possível ao menor custo</span></span></div></div>
-<div class="ddef" data-step="4"><span class="term">Concentração técnica</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">os operários e as máquinas das várias tarefas</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">no mesmo edifício, para o mesmo produto</span></span></div></div>
-<p class="ask" data-step="5">Na fábrica, quem trabalha não é quem investe. Quem ganhou com esta troca? E quem perdeu?</p>
 </section>
 <section class="slide ci i3d-slide " id="s-ci-fabrica" data-lesson="4 · Civilização industrial" data-title="Animação: a fábrica dia e noite" data-steps="6">
 <p class="kicker">1.3 · Um exemplo concreto · animação 3D</p><h2>Uma fiação de algodão, dia e noite</h2>
+<div class="i3d-corpo" data-lugar="topo">
+<div class="i3d-leg">
+ <p><time>Manchester, 1798</time>Os irmãos Murray abrem em Ancoats uma fiação de algodão movida a vapor; o edifício ainda está de pé. É um edifício feito para uma só função: casa da máquina, chaminé, canal para o carvão e vários pisos de máquinas de fiar.</p>
+ <p data-step="1"><time>Concentração técnica</time>Muitos operários e todas as máquinas no mesmo edifício. Uma só máquina a vapor move tudo, através de veios e correias.</p>
+ <p data-step="2"><time>Disciplina</time>Horário rígido, marcado pelo relógio e pelo sino. O <b>capataz</b> vigia o ritmo: se alguém abranda, ele aparece. Em Cromford (1772), quem chegasse depois de o portão fechar perdia o salário do dia e pagava outro dia de multa.</p>
+ <p data-step="3"><time>1805–1806</time>Uma fiação de Salford, ao lado de Manchester, é das primeiras iluminadas a gás. Com luz artificial, muitas fábricas trabalham dia e noite: chega o <b>turno da noite</b>.</p>
+ <p data-step="4"><time>Dois turnos de 12 horas</time>Muda a hora do dia. Em Cromford, Richard Arkwright pôs as máquinas a trabalhar dia e noite, em dois turnos de doze horas (1772).</p>
+ <p data-step="5"><time>Quem está nas máquinas?</time>Com as máquinas, já não é preciso um artesão com anos de aprendizagem. Os industriais contratam muitas <b>mulheres e crianças</b>, porque lhes pagam menos. Numa fiação de Halifax, em 1849, as mulheres ganhavam cerca de 5 xelins por semana; os capatazes, de 15 a 22.</p>
+ <p data-step="6"><time>Fim do século XIX</time>Com a eletricidade, já não é precisa a máquina a vapor gigante nem o depósito de carvão. Nesse espaço cabem mais máquinas: mais produção, mais lucro.</p>
+</div>
 <div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>Manchester, 1798</time>Os irmãos Murray abrem em Ancoats uma fiação de algodão movida a vapor; o edifício ainda está de pé. É um edifício feito para uma só função: casa da máquina, chaminé, canal para o carvão e vários pisos de máquinas de fiar.</p><p data-step="1"><time>Concentração técnica</time>Muitos operários e todas as máquinas no mesmo edifício. Uma só máquina a vapor move tudo, através de veios e correias.</p><p data-step="2"><time>Disciplina</time>Horário rígido, marcado pelo relógio e pelo sino. O <b>capataz</b> vigia o ritmo: se alguém abranda, ele aparece. Em Cromford (1772), quem chegasse depois de o portão fechar perdia o salário do dia e pagava outro dia de multa.</p><p data-step="3"><time>1805–1806</time>Uma fiação de Salford, ao lado de Manchester, é das primeiras iluminadas a gás. Com luz artificial, muitas fábricas trabalham dia e noite: chega o <b>turno da noite</b>.</p><p data-step="4"><time>Dois turnos de 12 horas</time>Muda a hora do dia. Em Cromford, Richard Arkwright pôs as máquinas a trabalhar dia e noite, em dois turnos de doze horas (1772).</p><p data-step="5"><time>Quem está nas máquinas?</time>Com as máquinas, já não é preciso um artesão com anos de aprendizagem. Os industriais contratam muitas <b>mulheres e crianças</b>, porque lhes pagam menos. Numa fiação de Halifax, em 1849, as mulheres ganhavam cerca de 5 xelins por semana; os capatazes, de 15 a 22.</p><p data-step="6"><time>Fim do século XIX</time>Com a eletricidade, já não é precisa a máquina a vapor gigante nem o depósito de carvão. Nesse espaço cabem mais máquinas: mais produção, mais lucro.</p></div>
+</div>
 <div class="i3d-barra"><div class="i3d-read" hidden></div><div class="i3d-ctl"></div></div>
-<p class="ci-legenda-pessoas" data-step="5"><i class="h"></i> homem <i class="m"></i> mulher <i class="c"></i> criança <i class="k"></i> capataz</p>
 <p class="source">Fontes: Murrays' Mills (Manchester City Council; Historic England); Cromford Mill (Arkwright Society; Derwent Valley Mills); Grace's Guide, «Philips and Lee»; Angus Bethune Reach, 1849, citado em Minoletti, Universidade de Oxford. Animação original, simplificada.</p>
 </section>
 <section class="slide ci" id="s-ci-ia" data-lesson="4 · Civilização industrial" data-title="Debate: a IA e o trabalho especializado">
@@ -803,13 +835,29 @@
 </section>
 <section class="slide ci i3d-slide " id="s-ci-cidade" data-lesson="4 · Civilização industrial" data-title="Animação: o rio, o ar e uma mariposa" data-steps="5">
 <p class="kicker">Consequências · animação 3D</p><h2>A cidade industrial: o rio, o ar e uma mariposa</h2>
-<div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>Por volta de 1800</time>Uma cidade inglesa antes das grandes fábricas: o rio ainda corre limpo e os troncos das árvores estão cobertos de líquenes claros.</p><p data-step="1"><time>Século XIX</time>Fábricas a carvão e bairros operários crescem depressa. O fumo e a fuligem enchem o ar.</p><p data-step="2"><time>Londres, 1854</time>Os esgotos correm direitos ao Tamisa, de onde também se tira água. Há surtos de cólera. O médico John Snow mostra que os casos se juntam à volta de uma bomba de água em Broad Street, e a manivela é retirada.</p><p data-step="3"><time>1858–1875</time>No verão quente de 1858, o cheiro do Tamisa é tão forte que lhe chamam «o Grande Fedor». O Parlamento aprova o plano do engenheiro Joseph Bazalgette: grandes esgotos ao longo das margens levam os dejetos para longe. A obra fica pronta em 1875.</p><p data-step="4"><time>Manchester, 1848–1895</time>A fuligem mata os líquenes e escurece os troncos. Em 1848 é registada a primeira mariposa <i>Biston betularia</i> escura; em 1895, cerca de 98 % são escuras. Porquê? Nos próximos slides, o pássaro és tu.</p><p data-step="5"><time>1956</time>A Lei do Ar Limpo (Clean Air Act) reduz o fumo das chaminés. Os troncos voltam a clarear e as mariposas claras voltam a ser a maioria.</p></div>
+<div class="i3d-corpo lado-a-lado" data-lugar="lado">
+<div class="i3d-coluna">
+<div class="i3d-leg">
+ <p><time>Por volta de 1800</time>Uma cidade inglesa antes das grandes fábricas: o rio ainda corre limpo e os troncos das árvores estão cobertos de líquenes claros.</p>
+ <p data-step="1"><time>Século XIX</time>Fábricas a carvão e bairros operários crescem depressa. O fumo e a fuligem enchem o ar.</p>
+ <p data-step="2"><time>Londres, 1854</time>Os esgotos correm direitos ao Tamisa, de onde também se tira água. Há surtos de cólera. O médico John Snow mostra que os casos se juntam à volta de uma bomba de água em Broad Street, e a manivela é retirada.</p>
+ <p data-step="3"><time>1858–1875</time>No verão quente de 1858, o cheiro do Tamisa é tão forte que lhe chamam «o Grande Fedor». O Parlamento aprova o plano do engenheiro Joseph Bazalgette: grandes esgotos ao longo das margens levam os dejetos para longe. A obra fica pronta em 1875.</p>
+ <p data-step="4"><time>Manchester, 1848–1895</time>A fuligem mata os líquenes e escurece os troncos. Em 1848 é registada a primeira mariposa <i>Biston betularia</i> escura; em 1895, cerca de 98 % são escuras. Porquê? Nos próximos slides, o pássaro és tu.</p>
+ <p data-step="5"><time>1956</time>A Lei do Ar Limpo (Clean Air Act) reduz o fumo das chaminés. Os troncos voltam a clarear e as mariposas claras voltam a ser a maioria.</p>
+</div>
 <div class="i3d-barra"><div class="i3d-read" hidden></div><div class="i3d-ctl"></div></div>
+</div>
+<div class="i3d-palco"></div>
+</div>
 <p class="source">Fontes: Historic UK e Hektoen International (Snow, Grande Fedor, Bazalgette); Science News, 2012 (experiência de Majerus); Age of Revolution, «the peppered moth». Animação original, simplificada.</p>
 </section>
 <section class="slide ci manim-slide" id="s-ci-mariposa-caca" data-lesson="4 · Civilização industrial" data-title="Jogo: sê o pássaro" data-steps="2">
 <button class="phone-btn" data-path="../../respostas/?f=ai-2ano/o-trabalho&a=ci-mariposas">Responder no telemóvel</button><p class="kicker">A mariposa de Manchester · experimenta</p><h2>Sê o pássaro: quais apanhas?</h2>
+<div class="pilha defs-topo">
+  <div class="quadro-def"><span class="qd-term">Regras</span><span class="qd-part">tu és o pássaro: tens 10 segundos para apanhar o maior número de mariposas</span><span class="qd-op">→</span><span class="qd-part">no fim, um círculo mostra as que te escaparam</span></div>
+  <div class="quadro-def" data-step="1"><span class="qd-term">Agora com fuligem</span><span class="qd-part">o fumo das fábricas matou os líquenes e cobriu os troncos de fuligem</span><span class="qd-op">→</span><span class="qd-part">as mariposas são as mesmas: quais apanhas agora?</span></div>
+  <div class="quadro-def" data-step="2"><span class="qd-term">Seleção natural</span><span class="qd-eq">=</span><span class="qd-part">as que se veem pior no seu meio são menos comidas</span><span class="qd-op">→</span><span class="qd-part">sobrevivem mais e deixam mais filhas, com a mesma cor</span><span class="qd-op">→</span><span class="qd-part">nenhuma mariposa mudou de cor: mudou a população</span></div>
+ </div>
 <div class="quadro civ-caca" data-civ="caca">
  <div class="cc-topo">
   <div class="cc-modos"><button type="button" data-tronco="limpo" class="sel">Tronco limpo · cerca de 1800</button><button type="button" data-tronco="fuligem">Tronco com fuligem · cerca de 1890</button></div>
@@ -830,11 +878,6 @@
    <p class="cf-sm cc-msg">Em cada jogada pousam no tronco 12 mariposas claras e 12 escuras. Toca nas que vires.</p>
    <button type="button" class="cc-limpar">Pôr a contagem a zero</button>
   </div>
- </div>
- <div class="pilha">
-  <div class="quadro-def"><span class="qd-term">Regras</span><span class="qd-part">tu és o pássaro: tens 10 segundos para apanhar o maior número de mariposas</span><span class="qd-op">→</span><span class="qd-part">no fim, um círculo mostra as que te escaparam</span></div>
-  <div class="quadro-def" data-step="1"><span class="qd-term">Agora com fuligem</span><span class="qd-part">o fumo das fábricas matou os líquenes e cobriu os troncos de fuligem</span><span class="qd-op">→</span><span class="qd-part">as mariposas são as mesmas: quais apanhas agora?</span></div>
-  <div class="quadro-def" data-step="2"><span class="qd-term">Seleção natural</span><span class="qd-eq">=</span><span class="qd-part">as que se veem pior no seu meio são menos comidas</span><span class="qd-op">→</span><span class="qd-part">sobrevivem mais e deixam mais filhas, com a mesma cor</span><span class="qd-op">→</span><span class="qd-part">nenhuma mariposa mudou de cor: mudou a população</span></div>
  </div>
 </div>
 <p class="source">Jogo original, para a aula: as cores e os troncos são desenhos, não fotografias. A mariposa é a <i>Biston betularia</i>: a forma clara chama-se <i>typica</i>; a escura, <i>carbonaria</i>.</p>
@@ -941,20 +984,7 @@
 </section>
 <section class="slide ci manim-slide" id="s-ci-ciclos" data-lesson="4 · Civilização industrial" data-title="Crescer aos solavancos: os ciclos">
 <p class="kicker">1.4 · As crises do capitalismo</p><h2>Crescer, mas aos solavancos</h2>
-<div class="quadro">
-<svg class="mn-svg civ-ciclos" viewBox="0 0 1000 560" data-civ="ciclos" role="img" aria-label="Uma linha que sobe devagar (a tendência) e uma curva que sobe aos solavancos; por baixo, três ondas: curta, média e longa">
-  <line x1="70" y1="250" x2="985" y2="250" stroke="#F6F3EC" stroke-opacity=".35"/>
-  <text x="70" y="30" class="mn-s" fill="#F6F3EC" fill-opacity=".8">economia (produção, preços, emprego…)</text>
-  <text x="985" y="240" class="mn-s mn-eixo" fill="#F6F3EC" text-anchor="end">tempo →</text>
-  <g class="mn-part" data-step="1" data-k="trend"><text x="985" y="62" class="mn-s" fill="#F6F3EC" text-anchor="end">tendência secular</text></g>
-  <g class="mn-part" data-step="2" data-k="real"><text x="300" y="232" class="mn-s" fill="#F0A673">o que acontece</text></g>
-  <g class="mn-part" data-step="3" data-k="kitchin"><text x="20" y="312" class="mn-s mn-nome" fill="#DCE8F2">Kitchin</text><text x="20" y="338" class="mn-s mn-anos" fill="#DCE8F2">3 a 5 anos</text></g>
-  <g class="mn-part" data-step="4" data-k="juglar"><text x="20" y="392" class="mn-s mn-nome" fill="#F0A673">Juglar</text><text x="20" y="418" class="mn-s mn-anos" fill="#F0A673">6 a 10 anos</text></g>
-  <g class="mn-part" data-step="5" data-k="kondratieff"><text x="20" y="472" class="mn-s mn-nome" fill="#F1CDB0">Kondratieff</text><text x="20" y="498" class="mn-s mn-anos" fill="#F1CDB0">50 a 60 anos</text></g>
-  <text x="985" y="552" class="mn-s" fill="#F6F3EC" fill-opacity=".6" text-anchor="end">curvas ilustrativas, não são dados</text>
-</svg>
-<div class="cs-btns ci-ondas" data-step="5"><span>Desliga uma onda e vê o que muda na linha laranja:</span><button type="button" class="btn ghost sel" data-onda="kitchin">Kitchin</button><button type="button" class="btn ghost sel" data-onda="juglar">Juglar</button><button type="button" class="btn ghost sel" data-onda="kondratieff">Kondratieff</button></div>
-<div class="pilha">
+<div class="pilha defs-topo">
  <div class="quadro-def"><span class="qd-term">Pergunta</span><span class="qd-part">a economia do século XIX cresceu sempre ao mesmo ritmo?</span></div>
  <div class="quadro-def" data-step="1"><span class="qd-term">Tendência secular</span><span class="qd-eq">=</span><span class="qd-part">a evolução em períodos muito longos</span><span class="qd-op">→</span><span class="qd-part">no século XIX, a economia cresce</span></div>
  <div class="quadro-def" data-step="2"><span class="qd-term">Crise</span><span class="qd-eq">=</span><span class="qd-part">uma descida violenta de preços, emprego, salários e lucros</span><span class="qd-op">→</span><span class="qd-part">a vida piora; há instabilidade social e política</span></div>
@@ -962,6 +992,19 @@
  <div class="quadro-def" data-step="4"><span class="qd-term">Ciclo de Juglar</span><span class="qd-eq">=</span><span class="qd-part">de 6 a 10 anos</span><span class="qd-op">→</span><span class="qd-part">uma fase expansiva + uma fase depressiva</span></div>
  <div class="quadro-def" data-step="5"><span class="qd-term">Ciclo de Kondratieff</span><span class="qd-eq">=</span><span class="qd-part">ondas longas, de 50 a 60 anos, com duas fases</span><span class="qd-op">→</span><span class="qd-part">muitos economistas duvidam que existam</span></div>
 </div>
+<div class="quadro">
+<svg class="mn-svg civ-ciclos" viewBox="0 0 1000 560" data-civ="ciclos" role="img" aria-label="Uma linha que sobe devagar (a tendência) e uma curva que sobe aos solavancos; por baixo, três ondas: curta, média e longa">
+  <line x1="70" y1="250" x2="985" y2="250" stroke="#22384C" stroke-opacity=".35"/>
+  <text x="70" y="30" class="mn-s" fill="#22384C" fill-opacity=".8">economia (produção, preços, emprego…)</text>
+  <text x="985" y="240" class="mn-s mn-eixo" fill="#22384C" text-anchor="end">tempo →</text>
+  <g class="mn-part" data-step="1" data-k="trend"><text x="985" y="62" class="mn-s" fill="#22384C" text-anchor="end">tendência secular</text></g>
+  <g class="mn-part" data-step="2" data-k="real"><text x="300" y="232" class="mn-s" fill="#A2502E">o que acontece</text></g>
+  <g class="mn-part" data-step="3" data-k="kitchin"><text x="20" y="312" class="mn-s mn-nome" fill="#35688A">Kitchin</text><text x="20" y="338" class="mn-s mn-anos" fill="#35688A">3 a 5 anos</text></g>
+  <g class="mn-part" data-step="4" data-k="juglar"><text x="20" y="392" class="mn-s mn-nome" fill="#A2502E">Juglar</text><text x="20" y="418" class="mn-s mn-anos" fill="#A2502E">6 a 10 anos</text></g>
+  <g class="mn-part" data-step="5" data-k="kondratieff"><text x="20" y="472" class="mn-s mn-nome" fill="#556B3C">Kondratieff</text><text x="20" y="498" class="mn-s mn-anos" fill="#556B3C">50 a 60 anos</text></g>
+  <text x="985" y="552" class="mn-s" fill="#22384C" fill-opacity=".6" text-anchor="end">curvas ilustrativas, não são dados</text>
+</svg>
+<div class="cs-btns ci-ondas" data-step="5"><span>Desliga uma onda e vê o que muda na linha laranja:</span><button type="button" class="btn ghost sel" data-onda="kitchin">Kitchin</button><button type="button" class="btn ghost sel" data-onda="juglar">Juglar</button><button type="button" class="btn ghost sel" data-onda="kondratieff">Kondratieff</button></div>
 </div>
 <p class="source">Clément Juglar (1862), Joseph Kitchin (1923), Nikolai Kondratieff (1925). As ondas longas de Kondratieff continuam a ser discutidas pelos economistas.</p>
 </section>
@@ -984,23 +1027,25 @@
 <button class="phone-btn" data-path="../../respostas/?f=ai-2ano/o-trabalho&a=ci-cascata">Responder no telemóvel</button><p class="kicker">1.4 · O efeito em cascata · modelo animado</p><h2>Uma quebra nas vendas: e depois?</h2>
 <div class="quadro civ-cascata" data-civ="cascata">
  <div class="cs-topo">
+  <div class="cs-esq">
   <svg class="cs-anel" viewBox="-40 0 1080 500" role="img" aria-label="Roda da economia: vendas, armazéns, produção, emprego, salários e compras das famílias, ligadas por setas; os outros compradores entram nas vendas e os armazéns cheios fazem descer os preços"></svg>
-  <div class="cs-lado">
-   <p class="cs-fase">Equilíbrio: tudo no normal</p>
-   <p class="cs-ajuda">100 = normal · <b class="d">azul</b>: abaixo · <b class="e">laranja</b>: acima · contorno grosso: a mudar agora</p>
-   <label class="rng" data-step="1"><span>Quebra nas encomendas</span><input type="range" name="quebra" min="0" max="40" step="5" value="20"><output data-out="quebra">20 %</output></label>
-   <div class="cs-btns" data-step="1"><button class="btn ghost" data-acao="pausa">Pausa</button><button class="btn ghost" data-acao="repor">Recomeçar</button></div>
-   <div class="cs-btns" data-step="3"><button class="btn ghost" data-acao="invencao">Nova invenção</button><button class="btn ghost" data-acao="reconversao">Reconversão</button><button class="btn ghost" data-acao="corte">Corte drástico da produção</button></div>
-  </div>
- </div>
  <svg class="cs-grafico" viewBox="0 0 1000 128" role="img" aria-label="Gráfico das vendas, da produção, do emprego e dos preços ao longo dos meses, com a fase depressiva e a fase expansiva assinaladas por baixo"></svg>
- <div class="cs-legenda"></div>
-</div>
+  <div class="cs-legenda"></div>
+   <p class="cs-ajuda">100 = normal · <b class="d">azul</b>: abaixo · <b class="e">laranja</b>: acima · contorno grosso: a mudar agora</p>
+  </div>
+  <div class="cs-lado">
 <div class="i3d-leg ci-leg">
  <p><b>Lê a roda no sentido dos ponteiros do relógio.</b> Tudo no normal (100): as famílias gastam parte dos salários em compras; essas compras, mais as encomendas dos outros compradores, são as vendas das fábricas; as fábricas produzem, dão emprego (também nas minas, que lhes vendem as matérias-primas) e pagam salários. A roda gira.</p>
  <p data-step="1"><b>As encomendas caem.</b> Um imprevisto (um mercado que fecha, uma moda que muda): os outros compradores encomendam menos. As vendas descem e o que sobra fica nos armazéns.</p>
  <p data-step="2"><b>Cascata: segue a roda.</b> Armazéns cheios → produz-se menos → despedimentos (<b>desemprego</b>) e cortes de salários ou horas (<b>subemprego</b>), nas fábricas e nas minas → menos salários → menos compras → as vendas voltam a cair. Os preços descem. É a <b>fase depressiva</b>.</p>
  <p data-step="3"><b>Como sair?</b> Uma nova invenção, uma reconversão das atividades ou um corte drástico da produção voltam a acertar a produção com o consumo: começa uma <b>fase expansiva</b>. Experimenta os botões.</p>
+</div>
+   <p class="cs-fase">Equilíbrio: tudo no normal</p>
+   <label class="rng" data-step="1"><span>Quebra nas encomendas</span><input type="range" name="quebra" min="0" max="40" step="5" value="20"><output data-out="quebra">20 %</output></label>
+   <div class="cs-btns" data-step="1"><button class="btn ghost" data-acao="pausa">Pausa</button><button class="btn ghost" data-acao="repor">Recomeçar</button></div>
+   <div class="cs-btns" data-step="3"><button class="btn ghost" data-acao="invencao">Nova invenção</button><button class="btn ghost" data-acao="reconversao">Reconversão</button><button class="btn ghost" data-acao="corte">Corte drástico da produção</button></div>
+  </div>
+ </div>
 </div>
 <p class="source">Modelo para a aula, simplificado: mostra o mecanismo, não reproduz nenhuma crise real. Um mês do modelo por segundo. As equações estão no slide seguinte.</p>
 </section>
@@ -1121,8 +1166,14 @@
 </section>
 <section class="slide ci i3d-slide p3d" id="s-sx-abertura" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Animação: o percurso de hoje" data-steps="2">
 <p class="kicker">Animação 3D · uma aula, quatro paragens</p><h2>Do Toyotismo ao desemprego: segue o trabalhador</h2>
+<div class="i3d-corpo" data-lugar="topo">
+<div class="i3d-leg">
+ <p><time>Uma aula, quatro paragens</time>O trabalhador é a pessoa da camisola laranja. Hoje passa por quatro sítios: a fábrica, a casa, a mesa onde se fazem as regras e o centro de emprego.</p>
+ <p data-step="1"><time>A crise do Fordismo</time>A fábrica de Ford produz muito e tudo igual, para o armazém. Mas as linhas de montagem são caras, os clientes querem escolher e os operários, presos a uma tarefa repetitiva e sem autonomia, adoecem. O modelo entra em <b>crise</b>.</p>
+ <div data-step="2"><p><time>Japão, 1950–1975 · a fábrica da Toyota</time>Primeiro chega a <b>encomenda</b> do cliente; só depois se produz, e só o que foi pedido. Os operários trabalham em equipa, e quem manda senta-se à mesma mesa.</p><div class="i3d-def" data-def="toyotismo" style="--espera:1s"><b>Toyotismo</b><span>modelo de organização da produção</span><span>nascido no Japão, na fábrica da Toyota</span></div></div>
+</div>
 <div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>Uma aula, quatro paragens</time>O trabalhador é a peça laranja com o ponto branco. Hoje passa por quatro sítios: a fábrica, a casa, a mesa onde se fazem as regras e a fila do desemprego.</p><p data-step="1"><time>A crise do Fordismo</time>A fábrica de Ford produz muito e tudo igual, para o armazém. Mas as linhas de montagem são caras, os clientes querem escolher e os operários, presos a uma tarefa repetitiva e sem autonomia, adoecem. O modelo entra em <b>crise</b>.</p><p data-step="2"><time>Japão, 1950–1975 · a fábrica da Toyota</time>Primeiro chega a <b>encomenda</b> do cliente; só depois se produz, e só o que foi pedido. Os operários trabalham em equipa, e quem manda senta-se à mesma mesa.</p></div>
+</div>
 <p class="source">Animação original, simplificada.</p>
 </section>
 <section class="slide cena" id="s-o-toyota" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Toyota: produzir só o que é pedido" data-steps="4">
@@ -1141,8 +1192,13 @@
 </section>
 <section class="slide ci i3d-slide p3d" id="s-sx-casa" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Animação: da fábrica para casa" data-steps="1">
 <p class="kicker">Animação 3D · segunda paragem</p><h2>Da fábrica para casa</h2>
+<div class="i3d-corpo lado-a-lado" data-lugar="lado">
+<div class="i3d-leg">
+ <div><p><time>Onde ficámos</time>Na Toyota produz-se só o que é pedido, no momento em que é pedido: <b>just in time</b>.</p><div class="i3d-def" data-def="justintime"><b>Just in time</b><span>produzir só o necessário</span><span>na quantidade necessária</span><span>no momento necessário</span></div></div>
+ <div data-step="1"><p><time>Século XXI</time>Com um computador, um telemóvel e a internet, o trabalhador já não precisa de ir à empresa todos os dias: trabalha a partir de casa. É o <b>teletrabalho</b>.</p><div class="i3d-def" data-def="teletrabalho" style="--espera:1.2s"><b>Teletrabalho</b><span>trabalho à distância</span><span>com meios informáticos e telecomunicações</span></div></div>
+</div>
 <div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>Onde ficámos</time>Na Toyota produz-se só o que é pedido, no momento em que é pedido: <b>just in time</b>.</p><p data-step="1"><time>Século XXI</time>Com um computador, um telemóvel e a internet, o trabalhador já não precisa de ir à empresa todos os dias: trabalha a partir de casa. É o <b>teletrabalho</b>.</p></div>
+</div>
 </section>
 <section class="slide cena" id="s-o-teletrabalho" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Teletrabalho" data-steps="4">
 <div class="friso" aria-hidden="true"><span class="">Pré-História</span><span class="">Antiguidade</span><span class="">Idade Média</span><span class="">Idade Moderna</span><span class="">Séc. XVIII–XIX</span><span class="">Séc. XX</span><span class="now">Séc. XXI</span></div><h2>Trabalhar sem sair de casa</h2><div class="palco"><svg class="cena-svg" viewBox="0 0 1000 300" role="img" aria-label="O trabalhador está em casa com um computador, ligado pela internet à empresa"><rect x="0" y="255" width="1000" height="45" fill="#E9EEE2"/><line x1="0" y1="255" x2="1000" y2="255" stroke="#C9D1D8" stroke-width="1.5"/><g transform="translate(190,255) scale(1.25)"><rect x="-60" y="-80" width="120" height="80" fill="#F6F3EC" stroke="#1E2A33" stroke-width="2.5"/><path d="M-72,-80 L0,-130 L72,-80 Z" fill="#F1CDB0" stroke="#A44A16" stroke-width="2.5"/></g><g transform="translate(165,255)"><g class="mv "><g transform="scale(1.3)"><g class="bob" style="animation-delay:0.0s"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#A44A16"/><circle cx="0" cy="-42" r="10" fill="#A44A16"/><circle cx="-3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><circle cx="3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><path class="fc f0" d="M-4,-39.5 Q0,-35.5 4,-39.5" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="0" cy="-18" r="3.2" fill="#FFFFFF"/></g></g></g></g><g transform="translate(215,232) scale(1.2)"><rect x="-17" y="-24" width="34" height="22" rx="2" fill="#1E2A33"/><rect x="-14" y="-21" width="28" height="16" fill="#DCE8F2"/><rect x="-22" y="-2" width="44" height="4" rx="2" fill="#6F7880"/></g><rect x="192" y="234" width="46" height="21" fill="#6F7880"/><rect x="700" y="80" width="200" height="175" fill="#FFFFFF" stroke="#1E2A33" stroke-width="2.5"/><rect x="718" y="96" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="762" y="96" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="806" y="96" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="850" y="96" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="718" y="136" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="762" y="136" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="806" y="136" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="850" y="136" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="718" y="176" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="762" y="176" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="806" y="176" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><rect x="850" y="176" width="30" height="26" fill="#DCE8F2" stroke="#1E2A33"/><text x="800" y="283" font-size="18" text-anchor="middle" fill="#1E2A33" font-weight="700">a empresa</text><g transform="translate(950,255)"><g class="mv "><g transform="scale(1.3)"><g class="bob" style="animation-delay:0.0s"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#1E2A33"/><circle cx="0" cy="-42" r="10" fill="#1E2A33"/><circle cx="-3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><circle cx="3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><path class="fc f0" d="M-4,-38.5 L4,-38.5" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="-7.5" y="-68" width="15" height="17" fill="#F0A673"/><rect x="-13" y="-52" width="26" height="3.4" rx="1.5" fill="#F0A673"/></g></g></g></g><path class="wifi" style="animation-delay:0.0s" d="M330,150 q20,-30 40,0" fill="none" stroke="#2F6E9E" stroke-width="4" stroke-linecap="round"/><path class="wifi" style="animation-delay:0.35s" d="M400,150 q20,-30 40,0" fill="none" stroke="#2F6E9E" stroke-width="4" stroke-linecap="round"/><path class="wifi" style="animation-delay:0.7s" d="M470,150 q20,-30 40,0" fill="none" stroke="#2F6E9E" stroke-width="4" stroke-linecap="round"/><path class="wifi" style="animation-delay:1.0499999999999998s" d="M540,150 q20,-30 40,0" fill="none" stroke="#2F6E9E" stroke-width="4" stroke-linecap="round"/><path class="wifi" style="animation-delay:1.4s" d="M610,150 q20,-30 40,0" fill="none" stroke="#2F6E9E" stroke-width="4" stroke-linecap="round"/><g data-step="2"><rect x="250" y="19" width="104" height="30" rx="15.0" fill="#F6F3EC" stroke="#C9D1D8" stroke-width="1.5"/><text x="302" y="39" font-size="16" text-anchor="middle" fill="#1E2A33" font-weight="700">computador</text></g><g data-step="2"><rect x="364" y="19" width="176" height="30" rx="15.0" fill="#F6F3EC" stroke="#C9D1D8" stroke-width="1.5"/><text x="452" y="39" font-size="16" text-anchor="middle" fill="#1E2A33" font-weight="700">software apropriado</text></g><g data-step="2"><rect x="550" y="19" width="96" height="30" rx="15.0" fill="#F6F3EC" stroke="#C9D1D8" stroke-width="1.5"/><text x="598" y="39" font-size="16" text-anchor="middle" fill="#1E2A33" font-weight="700">telemóvel</text></g><g data-step="2"><rect x="656" y="19" width="88" height="30" rx="15.0" fill="#F6F3EC" stroke="#C9D1D8" stroke-width="1.5"/><text x="700" y="39" font-size="16" text-anchor="middle" fill="#1E2A33" font-weight="700">internet</text></g><g data-step="3"><rect x="336" y="190" width="328" height="30" rx="15.0" fill="#A44A16"/><text x="500" y="210" font-size="16" text-anchor="middle" fill="#FFFFFF" font-weight="700">impulsionado pela pandemia de COVID-19</text></g></svg></div><div class="ddef mini" data-step="1"><span class="term">Teletrabalho</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">trabalho à distância</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">com meios informáticos e telecomunicações</span></span></div></div><div class="ddef mini" data-step="3"><span class="term">Organização do trabalho</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">realizar todas as tarefas</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">para atingir um objetivo com a máxima qualidade</span></span></div></div><p class="ask" data-step="4">Serve para todas as profissões? E para a tua?</p>
@@ -1155,8 +1211,14 @@
 </section>
 <section class="slide ci i3d-slide p3d" id="s-sx-mesa" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Animação: quem faz as regras?" data-steps="2">
 <p class="kicker">Animação 3D · terceira paragem</p><h2>Em casa ou na fábrica: quem faz as regras?</h2>
+<div class="i3d-corpo lado-a-lado" data-lugar="lado">
+<div class="i3d-leg">
+ <p><time>Onde ficámos</time>O trabalhador está em casa e a empresa está longe. Quem decide o salário, o horário e as férias?</p>
+ <div data-step="1"><p><time>Um contra um</time>Sozinho, à mesa com quem lhe paga o salário, o trabalhador tem pouca força para negociar. Assina um <b>contrato individual</b>.</p><div class="i3d-def" data-def="individual" style="--espera:1.2s"><b>Contrato individual</b><span>um trabalhador + o seu empregador</span></div></div>
+ <div data-step="2"><p><time>Todos juntos</time>Os trabalhadores juntam-se num <b>sindicato</b>; os empregadores, numa associação. As duas organizações negoceiam e assinam um <b>contrato coletivo</b>, com regras para todos.</p><div class="i3d-def" data-def="coletivo" style="--espera:1.5s"><b>Contrato coletivo</b><span>acordo escrito</span><span>sindicato + associação de empregadores</span><span>regras para todo um setor</span></div></div>
+</div>
 <div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>Onde ficámos</time>O trabalhador está em casa e a empresa está longe. Quem decide o salário, o horário e as férias?</p><p data-step="1"><time>Um contra um</time>Sozinho, à mesa com quem lhe paga o salário, o trabalhador tem pouca força para negociar. Assina um <b>contrato individual</b>.</p><p data-step="2"><time>Todos juntos</time>Os trabalhadores juntam-se num <b>sindicato</b>; os empregadores, numa associação. As duas organizações negoceiam e assinam um <b>contrato coletivo</b>, com regras para todos.</p></div>
+</div>
 </section>
 <section class="slide " id="s-balanca" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Porque existe um direito do trabalho?">
 <p class="kicker">O direito do trabalho</p><h2>Porque existe um direito do trabalho?</h2><div class="balance"><i class="flag" data-step="2" aria-hidden="true"></i><div class="beam"><div class="pan l"><span class="ic sm blue"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M208 64a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM9.8 214.8c5.1-12.2 19.1-18 31.4-12.9L60.7 210l22.9-38.1C99.9 144.6 129.3 128 161 128c51.4 0 97 32.9 113.3 81.7l34.6 103.7 79.3 33.1 34.2-45.6c6.4-8.5 16.6-13.3 27.2-12.8s20.3 6.4 25.8 15.5l96 160c5.9 9.9 6.1 22.2 .4 32.2s-16.3 16.2-27.8 16.2l-256 0c-11.1 0-21.4-5.7-27.2-15.2s-6.4-21.2-1.4-31.1l16-32c5.4-10.8 16.5-17.7 28.6-17.7l32 0 22.5-30L22.8 246.2c-12.2-5.1-18-19.1-12.9-31.4zm82.8 91.8l112 48c11.8 5 19.4 16.6 19.4 29.4l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-74.9-60.6-26-37 111c-5.6 16.8-23.7 25.8-40.5 20.2S-3.9 486.6 1.6 469.9l48-144 11-33 32 13.7z"></path></svg></span><b>trabalhador</b><div class="weights"><span>salário mínimo</span><span>horário máximo</span><span>férias pagas</span><span>proteção no despedimento</span></div></div><div class="pan r"><span class="ic sm"><svg stroke-width="0" viewBox="0 0 448 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M96 128a128 128 0 1 0 256 0A128 128 0 1 0 96 128zm94.5 200.2l18.6 31L175.8 483.1l-36-146.9c-2-8.1-9.8-13.4-17.9-11.3C51.9 342.4 0 405.8 0 481.3c0 17 13.8 30.7 30.7 30.7l131.7 0c0 0 0 0 .1 0l5.5 0 112 0 5.5 0c0 0 0 0 .1 0l131.7 0c17 0 30.7-13.8 30.7-30.7c0-75.5-51.9-138.9-121.9-156.4c-8.1-2-15.9 3.3-17.9 11.3l-36 146.9L238.9 359.2l18.6-31c6.4-10.7-1.3-24.2-13.7-24.2L224 304l-19.7 0c-12.4 0-20.1 13.6-13.7 24.2z"></path></svg></span><b>empregador</b></div></div><div class="post"></div></div>
@@ -1177,8 +1239,14 @@
 </section>
 <section class="slide ci i3d-slide p3d" id="s-sx-fila" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Animação: e quando o emprego acaba?" data-steps="2">
 <p class="kicker">Animação 3D · quarta paragem</p><h2>E quando o emprego acaba?</h2>
+<div class="i3d-corpo lado-a-lado" data-lugar="lado">
+<div class="i3d-leg">
+ <p><time>Onde ficámos</time>Há leis e há um contrato coletivo. Mas uma empresa pode fechar, ou mudar de país.</p>
+ <div data-step="1"><p><time>A fábrica muda de país</time>A fábrica é deslocalizada. O trabalhador fica sem trabalho, está disponível para trabalhar e procura emprego: está <b>desempregado</b>.</p><div class="i3d-def" data-def="desempregado" style="--espera:3s"><b>Desempregado</b><span>sem trabalho</span><span>disponível para trabalhar</span><span>à procura de trabalho</span></div></div>
+ <div data-step="2"><p><time>Quantos estão sem trabalho?</time>Em 16 pessoas, 6 são <b>inativas</b>: não trabalham nem procuram trabalho, e não entram na conta. Das 10 pessoas <b>ativas</b>, 2 estão desempregadas.</p><div class="i3d-def conta" data-def="taxa" style="--espera:1s"><b>Taxa de desemprego</b><span><i class="d">desempregados</i> ÷ <i class="a">população ativa</i> × 100</span><span><i class="d">2</i> ÷ <i class="a">10</i> × 100 = 20 %</span></div></div>
+</div>
 <div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>Onde ficámos</time>Há leis e há um contrato coletivo. Mas uma empresa pode fechar, ou mudar de país.</p><p data-step="1"><time>A fábrica muda de país</time>A fábrica é deslocalizada. O trabalhador fica sem trabalho, está disponível para trabalhar e procura emprego: está <b>desempregado</b>.</p><p data-step="2"><time>Quantos estão sem trabalho?</time>Em 16 pessoas, 6 são <b>inativas</b>: não trabalham nem procuram trabalho, e não entram na conta. Das 10 pessoas <b>ativas</b>, 2 estão desempregadas. Taxa de desemprego: 2 ÷ 10 × 100 = 20 %.</p></div>
+</div>
 </section>
 <section class="slide cena" id="s-e-desempregado" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Quem conta como desempregado?" data-steps="7">
 <div class="friso" aria-hidden="true"><span class="">Pré-História</span><span class="">Antiguidade</span><span class="">Idade Média</span><span class="">Idade Moderna</span><span class="">Séc. XVIII–XIX</span><span class="">Séc. XX</span><span class="now">Séc. XXI</span></div><h2>O trabalhador perde o emprego</h2><div class="palco"><svg class="cena-svg" viewBox="0 0 1000 300" role="img" aria-label="A fábrica fecha e o trabalhador fica sem emprego; aparecem as três condições para contar como desempregado"><rect x="0" y="255" width="1000" height="45" fill="#F6F3EC"/><line x1="0" y1="255" x2="1000" y2="255" stroke="#C9D1D8" stroke-width="1.5"/><g class="fd" id="des-f"><g transform="translate(120,255) scale(0.95)"><rect x="50" y="-140" width="24" height="140" fill="#6F7880"/><circle class="smoke" style="animation-delay:0.0s" cx="62" cy="-150" r="9" fill="#C9D1D8"/><circle class="smoke" style="animation-delay:0.8s" cx="62" cy="-150" r="9" fill="#C9D1D8"/><circle class="smoke" style="animation-delay:1.6s" cx="62" cy="-150" r="9" fill="#C9D1D8"/><path d="M-70,0 L-70,-70 L-35,-95 L-35,-70 L0,-95 L0,-70 L35,-95 L35,-70 L50,-70 L50,0 Z" fill="#F6F3EC" stroke="#1E2A33" stroke-width="2.5"/><rect x="-55" y="-50" width="20" height="20" fill="#DCE8F2" stroke="#1E2A33" stroke-width="1.5"/><rect x="-20" y="-50" width="20" height="20" fill="#DCE8F2" stroke="#1E2A33" stroke-width="1.5"/><rect x="15" y="-50" width="20" height="20" fill="#DCE8F2" stroke="#1E2A33" stroke-width="1.5"/></g></g><g class="fd" id="des-b"><g transform="translate(275,255)"><g class="mv "><g transform="scale(1.4)"><g class="bob" style="animation-delay:0.0s"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#1E2A33"/><circle cx="0" cy="-42" r="10" fill="#1E2A33"/><circle cx="-3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><circle cx="3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><path class="fc f0" d="M-4,-38.5 L4,-38.5" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="-7.5" y="-68" width="15" height="17" fill="#F0A673"/><rect x="-13" y="-52" width="26" height="3.4" rx="1.5" fill="#F0A673"/></g></g></g></g></g><g class="mv" id="des-w"><g transform="translate(390,255)"><g class="mv " id="des-wf"><g transform="scale(1.4)"><g class="bob" style="animation-delay:0.0s"><path d="M-12,0 L-8,-28 Q0,-36 8,-28 L12,0 Z" fill="#A44A16"/><circle cx="0" cy="-42" r="10" fill="#A44A16"/><circle cx="-3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><circle cx="3.6" cy="-43.5" r="1.6" fill="#FFFFFF"/><path class="fc f0" d="M-4,-39.5 Q0,-35.5 4,-39.5" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="fc f1" d="M-4,-37 Q0,-41 4,-37" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="0" cy="-18" r="3.2" fill="#FFFFFF"/></g></g></g></g></g><g data-step="1"><rect x="20" y="24" width="220" height="31" rx="15.5" fill="#1E2A33"/><text x="130" y="46" font-size="17" text-anchor="middle" fill="#FFFFFF" font-weight="700">a fábrica mudou de país</text></g><g data-step="2"><circle cx="560" cy="60" r="15" fill="#556B3C"/><path d="M552,60 l6,7 l11,-13" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="588" y="67" font-size="21" text-anchor="start" fill="#1E2A33" font-weight="700">não tem trabalho remunerado</text></g><g data-step="3"><circle cx="560" cy="108" r="15" fill="#556B3C"/><path d="M552,108 l6,7 l11,-13" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="588" y="115" font-size="21" text-anchor="start" fill="#1E2A33" font-weight="700">está disponível para trabalhar</text></g><g data-step="4"><circle cx="560" cy="156" r="15" fill="#556B3C"/><path d="M552,156 l6,7 l11,-13" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="588" y="163" font-size="21" text-anchor="start" fill="#1E2A33" font-weight="700">procura trabalho ativamente</text></g></svg></div><div class="ddef mini" data-step="5"><span class="term">Desempregado<small>as três ao mesmo tempo</small></span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">sem trabalho</span></span><span class="pi" style="--i:1"><span class="op">+</span><span class="part">disponível</span></span><span class="pi" style="--i:2"><span class="op">+</span><span class="part">à procura</span></span></div></div><div class="ficha n4" data-step="6"><span class="who">Desempregado</span><div><small>Quem manda?</small><b>ninguém</b></div><div><small>O que o prende?</small><b>nada</b></div><div><small>O que recebe?</small><b>o subsídio, se tiver direito, e por tempo limitado</b></div><div><small>Pode ir-se embora?</small><b>já foi, mas não por vontade própria</b></div></div><p class="ask" data-step="7">Compara com a ficha do recoletor: também ali «ninguém manda». É a mesma coisa?</p>
@@ -1195,8 +1263,12 @@
 </section>
 <section class="slide ci i3d-slide p3d" id="s-sx-fim" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Animação: quatro paragens, quatro ideias" data-steps="0">
 <p class="kicker">Animação 3D · o caminho todo</p><h2>Quatro paragens, quatro ideias</h2>
+<div class="i3d-corpo" data-lugar="topo">
+<div class="i3d-leg">
+ <p><time>Para o teste</time>Refaz o caminho do trabalhador, da fábrica ao centro de emprego. Cada sítio lembra uma ideia.</p>
+</div>
 <div class="i3d-palco"></div>
-<div class="i3d-leg"><p><time>Para o teste</time>Toyotismo: produzir só o que é pedido. Teletrabalho: trabalhar à distância. Contrato coletivo: sindicato e associação de empregadores. Taxa de desemprego: desempregados a dividir pela população ativa, vezes 100.</p></div>
+</div>
 </section>
 <section class="slide " id="s-sx-jogo" data-lesson="6 · Do Toyotismo ao desemprego" data-title="Jogo: pronto para o teste?">
 <p class="kicker">Jogo · 8 perguntas · 20 segundos cada</p><h2>Jogo: pronto para o teste?</h2><div class="game" data-seconds="20">
@@ -1540,8 +1612,12 @@
 <script src="notes.js"></script>
 <script src="app.js"></script>
 <script src="assets/vendor/three.min.js"></script>
+<script src="../../psicologia/m4-aprendizagem/neuro-modelos.js"></script><!-- the people of the 3D pictures -->
+<script src="modelos3d.js"></script>
+<script src="modelos-tema.js"></script>
+<script src="estudio3d.js"></script>
+<script src="percurso3d.js"></script><!-- before industria3d.js, which draws its scenes -->
 <script src="industria3d.js"></script>
-<script src="percurso3d.js"></script>
 <script src="conceitos.js"></script>
 <script src="civind.js"></script>
 <script src="vapor.js"></script>

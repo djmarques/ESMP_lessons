@@ -185,9 +185,9 @@
     // Illustrative waves (not data): Kitchin 4 years, Juglar 8, Kondratieff 50.
     const X0 = 70, X1 = 980, YEARS = 100, sx = (X1 - X0) / YEARS;
     const waves = [
-      { k: 'kitchin', per: 4, amp: 0.25, col: '#DCE8F2' },
-      { k: 'juglar', per: 9, amp: 0.55, col: '#F0A673' },
-      { k: 'kondratieff', per: 50, amp: 1.1, col: '#F1CDB0' },
+      { k: 'kitchin', per: 4, amp: 0.25, col: '#5B93BB' },
+      { k: 'juglar', per: 9, amp: 0.55, col: '#CF7440' },
+      { k: 'kondratieff', per: 50, amp: 1.1, col: '#7E9358' },
     ];
     const pathOf = (f, y0, scale, x0 = X0) => {
       const k = (X1 - x0) / YEARS;
@@ -198,8 +198,8 @@
     const trend = t => 0.035 * t - 1.6;
     const total = t => trend(t) + waves.reduce((s, w) => s + w.amp * Math.sin(2 * Math.PI * t / w.per), 0) * 0.55;
     // top panel: the trend and what actually happened
-    el('path', { d: pathOf(trend, 150, 50), class: 'draw mn-linha', pathLength: 1, stroke: '#F6F3EC', 'stroke-width': 3, fill: 'none' }, svg.querySelector('[data-k="trend"]'));
-    const real = el('path', { d: pathOf(total, 150, 50), class: 'draw', pathLength: 1, stroke: '#F0A673', 'stroke-width': 4, fill: 'none' }, svg.querySelector('[data-k="real"]'));
+    el('path', { d: pathOf(trend, 150, 50), class: 'draw mn-linha', pathLength: 1, stroke: '#22384C', 'stroke-width': 3, fill: 'none' }, svg.querySelector('[data-k="trend"]'));
+    const real = el('path', { d: pathOf(total, 150, 50), class: 'draw', pathLength: 1, stroke: '#CF7440', 'stroke-width': 4, fill: 'none' }, svg.querySelector('[data-k="real"]'));
     // buttons (last build): switch each wave off and on; the orange line is the trend plus the waves that are on
     const quadro = svg.closest('.quadro');
     if (quadro) quadro.querySelectorAll('[data-onda]').forEach(b => {
@@ -356,10 +356,10 @@
     // --- the chart: four lines and, under them, a strip that names the phase ---
     const L = 110, R = 990, TOP = 8, BOT = 90, STRIP = 98;
     const SERIES = [
-      { k: 'D', t: 'Vendas', col: '#F0A673' },
-      { k: 'Y', t: 'Produção', col: '#F6F3EC' },
-      { k: 'E', t: 'Emprego', col: '#8FB8DA' },
-      { k: 'p', t: 'Preços', col: '#C7D59F' },
+      { k: 'D', t: 'Vendas', col: '#CF7440' },
+      { k: 'Y', t: 'Produção', col: '#22384C' },
+      { k: 'E', t: 'Emprego', col: '#5B93BB' },
+      { k: 'p', t: 'Preços', col: '#7E9358' },
     ];
     const yOf = v => BOT - (clamp(v, 50, 150) - 50) / 100 * (BOT - TOP);
     [50, 100, 150].forEach(v => {

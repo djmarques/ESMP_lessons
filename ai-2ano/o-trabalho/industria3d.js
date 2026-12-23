@@ -1,9 +1,13 @@
 /* ==========================================================================
-   industria3d.js — «A civilização industrial»: five 3D scenes in clay style.
-   Needs assets/vendor/three.min.js (three.js release 160, 3D drawing).
+   industria3d.js — «A civilização industrial»: five 3D scenes, and the ENGINE of all the
+   3D pictures of this theme. Light look since 22 December 2026 (see README.md).
+   Needs assets/vendor/three.min.js (three.js release 160, 3D drawing), estudio3d.js
+   (materials and light), modelos3d.js and modelos-tema.js (people, machines, buildings).
+   percurso3d.js, loaded before this file, adds the scenes of «Do Toyotismo ao desemprego»
+   through window.INDUSTRIA3D_CENAS.
 
    Scenes (one per slide, see SCENES below):
-     s-ci-vapor    a steam locomotive, cut open: fire, boiler, piston, wheels
+     s-ci-vapor    Newcomen's pump at a mine; a steam locomotive, cut open; a factory
      s-ci-motor    a four-stroke engine, cut open (and the Diesel variant)
      s-ci-dinamo   induction, one idea at a time: field lines, flux, voltage; then a turbine and a town
      s-ci-fabrica  a cotton mill by day and by night: shifts, the overlooker
@@ -17,8 +21,10 @@
      ge1…geN on the slide, and each scene reads "which build is this?"
      every frame. Everything is a function of the build (and of the sliders
      a scene offers), so going back a build simply plays it backwards.
-   - Text is HTML (captions under the picture, labels over it), never 3D,
-     so it stays sharp on a projector and is easy to edit.
+   - Text is HTML (the message above or beside the picture, labels over it), never
+     3D, so it stays sharp on a projector and is easy to edit. A label has a short arrow
+     to its thing; S.liga() draws the arrow from a definition in the message to its thing.
+   - The pieces stand on the page itself: no board, no frame, only a soft shadow.
    - The camera frames a box per build (fitBox), so the picture adapts to
      any screen, from the projector to a phone held upright.
    If WebGL is not available, the captions still tell the story.
@@ -41,19 +47,29 @@
   const canvas = renderer.domElement;
   const layer = document.createElement('div');           // HTML labels over the picture
   layer.className = 'i3d-camada';
+  // the arrows: from each label to its thing, and from the definition in the message to the picture
+  const NS = 'http://www.w3.org/2000/svg';
+  const arrows = document.createElementNS(NS, 'svg');
+  arrows.setAttribute('class', 'i3d-setas'); arrows.setAttribute('aria-hidden', 'true');
+  arrows.innerHTML = '<defs><marker id="i3d-ponta" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0 0 L13 6.5 L0 13 Z"/></marker><marker id="i3d-ponta-def" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M0 0 L18 9 L0 18 Z"/></marker></defs>';
   const camera = new T.PerspectiveCamera(28, 1.6, 0.1, 400);
 
-  /* ---------- Colours: the deck's palette, plus a few materials ---------- */
+  /* ---------- Colours (pastels; navy and iron only for details) and materials ---------- */
+  const E = window.ESTUDIO3D(T, renderer, new T.Scene());   // materials, light and models, shared by all the scenes
+  const { MAT, rbox, casa, arvore, ball } = E.H, P = E.props;
   const C = {
-    navy: 0x1E2A33, orange: 0xA44A16, apricot: 0xF0A673, cream: 0xF6F3EC, peach: 0xF1CDB0,
-    blue: 0x2F6E9E, blueL: 0xDCE8F2, green: 0x556B3C, greenL: 0xE9EEE2, grey: 0x6F7880, line: 0xC9D1D8,
-    brick: 0x9C5A3C, brickD: 0x7A4430, steel: 0x8C959D, iron: 0x3B434A, copper: 0xB87333, coal: 0x262626,
-    water: 0x5B8DB8, dirty: 0x6E5A36, grass: 0xC9D3B4, sand: 0xE4DCCB, slab: 0xE9E3D6,
+    navy: 0x2F475D, orange: 0xDB9068, apricot: 0xF0B489, cream: 0xF7F1E4, peach: 0xF3D3BC,
+    blue: 0x86AED0, blueL: 0xDCE8F2, green: 0x97BF92, greenL: 0xE9EEE2, grey: 0xAEB6BB, line: 0xD9DEE2,
+    brick: 0xD9A48C, brickD: 0xC98F76, steel: 0xC3CCD2, iron: 0x59646D, copper: 0xD08C5E, coal: 0x3A3D40,
+    water: 0x8FC4E2, dirty: 0x9A8256,
   };
   const hex = c => '#' + c.toString(16).padStart(6, '0');
+  const METAL = { [C.iron]: 0.6, [C.steel]: 0.65, [C.copper]: 0.7 };
 
   /* ---------- Building blocks ---------- */
-  const clay = (color, extra) => new T.MeshStandardMaterial(Object.assign({ color, roughness: 0.82, metalness: 0 }, extra));
+  /** Painted wood or plaster; iron, steel and copper look like metal. */
+  const clay = (color, extra) => METAL[color] ? new T.MeshStandardMaterial(Object.assign({ color, roughness: 0.38, metalness: METAL[color], envMapIntensity: 1 }, extra))
+    : new T.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 0.7 }, extra));
   const glass = (color, opacity) => new T.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.1, transparent: true, opacity, depthWrite: false, side: T.DoubleSide });
   const glow = (color, intensity = 1) => new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity, roughness: 0.6 });
   function mesh(geometry, material, x = 0, y = 0, z = 0) {
@@ -62,7 +78,14 @@
     m.castShadow = m.receiveShadow = !material.transparent;
     return m;
   }
-  const box = (w, h, d, color, x, y, z) => mesh(new T.BoxGeometry(w, h, d), typeof color === 'number' ? clay(color) : color, x, y, z);
+  const edges = {};
+  /** A box with softly rounded edges (they catch the light), centred on its middle. */
+  function softBox(w, h, d) {
+    const key = [w, h, d].join();
+    if (!edges[key]) edges[key] = Math.min(w, h, d) < 0.05 ? new T.BoxGeometry(w, h, d) : rbox(w, h, d, MAT.cal, 0, 0, 0, Math.min(0.04, Math.min(w, h, d) * 0.2)).geometry.clone().translate(0, -h / 2, 0);
+    return edges[key];
+  }
+  const box = (w, h, d, color, x, y, z) => mesh(softBox(w, h, d), typeof color === 'number' ? clay(color) : color, x, y, z);
   const group = (...kids) => { const g = new T.Group(); kids.forEach(k => g.add(k)); return g; };
   /** Cylinder along y (rotate it for other axes). */
   const cyl = (r, h, color, x, y, z, seg = 28) => mesh(new T.CylinderGeometry(r, r, h, seg), typeof color === 'number' ? clay(color) : color, x, y, z);
@@ -76,33 +99,23 @@
   const unitRod = (r, color) => mesh(new T.CylinderGeometry(r, r, 1, 10), typeof color === 'number' ? clay(color, { roughness: 0.5, metalness: 0.4 }) : color);
   const tube = (points, r, color) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p)), false, 'catmullrom', 0.05), 48, r, 10, false), typeof color === 'number' ? clay(color, { roughness: 0.5, metalness: 0.3 }) : color);
 
-  /** A game pawn about 1 unit tall. kind: homem | mulher | crianca | capataz. */
-  const PAWN = [[0, 0], [0.44, 0], [0.46, 0.09], [0.31, 0.18], [0.2, 0.52], [0.16, 0.8], [0.28, 0.86], [0.28, 0.93], [0.14, 0.97]];
-  const SKIRT = [[0, 0], [0.52, 0], [0.5, 0.1], [0.3, 0.45], [0.2, 0.58], [0.16, 0.8], [0.28, 0.86], [0.28, 0.93], [0.14, 0.97]];
-  const pawnGeo = new T.LatheGeometry(PAWN.map(([x, y]) => new T.Vector2(x, y)), 24);
-  const skirtGeo = new T.LatheGeometry(SKIRT.map(([x, y]) => new T.Vector2(x, y)), 24);
-  const headGeo = new T.SphereGeometry(0.27, 18, 14);
-  function pawn(color, size = 0.8) {
-    const m = clay(color, { roughness: 0.55 });
-    const body = mesh(pawnGeo, m), skirt = mesh(skirtGeo, m), head = mesh(headGeo, m, 0, 1.16, 0);
-    skirt.visible = false;
-    const hat = group(cyl(0.2, 0.36, C.navy, 0, 1.52, 0, 16), cyl(0.33, 0.04, C.navy, 0, 1.36, 0, 16));
-    hat.visible = false;
-    const inner = group(body, skirt, head, hat);
-    inner.scale.setScalar(size);
-    const g = group(inner);
-    g.userData = { inner, body, skirt, head, hat, mat: m, size, kind: 'homem', base: color };
-    return g;
+  /** A person, in one piece. kind: homem | mulher | crianca | capataz. `size` 0.42 gives a man 0.86 tall. */
+  const ROUPA = {
+    homem: [{ n: 0, camisola: 0xDB9068 }, { n: 1, camisola: 0x97BF92 }, { n: 3, camisola: 0xEBCB7C }],
+    mulher: [{ n: 2, camisola: 0xB39FD2, saia: true, longo: true, touca: true }, { n: 4, camisola: 0x9FCBE0, saia: true, touca: true }],
+    crianca: [{ n: 2, camisola: 0xEBCB7C }, { n: 0, camisola: 0xDC9189, saia: true, longo: true }],
+    capataz: [{ n: 4, casaco: true, cartola: true }],
+  };
+  function person(size = 0.8, n = 0, pose = 'pe') {
+    const g = group(); g.userData = { size, n, pose, kinds: {}, kind: '' };
+    setKind(g, 'homem'); return g;
   }
   function setKind(p, kind) {
     const u = p.userData;
     if (u.kind === kind) return;
-    u.kind = kind;
-    u.body.visible = kind !== 'mulher';
-    u.skirt.visible = kind === 'mulher';
-    u.hat.visible = kind === 'capataz';
-    u.mat.color.setHex(kind === 'mulher' ? C.apricot : kind === 'crianca' ? 0xE8B98F : kind === 'capataz' ? C.navy : u.base);
-    u.inner.scale.setScalar(u.size * (kind === 'crianca' ? 0.66 : 1));
+    if (u.kinds[u.kind]) u.kinds[u.kind].visible = false;
+    if (!u.kinds[kind]) { const o = ROUPA[kind][u.n % ROUPA[kind].length], f = P.figurante(o, u.pose); f.scale.setScalar(u.size * 0.8 * (kind === 'crianca' ? 0.68 : 1)); u.kinds[kind] = f; p.add(f); }
+    u.kinds[kind].visible = true; u.kind = kind;
   }
   /** A small label texture (letters on magnets, clock face). */
   function textTexture(text, bg, fg, w = 128, h = 128, font = 'bold 92px Carlito, Calibri, sans-serif') {
@@ -143,18 +156,20 @@
   const toward = (v, goal, speed, dt) => (Math.abs(goal - v) <= speed * dt ? goal : v + Math.sign(goal - v) * speed * dt);
   const ease = (v, goal, dt, k = 3) => v + (goal - v) * (1 - Math.exp(-dt * k));
 
-  /** Standard lights for a scene: sky, a warm sun with soft shadows. */
-  function lights(scene, span = 14) {
-    const hemi = new T.HemisphereLight(0xffffff, 0xb8b0a0, 1.9);
-    const sun = new T.DirectionalLight(0xfff0dc, 2.2);
+  /** Light of a scene: a white room (reflections), a warm sun with soft shadows, and the page at height y, which only receives shadows. */
+  function lights(scene, span = 14, y = 0) {
+    const hemi = new T.HemisphereLight(0xffffff, 0xd8cdbb, 0.45);
+    const sun = new T.DirectionalLight(0xfff0dc, 2.3);
     sun.position.set(-8, 16, 10);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 1, far: 60 });
-    sun.shadow.bias = -0.0006;
-    sun.shadow.radius = 4;
-    scene.add(hemi, sun, sun.target);
-    return { hemi, sun };
+    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
+    sun.shadow.radius = 5;
+    scene.environment = E.luz();
+    const page = E.chao.clone(); page.visible = true; page.position.y = y;
+    scene.add(hemi, sun, sun.target, page);
+    return { hemi, sun, page };
   }
 
   /* ---------- Sounds (synthesised with the Web Audio API; no files) ----------
@@ -230,22 +245,21 @@
     build(S) {
       const sc = S.scene;
       lights(sc, 16);
-      sc.add(box(44, 0.2, 12, C.grass, 4, -0.1, 0));
       const RZ = 0.85, WY = 0.8, WR = 0.72, CR = 0.32, ROD = 1.6;
       S.k = { RZ, WY, WR, CR, ROD, W1: -1.2, W2: 0.4 };
       // track: two rails and sleepers that slide when the train moves
-      for (const z of [-RZ, RZ]) sc.add(box(25, 0.08, 0.08, C.iron, -5.5, 0.12, z));
+      for (const z of [-RZ, RZ]) sc.add(box(27, 0.08, 0.08, C.iron, -5.5, 0.12, z));
       S.sleepers = [];
-      for (let i = 0; i < 26; i++) { const s = box(0.22, 0.06, 2.2, 0x7A5C3E, -16 + i * 0.9, 0.05, 0); sc.add(s); S.sleepers.push(s); }
-      // scenery posts that slide past (they show that the train is moving)
+      for (let i = 0; i < 26; i++) { const s = box(0.22, 0.06, 2.2, 0xA88460, -16 + i * 0.9, 0.05, 0); sc.add(s); S.sleepers.push(s); }
+      // trees that slide past (they show that the train is moving)
       S.posts = [];
-      for (let i = 0; i < 5; i++) { const p = group(cyl(0.06, 1.8, C.grey, 0, 0.9, 0, 8), box(0.5, 0.08, 0.08, C.grey, 0, 1.75, 0)); p.position.set(-14 + i * 4.6, 0, -2.6); sc.add(p); S.posts.push(p); }
+      for (let i = 0; i < 5; i++) { const p = arvore(-14 + i * 4.6, -3.4, 4.2 + (i % 2));  sc.add(p); S.posts.push(p); }
       const loco = new T.Group(); sc.add(loco); S.loco = loco;
       // boiler (cut open: a see-through shell with water and steam inside)
       const BX0 = -1.6, BX1 = 3.0, BY = 1.75, BR = 0.75;
       const shell = mesh(new T.CylinderGeometry(BR, BR, BX1 - BX0, 36, 1, true), glass(C.steel, 0.22), (BX0 + BX1) / 2, BY, 0);
       shell.rotation.z = Math.PI / 2; loco.add(shell);
-      const backShell = mesh(new T.CylinderGeometry(BR + 0.01, BR + 0.01, BX1 - BX0, 36, 1, true, Math.PI / 2, Math.PI), clay(0x4B555D, { side: T.BackSide }), (BX0 + BX1) / 2, BY, 0);
+      const backShell = mesh(new T.CylinderGeometry(BR + 0.01, BR + 0.01, BX1 - BX0, 36, 1, true, Math.PI / 2, Math.PI), clay(0x8B969E, { side: T.BackSide }), (BX0 + BX1) / 2, BY, 0);
       backShell.rotation.z = Math.PI / 2; backShell.rotation.y = 0; loco.add(backShell);
       const water = mesh(new T.CylinderGeometry(BR - 0.04, BR - 0.04, BX1 - BX0 - 0.1, 36, 1, false, Math.PI, Math.PI), glass(C.water, 0.75), (BX0 + BX1) / 2, BY, 0);
       water.rotation.z = Math.PI / 2; loco.add(water); S.water = water;
@@ -261,7 +275,7 @@
       S.fireLight = new T.PointLight(0xff7a2a, 0, 6, 1.5); S.fireLight.position.set(-2.15, 1.2, 0.3); loco.add(S.fireLight);
       // cab and tender
       loco.add(box(1.4, 0.12, 1.8, C.navy, -3.3, 2.75, 0), box(0.1, 1.2, 1.7, C.orange, -2.65, 2.1, 0), box(1.4, 0.9, 0.1, C.orange, -3.3, 1.75, -0.85), box(1.4, 0.12, 1.8, C.iron, -3.3, 1.0, 0));
-      const driver = pawn(C.apricot, 0.75); driver.position.set(-3.3, 1.06, 0.2); loco.add(driver); S.driver = driver;
+      const driver = P.figurante({ n: 1, camisola: 0x86AED0 }, 'trabalha'); driver.scale.setScalar(0.62); driver.position.set(-3.3, 1.06, 0.2); loco.add(driver); S.driver = driver;
       loco.add(box(2.3, 0.9, 1.6, C.orange, -5.3, 1.25, 0), box(2.3, 0.12, 1.7, C.iron, -5.3, 0.78, 0));
       for (let i = 0; i < 12; i++) loco.add(mesh(new T.IcosahedronGeometry(0.18, 0), clay(C.coal, { flatShading: true }), -6.2 + (i % 4) * 0.55, 1.78, -0.45 + Math.floor(i / 4) * 0.45));
       loco.add(box(7.4, 0.18, 1.3, C.iron, -1.2, 0.95, 0));             // frame
@@ -298,7 +312,8 @@
       S.seeds = Array.from({ length: 60 }, () => [rnd(), rnd(), rnd()]);
       // the same engine in a factory (last build): a flywheel and a belt to three machines
       const fx = 12;
-      sc.add(box(12.5, 0.1, 5, C.slab, fx + 3.6, 0.03, 0), box(12.5, 4.6, 0.25, C.brick, fx + 3.6, 2.3, -2.4));
+      sc.add(box(12.5, 4.6, 0.25, C.brick, fx + 3.6, 2.3, -2.4));
+      for (let k = 0; k < 5; k++) sc.add(box(1.1, 1.4, 0.06, MAT.vidro, fx - 0.8 + k * 2.2, 2.9, -2.26));
       S.fly = new T.Group(); S.fly.position.set(fx, 1.6, 0);
       const flyDisc = mesh(new T.TorusGeometry(1.2, 0.12, 12, 40), clay(C.iron, { metalness: 0.4, roughness: 0.4 })); S.fly.add(flyDisc);
       for (let k = 0; k < 6; k++) { const s = box(0.08, 2.3, 0.08, C.iron); s.rotation.z = k * Math.PI / 6; S.fly.add(s); }
@@ -309,33 +324,70 @@
       S.mach = [];
       for (let k = 0; k < 3; k++) {
         const mx = fx + 2.6 + k * 2.2;
-        sc.add(box(1.5, 0.9, 0.9, C.blue, mx, 0.45, 0), unitRodAt(0.03, C.navy, [mx, 3.6, 0], [mx, 0.95, 0]));
-        const sp = cyl(0.18, 1.2, C.cream, mx, 1.05, 0, 14); sp.rotation.z = Math.PI / 2; sc.add(sp); S.mach.push(sp);
+        const m = P.fiar(); m.scale.setScalar(1.45); m.position.set(mx, 0, 0); sc.add(m, unitRodAt(0.03, C.navy, [mx - 0.6, 3.6, 0], [mx - 0.6, 1.15, 0]));
+        const q = P.figurante(ROUPA.mulher[k % 2], 'trabalha'); q.scale.setScalar(0.72); q.position.set(mx + 0.2, 0, 1.0); q.rotation.y = Math.PI / 2; sc.add(q);
+        S.mach.push(m.userData.rolo);
       }
       function unitRodAt(r, c, a, b) { const m = unitRod(r, c); rodBetween(m, new T.Vector3(...a), new T.Vector3(...b)); return m; }
       S.theta = 0; S.speed = 0; S.travel = 0; S.boil = 0; S.heat = 0;
+      // 1712: Newcomen's engine pumps the water out of a coal mine (build 0). A beam: piston on one side, pump on the other
+      const nx = -40, N = new T.Group(); N.position.x = nx; sc.add(N); S.newc = {};
+      N.add(box(1.0, 3.5, 1.5, C.brick, 0, 1.75, -0.2), box(1.2, 0.14, 1.7, C.brickD, 0, 3.55, -0.2));
+      const beam = group(box(5.2, 0.34, 0.3, MAT.nogueira, 0, 0, 0), box(0.24, 0.8, 0.34, MAT.nogueira, -2.6, -0.05, 0), box(0.24, 0.8, 0.34, MAT.nogueira, 2.6, -0.05, 0), (() => { const e = cyl(0.12, 0.9, C.iron, 0, 0, 0, 16); e.rotation.x = Math.PI / 2; return e; })());
+      beam.position.set(0, 3.95, 0); N.add(beam);
+      const boil = mesh(new T.SphereGeometry(0.85, 36, 24), clay(C.copper), -2.6, 0.95, 0); boil.scale.y = 0.72;   // the copper boiler over its fire
+      N.add(boil, box(1.9, 0.5, 1.7, C.brickD, -2.6, 0.25, 0), box(0.7, 0.34, 0.06, C.coal, -2.6, 0.24, 0.86));
+      N.add(mesh(new T.CylinderGeometry(0.36, 0.36, 1.3, 32, 1, true), glass(C.steel, 0.3), -2.6, 2.2, 0));
+      for (const y of [1.56, 2.85]) { const o = mesh(new T.TorusGeometry(0.37, 0.04, 8, 32), clay(C.iron), -2.6, y, 0); o.rotation.x = Math.PI / 2; N.add(o); }
+      const pist = cyl(0.33, 0.14, C.copper, -2.6, 2, 0), chainA = unitRod(0.035, C.iron), chainB = unitRod(0.035, C.iron); N.add(pist, chainA, chainB);
+      // the mine shaft: a round stone mouth, the pump pipe, and the water that comes out into a trough
+      const mouth = mesh(new T.TorusGeometry(0.72, 0.17, 12, 36), MAT.pedra, 2.6, 0.14, 0); mouth.rotation.x = Math.PI / 2;
+      const hole = mesh(new T.CircleGeometry(0.72, 36), new T.MeshBasicMaterial({ color: 0x4A4E52 }), 2.6, 0.03, 0); hole.rotation.x = -Math.PI / 2; hole.castShadow = false;
+      const spout = cyl(0.11, 1.0, C.iron, 3.15, 1.35, 0, 18); spout.rotation.z = Math.PI / 2;
+      N.add(mouth, hole, cyl(0.2, 1.75, C.iron, 2.6, 0.88, 0, 20), spout, box(1.9, 0.12, 0.9, MAT.nogueira, 4.5, 0.06, 0), box(1.9, 0.42, 0.08, MAT.nogueira, 4.5, 0.27, 0.42), box(1.9, 0.42, 0.08, MAT.nogueira, 4.5, 0.27, -0.42), box(0.08, 0.42, 0.9, MAT.nogueira, 5.42, 0.27, 0), box(1.8, 0.05, 0.8, E.H.laca(C.water, { roughness: 0.1 }), 4.5, 0.36, 0));
+      const miner = P.figurante({ n: 1, camisola: 0xC9A071, capacete: true }, 'pe'); miner.scale.setScalar(0.68); miner.position.set(4.4, 0, 1.5); miner.rotation.y = 2.2; N.add(miner);
+      for (let i = 0; i < 14; i++) N.add(mesh(new T.IcosahedronGeometry(0.15 + (i % 3) * 0.03, 0), clay(C.coal, { flatShading: true }), -4.7 + (i % 5) * 0.27, 0.12 + (i > 8 ? 0.2 : 0), 0.1 + Math.floor(i / 5) * 0.28));
+      Object.assign(S.newc, { nx, beam, pist, chainA, chainB, fire: glow(0xFF8A3A, 1), water: swarm(sc, 40, 0xA8D4EC, 0.075, { roughness: 0.15 }) });
+      N.add(mesh(new T.SphereGeometry(0.2, 14, 10), S.newc.fire, -2.6, 0.24, 0.8));
+      S.label('Caldeira: a água ferve', 'i3d-nota', [nx - 3.35, 1.1, 0.3], 0, st => st === 0, { em: [nx - 4.6, 1.9, 0.3] });
+      S.label('Cilindro e pistão', 'i3d-nota i3d-forte', [nx - 2.95, 2.4, 0.2], 0, st => st === 0, { em: [nx - 4.6, 3.0, 0.2] });
+      S.label('Balancim', 'i3d-nota', [nx, 4.2, 0.2], 0, st => st === 0);
+      S.label('Bomba', 'i3d-nota', [nx + 2.7, 2.2, 0], 0, st => st === 0, { em: [nx + 4.0, 3.2, 0] });
+      S.label('Água tirada da mina', 'i3d-nota i3d-forte', [nx + 3.95, 1.1, 0], 0, st => st === 0, { em: [nx + 4.9, 2.3, 0] });
       // labels
-      S.label('Fornalha: arde o carvão', 'i3d-nota', [-2.15, 2.4, 0.7], 0, st => st >= 1 && st <= 4);
-      S.label('Caldeira: a água ferve', 'i3d-nota', [0.2, BY + BR + 0.25, 0.4], 0, st => st >= 2 && st <= 4);
+      S.label('Fornalha: arde o carvão', 'i3d-nota', [-2.15, 2.4, 0.7], 0, st => st >= 1 && st <= 3);
+      S.label('Caldeira: a água ferve', 'i3d-nota', [-0.3, BY + BR + 0.05, 0.4], 0, st => st >= 2 && st <= 3);
       S.label('Vapor sob pressão', 'i3d-nota', [1.6, BY + BR + 0.35, 0.6], 0, st => st >= 2 && st <= 3);
-      S.label('Cilindro e pistão', 'i3d-nota i3d-forte', [2.6, CY + 0.55, CZ + 0.2], 0, st => st === 3);
+      S.label('Cilindro e pistão', 'i3d-nota i3d-forte', [2.75, CY + 0.35, CZ + 0.2], 0, st => st === 3, { em: [3.75, CY + 1.35, CZ + 0.2] });
       S.label('Biela', 'i3d-nota', S.conRod, 0.2, st => st === 3);
-      S.label('Roda', 'i3d-nota', [S.k.W2, WY - WR - 0.15, RZ + 0.2], 0, st => st === 3);
+      S.label('Roda', 'i3d-nota', [S.k.W2, WY - WR + 0.02, RZ + 0.2], 0, st => st === 3, { baixo: true });
       S.label('Chaminé', 'i3d-nota', [2.6, BY + BR + 1.1, 0], 0, st => st === 4);
-      S.label('Máquina a vapor fixa', 'i3d-nota i3d-forte', [fx - 1.2, 3.2, 0.5], 0, st => st >= 5);
+      S.label('Máquina a vapor fixa', 'i3d-nota i3d-forte', [fx - 2.2, 2.15, 0], 0, st => st >= 5, { em: [fx - 2.4, 3.3, 0] });
       S.label('Veio e correias', 'i3d-nota', [fx + 4, 4.0, 0], 0, st => st >= 5);
-      S.label('Máquinas de fiar', 'i3d-nota', [fx + 4.8, 1.7, 0.4], 0, st => st >= 5);
+      S.label('Máquinas de fiar', 'i3d-nota', [fx + 5.9, 1.55, 0.2], 0, st => st >= 5, { em: [fx + 5.9, 2.3, 0.2] });
     },
     cam(step) {
-      if (step === 0) return { box: [-7, 0, -1.5, 3.6, 3.2, 1.5], dir: [0.25, 0.32, 1] };
+      if (step === 0) return { box: [-45.4, 0, -1.2, -34, 4.7, 1.6], dir: [0.12, 0.24, 1], corte: 'mina' };
       if (step === 1) return { box: [-3.4, 0.4, -1, -0.8, 3.0, 1.2], dir: [0.15, 0.25, 1] };
       if (step === 2) return { box: [-2.8, 0.6, -1, 3.4, 3.4, 1.2], dir: [0.1, 0.3, 1] };
       if (step === 3) return { box: [-2.2, -0.1, -0.6, 3.4, 3.0, 1.4], dir: [0.12, 0.18, 1] };
-      if (step === 4) return { box: [-7.2, 0, -1.5, 3.8, 4.4, 1.5], dir: [0.3, 0.3, 1] };
-      return { box: [9, 0, -1.5, 19.8, 4.4, 1.5], dir: [-0.1, 0.3, 1] };
+      if (step === 4) return { box: [-7.2, 0, -1.5, 3.8, 5.0, 1.5], dir: [0.3, 0.3, 1] };
+      return { box: [9, 0, -1.5, 19.8, 4.4, 1.5], dir: [-0.1, 0.3, 1], corte: 'fabrica' };
     },
     frame(S, dt, t, step) {
       const k = S.k;
+      // Newcomen: the beam rocks, the pump lifts, water comes out on each stroke of the pump
+      const n = S.newc, sw = Math.sin(t * 1.5) * 0.13;
+      if (step === 0) {
+        n.beam.rotation.z = sw; const yA = 3.95 - Math.sin(sw) * 2.6, yB = 3.95 + Math.sin(sw) * 2.6;
+        n.pist.position.y = yA - 1.75; rodBetween(n.chainA, new T.Vector3(-2.6, yA - 1.7, 0), new T.Vector3(-2.6, yA - 0.3, 0)); rodBetween(n.chainB, new T.Vector3(2.6, yB - 2.4, 0), new T.Vector3(2.6, yB - 0.3, 0));
+        n.fire.emissiveIntensity = 1 + Math.sin(t * 9) * 0.3;
+      }
+      for (let i = 0; i < n.water.n; i++) {
+        const ph = (t * 1.3 + i / n.water.n) % 1, out = step === 0 && Math.cos((t - ph * 0.7) * 1.5) > -0.2;
+        if (!out) n.water.hide(i); else n.water.set(i, n.nx + 3.65 + ph * 0.55, 1.33 - ph * ph * 0.95, (S.seeds[i][1] - 0.5) * 0.14, 1);
+      }
+      n.water.done();
       S.heat = ease(S.heat, step >= 1 ? 1 : 0, dt, 1.5);
       S.boil = ease(S.boil, step >= 2 ? 1 : 0, dt, 1.2);
       const targetSpeed = step >= 3 ? (step === 3 ? 1.1 : step === 4 ? 4.2 : 3) : 0;   // radians per second
@@ -418,14 +470,13 @@
     bg: 'dia',
     build(S) {
       const sc = S.scene;
-      lights(sc, 8);
+      lights(sc, 8, -1.55);
       const R = 1, CR = 0.9, ROD = 2.6, HEAD = 4.3;
       S.k = { R, CR, ROD, HEAD };
-      sc.add(box(9, 0.2, 6, C.slab, 0, -1.6, 0));
       // crankcase (see-through) and cylinder walls (see-through)
       sc.add(mesh(new T.BoxGeometry(3.2, 2.6, 2.2), glass(C.grey, 0.12), 0, -0.3, 0));
       const walls = mesh(new T.CylinderGeometry(R + 0.04, R + 0.04, 2.8, 40, 1, true), glass(C.steel, 0.2), 0, HEAD - 1.4, 0); sc.add(walls);
-      const backWall = mesh(new T.CylinderGeometry(R + 0.06, R + 0.06, 2.8, 40, 1, true, Math.PI / 2, Math.PI), clay(0x5B656D, { side: T.BackSide }), 0, HEAD - 1.4, 0); sc.add(backWall);
+      const backWall = mesh(new T.CylinderGeometry(R + 0.06, R + 0.06, 2.8, 40, 1, true, Math.PI / 2, Math.PI), clay(0x98A3AA, { side: T.BackSide }), 0, HEAD - 1.4, 0); sc.add(backWall);
       for (const y of [HEAD - 2.8, HEAD]) { const r = mesh(new T.TorusGeometry(R + 0.05, 0.05, 8, 40), clay(C.iron, { metalness: 0.4 }), 0, y, 0); r.rotation.x = Math.PI / 2; sc.add(r); }
       sc.add(box(2.6, 0.6, 2.2, C.iron, 0, HEAD + 0.3, 0));
       // ports, valves, spark plug
@@ -456,12 +507,14 @@
       S.gas = swarm(sc, 90, C.blue, 0.06, { emissive: 0x000000 });
       S.seeds = Array.from({ length: 90 }, () => [rnd() * Math.PI * 2, Math.sqrt(rnd()) * 0.86, rnd(), rnd()]);
       S.phi = 0; S.diesel = false;
+      S.benz = P.benz(); S.benz.scale.setScalar(2.1); S.benz.position.set(5.6, -1.55, 0.3); S.benz.rotation.y = -0.35; sc.add(S.benz);
+      S.label('Benz, 1886: o motor vai atrás do banco', 'i3d-nota i3d-forte', [5.4, 1.3, 0.3], 0, st => st === 0);
       S.label('Válvula de admissão', 'i3d-nota', [-1.6, HEAD + 1.3, 0], 0, st => st >= 1);
       S.label('Válvula de escape', 'i3d-nota', [1.6, HEAD + 1.3, 0], 0, st => st >= 1);
       S.plugLabel = S.label('Vela: faz a faísca', 'i3d-nota i3d-forte', [0, HEAD + 0.9, 0.3], 0, st => st >= 2);
-      S.label('Pistão', 'i3d-nota', S.piston, 0.9, st => st >= 0);
-      S.label('Biela', 'i3d-nota', S.rod, 0.0, st => st >= 1);
-      S.label('Cambota: o vaivém vira rotação', 'i3d-nota', [1.4, -1.2, 0.9], 0, st => st >= 4);
+      S.label('Pistão', 'i3d-nota i3d-forte', S.piston, 0.1, st => st >= 0, { lado: -1 });
+      S.label('Biela', 'i3d-nota', S.rod, 0.0, st => st >= 1, { lado: 1 });
+      S.label('Cambota: o vaivém vira rotação', 'i3d-nota', [0.7, -0.6, 0.9], 0, st => st >= 4, { baixo: true });
     },
     controls: [
       { type: 'slider', key: 'rpm', label: 'Rapidez do motor', min: 20, max: 300, step: 10, value: 60, from: 5, fmt: v => v + ' rotações por minuto' },
@@ -469,6 +522,7 @@
     ],
     cam(step) {
       if (step >= 5) return { box: [-2.8, -1.4, -2.2, 2.8, 6.5, 1.2], dir: [0.45, 0.2, 1] };
+      if (step === 0) return { box: [-2.2, -1.5, -1.2, 8.0, 6.2, 1.2], dir: [0.2, 0.18, 1] };
       return { box: [-2.8, -1.4, -1.2, 2.8, 6.5, 1.2], dir: [0.35, 0.18, 1] };
     },
     frame(S, dt, t, step) {
@@ -567,7 +621,6 @@
     build(S) {
       const sc = S.scene;
       lights(sc, 12);
-      sc.add(box(24, 0.2, 8, C.slab, 3, -0.1, 0));
       const CY = 1.8;
       S.CY = CY;
       // the magnet: a C shape with the north pole above and the south pole below
@@ -624,12 +677,11 @@
       S.windows = [];
       for (let i = 0; i < 6; i++) {
         const x = 7.5 + (i % 3) * 2.2, z = -1.4 + Math.floor(i / 3) * 2.6;
-        sc.add(box(1.4, 1.1, 1.2, C.cream, x, 0.55, z));
-        const roof = mesh(new T.ConeGeometry(1.05, 0.7, 4), clay(C.orange), x, 1.45, z); roof.rotation.y = Math.PI / 4; sc.add(roof);
+        sc.add(box(1.4, 1.1, 1.2, C.cream, x, 0.55, z), E.H.telhado(1.7, 0.75, 1.4, MAT.telhado, x, 1.1, z));
         const w = mesh(new T.PlaneGeometry(0.4, 0.4), new T.MeshStandardMaterial({ color: 0x3B434A, emissive: 0xFFC860, emissiveIntensity: 0 }), x, 0.6, z + 0.61); sc.add(w); S.windows.push(w);
       }
       sc.add(tube([[4.9, 0.1, -0.4], [6.2, 0.1, -0.4], [6.4, 1.6, 0], [12.4, 1.6, 0]], 0.03, C.coal));
-      for (const x of [6.4, 9.4, 12.4]) sc.add(cyl(0.05, 1.6, 0x7A5C3E, x, 0.8, 0, 8));
+      for (const x of [6.4, 9.4, 12.4]) sc.add(cyl(0.05, 1.6, 0xA88460, x, 0.8, 0, 8));
       S.angle = 0; S.omega = 0; S.rate = 0; S.Vabs = 0; S.Vnow = 0; S.hist = []; S.clock = 0; S.manual = true;
       // the board next to the picture: traces of the oscilloscope and live numbers
       S.ui = {
@@ -763,11 +815,10 @@
     build(S) {
       const sc = S.scene;
       const L = lights(sc, 18); S.L = L;
-      S.bgDay = new T.Color(0xEFF3F6); S.bgNight = new T.Color(0x1B2631);
-      sc.add(box(30, 0.2, 14, C.sand, 1, -0.1, 1));
+      S.sky = new T.Color(0xB4BEDA);         // night: a soft lilac blue, never dark
       // canal (the coal arrives by boat)
-      sc.add(mesh(new T.BoxGeometry(30, 0.06, 1.8), clay(C.water, { roughness: 0.3 }), 1, 0.02, 4.4));
-      const barge = group(box(2.6, 0.35, 1.0, 0x6B4A2E, 0, 0.2, 0));
+      sc.add(mesh(new T.BoxGeometry(46, 0.05, 1.7), clay(C.water, { roughness: 0.12, clearcoat: 1 }), 1, 0.0, 4.5), box(46, 0.12, 0.16, MAT.pedra, 1, 0.05, 3.6), box(46, 0.12, 0.16, MAT.pedra, 1, 0.05, 5.4));
+      const barge = group(box(2.6, 0.35, 1.0, 0xB08A64, 0, 0.2, 0));
       for (let i = 0; i < 6; i++) barge.add(mesh(new T.IcosahedronGeometry(0.2, 0), clay(C.coal, { flatShading: true }), -0.9 + i * 0.36, 0.48, (i % 2) * 0.2 - 0.1));
       barge.position.set(-6.5, 0, 4.4); sc.add(barge);
       const FL = [0.2, 1.7, 3.2], X0 = -3, X1 = 7;
@@ -777,7 +828,7 @@
       sc.add(box(0.25, 4.7, 1.7, C.brick, X1 + 0.12, 2.35, -0.75), box(0.25, 4.7, 0.5, C.brick, X1 + 0.12, 2.35, 1.35));
       S.winMat = new T.MeshStandardMaterial({ color: 0x8FA7B8, emissive: 0xFFC060, emissiveIntensity: 0, roughness: 0.4 });
       for (const y of FL) for (let x = X0 + 0.7; x < X1; x += 1.3) sc.add(mesh(new T.PlaneGeometry(0.6, 0.8), S.winMat, x, y + 0.75, -1.46));
-      for (const y of FL) sc.add(box(X1 - X0, 0.12, 3.2, 0xCBBFA8, (X0 + X1) / 2, y - 0.06, 0));
+      for (const y of FL) sc.add(box(X1 - X0, 0.12, 3.2, 0xE6D8BF, (X0 + X1) / 2, y - 0.06, 0));
       sc.add(box(X1 - X0 + 0.3, 0.2, 3.4, C.navy, (X0 + X1) / 2, 4.75, 0));
       for (const y of FL) for (let x = X0 + 1.25; x < X1; x += 2.5) sc.add(cyl(0.05, 1.38, C.iron, x, y + 0.69, 1.45, 8));
       // external stair on the right
@@ -807,8 +858,8 @@
       S.machines = [];
       const addMachine = (x, f, extra) => {
         const y = FL[f];
-        const g = group(box(1.3, 0.55, 0.6, C.blue, 0, 0.28, 0), box(1.3, 0.06, 0.66, C.navy, 0, 0.58, 0));
-        const roll = cyl(0.12, 1.2, C.cream, 0, 0.72, 0, 12); roll.rotation.z = Math.PI / 2; g.add(roll);
+        const f0 = P.fiar(), roll = f0.userData.rolo; f0.scale.set(1, 0.78, 1);
+        const g = group(f0);
         const belt = unitRod(0.02, C.navy); g.add(belt);
         rodBetween(belt, new T.Vector3(0.45, 0.6, -0.05), new T.Vector3(0.45, 1.22, -0.6 + 0.3)); belt.position.z -= 0.25;
         g.position.set(x, y, -0.35); sc.add(g);
@@ -817,7 +868,7 @@
       };
       for (let f = 0; f < 3; f++) for (let i = 0; i < 5; i++) addMachine(X0 + 1 + i * 2, f, false);
       // extra machines where the steam engine was (last build: electric motors)
-      S.extraFloor = box(2.3, 0.12, 3.0, 0xCBBFA8, X0 - 1.2, FL[1] - 0.06, 0); S.extraFloor.scale.set(0.001, 1, 1); sc.add(S.extraFloor);
+      S.extraFloor = box(2.3, 0.12, 3.0, 0xE6D8BF, X0 - 1.2, FL[1] - 0.06, 0); S.extraFloor.scale.set(0.001, 1, 1); sc.add(S.extraFloor);
       for (const f of [0, 1]) for (const x of [X0 - 1.85, X0 - 0.55]) { const m = addMachine(x, f, true); m.g.scale.setScalar(0.001); }
       // workers: two shifts (day and night), one per machine
       const waypoints = (m) => {
@@ -835,7 +886,7 @@
       const KINDS = ['mulher', 'crianca', 'mulher', 'homem', 'crianca', 'mulher', 'homem', 'mulher', 'crianca', 'mulher', 'homem', 'mulher', 'crianca', 'mulher', 'homem', 'mulher', 'homem', 'crianca', 'mulher'];
       S.workers = [];
       for (const shift of ['dia', 'noite']) S.machines.forEach((m, i) => {
-        const p = pawn(shift === 'dia' ? C.orange : 0x8A3A10, 0.42);
+        const p = person(0.42, i + (shift === 'noite' ? 1 : 0), 'trabalha');
         const path = waypoints(m);
         const outside = new T.Vector3(10 + (i % 5) * 0.45 + (shift === 'noite' ? 2.5 : 0), 0.2, 1.4 + Math.floor(i / 5) * 0.5);
         path.unshift(outside);
@@ -843,8 +894,10 @@
         p.position.copy(outside); sc.add(p);
         S.workers.push({ p, path, lens, len: lens[lens.length - 1], s: 0, goal: 0, wait: 0, shift, m, i, kind: KINDS[i % KINDS.length] });
       });
+      const andar1 = k => S.workers.find(w => w.shift === 'dia' && w.m.f === 1 && w.kind === k);
+      S.label('mulher', 'i3d-pessoa', andar1('mulher').p, 0.9, st => st === 5); S.label('criança', 'i3d-pessoa', andar1('crianca').p, 0.65, st => st === 5);
       // the overlooker (capataz) with a top hat, on the first floor
-      S.boss = pawn(C.navy, 0.46); setKind(S.boss, 'capataz'); S.boss.position.set(13, 0.2, 2.5); sc.add(S.boss);
+      S.boss = person(0.46); setKind(S.boss, 'capataz'); S.boss.position.set(13, 0.2, 2.5); sc.add(S.boss);
       S.bossX = 2;
       // clock on the roof (hands turn with the hour)
       const face = mesh(new T.CircleGeometry(0.55, 32), new T.MeshStandardMaterial({ color: C.cream, roughness: 0.7 }), 5.5, 5.55, 0.62);
@@ -857,7 +910,7 @@
       S.lamps = FL.map(y => { const l = new T.PointLight(0xFFB050, 0, 9, 1.4); l.position.set(2, y + 1.1, 0.6); sc.add(l); return l; });
       S.flames = [];
       for (const y of FL) for (let x = X0 + 1; x < X1; x += 2) { const fl = mesh(new T.SphereGeometry(0.07, 10, 8), glow(0xFFB050, 0)); fl.position.set(x, y + 1.15, 0.4); sc.add(fl); S.flames.push(fl); }
-      S.hour = 5.5; S.prevInside = null;
+      S.hour = 8; S.prevInside = null;
       S.label('Casa da máquina a vapor', 'i3d-nota i3d-forte', [X0 - 1.2, 4.1, 0.6], 0, st => st === 0 || st === 1);
       S.label('Chaminé', 'i3d-nota', [X0 - 2.0, 7.7, -1.0], 0, st => st === 0);
       S.label('Canal: o carvão chega de barco', 'i3d-nota', [-6.5, 0.9, 4.4], 0, st => st === 0);
@@ -875,12 +928,13 @@
     cam(step) {
       if (step === 0) return { box: [-7.6, 0, -1.8, 8.6, 7.6, 5.4], dir: [0.15, 0.4, 1] };
       if (step === 2) return { box: [-3.4, 0.2, -1.6, 7.6, 6.4, 1.6], dir: [0.1, 0.25, 1] };
-      if (step === 6) return { box: [-5.8, 0, -1.6, 8.6, 5.2, 2.4], dir: [0.12, 0.3, 1] };
+      if (step === 5) return { box: [-2.8, 1.6, -1, 5.6, 3.3, 1.5], dir: [0.1, 0.2, 1] };
+      if (step === 6) return { box: [-5.8, 0, -1.6, 8.6, 6.6, 2.4], dir: [0.12, 0.3, 1] };
       return { box: [-5.8, 0, -1.8, 13.2, 7.0, 3.2], dir: [0.12, 0.33, 1] };
     },
     frame(S, dt, t, step) {
       // the hour the scene shows: set by the build, or by the slider in build 4
-      const HOURS = [5.5, 6, 9.5, 22, null, 10, 21];
+      const HOURS = [8, 8, 9.5, 22, null, 10, 21];
       const goalH = step === 4 ? (S.user.hora ?? 22) : HOURS[Math.min(step, 6)];
       let dh = ((goalH - S.hour) % 24 + 24) % 24;            // always forwards, like a clock…
       if (step === 4 || dh > 12) dh = goalH - S.hour;        // …except when scrubbing or going back
@@ -890,9 +944,9 @@
       S.hHand.rotation.z = -(h % 12) / 12 * Math.PI * 2;
       S.mHand.rotation.z = -(h % 1) * Math.PI * 2;
       const night = clamp(Math.max(smooth((h - 17.5) / 2), smooth((6.5 - h) / 1.5)));
-      S.scene.background = S.bgDay.clone().lerp(S.bgNight, night);
-      S.L.sun.intensity = 2.2 * (1 - night * 0.9);
-      S.L.hemi.intensity = 1.9 * (1 - night * 0.65);
+      S.el.style.setProperty('--noite', night.toFixed(2));      // claro.css tints the sky behind the picture
+      S.L.sun.intensity = 2.3 * (1 - night * 0.8); S.L.sun.color.setHex(0xfff0dc).lerp(S.sky, night);
+      S.L.hemi.intensity = 0.45 + night * 0.25; S.L.hemi.color.setHex(0xffffff).lerp(S.sky, night);
       const electric = step >= 6;
       const lampsOn = step >= 3 ? night : 0;
       S.lamps.forEach(l => { l.intensity = lampsOn * 5; l.color.setHex(electric ? 0xFFF1D6 : 0xFFB050); });
@@ -930,6 +984,10 @@
         const a = w.path[k - 1], b = w.path[k], u = (w.s - w.lens[k - 1]) / Math.max(1e-6, w.lens[k] - w.lens[k - 1]);
         w.p.position.lerpVectors(a, b, clamp(u));
         if (Math.abs(w.s - prevS) > 1e-4) w.p.position.y += Math.abs(Math.sin(t * 9 + w.i)) * 0.08;
+        // walking: turned to where they go; at the machine: turned to it
+        const walk = Math.abs(w.s - prevS) > 1e-4, way = w.s > prevS ? 1 : -1;
+        const turn = walk && Math.hypot(b.x - a.x, b.z - a.z) > 0.01 ? Math.atan2(-(b.z - a.z) * way, (b.x - a.x) * way) : w.s > 0.05 ? Math.PI / 2 : Math.PI;
+        if (walk || w.s > 0.05 || w.p.rotation.y === 0) w.p.rotation.y = turn;
         w.p.visible = step >= 1 || w.s > 0.05;
         setKind(w.p, step >= 5 ? w.kind : 'homem');
       });
@@ -945,7 +1003,7 @@
       }
       S.bossX = ease(S.bossX, bx, dt, 1.6);
       S.boss.position.set(bossIn ? S.bossX : 11, bossIn ? f1 : 0.2, bossIn ? 0.95 : 2.5);
-      S.boss.visible = bossIn;
+      S.boss.visible = bossIn; S.boss.rotation.y = -Math.PI / 2 + (speech ? 2.2 : 0);
       S.bubble.target = [S.bossX, f1 + 1.15, 1.0];
       S.bubble.el.style.visibility = speech ? 'visible' : 'hidden';
       // smoke while the steam engine works
@@ -972,32 +1030,33 @@
     build(S) {
       const sc = S.scene;
       const L = lights(sc, 14); S.L = L;
-      S.fog = new T.FogExp2(0x9A9A92, 0); sc.fog = S.fog;
-      sc.add(box(20, 0.3, 13, C.grass, 0, -0.15, 0));
+      S.fog = new T.FogExp2(0xCFCBC2, 0); sc.fog = S.fog;
+      // the fields go on beyond the picture (claro.css fades its edges): no board, no border
+      const field = (d, z) => { const m = mesh(new T.PlaneGeometry(70, d), MAT.relva.clone(), 0, 0, z); m.material.color.setHex(0xF3FBE9); m.material.map = m.material.map.clone(); m.material.map.repeat.set(24, d * 0.34); m.material.bumpMap = null; m.rotation.x = -Math.PI / 2; m.castShadow = false; sc.add(m); };
+      field(30, -14.45); field(30, 17.45);
       // the river (its colour shows how dirty it is)
-      S.river = mesh(new T.BoxGeometry(20, 0.08, 1.9), clay(C.water, { roughness: 0.25, metalness: 0.1 }), 0, 0.02, 1.5); sc.add(S.river);
+      S.river = mesh(new T.BoxGeometry(70, 0.08, 1.9), clay(C.water, { roughness: 0.12, clearcoat: 1 }), 0, -0.03, 1.5); sc.add(S.river);
       // embankments with the intercepting sewers (Bazalgette), raised in build 3
       S.embank = new T.Group();
       for (const z of [0.45, 2.55]) {
-        S.embank.add(box(20, 0.45, 0.25, C.line, 0, 0.22, z));
-        const sew = cyl(0.16, 20, glass(C.dirty, 0.6), 0, 0.22, z + (z < 1 ? -0.35 : 0.35), 14); sew.rotation.z = Math.PI / 2; S.embank.add(sew);
+        S.embank.add(box(70, 0.45, 0.25, MAT.pedra, 0, 0.22, z));
+        const sew = cyl(0.16, 70, glass(C.dirty, 0.6), 0, 0.22, z + (z < 1 ? -0.35 : 0.35), 14); sew.rotation.z = Math.PI / 2; S.embank.add(sew);
       }
       S.embank.position.y = -0.6; sc.add(S.embank);
       // houses on the north bank; more appear with the factories
       S.houses = [];
-      const roofMat = clay(C.orange, { roughness: 0.7 });
+      const lar = P.funde(casa(0, 0, 0, 3.7)).geometry, lar2 = P.funde(casa(0, 0, 0.12, 3.4)).geometry, tijolo = P.funde(group(box(0.1, 0.1, 0.1, C.cream))).material;
       for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) {
         const x = -8.2 + c * 1.9 + (r % 2) * 0.6, z = -0.6 - r * 1.4;
         const late = r === 2 || c % 3 === 2;
-        const g = group(box(1.1, 0.7, 0.9, C.cream, 0, 0.35, 0), mesh(new T.ConeGeometry(0.8, 0.45, 4), roofMat, 0, 0.92, 0));
-        g.children[1].rotation.y = Math.PI / 4;
+        const g = group(mesh((r + c) % 2 ? lar : lar2, tijolo));
         g.position.set(x, 0, z); sc.add(g);
         S.houses.push({ g, late });
       }
       // factories with chimneys at the back
       S.factories = [];
       for (const [x, z] of [[-6, -5.2], [-0.5, -5.4], [5, -5.1]]) {
-        const g = group(box(3.2, 1.6, 1.6, C.brick, 0, 0.8, 0), cyl(0.22, 4.2, C.brickD, 1.2, 2.1, -0.4, 14));
+        const f = P.fabricaGrande(); f.scale.setScalar(0.78); f.position.x = -0.36; const g = group(f);
         g.position.set(x, 0, z); sc.add(g);
         S.factories.push(g);
       }
@@ -1006,50 +1065,60 @@
       S.drains = [];
       for (let c = 0; c < 6; c++) { const x = -7.5 + c * 3; sc.add(box(0.12, 0.12, 0.5, C.iron, x, 0.12, 0.3)); S.drains.push(x); }
       S.sewage = swarm(sc, 60, C.dirty, 0.07);
-      S.pump = group(cyl(0.12, 1.0, C.navy, 0, 0.5, 0, 12), cyl(0.18, 0.12, C.navy, 0, 1.05, 0, 12));
+      S.pump = group(cyl(0.12, 1.0, C.navy, 0, 0.5, 0, 18), cyl(0.18, 0.12, C.navy, 0, 1.05, 0, 18), (() => { const b = cyl(0.045, 0.3, C.navy, 0, 0.7, 0.18, 12); b.rotation.x = 1.2; return b; })(), cyl(0.13, 0.22, C.copper, 0, 0.11, 0.36, 18));
       S.handle = box(0.5, 0.05, 0.05, C.iron, 0.3, 0.85, 0); S.pump.add(S.handle);
+      [[0.75, 0.5, 2.6, 'mulher'], [-0.75, 0.45, 0.5, 'homem'], [1.15, -0.1, Math.PI, 'crianca']].forEach(([x, z, a, k], i) => { const q = person(0.42, i); setKind(q, k); q.position.set(x, 0, z); q.rotation.y = a; S.pump.add(q); });
       S.pump.position.set(-2.6, 0, -1.25); sc.add(S.pump);
       S.ring = mesh(new T.TorusGeometry(0.45, 0.05, 8, 32), new T.MeshBasicMaterial({ color: 0xB3261E, transparent: true, opacity: 0 }), -2.6, 0.05, -1.25); S.ring.rotation.x = Math.PI / 2; sc.add(S.ring);
       S.stink = swarm(sc, 50, 0x7C8A3C, 0.08, { transparent: true, opacity: 0.6 });
       S.flow = swarm(sc, 40, C.dirty, 0.06);
       // trees on the south bank, with moths on the trunks
       S.trunks = []; S.moths = [];
+      // bark, with the pale lichens that the soot will kill (the soot is a dark colour over this picture)
+      const cv = document.createElement('canvas'); cv.width = cv.height = 512; const g2 = cv.getContext('2d'); g2.fillStyle = '#c9c1ad'; g2.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 240; i++) { g2.fillStyle = ['#b0a68f', '#bdb39c', '#9f957f'][i % 3]; g2.globalAlpha = 0.5; g2.fillRect(rnd() * 512, rnd() * 512, 3 + rnd() * 5, 40 + rnd() * 110); }
+      for (let i = 0; i < 90; i++) { g2.fillStyle = ['#e9ead9', '#dfe5cf', '#f1efe2'][i % 3]; g2.globalAlpha = 0.85; g2.beginPath(); g2.ellipse(rnd() * 512, rnd() * 512, 12 + rnd() * 26, 9 + rnd() * 20, rnd() * 3, 0, 7); g2.fill(); }
+      const barkTex = new T.CanvasTexture(cv); barkTex.colorSpace = T.SRGBColorSpace; barkTex.wrapS = T.RepeatWrapping; barkTex.anisotropy = 4;
       const wing = new T.Shape();                              // a moth seen from above: wings open, head at the top
       wing.moveTo(0, 0.065); wing.bezierCurveTo(-0.035, 0.075, -0.12, 0.045, -0.175, -0.055); wing.bezierCurveTo(-0.13, -0.085, -0.045, -0.075, 0, -0.05);
       wing.bezierCurveTo(0.045, -0.075, 0.13, -0.085, 0.175, -0.055); wing.bezierCurveTo(0.12, 0.045, 0.035, 0.075, 0, 0.065);
       const mothGeo = new T.ShapeGeometry(wing);
       for (let i = 0; i < 8; i++) {
         const x = -7.9 + i * 2.25, z = 5.0;
-        const trunk = cyl(0.2, 1.7, 0xC3C6B8, x, 0.85, z, 14); sc.add(trunk);
-        sc.add(mesh(new T.SphereGeometry(0.72, 14, 10), clay(0x7E9B5E), x, 2.1, z));
+        const trunk = mesh(new T.CylinderGeometry(0.19, 0.25, 1.7, 26), new T.MeshStandardMaterial({ map: barkTex, roughness: 0.95, envMapIntensity: 0.5 }), x, 0.85, z); trunk.rotation.y = i * 1.3; sc.add(trunk);
+        for (const [dx, dy, dz, r] of [[0, 2.15, 0, 0.62], [0.42, 1.95, 0.1, 0.42], [-0.42, 2.0, -0.05, 0.45], [0.1, 2.55, -0.1, 0.42]]) { const c = ball(r, r > 0.5 ? MAT.copa : MAT.copa2, x + dx, dy, z + dz, 20); sc.add(c); }
         S.trunks.push(trunk);
         for (let k = 0; k < 3; k++) {
-          const m = mesh(mothGeo, new T.MeshStandardMaterial({ color: 0xE6E2D6, roughness: 0.8, side: T.DoubleSide }), x + (k - 1) * 0.08, 0.45 + k * 0.42, z + 0.21);
-          m.rotation.z = (rnd() - 0.5) * 1.2; m.scale.setScalar(1.15); sc.add(m);
+          const m = mesh(mothGeo, new T.MeshStandardMaterial({ color: 0xE6E2D6, roughness: 0.8, side: T.DoubleSide }), x + (k - 1) * 0.08, 0.45 + k * 0.42, z + 0.262 - (0.45 + k * 0.42) * 0.036);
+          m.rotation.z = (rnd() - 0.5) * 1.2; m.scale.setScalar(1.05); sc.add(m);
           S.moths.push({ m, r: rnd(), seen: 0 });
         }
       }
       // birds that circle over the trees
       S.birds = [];
       for (let i = 0; i < 3; i++) {
-        const b = group(mesh(new T.ConeGeometry(0.1, 0.4, 8), clay(C.navy)), box(0.7, 0.03, 0.18, C.navy, 0, 0, 0));
-        b.children[0].rotation.x = Math.PI / 2; sc.add(b); S.birds.push(b);
+        const m = clay(0x7C8FA0), body = ball(0.15, m, 0, 0, 0, 18), beak = mesh(new T.ConeGeometry(0.035, 0.12, 10), clay(C.copper), 0, 0.05, 0.36), tail = box(0.12, 0.02, 0.22, m, 0, 0, -0.32);
+        body.scale.set(0.8, 0.75, 1.5); beak.rotation.x = Math.PI / 2;
+        const b = group(body, ball(0.1, m, 0, 0.05, 0.24, 14), beak, tail, ball(0.09, clay(C.apricot), 0, -0.05, 0.1, 12));
+        b.userData.wings = [-1, 1].map(s => { const w = group(box(0.42, 0.02, 0.2, m, s * 0.25, 0, 0)); b.add(w); return w; });
+        sc.add(b); S.birds.push(b);
       }
       S.dirt = 0; S.smokeLv = 0; S.soot = 0; S.dark = 0.02; S.sewer = 0; S.growth = 0;
-      S.label('Rio', 'i3d-nota', [7.5, 0.4, 1.5], 0, st => st <= 1);
+      S.label('Rio', 'i3d-nota', [4.6, 0.05, 1.2], 0, st => st <= 1);
       S.label('Fábricas a carvão', 'i3d-nota i3d-forte', [-0.5, 5.0, -5.4], 0, st => st === 1);
       S.label('Esgotos despejados no rio', 'i3d-nota i3d-forte', [4.5, 0.8, 0.6], 0, st => st === 2);
       S.label('Bomba de água de Broad Street, 1854', 'i3d-nota i3d-forte', [-2.6, 1.6, -1.25], 0, st => st === 2);
-      S.label('Esgotos novos ao longo das margens', 'i3d-nota i3d-forte', [3.5, 0.9, 2.9], 0, st => st === 3);
+      S.label('Esgotos novos ao longo das margens', 'i3d-nota i3d-forte', [2.2, 0.35, 0.15], 0, st => st === 3);
       S.label('Troncos com fuligem', 'i3d-nota', [1.1, 0.25, 5.3], 0, st => st === 4);
       S.label('Troncos limpos', 'i3d-nota', [1.1, 0.25, 5.3], 0, st => st === 5);
-      S.label('Mariposas', 'i3d-nota i3d-forte', [-0.4, 1.95, 5.3], 0, st => st >= 4);
+      S.label('Mariposas', 'i3d-nota i3d-forte', [-1.1, 0.95, 5.3], 0, st => st >= 4, { em: [0.05, 1.35, 5.3] });
       S.label('Pássaros', 'i3d-nota', S.birds[0], 0.4, st => st >= 4);
     },
     cam(step) {
       if (step === 2) return { box: [-6, 0, -2.2, 6, 1, 3], dir: [0.05, 1.6, 1] };
-      if (step >= 4) return { box: [-3.6, 0, 4.7, 3.6, 2.8, 5.4], dir: [0.0, 0.22, 1] };
-      return { box: [-9.6, 0, -6, 9.6, 3, 5.8], dir: [0.0, 1.25, 1] };
+      if (step === 0) return { box: [-6.6, 0, -3.4, 6.6, 2.4, 5.4], dir: [0, 0.62, 1] };
+      if (step >= 4) return { box: [-3.0, 0.1, 4.7, 1.2, 2.5, 5.4], dir: [0.0, 0.2, 1] };
+      return { box: [-8.4, 0, -6, 8.4, 3, 5.6], dir: [0.0, 0.8, 1] };
     },
     frame(S, dt, t, step) {
       // levels that change with the builds (all reversible)
@@ -1065,12 +1134,12 @@
       // the river: clean blue → brown
       S.river.material.color.setHex(C.water).lerp(new T.Color(C.dirty), S.dirt);
       S.embank.position.y = -0.6 + 0.6 * S.sewer;
-      S.fog.density = 0.028 * S.smokeLv;
-      S.L.sun.intensity = 2.2 - 0.9 * S.smokeLv;
+      S.fog.density = 0.011 * S.smokeLv;
+      S.L.sun.intensity = 2.3 - 0.8 * S.smokeLv;
       for (let i = 0; i < S.smoke.n; i++) {
         const f = S.factories[i % 3], ph = (t * 0.25 + i / S.smoke.n * 3) % 1;
         if (S.smokeLv < 0.05) { S.smoke.hide(i); continue; }
-        S.smoke.set(i, f.position.x + 1.2 + ph * 2.5, 4.3 + ph * 2.5, f.position.z - 0.4 + Math.sin(i) * 0.3, (0.6 + ph * 1.5) * S.smokeLv);
+        S.smoke.set(i, f.position.x + 1.2 + ph * 2.5, 3.6 + ph * 2.5, f.position.z - 0.55 + Math.sin(i) * 0.3, (0.6 + ph * 1.5) * S.smokeLv);
       }
       S.smoke.done();
       // sewage straight into the river (build 2); after the sewers, it flows along the banks and away
@@ -1098,7 +1167,7 @@
       S.ring.material.opacity = step === 2 ? 0.5 + 0.4 * Math.sin(t * 4) : 0;
       S.handle.visible = !(step === 2 && S.stepTime > 2.5) && step < 3;
       // soot on the trunks; the dark moths survive and spread
-      const bark = new T.Color(0xC3C6B8).lerp(new T.Color(0x3A3A36), S.soot);
+      const bark = new T.Color(0xFFFFFF).lerp(new T.Color(0x4A4844), S.soot);
       S.trunks.forEach(tr => tr.material.color.copy(bark));
       const light = new T.Color(0xE6E2D6), darkC = new T.Color(0x2B2B2A);
       S.moths.forEach((mo, i) => {
@@ -1110,7 +1179,7 @@
       S.birds.forEach((b, i) => {
         const a = t * (0.5 + i * 0.12) + i * 2.1;
         b.position.set(Math.cos(a) * (5 + i), 3.4 + Math.sin(a * 2) * 0.4, 4.0 + Math.sin(a) * 1.4);
-        b.rotation.y = -a; b.children[1].rotation.x = Math.sin(t * 12 + i) * 0.5;
+        b.rotation.y = -a; b.userData.wings.forEach((w, k) => { w.rotation.z = (k ? 1 : -1) * Math.sin(t * 12 + i) * 0.6; });
         b.visible = step >= 4;
       });
       if (step >= 4 && Math.floor(t / 3) !== S.lastTweet) { S.lastTweet = Math.floor(t / 3); SOM.play('passaro'); }
@@ -1130,6 +1199,8 @@
   /* ======================================================================
      Engine: one renderer, one scene at a time
      ====================================================================== */
+  // scenes of other files (percurso3d.js): functions (SCENES, tools) in window.INDUSTRIA3D_CENAS
+  (window.INDUSTRIA3D_CENAS || []).forEach(add => add(SCENES, { T, E, lights, ease, clamp, smooth, SOM }));
   const states = new Map();         // slide id -> S (scene state, kept while the lesson is open)
   let current = null;               // { el, S }
   const look = new T.Vector3(), eye = new T.Vector3(), tmpV = new T.Vector3();
@@ -1142,12 +1213,23 @@
     const cfg = SCENES[el.id];
     const S = { el, cfg, scene: new T.Scene(), labels: [], user: {}, step: -1, stepTime: 0 };
     (cfg.controls || []).forEach(c => { if (c.type === 'slider') S.user[c.key] = c.value; });
-    S.label = (html, cls, target, dy, show) => {
-      const item = { el: document.createElement('div'), target, dy, show };
+    /** Label over a thing or a point [x, y, z]. opt: seta: false (no arrow) · baixo: true (under its thing) · lado: 1 or -1 (to its right or left; perto: true, close to it)
+        em: [x, y, z] (the label stands there, and its arrow goes to the thing). */
+    S.label = (html, cls, target, dy, show, opt = {}) => {
+      const item = { el: document.createElement('div'), target, dy, show, opt };
+      item.seta = opt.seta !== false && !/i3d-(pessoa|fala)/.test(cls);
+      if (item.seta) { item.line = document.createElementNS(NS, 'line'); item.line.setAttribute('marker-end', 'url(#i3d-ponta)'); }
       item.el.className = 'i3d-et ' + cls;
       item.el.innerHTML = html;
       S.labels.push(item);
       return item;
+    };
+    /** Arrow from the definition with data-def="name" (in the message) to the thing it defines. */
+    S.links = [];
+    S.liga = (name, target, show) => {
+      const def = el.querySelector(`[data-def="${name}"]`), line = document.createElementNS(NS, 'path');
+      line.setAttribute('class', 'def'); line.setAttribute('marker-end', 'url(#i3d-ponta-def)');
+      if (def) S.links.push({ def, target, show, line });
     };
     cfg.build(S);
     return S;
@@ -1159,7 +1241,7 @@
     for (const x of [b[0], b[3]]) for (const y of [b[1], b[4]]) for (const z of [b[2], b[5]]) corners.push(new T.Vector3(x, y, z));
     const at = new T.Vector3((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2);
     const d = new T.Vector3(...dir).normalize();
-    const M = 0.9;
+    const M = 0.92;
     const bounds = (from, target) => {
       probe.copy(camera); probe.position.copy(from); probe.lookAt(target); probe.updateMatrixWorld(); probe.updateProjectionMatrix();
       const r = { x0: 9, x1: -9, y0: 9, y1: -9 };
@@ -1218,6 +1300,7 @@
     if (current) current.shot = fitBox(...shotArgs(current.S));
   }
   const shotArgs = S => { const c = S.cfg.cam(Math.max(0, S.step), S); return [c.box, c.dir]; };
+  const corteDe = S => S.cfg.cam(Math.max(0, S.step), S).corte;      // another place: the camera jumps there instead of gliding
   const ro = new ResizeObserver(() => resize());
 
   function syncControls(S) {
@@ -1242,6 +1325,7 @@
       syncControls(S);
       fitHeight(current.el);
       resize();
+      if (corteDe(S) !== S.corte) { S.corte = corteDe(S); look.copy(current.shot.at); eye.copy(current.shot.from); S.labels.forEach(l => { l.y = undefined; }); }
     }
     S.stepTime += dt;
     S.cfg.frame(S, dt, t, step);
@@ -1267,9 +1351,13 @@
         vis = tmpV.z < 1 && Math.abs(tmpV.x) < 1.1 && Math.abs(tmpV.y) < 1.1;
       }
       item.el.classList.toggle('visivel', vis);
+      if (item.line) item.line.style.opacity = 0;
       if (!vis) { item.y = undefined; continue; }
       const w = item.el.offsetWidth || 80, h = item.el.offsetHeight || 22;
       let cx = (tmpV.x + 1) / 2 * width, bottom = (1 - tmpV.y) / 2 * height;
+      const ax = cx, ay = bottom, gap = item.seta ? Math.min(26, height * 0.05) : 0, side = item.opt.lado;
+      if (item.opt.em) { tmpV.set(...item.opt.em).project(camera); cx = (tmpV.x + 1) / 2 * width; bottom = (1 - tmpV.y) / 2 * height; }
+      else if (side) { cx += side * (w / 2 + (item.opt.perto ? Math.min(34, width * 0.035) : width * 0.12)); bottom += h / 2; } else bottom += item.opt.baixo ? h + gap : -gap;
       cx = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, cx));
       bottom = Math.max(h + 4, Math.min(height - 4, bottom));
       // try the natural place, then a little higher or lower, until it touches no label already placed
@@ -1285,6 +1373,22 @@
       item.y = item.y === undefined ? best : item.y + (best - item.y) * 0.35;     // glide, do not jump
       placed.push({ x: cx, b: best, w, h });
       item.el.style.transform = `translate(-50%, -100%) translate(${cx.toFixed(1)}px, ${item.y.toFixed(1)}px)`;
+      if (item.line) {                                     // from the edge of the label nearest to the thing
+        const sx = clamp(ax, cx - w / 2, cx + w / 2), sy = clamp(ay, item.y - h, item.y);
+        if (Math.hypot(ax - sx, ay - sy) > 12) { item.line.style.opacity = 1; for (const [k, v] of [['x1', sx], ['y1', sy], ['x2', ax], ['y2', ay]]) item.line.setAttribute(k, v.toFixed(1)); }
+      }
+    }
+    // the arrows from the definitions in the message
+    const box0 = canvas.getBoundingClientRect(), z = box0.width / width || 1;
+    for (const l of S.links) {
+      const q = l.def.getBoundingClientRect(), on = l.show(step, S) && q.width > 0 && getComputedStyle(l.def).opacity > 0.6 && width > 500;
+      l.line.style.opacity = on ? 1 : 0;
+      if (!on) continue;
+      if (Array.isArray(l.target)) tmpV.set(...l.target); else l.target.getWorldPosition(tmpV);
+      tmpV.project(camera);
+      const x2 = (tmpV.x + 1) / 2 * width, y2 = (1 - tmpV.y) / 2 * height, L = (q.left - box0.left) / z, Rr = (q.right - box0.left) / z, Tt = (q.top - box0.top) / z, B = (q.bottom - box0.top) / z;
+      const beside = Rr < 20, x1 = beside ? Rr : clamp(x2, L + 20, Rr - 20), y1 = beside ? (Tt + B) / 2 : B;
+      l.line.setAttribute('d', beside ? `M${x1} ${y1} C${x1 + (x2 - x1) * 0.5} ${y1} ${x1 + (x2 - x1) * 0.6} ${y2} ${x2} ${y2}` : `M${x1} ${y1} L${x2} ${y2}`);
     }
     // readout under the picture (4 times a second is enough)
     if (S.cfg.readout && time - (S.lastRead || 0) > 250) {
@@ -1300,14 +1404,15 @@
     const palco = el.querySelector('.i3d-palco');
     current = { el, S, shot: null };
     layer.replaceChildren(...S.labels.map(l => l.el));
-    palco.prepend(canvas, layer);
+    arrows.replaceChildren(arrows.firstChild, ...S.labels.filter(l => l.line).map(l => l.line), ...S.links.map(l => l.line));
+    palco.prepend(canvas, arrows, layer);
     S.step = -1;
     fitHeight(el);
     ro.disconnect(); ro.observe(palco);
     width = canvas.clientWidth || 1; height = canvas.clientHeight || 1;
     renderer.setSize(width, height, false);
     camera.aspect = width / height; camera.updateProjectionMatrix();
-    S.step = stepOf(el);
+    S.step = stepOf(el); S.stepTime = 0; S.corte = corteDe(S); S.idade = 0;
     syncControls(S);
     current.shot = fitBox(...shotArgs(S));
     look.copy(current.shot.at); eye.copy(current.shot.from);

@@ -39,7 +39,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="filme.css">
 <link rel="stylesheet" href="fundadores.css">
+<link rel="stylesheet" href="claro.css">
 <link rel="stylesheet" href="chernobyl.css">
 <link rel="stylesheet" href="aula5.css">
 </head>
@@ -754,7 +756,7 @@
 <!-- Lesson 3 is staged as a film (class "cine"): dark screen, a large photograph that the "camera" pushes into
      on every build, a year in the background that follows the builds, and a chapter bar with a play button.
      Appearance: fundadores.css. Behaviour: fundadores.js. -->
-<article class="slide cine abertura" id="aula-3" data-src="42" data-nav="Abertura da aula 3" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-3" data-src="42" data-nav="Abertura da aula 3" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 3</p>
     <h2 class="display">Principais fundadores da construção europeia</h2>
@@ -769,26 +771,62 @@
   </div>
 </article>
 
-<!-- A 3D board-game animation: one build per moment of the story. The pieces and the camera are in tabuleiro.js
+<!-- A 3D animation: one build per moment of the story. The pieces and the camera are in mundo3d.js (CAPITULOS)
      (SCRIPT and CAMERA); the captions are here, one per build, and only the latest one shows (.stack). -->
-<article class="slide cine tabuleiro" id="tabuleiro" data-nav="Animação: o tabuleiro da Europa" data-cap="O tabuleiro">
+<article class="slide cine tabuleiro m3d claro" id="tabuleiro" data-lugar="topo" data-src="e3d-3" data-nav="Animação: Como nasceu a Comunidade" data-cap="Como nasceu">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 3 · Animação</p>
-    <h2>Como nasceu a Comunidade Europeia do Carvão e do Aço?</h2></div>
-    <div class="stack legendas">
-      <p><time>Antes de 1950</time>Cada país controla as suas minas e fábricas, e pode usá-las para fazer armas.</p>
-      <p data-step="1"><time>1946 · Zurique</time><b>Winston Churchill:</b> «Devemos criar uma espécie de Estados Unidos da Europa.» Mas imaginava-os sem o Reino Unido lá dentro.</p>
-      <p data-step="2"><time>1950</time><b>Jean Monnet</b> inspira um plano: pôr em comum o carvão e o aço.</p>
-      <p data-step="3"><time>9 de maio de 1950</time><b>Robert Schuman</b>, ministro dos Negócios Estrangeiros de França, apresenta o plano: a Declaração Schuman.</p>
-      <p data-step="4"><time>1950</time><b>Konrad Adenauer</b>, chanceler da Alemanha (Ocidental), aceita o plano.</p>
-      <p data-step="5"><time>A ideia</time>A produção franco-alemã de carvão e aço fica sob uma Alta Autoridade comum. «Qualquer guerra entre a França e a Alemanha se tornará não só impensável mas materialmente impossível.»</p>
-      <p data-step="6"><time>1951 · Tratado de Paris</time>Os seis fundadores criam a Comunidade Europeia do Carvão e do Aço. <b>Jean Monnet</b> é o primeiro presidente do seu órgão executivo.</p>
+    <div class="mensagem">
+    <h2>Como nasceu a Comunidade Europeia do Carvão e do Aço?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Antes de 1950</time>Cada país controla as <b>suas</b> minas e fábricas, e pode usá-las para fazer armas.</p>
+        <p class="nota" data-em="fr.mina" data-t="0.8" data-lado="esq">carvão</p>
+        <p class="nota" data-em="fr.aco" data-t="1.5" data-lado="baixo">aço</p>
+        <p class="nota aviso" data-em="de.canhao" data-t="2.4" data-lado="cima" data-longe="110">armas</p>
+      </div>
+      <div class="cena" data-step="1" data-lugar="lado">
+        <p class="fala"><time>1946 · Zurique</time><b>Winston Churchill:</b> «Devemos criar uma espécie de <b>Estados Unidos da Europa</b>.» Mas imaginava-os sem o Reino Unido lá dentro.</p>
+        <p class="nota pessoa" data-em="chu.cabeca" data-t="0.6" data-lado="cima"><img src="assets/fundadores/churchill.webp" alt=""><b>Churchill</b></p>
+        <p class="nota" data-em="eua.uk" data-t="2.8" data-lado="cima" data-longe="50">Reino Unido: de fora</p>
+      </div>
+      <div class="cena" data-step="2" data-lugar="lado">
+        <p class="fala"><time>1950</time><b>Jean Monnet</b> inspira um plano: pôr em comum o <b>carvão</b> e o <b>aço</b>.</p>
+        <p class="nota pessoa" data-em="monnet" data-t="0.6" data-lado="cima"><img src="assets/fundadores/monnet.webp" alt=""><b>Monnet</b></p>
+      </div>
+      <div class="cena" data-step="3" data-lugar="lado">
+        <p class="fala"><time>9 de maio de 1950</time><b>Robert Schuman</b>, ministro dos Negócios Estrangeiros de França, apresenta o plano: a <b>Declaração Schuman</b>.</p>
+        <p class="nota pessoa" data-em="decl.cabeca" data-t="0.6" data-lado="cima" data-longe="-16"><img src="assets/fundadores/schuman.webp" alt=""><b>Schuman</b></p>
+      </div>
+      <div class="cena" data-step="4" data-lugar="lado">
+        <p class="fala"><time>1950</time><b>Konrad Adenauer</b>, chanceler da Alemanha (Ocidental), <b>aceita</b> o plano.</p>
+        <p class="nota pessoa" data-em="schu" data-t="0.5" data-lado="cima"><img src="assets/fundadores/schuman.webp" alt=""><b>Schuman</b></p>
+        <p class="nota pessoa" data-em="aden" data-t="1.3" data-lado="cima"><img src="assets/fundadores/adenauer.webp" alt=""><b>Adenauer</b></p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>A ideia</time>O carvão e o aço dos dois países ficam sob uma <b>Alta Autoridade</b> comum.</p>
+        <p class="pequena">«Qualquer guerra entre a França e a Alemanha se tornará não só impensável mas <b>materialmente impossível</b>.»</p>
+        <p class="nota" data-em="aa.a" data-t="0.7" data-lado="cima">França</p>
+        <p class="nota" data-em="aa.b" data-t="1.2" data-lado="cima">Alemanha Ocidental</p>
+      </div>
+      <div class="cena" data-step="6" data-lugar="lado">
+        <p class="fala"><time>1951 · Tratado de Paris</time>Os <b>seis fundadores</b> criam a Comunidade Europeia do Carvão e do Aço. <b>Jean Monnet</b> é o primeiro presidente do seu órgão executivo.</p>
+        <p class="nota pessoa" data-em="mon2" data-t="0.6" data-lado="cima"><img src="assets/fundadores/monnet.webp" alt=""><b>Monnet</b></p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5"/></svg><b>cada um com o seu</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11C18 6 10 6 4 8v31c6-2 14-2 20 3 6-5 14-5 20-3V8c-6-2-14-2-20 3ZM24 11v31"/></svg><b>um plano</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19v10h8l20 10V9L14 19ZM14 29l3 11h6l-3-9M39 18c4 3 4 9 0 12"/></svg><b>a declaração</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 20l9-6 11 5 11-5 9 6"/><path d="M13 14v15l11 9 11-9V14"/><path d="M19 27l5-4 5 4"/></svg><b>o acordo</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>uma autoridade comum</b></li>
+      <li data-step="6"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 11v3M24 34v3M11 24h3M34 24h3M15 15l2 2M31 31l2 2M33 15l-2 2M17 31l-2 2"/></svg><b>seis países</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine" id="monnet" data-src="43" data-ano="1950" data-cap="Monnet">
+<article class="slide cine claro retratos" id="monnet" data-src="43" data-ano="1950" data-cap="Monnet">
   <figure class="retrato plano"><img src="assets/fundadores/monnet.webp" alt="Retrato de Jean Monnet" data-iniciais="JM"></figure>
   <div class="cine-corpo">
   <p class="kicker">A construção europeia</p>
@@ -820,7 +858,7 @@
   </div>
 </article>
 
-<article class="slide cine" id="schuman-adenauer" data-src="44" data-ano="1950" data-cap="Schuman e Adenauer">
+<article class="slide cine claro retratos" id="schuman-adenauer" data-src="44" data-ano="1950" data-cap="Schuman e Adenauer">
   <div class="plano duplo">
     <figure class="retrato"><img src="assets/fundadores/schuman.webp" alt="Retrato de Robert Schuman" data-iniciais="RS"><figcaption>Robert Schuman<span>1886–1963 · França</span></figcaption></figure>
     <i class="fa-solid fa-handshake aperto" data-step="2" aria-hidden="true"></i>
@@ -845,7 +883,7 @@
   </div>
 </article>
 
-<article class="slide cine" id="churchill" data-src="45" data-ano="1946" data-cap="Churchill">
+<article class="slide cine claro retratos" id="churchill" data-src="45" data-ano="1946" data-cap="Churchill">
   <figure class="retrato plano"><img src="assets/fundadores/churchill.webp" alt="Retrato de Winston Churchill" data-iniciais="WC"></figure>
   <div class="cine-corpo">
   <p class="kicker">A construção europeia</p>
@@ -867,7 +905,7 @@
   </div>
 </article>
 
-<article class="slide cine" id="delors" data-src="46" data-ano="1985" data-cap="Delors">
+<article class="slide cine claro retratos" id="delors" data-src="46" data-ano="1985" data-cap="Delors">
   <figure class="retrato plano"><img src="assets/fundadores/delors.webp" alt="Retrato de Jacques Delors" data-iniciais="JD"></figure>
   <div class="cine-corpo">
   <p class="kicker">A construção europeia</p>
@@ -930,10 +968,9 @@
 <section class="lesson" data-title="Aula 4 · Os passos da construção">
 
 
-<!-- Lesson 4 is staged as a film on a 3D board (europa3d.js, styles in fundadores.css, section 5c): the same board
-     stays on screen from chapter to chapter and the camera glides between them. Each caption is one build; the
-     pieces that move at each build are listed in FRAMES, in europa3d.js. -->
-<article class="slide cine abertura" id="aula-4" data-src="e3d-4 47" data-nav="Abertura da aula 4" data-cap="Abertura">
+<!-- Lesson 4 is staged as a film of 3D scenes: maps of Europe and models, one per build. What happens at each build
+     is in the table CAPITULOS of mundo3d.js; the words are here. -->
+<article class="slide cine abertura claro" id="aula-4" data-src="e3d-4 47" data-nav="Abertura da aula 4" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 4</p>
     <h2 class="display">Os passos da construção</h2>
@@ -947,65 +984,176 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="alargar-aprofundar" data-src="e3d-4a 48" data-nav="Animação: Alargar e aprofundar" data-cap="Alargar e aprofundar">
+<article class="slide cine tabuleiro m3d claro" id="alargar-aprofundar" data-lugar="lado" data-src="e3d-4a 48" data-nav="Animação: Alargar e aprofundar" data-cap="Alargar e aprofundar">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Duas formas de crescer</h2></div>
-    <div class="stack legendas">
-      <p><time>Hoje</time>A União Europeia tem 27 países. Mas nem sempre foi assim.</p>
-      <p data-step="1"><time>Alargar</time><b>Alargar</b> é crescer em número: entram mais países. De 6 para 27.</p>
-      <p data-step="2"><time>Aprofundar</time><b>Aprofundar</b> é pôr mais coisas em comum. Cada bloco da torre é algo que os países passaram a fazer juntos; os tratados mudam as regras do jogo.</p>
-      <p data-step="3"><time>Voltemos ao princípio</time>Esvaziamos o tabuleiro. Vamos ver como tudo se construiu, passo a passo, a partir de 1951.</p>
+    <div class="mensagem">
+    <h2>Duas formas de crescer</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Hoje</time>A União Europeia tem <b>27 países</b>. Mas nem sempre foi assim.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Alargar</time><b>Alargar</b> é crescer em número: entram mais países.</p>
+        <p class="numero"><b>6 → 27</b>países</p>
+        <p class="nota" data-em="FR" data-t="0.8" data-lado="esq" data-longe="60">os 6 primeiros</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Aprofundar</time><b>Aprofundar</b> é pôr <b>mais coisas em comum</b>. Cada bloco da torre é algo que os países passaram a fazer juntos.</p>
+        <p class="pequena">Os tratados mudam as regras do jogo.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Voltemos ao princípio</time>Esvaziamos o mapa. Vamos ver como tudo se construiu, passo a passo, a partir de <b>1951</b>.</p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho pares">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>alargar</b><span>mais países</span></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11C18 6 10 6 4 8v31c6-2 14-2 20 3 6-5 14-5 20-3V8c-6-2-14-2-20 3ZM24 11v31"/></svg><b>aprofundar</b><span>mais em comum</span></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="dos-seis-aos-doze" data-src="e3d-4b 52 56" data-nav="Animação: Dos seis aos doze" data-cap="Dos seis aos doze">
+<article class="slide cine tabuleiro m3d claro" id="dos-seis-aos-doze" data-lugar="lado" data-src="e3d-4b 52 56" data-nav="Animação: Dos seis aos doze" data-cap="Dos seis aos doze">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Dos seis aos doze países</h2></div>
-    <div class="stack legendas">
-      <p><time>1951 · Tratado de Paris</time>Seis países criam a Comunidade Europeia do Carvão e do Aço: Bélgica, França, Alemanha (Ocidental), Itália, Luxemburgo e Países Baixos. Primeiro bloco: carvão e aço, em vigor em 1952.</p>
-      <p data-step="1"><time>1957 · Tratados de Roma</time>Nasce a Comunidade Económica Europeia: um mercado comum, em vigor em 1958.</p>
-      <p data-step="2"><time>1973 · Primeiro alargamento</time>Entram a Dinamarca, a Irlanda e o Reino Unido: 9 países. O Reino Unido pedira para entrar em 1961, mas a França, com o presidente De Gaulle, vetou a entrada duas vezes (1963 e 1967).</p>
-      <p data-step="3"><time>1979</time>Primeiras eleições diretas para o Parlamento Europeu: os cidadãos passam a eleger os deputados europeus.</p>
-      <p data-step="4"><time>1981</time>Entra a Grécia: 10 países. A ditadura militar tinha acabado em 1974, e entrar na Comunidade ajudava a consolidar a democracia.</p>
-      <p data-step="5"><time>1986 · Portugal entra</time>Portugal e Espanha aderem a 1 de janeiro: 12 países. Só podiam entrar democracias: as ditaduras tinham acabado em 1974 (Portugal) e em 1975 (Espanha). No mesmo ano, o Ato Único Europeu prepara o mercado único.</p>
+    <div class="mensagem">
+    <h2>Dos seis aos doze países</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1951 · Tratado de Paris</time><b>Seis países</b> criam a Comunidade Europeia do Carvão e do Aço.</p>
+        <p class="numero"><b>6</b>países</p>
+        <p class="pequena">Bélgica, França, Alemanha (Ocidental), Itália, Luxemburgo e Países Baixos. Em vigor em 1952.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>1957 · Tratados de Roma</time>Nasce a Comunidade Económica Europeia: um <b>mercado comum</b>, em vigor em 1958.</p>
+        <p class="pequena">Até 1968, os seis acabam com as taxas sobre as mercadorias que passam de um país para outro.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>1973 · Primeiro alargamento</time>Entram a <b>Dinamarca</b>, a <b>Irlanda</b> e o <b>Reino Unido</b>.</p>
+        <p class="numero"><b>9</b>países</p>
+        <p class="pequena">O Reino Unido pedira para entrar em 1961. A França, com o presidente De Gaulle, vetou a entrada duas vezes.</p>
+        <p class="nota" data-em="londres" data-t="1.2" data-lado="esq" data-longe="40">vetado em 1963 e 1967</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>1979</time>Primeiras <b>eleições diretas</b> para o Parlamento Europeu: os cidadãos passam a eleger os deputados europeus.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>1981</time>Entra a <b>Grécia</b>.</p>
+        <p class="numero"><b>10</b>países</p>
+        <p class="pequena">A ditadura militar tinha acabado em 1974, e entrar na Comunidade ajudava a consolidar a democracia.</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>1986 · Portugal entra</time><b>Portugal</b> e <b>Espanha</b> aderem a 1 de janeiro.</p>
+        <p class="numero"><b>12</b>países</p>
+        <p class="pequena">Só podiam entrar democracias: as ditaduras tinham acabado em 1974 (Portugal) e em 1975 (Espanha). No mesmo ano, o Ato Único Europeu prepara o mercado único.</p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40l7-13 9-3 5-12 10 6 7 22ZM12 27l8 13M26 12l2 28M36 18l-8 22"/></svg><b>carvão e aço</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h7l5 23h22l5-16H13"/><circle cx="19" cy="39" r="3"/><circle cx="35" cy="39" r="3"/></svg><b>mercado comum</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h32v18H8ZM16 24V7h16v17"/><path d="M20 14l3 4 6-7"/></svg><b>eleições europeias</b></li>
+      <li data-step="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 36l12-12 8 7 17-19M31 11h11v11"/></svg><b>a caminho do mercado único</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="da-comunidade-a-uniao" data-src="e3d-4c 52 53" data-nav="Animação: Da Comunidade à União" data-cap="Da Comunidade à União">
+<article class="slide cine tabuleiro m3d claro" id="da-comunidade-a-uniao" data-lugar="lado" data-src="e3d-4c 52 53" data-nav="Animação: Da Comunidade à União" data-cap="Da Comunidade à União">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Da Comunidade à União</h2></div>
-    <div class="stack legendas">
-      <p><time>1989 · 1991</time>Cai o Muro de Berlim (1989), a Alemanha reunifica-se (1990) e acaba a União Soviética (1991). A linha vermelha é a antiga Cortina de Ferro, que dividia a Europa entre o Ocidente e o bloco soviético.</p>
-      <p data-step="1"><time>1992 · Tratado de Maastricht</time>A Comunidade passa a chamar-se União Europeia. Em vigor em 1993: mercado único e cidadania europeia.</p>
-      <p data-step="2"><time>1995</time>Entram a Áustria, a Finlândia e a Suécia: 15 países. Tinham sido neutros durante a Guerra Fria; com o seu fim, a adesão tornou-se possível. Começa a aplicar-se o Acordo de Schengen: fim dos controlos nas fronteiras internas.</p>
-      <p data-step="3"><time>1997 · Tratado de Amesterdão</time>Schengen entra nos tratados; mais poder ao Parlamento. Em vigor em 1999.</p>
-      <p data-step="4"><time>2002</time>Notas e moedas de euro chegam aos bolsos, em 12 países.</p>
-      <p data-step="5"><time>2004 · O maior alargamento</time>Entram 10 países: três antigas repúblicas soviéticas (Estónia, Letónia, Lituânia), quatro do antigo bloco soviético (Polónia, Chéquia, Eslováquia, Hungria), a Eslovénia, antes parte da Jugoslávia, e as ilhas de Chipre e Malta: 25.</p>
-      <p data-step="6"><time>2007</time>Entram a Bulgária e a Roménia, também do antigo bloco soviético: 27 países. Precisaram de mais tempo para cumprir as condições de adesão.</p>
-      <p data-step="7"><time>2009 · Tratado de Lisboa</time>Em vigor: a Carta dos Direitos Fundamentais passa a ser obrigatória. E, pela primeira vez, há uma regra para sair da União (artigo 50.º).</p>
+    <div class="mensagem">
+    <h2>Da Comunidade à União</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>1989 a 1991</time>Cai o <b>Muro de Berlim</b> (1989), a Alemanha reunifica-se (1990) e acaba a União Soviética (1991).</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>A Cortina de Ferro</time>A linha vermelha dividia a Europa entre o <b>Ocidente</b> e o <b>bloco soviético</b>. Agora desaparece.</p>
+        <p class="nota" data-em="4.5,47.5" data-t="0.8" data-lado="cima">Ocidente</p>
+        <p class="nota" data-em="24,51.5" data-t="1.6" data-lado="cima">bloco soviético</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>1992 · Tratado de Maastricht</time>A Comunidade dá lugar à <b>União Europeia</b>.</p>
+        <p class="pequena">Em vigor em 1993: mercado único e cidadania europeia.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>1995</time>Entram a <b>Áustria</b>, a <b>Finlândia</b> e a <b>Suécia</b>.</p>
+        <p class="numero"><b>15</b>países</p>
+        <p class="pequena">Tinham sido neutros durante a Guerra Fria; com o seu fim, a adesão tornou-se possível.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>1995 · Acordo de Schengen</time>Começa a aplicar-se: fim dos <b>controlos nas fronteiras</b> internas.</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>1997 · Tratado de Amesterdão</time>Schengen entra nos tratados; <b>mais poder</b> ao Parlamento. Em vigor em 1999.</p>
+      </div>
+      <div class="cena" data-step="6">
+        <p class="fala"><time>2002</time><b>Notas e moedas de euro</b> chegam aos bolsos, em 12 países.</p>
+      </div>
+      <div class="cena" data-step="7">
+        <p class="fala"><time>2004 · O maior alargamento</time>Entram <b>10 países</b> de uma só vez.</p>
+        <p class="numero"><b>25</b>países</p>
+        <p class="pequena">Três antigas repúblicas soviéticas (Estónia, Letónia, Lituânia), quatro do antigo bloco soviético (Polónia, Chéquia, Eslováquia, Hungria), a Eslovénia, antes parte da Jugoslávia, e as ilhas de Chipre e Malta.</p>
+      </div>
+      <div class="cena" data-step="8">
+        <p class="fala"><time>2007</time>Entram a <b>Bulgária</b> e a <b>Roménia</b>, também do antigo bloco soviético.</p>
+        <p class="numero"><b>27</b>países</p>
+        <p class="pequena">Precisaram de mais tempo para cumprir as condições de adesão.</p>
+      </div>
+      <div class="cena" data-step="9">
+        <p class="fala"><time>2009 · Tratado de Lisboa</time>A <b>Carta dos Direitos Fundamentais</b> passa a ser obrigatória. E, pela primeira vez, há uma regra para <b>sair</b> da União.</p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>mercado único e cidadania</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5 8 43M30 5l10 38M24 7v7M24 21v7M24 35v7"/></svg><b>fronteiras abertas</b></li>
+      <li data-step="6"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>euro</b></li>
+      <li data-step="9"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 5c0 16-4 26-16 33C12 36 8 26 8 10Z"/></svg><b>Carta dos Direitos</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="entrar-e-sair" data-src="e3d-4d 61 63" data-nav="Animação: Entrar e sair" data-cap="Entrar e sair">
+<article class="slide cine tabuleiro m3d claro" id="entrar-e-sair" data-lugar="lado" data-src="e3d-4d 61 63" data-nav="Animação: Entrar e sair" data-cap="Entrar e sair">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Aula 4 · Animação</p>
-    <h2>Porque é que uns querem entrar e outros saíram?</h2></div>
-    <div class="stack legendas">
-      <p><time>2013</time>Entra a Croácia, que também fazia parte da Jugoslávia, depois das guerras dos anos 90: 28 países, o número mais alto até hoje.</p>
-      <p data-step="1"><time>2016 · 2020</time>O Reino Unido vota a saída em referendo, em 2016, e sai a 31 de janeiro de 2020, pela regra do artigo 50.º: 27 países. No mapa fica cinzento-escuro: é o único país que já saiu.</p>
-      <p data-step="2"><time>Entrar</time>Só entra quem cumpre os critérios de Copenhaga (1993): políticos, económicos e jurídicos. Candidatos: Albânia, Bósnia-Herzegovina, Geórgia, Macedónia do Norte, Moldávia, Montenegro, Sérvia, Turquia e Ucrânia. O Kosovo é potencial candidato.</p>
-      <p data-step="3"><time>De 6 a 27</time><b>Alargar:</b> de 6 para 27 países. <b>Aprofundar:</b> do carvão e aço à Carta dos Direitos Fundamentais. Quais destes blocos usaste esta semana?</p>
+    <div class="mensagem">
+    <h2>Porque é que uns querem entrar e outros saíram?</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>2013</time>Entra a <b>Croácia</b>.</p>
+        <p class="numero"><b>28</b>países, o número mais alto até hoje</p>
+        <p class="pequena">Também fazia parte da Jugoslávia, que se desfez nas guerras dos anos 90.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>2016 · 2020</time>O <b>Reino Unido</b> vota a saída em referendo, em 2016, e sai a 31 de janeiro de 2020, pela regra do artigo 50.º.</p>
+        <p class="nota aviso" data-em="mesa.l25" data-t="1.6" data-lado="dir" data-longe="10">Reino Unido</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>O único país que já saiu</time>No mapa, o Reino Unido fica <b>cinzento</b>.</p>
+        <p class="numero"><b>27</b>países</p>
+      </div>
+      <div class="cena" data-step="3" data-lugar="topo">
+        <p class="fala"><time>Entrar</time>Só entra quem cumpre os <b>critérios de Copenhaga</b>, de 1993.</p>
+        <p class="pequena">Três portas, e é preciso passar por todas.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Quem quer entrar</time>Há <b>nove candidatos</b>.</p>
+        <p class="pequena">Albânia, Bósnia-Herzegovina, Geórgia, Macedónia do Norte, Moldávia, Montenegro, Sérvia, Turquia e Ucrânia. O Kosovo é potencial candidato.</p>
+      </div>
+      <div class="cena" data-step="5">
+        <p class="fala"><time>De 6 a 27</time><b>Alargar:</b> de 6 para 27 países. <b>Aprofundar:</b> do carvão e aço à Carta dos Direitos Fundamentais.</p>
+        <p class="pequena">Quais destes blocos usaste esta semana?</p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho pares">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 7h19v34H22"/><path d="M4 24h24M20 15l9 9-9 9"/></svg><b>entrar</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 7H6v34h16M18 24h26M35 15l9 9-9 9"/></svg><b>sair</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h32v18H8ZM16 24V7h16v17"/><path d="M20 14l3 4 6-7"/></svg><b>três condições</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>quem espera</b></li>
+    </ol>
   </div>
 </article>
 
@@ -1104,11 +1252,11 @@
 <section class="lesson" data-title="Aula 4 · Extra: Chernobyl e o fim da URSS">
 
 <!-- An extra lesson that grew out of the students' questions in lesson 4 (the fall of the Berlin Wall and the end of
-     the Soviet Union). The dark slides (class "rad") are simulations drawn by chernobyl.js on a canvas: the element
+     the Soviet Union). The slides with the class "rad" are simulations drawn by chernobyl.js on a canvas: the element
      <div class="palco rad-palco" data-sim="…"> names the simulation, the captions are its builds, and the sliders and
      buttons in "rad-controlos" are read by the simulation through their data-ctl. Styles: chernobyl.css. The maps use
      chernobyl-mapa.js. The teacher's notes are at the end of notes.js (keys "ch-…"). -->
-<article class="slide cine abertura" id="ch-abertura" data-src="ch-abertura" data-nav="Abertura: de Chernobyl a 2004" data-cap="Abertura">
+<article class="slide cine abertura claro" id="ch-abertura" data-src="ch-abertura" data-nav="Abertura: de Chernobyl a 2004" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 4 · Extra</p>
     <h2 class="display">Chernobyl e o fim da União Soviética</h2>
@@ -1123,71 +1271,79 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-onda" data-src="ch-onda" data-nav="Simulação: onda curta, mais energia" data-cap="Onda">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-onda" data-src="ch-onda" data-nav="Simulação: onda curta, mais energia" data-cap="Onda">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="onda"></div>
-    <div class="rad-topo">
-      <div><p class="kicker">Extra · A radiação</p>
-      <h2>Onda curta, mais energia</h2></div>
-      <!-- The formula builds one term at a time; the "?" keeps the place of h until its build. -->
-      <p class="rad-formula" aria-label="E igual a h vezes f: a energia de um fotão é a constante de Planck vezes a frequência">
-        <span data-step="2"><b>E</b><small>energia de um fotão</small></span>
-        <span class="sinal" data-step="3"><b>=</b></span>
-        <span data-step="3"><span class="stack"><b>?</b><b data-step="4">h</b></span><small data-step="4">constante de Planck: um número fixo</small></span>
-        <span class="sinal" data-step="3"><b>×</b></span>
-        <span data-step="3"><b>f</b><small>frequência</small></span>
-      </p>
+    <div class="mensagem">
+      <h2>Onda curta, mais energia</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>Comprimento de onda</time>A luz, as ondas de rádio e os raios X são da mesma família. O que as distingue é o <b>comprimento de onda</b>.</p><p class="pequena">É a distância entre duas cristas. Mexam no cursor.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>Frequência</time>Todas viajam à velocidade da luz. Com as cristas mais juntas, passam mais por segundo: a <b>frequência</b> é maior.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>Energia</time>A energia de uma onda chega em pacotes, os <b>fotões</b>. Chamemos <b>E</b> à energia de um fotão.</p><p class="pequena">Reparem na barra da direita enquanto mexem no cursor.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>De que depende?</time>Mais cristas por segundo, mais energia: a energia de cada fotão depende da frequência, <b>f</b>.</p><p class="pequena">Falta só um número para acertar as contas.</p></div>
+        <div class="cena" data-step="4"><p class="fala"><time>A constante</time>Esse número é <b>h</b>, a constante de Planck: um número fixo, igual para todas as ondas.</p></div>
+        <div class="cena" data-step="5"><p class="fala"><time>Conclusão</time>Onda curta → frequência alta → fotões com <b>muita energia</b>.</p><p class="pequena">Onda longa → frequência baixa → fotões com pouca energia.</p></div>
+      </div>
     </div>
+    <!-- The formula builds one term at a time; the "?" keeps the place of h until its build. -->
+    <p class="rad-formula" aria-label="E igual a h vezes f: a energia de um fotão é a constante de Planck vezes a frequência">
+      <span data-step="2"><b>E</b><small>energia de um fotão</small></span>
+      <span class="sinal" data-step="3"><b>=</b></span>
+      <span data-step="3"><span class="stack"><b>?</b><b data-step="4">h</b></span><small data-step="4">constante de Planck: um número fixo</small></span>
+      <span class="sinal" data-step="3"><b>×</b></span>
+      <span data-step="3"><b>f</b><small>frequência</small></span>
+    </p>
     <div class="rad-meio"></div>
     <div class="rad-controlos"><label><b>Comprimento de onda</b><span>longo</span><input type="range" min="0" max="100" value="22" data-ctl="lambda" aria-label="Comprimento de onda, de longo a curto"><span>curto</span></label></div>
-    <div class="stack legendas">
-      <p><time>Comprimento de onda</time>A luz, as ondas de rádio e os raios X são da mesma família: ondas eletromagnéticas. O que as distingue é o <b>comprimento de onda</b>, a distância entre duas cristas. Mexam no cursor.</p>
-      <p data-step="1"><time>Frequência</time>Todas viajam à mesma velocidade, a da luz. Se as cristas estão mais juntas, passam mais cristas por segundo no mesmo ponto: a <b>frequência</b> é maior.</p>
-      <p data-step="2"><time>Energia</time>A energia de uma onda chega em pacotes, os <b>fotões</b>. Chamemos <b>E</b> à energia de um fotão. Reparem na barra da direita enquanto mexem no cursor.</p>
-      <p data-step="3"><time>De que depende?</time>A energia de cada fotão depende da frequência, <b>f</b>: mais cristas por segundo, mais energia. Falta só um número para acertar as contas.</p>
-      <p data-step="4"><time>A constante</time>Esse número é <b>h</b>, a constante de Planck: um número fixo, igual para todas as ondas. Energia = h × frequência.</p>
-      <p data-step="5"><time>Conclusão</time>Onda curta → frequência alta → fotões com muita energia. Onda longa → frequência baixa → fotões com pouca energia.</p>
-    </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-espectro" data-src="ch-espectro" data-nav="Simulação: o espectro eletromagnético" data-cap="Espectro">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-espectro" data-src="ch-espectro" data-nav="Simulação: o espectro eletromagnético" data-cap="Espectro">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="espectro"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · A radiação</p>
-      <h2>O espectro eletromagnético</h2></div></div>
+    <div class="mensagem">
+      <h2>O espectro eletromagnético</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>Uma só família</time>Do rádio aos raios gama, é sempre o mesmo tipo de onda. Só muda o <b>comprimento de onda</b> e, com ele, a energia de cada fotão.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>Não ionizante</time>Do rádio à luz visível, cada fotão tem pouca energia: <b>não consegue arrancar eletrões</b> aos átomos.</p><p class="pequena">Aquece ou faz vibrar as moléculas. É o caso do Wi-Fi, do micro-ondas e da luz.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>Ionizante</time>A partir do ultravioleta mais energético, cada fotão já arranca eletrões aos átomos: é a <b>radiação ionizante</b>.</p><p class="pequena">Pode partir moléculas das células, incluindo o ADN.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>Raios gama</time>No extremo estão os <b>raios gama</b>, que saem do núcleo de átomos instáveis, como o césio-137 libertado em Chernobyl.</p><p class="pequena">São um dos três tipos de radiação que vêm de um núcleo.</p></div>
+      </div>
+    </div>
     <div class="rad-meio"></div>
     <div class="rad-controlos"><label><b>Percorrer o espectro</b><span>rádio</span><input type="range" min="0" max="100" step="0.01" value="15.75" data-ctl="lambda" aria-label="Posição no espectro, do rádio aos raios gama"><span>raios gama</span></label></div>
-    <div class="stack legendas">
-      <p><time>Uma só família</time>Do rádio aos raios gama, é sempre o mesmo tipo de onda. Só muda o comprimento de onda e, com ele, a energia de cada fotão. Mexam no cursor.</p>
-      <p data-step="1"><time>Não ionizante</time>Do rádio à luz visível, cada fotão tem pouca energia: aquece ou faz vibrar as moléculas, mas não consegue arrancar eletrões aos átomos. É o caso do Wi-Fi, do micro-ondas e da luz.</p>
-      <p data-step="2"><time>Ionizante</time>A partir do ultravioleta mais energético, cada fotão já consegue arrancar eletrões aos átomos. É a <b>radiação ionizante</b>: pode partir moléculas das células, incluindo o ADN.</p>
-      <p data-step="3"><time>Raios gama</time>No extremo estão os raios gama, que saem do núcleo de átomos instáveis, como o césio-137 libertado em Chernobyl. São um dos três tipos de radiação que vêm de um núcleo.</p>
-    </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-tipos" data-src="ch-tipos" data-nav="Animação: três tipos de radiação" data-cap="α β γ">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-tipos" data-src="ch-tipos" data-nav="Animação: três tipos de radiação" data-cap="α β γ">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="tipos"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · A radiação</p>
-      <h2>Três tipos de radiação</h2></div></div>
-    <div class="rad-meio"></div>
-    <div class="stack legendas">
-      <p><time>Radioatividade</time>Alguns átomos têm o núcleo instável: para ficarem estáveis, deitam fora energia. É a isso que se chama radioatividade. A energia sai de três maneiras.</p>
-      <p data-step="1"><time>Alfa (α)</time>Um bloco de 2 protões e 2 neutrões: pesada e mais lenta. Uma folha de papel trava-a, tal como a camada exterior da pele.</p>
-      <p data-step="2"><time>Beta (β)</time>Um eletrão muito rápido. Atravessa o papel; uns milímetros de alumínio travam-no.</p>
-      <p data-step="3"><time>Gama (γ)</time>Não é uma partícula com massa: é uma onda eletromagnética de muita energia, um fotão. Atravessa o papel, o alumínio e o corpo; só chumbo ou betão espessos a enfraquecem, e mesmo assim alguma passa.</p>
-      <p data-step="4"><time>Ionizantes</time>As três são radiação ionizante: perdem a energia a arrancar eletrões aos átomos por onde passam. Num ser vivo, esses átomos são os das células.</p>
+    <div class="mensagem">
+      <h2>Três tipos de radiação</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>Radioatividade</time>Alguns átomos têm o núcleo instável. Para ficarem estáveis, deitam fora energia: é a <b>radioatividade</b>.</p><p class="pequena">A energia sai de três maneiras.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>Alfa (<i>α</i>)</time>Um bloco de 2 protões e 2 neutrões, pesado e mais lento. <b>Uma folha de papel trava-o.</b></p><p class="pequena">A camada exterior da pele também.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>Beta (<i>β</i>)</time>Um eletrão muito rápido. Atravessa o papel; <b>uns milímetros de alumínio travam-no.</b></p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>Gama (<i>γ</i>)</time>Uma onda de muita energia, um fotão. <b>Só chumbo ou betão espessos a enfraquecem</b>, e mesmo assim alguma passa.</p><p class="pequena">Não é uma partícula com massa. Atravessa o papel, o alumínio e o corpo.</p></div>
+        <div class="cena" data-step="4"><p class="fala"><time>Ionizantes</time>As três são <b>radiação ionizante</b>: arrancam eletrões aos átomos por onde passam.</p><p class="pequena">Num ser vivo, esses átomos são os das células.</p></div>
+      </div>
     </div>
+    <div class="rad-meio"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-corpo" data-src="ch-corpo" data-nav="Simulação: balas atómicas no corpo" data-cap="No corpo">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-corpo" data-src="ch-corpo" data-nav="Simulação: balas atómicas no corpo" data-cap="No corpo">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="corpo"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · A radiação</p>
-      <h2>Balas atómicas: o que acontece no corpo</h2></div></div>
+    <div class="mensagem">
+      <h2>Balas atómicas: o que acontece no corpo</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>Experimentem</time>Escolham a radiação e de onde vem. Cada faísca é uma <b>ionização</b>: um eletrão arrancado a um átomo.</p><p class="pequena">À esquerda, o corpo; à direita, um pedaço de tecido muito ampliado.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>Por fora e por dentro</time>Por fora, o perigo é a gama, que atravessa tudo. <b>Por dentro é ao contrário:</b> a alfa gasta toda a energia em duas ou três células.</p><p class="pequena">Por fora, a alfa nem a pele passava, e a beta pode queimar a pele.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>Em Chernobyl</time>O <b>iodo-131</b> da nuvem caiu nos pastos, passou para o leite e acumulou-se na tiroide de quem o bebeu, sobretudo crianças.</p><p class="pequena">Lá dentro, a radiação beta fez o estrago: milhares de cancros da tiroide.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>E as células?</time>Uma célula repara quase todos os danos. Por isso conta a <b>dose</b>: quanta radiação, durante quanto tempo.</p><p class="pequena">Quando não consegue reparar, pode morrer ou, anos mais tarde, dar origem a um cancro.</p></div>
+      </div>
+    </div>
     <div class="rad-meio"></div>
     <div class="rad-controlos">
       <div class="grupo"><b>Radiação</b>
@@ -1198,64 +1354,61 @@
         <button type="button" data-ctl="onde" data-valor="fora" aria-pressed="true">fora do corpo</button>
         <button type="button" data-ctl="onde" data-valor="dentro" aria-pressed="false">dentro (respirada ou engolida)</button></div>
     </div>
-    <div class="stack legendas">
-      <p><time>Experimentem</time>Escolham a radiação e de onde vem. À esquerda, o corpo; à direita, um pedaço de tecido muito ampliado. Cada faísca é uma ionização: um eletrão arrancado a um átomo.</p>
-      <p data-step="1"><time>Por fora e por dentro</time>Por fora, o perigo é a gama, que atravessa tudo, e a beta, que pode queimar a pele. Por dentro é ao contrário: a alfa, que nem a pele passava, gasta toda a energia em duas ou três células.</p>
-      <p data-step="2"><time>Em Chernobyl</time>O iodo-131 da nuvem caiu nos pastos, passou para o leite e acumulou-se na tiroide de quem o bebeu, sobretudo crianças. Lá dentro, a radiação beta fez o estrago: milhares de cancros da tiroide.</p>
-      <p data-step="3"><time>E as células?</time>Uma célula repara quase todos os danos. Quando não consegue, pode morrer ou, anos mais tarde, dar origem a um cancro. Por isso conta a dose: quanta radiação, durante quanto tempo.</p>
-    </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-reator" data-src="ch-reator" data-nav="Animação: como funciona um reator" data-cap="Reator">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-reator" data-src="ch-reator" data-nav="Animação: como funciona um reator" data-cap="Reator">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="reator" data-cena="funciona"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · O acidente</p>
-      <h2>Como funciona um reator nuclear</h2></div></div>
+    <div class="mensagem">
+      <h2>Como funciona um reator nuclear</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>Fissão</time>Um neutrão bate num núcleo de urânio-235 e <b>parte-o em dois</b>. Liberta-se calor e saem dois ou três neutrões novos.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>Reação em cadeia</time>Cada neutrão novo pode partir outro núcleo. Sem travão, a reação <b>cresce muito depressa</b>.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>O travão</time>As <b>barras de controlo</b> absorvem neutrões: se descem, a reação abranda; se sobem, acelera.</p><p class="pequena">Um reator é uma reação em cadeia com travão. Experimentem com o cursor.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>Do calor à eletricidade</time>O calor ferve a água, o <b>vapor</b> faz girar a turbina, e a turbina faz girar o gerador, que produz eletricidade.</p></div>
+        <div class="cena" data-step="4"><p class="fala"><time>O modelo soviético</time>Neste reator, a <b>água</b> faz dois trabalhos: arrefece e absorve alguns neutrões. Guardem esta ideia.</p><p class="pequena">É um RBMK. A grafite abranda os neutrões, para que partam mais núcleos.</p></div>
+      </div>
+    </div>
     <div class="rad-meio"></div>
     <div class="rad-controlos" data-step="2"><label><b>Barras de controlo</b><span>fora</span><input type="range" min="5" max="100" value="55" data-ctl="barras" aria-label="Barras de controlo, de fora a dentro do núcleo"><span>dentro</span></label></div>
-    <div class="stack legendas">
-      <p><time>Fissão</time>Um neutrão bate num núcleo de urânio-235 e parte-o em dois. Liberta-se calor e saem dois ou três neutrões novos.</p>
-      <p data-step="1"><time>Reação em cadeia</time>Cada neutrão novo pode partir outro núcleo: 1, 2, 4, 8, 16… Sem travão, a reação cresce muito depressa.</p>
-      <p data-step="2"><time>O travão</time>Um reator é esta reação em cadeia, com travão. As <b>barras de controlo</b> absorvem neutrões: se descem, a reação abranda; se sobem, acelera. Experimentem com o cursor.</p>
-      <p data-step="3"><time>Do calor à eletricidade</time>O calor ferve a água que sobe pelos tubos do combustível. O vapor faz girar a turbina, a turbina faz girar o gerador, e o gerador produz eletricidade.</p>
-      <p data-step="4"><time>O modelo soviético</time>Neste tipo de reator (o RBMK), a <b>grafite</b> abranda os neutrões, para que partam mais núcleos. E a <b>água</b> faz dois trabalhos: arrefece e absorve alguns neutrões. Guardem esta ideia.</p>
-    </div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-acidente" data-src="ch-acidente" data-nav="Animação: o acidente, passo a passo" data-cap="Acidente">
+<article class="slide cine rad claro" data-lugar="lado" id="ch-acidente" data-src="ch-acidente" data-nav="Animação: o acidente, passo a passo" data-cap="Acidente">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="reator" data-cena="acidente"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · O acidente</p>
-      <h2>26 de abril de 1986, passo a passo</h2></div></div>
-    <div class="rad-meio"></div>
-    <div class="stack legendas">
-      <p><time>25 de abril · O teste</time>Central de Chernobyl, na Ucrânia soviética, a 130 km de Kiev. O reator 4 vai parar para manutenção e aproveita-se para um teste de segurança: se faltar a eletricidade, a turbina, ainda a rodar, consegue alimentar as bombas de água até arrancarem os geradores de emergência?</p>
-      <p data-step="1"><time>00:28 · A potência cai</time>O teste devia fazer-se a 700–1000 MW. Mas a potência cai, sem ninguém querer, para cerca de 30 MW: o reator fica quase parado e difícil de controlar.</p>
-      <p data-step="2"><time>01:03 · Sem travões</time>Para a fazer subir, os operadores tiram quase todas as barras de controlo. Estabilizam nos 200 MW e decidem fazer o teste assim. No núcleo fica o equivalente a 8 barras; a regra exigia pelo menos 15.</p>
-      <p data-step="3"><time>01:23:04 · Começa o teste</time>A turbina abranda e as bombas mandam menos água. Menos água, mais vapor. E, neste reator, o vapor absorve menos neutrões do que a água: mais fissões, mais calor, ainda mais vapor. Um ciclo que se alimenta a si próprio.</p>
-      <p data-step="4"><time>01:23:40 · O botão de emergência</time>Carrega-se no botão de paragem de emergência (AZ-5): todas as barras descem. Mas cada barra tem uma ponta de grafite. Ao entrar, a ponta empurra a água do fundo do núcleo e, durante segundos, a reação acelera em vez de travar.</p>
-      <p data-step="5"><time>Segundos depois · A explosão</time>A potência dispara para cerca de 100 vezes o normal. O vapor rebenta os tubos e levanta a tampa de 1000 toneladas; dois ou três segundos depois, uma segunda explosão. O edifício não tinha cúpula de contenção.</p>
-      <p data-step="6"><time>Dez dias</time>O núcleo fica a céu aberto, incandescente. Durante cerca de dez dias saem para o ar iodo-131, césio-137 e outros materiais radioativos. O vento leva-os para a Bielorrússia, a Escandinávia e o resto da Europa.</p>
+    <div class="mensagem">
+      <h2>26 de abril de 1986, passo a passo</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>25 de abril · O teste</time>O reator 4 vai parar para manutenção e aproveita-se para um <b>teste de segurança</b>.</p><p class="pequena">Se faltar a eletricidade, a turbina, ainda a rodar, consegue alimentar as bombas de água até arrancarem os geradores de emergência? Chernobyl fica na Ucrânia soviética, a 130 km de Kiev.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>00:28 · A potência cai</time>Sem ninguém querer, a potência cai para cerca de 30 MW: o reator fica <b>quase parado e difícil de controlar</b>.</p><p class="pequena">O teste devia fazer-se a 700–1000 MW.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>01:03 · Sem travões</time>Para a fazer subir, os operadores <b>tiram quase todas as barras</b> de controlo.</p><p class="pequena">Estabilizam nos 200 MW e decidem fazer o teste assim. No núcleo fica o equivalente a 8 barras; a regra exigia pelo menos 15.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>01:23:04 · Começa o teste</time>Menos água, mais vapor, mais fissões, mais calor, ainda mais vapor: <b>um ciclo que se alimenta a si próprio</b>.</p><p class="pequena">A turbina abranda e as bombas mandam menos água. Neste reator, o vapor absorve menos neutrões do que a água.</p></div>
+        <div class="cena" data-step="4"><p class="fala"><time>01:23:40 · O botão de emergência</time>Todas as barras descem. Mas cada uma tem uma ponta de grafite e, durante segundos, a reação <b>acelera em vez de travar</b>.</p><p class="pequena">É o botão AZ-5. Ao entrar, a ponta empurra a água do fundo do núcleo.</p></div>
+        <div class="cena" data-step="5"><p class="fala"><time>Segundos depois · A explosão</time>A potência dispara para cerca de <b>100 vezes o normal</b>. O vapor rebenta os tubos e levanta a tampa de 1000 toneladas.</p><p class="pequena">Dois ou três segundos depois, uma segunda explosão. O edifício não tinha cúpula de contenção.</p></div>
+        <div class="cena" data-step="6"><p class="fala"><time>Dez dias</time>O núcleo arde a céu aberto. Durante cerca de dez dias saem para o ar <b>materiais radioativos</b>.</p><p class="pequena">Entre eles, iodo-131 e césio-137. O vento leva-os para a Bielorrússia, a Escandinávia e o resto da Europa.</p></div>
+      </div>
     </div>
+    <div class="rad-meio"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-silencio" data-src="ch-silencio" data-nav="Mapa: a nuvem e o silêncio" data-cap="Silêncio">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-silencio" data-src="ch-silencio" data-nav="Mapa: a nuvem e o silêncio" data-cap="Silêncio">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="mapa" data-cena="nuvem"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · A resposta soviética</p>
-      <h2>A nuvem viaja, Moscovo cala-se</h2></div></div>
-    <div class="rad-meio"></div>
-    <div class="stack legendas">
-      <p><time>26 de abril, 01:23</time>Explosão no reator 4. A três quilómetros fica Pripyat, a cidade dos trabalhadores da central, com 49 mil habitantes. Ninguém os avisa.</p>
-      <p data-step="1"><time>27 de abril, 14:00</time>Cerca de 36 horas depois, começa a evacuação de Pripyat: 45 mil pessoas saem em autocarros, com a promessa de que voltam em breve.</p>
-      <p data-step="2"><time>28 de abril, de manhã</time>A nuvem chega à Suécia, a mais de 1000 km. Na central nuclear de Forsmark os alarmes disparam: a radioatividade vem de fora, de leste. Só então o mundo fica a saber que algo aconteceu.</p>
-      <p data-step="3"><time>28 de abril, à noite</time>A agência oficial soviética, a TASS, divulga um comunicado de poucas frases: houve um acidente em Chernobyl, um reator ficou danificado, estão a ser tomadas medidas. Nada sobre o perigo.</p>
-      <p data-step="4"><time>1 de maio</time>Em Kiev, a 130 km, o desfile do 1.º de Maio não é cancelado: milhares de pessoas, incluindo crianças das escolas, saem à rua.</p>
-      <p data-step="5"><time>14 de maio</time>Gorbachev fala ao país pela primeira vez, na televisão: 18 dias depois da explosão. Nessa altura já tinham sido retiradas 116 mil pessoas num raio de 30 km.</p>
+    <div class="mensagem">
+      <h2>A nuvem viaja, Moscovo cala-se</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>26 de abril, 01:23</time>Explosão no reator 4. A três quilómetros ficam os 49 mil habitantes de Pripyat. <b>Ninguém os avisa.</b></p><p class="pequena">Pripyat era a cidade dos trabalhadores da central.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>27 de abril, 14:00</time>Cerca de 36 horas depois, <b>começa a evacuação de Pripyat</b>: 45 mil pessoas saem em autocarros.</p><p class="pequena">Com a promessa de que voltam em breve.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>28 de abril, de manhã</time>A nuvem chega à Suécia, a mais de 1000 km, e os alarmes disparam. <b>Só então o mundo fica a saber.</b></p><p class="pequena">Foi na central nuclear de Forsmark: a radioatividade vinha de fora, de leste.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>28 de abril, à noite</time>A agência oficial soviética divulga um comunicado de poucas frases. <b>Nada sobre o perigo.</b></p><p class="pequena">A TASS diz que houve um acidente em Chernobyl, que um reator ficou danificado e que estão a ser tomadas medidas.</p></div>
+        <div class="cena" data-step="4"><p class="fala"><time>1 de maio</time>Em Kiev, a 130 km, <b>o desfile do 1.º de Maio não é cancelado</b>.</p><p class="pequena">Milhares de pessoas, incluindo crianças das escolas, saem à rua.</p></div>
+        <div class="cena" data-step="5"><p class="fala"><time>14 de maio</time>Gorbachev fala ao país pela primeira vez: <b>18 dias depois da explosão</b>.</p><p class="pequena">Nessa altura já tinham sido retiradas 116 mil pessoas num raio de 30 km.</p></div>
+      </div>
     </div>
+    <div class="rad-meio"></div>
   </div>
 </article>
 
@@ -1328,35 +1481,37 @@
   <p class="src">Fontes: Encyclopaedia Britannica, «Why did the Soviet Union collapse?» e «Collapse of the Soviet Union»</p>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-fim" data-src="ch-fim" data-nav="Mapa: o fim da União Soviética" data-cap="Fim da URSS">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-fim" data-src="ch-fim" data-nav="Mapa: o fim da União Soviética" data-cap="Fim da URSS">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="mapa" data-cena="fim"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · O fim da URSS</p>
-      <h2>De um país a quinze</h2></div></div>
-    <div class="rad-meio"></div>
-    <div class="stack legendas">
-      <p><time>1986</time>A União Soviética era um só país com 15 repúblicas: 22 milhões de km², cerca de 240 vezes Portugal, e perto de 290 milhões de habitantes. Mandava Moscovo.</p>
-      <p data-step="1"><time>1989</time>A 23 de agosto, dois milhões de pessoas dão as mãos ao longo de mais de 600 km, de Tallinn a Vilnius, a pedir a independência da Estónia, da Letónia e da Lituânia. Em novembro, cai o Muro de Berlim.</p>
-      <p data-step="2"><time>11 de março de 1990</time>A Lituânia é a primeira república a declarar a independência. Moscovo não a reconhece.</p>
-      <p data-step="3"><time>Agosto de 1991</time>Em Moscovo, um golpe de Estado contra Gorbachev falha em três dias. Nas semanas seguintes, uma república atrás da outra declara a independência.</p>
-      <p data-step="4"><time>Dezembro de 1991</time>Dia 1: na Ucrânia, mais de 90 % votam pela independência. Dia 8: Rússia, Ucrânia e Bielorrússia declaram que a União Soviética deixou de existir. Dia 25: Gorbachev demite-se e a bandeira soviética é arriada do Kremlin.</p>
-      <p data-step="5"><time>15 países</time>Onde havia um país, passa a haver quinze. Cada um vai escolher o seu caminho.</p>
+    <div class="mensagem">
+      <h2>De um país a quinze</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>1986</time>A União Soviética era <b>um só país com 15 repúblicas</b>. Mandava Moscovo.</p><p class="pequena">22 milhões de km², cerca de 240 vezes Portugal, e perto de 290 milhões de habitantes.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>1989</time>Dois milhões de pessoas <b>dão as mãos</b> de Tallinn a Vilnius, a pedir a independência da Estónia, da Letónia e da Lituânia.</p><p class="pequena">A 23 de agosto, ao longo de mais de 600 km. Em novembro, cai o Muro de Berlim.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>11 de março de 1990</time>A <b>Lituânia</b> é a primeira república a declarar a independência.</p><p class="pequena">Moscovo não a reconhece.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>Agosto de 1991</time>Em Moscovo, <b>um golpe de Estado</b> contra Gorbachev falha em três dias.</p><p class="pequena">Nas semanas seguintes, uma república atrás da outra declara a independência.</p></div>
+        <div class="cena" data-step="4"><p class="fala"><time>Dezembro de 1991</time>Em 25 dias, <b>a União Soviética deixa de existir</b>.</p><p class="pequena">No dia 25, a bandeira soviética é arriada do Kremlin.</p></div>
+        <div class="cena" data-step="5"><p class="fala"><time>15 países</time>Onde havia um país, passa a haver <b>quinze</b>. Cada um vai escolher o seu caminho.</p></div>
+      </div>
     </div>
+    <div class="rad-meio"></div>
   </div>
 </article>
 
-<article class="slide cine tabuleiro rad" id="ch-ue" data-src="ch-ue" data-nav="Mapa: da URSS à União Europeia" data-cap="UE">
+<article class="slide cine rad claro" data-lugar="topo" id="ch-ue" data-src="ch-ue" data-nav="Mapa: da URSS à União Europeia" data-cap="UE">
   <div class="cine-corpo">
     <div class="palco rad-palco" data-sim="mapa" data-cena="ue"></div>
-    <div class="rad-topo"><div><p class="kicker">Extra · Da URSS à União Europeia</p>
-      <h2>Três antigas repúblicas soviéticas entram na União</h2></div></div>
-    <div class="rad-meio"></div>
-    <div class="stack legendas">
-      <p><time>1995</time>Das 15 antigas repúblicas, três viram-se logo para ocidente: a Estónia, a Letónia e a Lituânia pedem a adesão à União Europeia em 1995.</p>
-      <p data-step="1"><time>As condições</time>Para entrar, cumprir os critérios de Copenhaga: democracia, economia de mercado e aplicar as regras da União. À Lituânia exigiu-se mais uma coisa: fechar a central de Ignalina, com dois reatores do mesmo tipo do de Chernobyl.</p>
-      <p data-step="2"><time>1 de maio de 2004</time>O maior alargamento: entram dez países, entre eles as três antigas repúblicas soviéticas. Dezoito anos depois de Chernobyl, a União Europeia chega a território que tinha sido da União Soviética.</p>
-      <p data-step="3"><time>Hoje</time>A Ucrânia, invadida pela Rússia em 2022, e a Moldávia são candidatas desde esse ano e estão a negociar a adesão. A Geórgia é candidata desde 2023, mas o processo está parado. A Rússia e a Bielorrússia seguiram outro caminho.</p>
+    <div class="mensagem">
+      <h2>Três antigas repúblicas soviéticas entram na União</h2>
+      <div class="stack falas">
+        <div class="cena"><p class="fala"><time>1995</time>Das 15 antigas repúblicas, três viram-se logo para ocidente: a <b>Estónia</b>, a <b>Letónia</b> e a <b>Lituânia</b>.</p><p class="pequena">Pedem a adesão à União Europeia em 1995.</p></div>
+        <div class="cena" data-step="1"><p class="fala"><time>As condições</time>Para entrar: <b>democracia, economia de mercado e aplicar as regras da União</b>.</p><p class="pequena">São os critérios de Copenhaga. À Lituânia exigiu-se mais uma coisa: fechar a central de Ignalina, com dois reatores do mesmo tipo do de Chernobyl.</p></div>
+        <div class="cena" data-step="2"><p class="fala"><time>1 de maio de 2004</time>Entram dez países. Dezoito anos depois de Chernobyl, a União Europeia chega a <b>território que tinha sido da União Soviética</b>.</p></div>
+        <div class="cena" data-step="3"><p class="fala"><time>Hoje</time>A <b>Ucrânia</b> e a <b>Moldávia</b> são candidatas desde 2022 e estão a negociar a adesão. A Rússia e a Bielorrússia seguiram outro caminho.</p><p class="pequena">A Rússia invadiu a Ucrânia em 2022. A Geórgia é candidata desde 2023, mas o processo está parado.</p></div>
+      </div>
     </div>
+    <div class="rad-meio"></div>
   </div>
 </article>
 
@@ -1404,13 +1559,13 @@
 <!-- ======================= AULA 5 (junta as antigas aulas 5, 6 e 7) ======================= -->
 <section class="lesson" data-title="Aula 5 · Instituições, cidadania e desafios" data-partes="Abertura|1 · Quem decide?|2 · O que ganho?|3 · O que pode correr mal?|Resumo">
 
-<!-- Lesson 5 joins the old lessons 5, 6 and 7 in one. It opens on the 3D board of lesson 4 (europa3d.js) and
+<!-- Lesson 5 joins the old lessons 5, 6 and 7 in one. It opens with two 3D chapters (mundo3d.js) and
      goes on with interactive diagrams (aula5.js). What was left out is in the "Extra" groups at the end. -->
-<article class="slide cine abertura" id="aula-5" data-src="a5-abertura" data-parte="0" data-nav="Abertura da aula 5" data-cap="Abertura">
+<article class="slide cine abertura claro" id="aula-5" data-src="a5-abertura" data-parte="0" data-nav="Abertura da aula 5" data-cap="Abertura">
   <div class="cine-corpo">
     <p class="kicker">Aula 5</p>
     <h2 class="display">Instituições, cidadania e desafios</h2>
-    <p class="lead">Uma aula, três perguntas. Voltamos ao tabuleiro da última aula, agora com 27 países.</p>
+    <p class="lead">Uma aula, três perguntas. Partimos do ponto a que chegou a última aula: uma União com 27 países.</p>
     <ol class="indice">
       <li style="--i:0"><a href="#quatro-vozes"><b>Quem decide?</b><span>quatro vozes, duas chaves</span></a></li>
       <li style="--i:1"><a href="#a5-cidadao"><b>O que ganho com isso?</b><span>cidadania, direitos e deveres</span></a></li>
@@ -1419,38 +1574,88 @@
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="quatro-vozes" data-src="e3d-5a 66" data-parte="1" data-nav="Animação: Quatro vozes" data-cap="Quatro vozes">
+<article class="slide cine tabuleiro m3d claro" id="quatro-vozes" data-lugar="lado" data-src="e3d-5a 66" data-parte="1" data-nav="Animação: Quatro vozes" data-cap="Quatro vozes">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">1 · Quem decide?</p>
-    <h2>Quatro instituições, quatro vozes</h2></div>
-    <div class="stack legendas">
-      <p><time>Quem manda na União?</time>Os poderes de cada instituição estão definidos nos tratados, nos quais se baseia toda a ação da União.</p>
-      <p data-step="1"><time>Conselho Europeu</time>Os chefes de Estado ou de Governo dos 27 e um presidente a tempo inteiro. Dá a direção e as prioridades políticas gerais.</p>
-      <p data-step="2"><time>Parlamento Europeu</time>Deputados eleitos de cinco em cinco anos, por sufrágio universal direto: <b>a voz dos cidadãos</b>. São 720 (cada peão representa 12).</p>
-      <p data-step="3"><time>Conselho da União Europeia</time>Um ministro de cada país, conforme o assunto (por exemplo, os ministros do Ambiente): <b>a voz dos governos</b>.</p>
-      <p data-step="4"><time>Comissão Europeia</time>27 comissários, um por país, com um mandato de cinco anos; politicamente independente: <b>o interesse da União no seu conjunto</b>.</p>
-      <p data-step="5"><time>Atenção aos nomes parecidos</time>O <b>Conselho Europeu</b> (os líderes) e o <b>Conselho da União Europeia</b> (os ministros) são instituições da União; o <b>Conselho da Europa</b> é outra organização, que não pertence à União.</p>
+    <div class="mensagem">
+    <h2>Quatro instituições, quatro vozes</h2>
+    <div class="stack falas">
+      <div class="cena" data-lugar="topo">
+        <p class="fala"><time>Quem manda na União?</time>Os poderes de cada instituição estão definidos nos <b>tratados</b>: toda a ação da União assenta neles.</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Conselho Europeu</time>Os <b>chefes de Estado ou de Governo</b> dos 27 e um presidente a tempo inteiro.</p>
+        <p class="definicao"><b>Dá a direção</b>Define as prioridades políticas gerais. Não faz leis.</p>
+        <p class="nota" data-em="pres" data-t="1.0" data-lado="cima">presidente</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>Parlamento Europeu</time>Deputados <b>eleitos</b> de cinco em cinco anos, por sufrágio universal direto.</p>
+        <p class="numero"><b>720</b>deputados: contem-nos</p>
+        <p class="definicao"><b>A voz dos cidadãos</b>Discute e vota as leis.</p>
+      </div>
+      <div class="cena" data-step="3">
+        <p class="fala"><time>Conselho da União Europeia</time>Um <b>ministro</b> de cada país, conforme o assunto: aqui, os do Ambiente.</p>
+        <p class="definicao"><b>A voz dos governos</b>Discute e vota as leis, com o Parlamento.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Comissão Europeia</time><b>27 comissários</b>, um por país, com um mandato de cinco anos. Nenhum representa o seu país.</p>
+        <p class="definicao"><b>O interesse da União no seu conjunto</b>Propõe as leis e garante que são cumpridas.</p>
+      </div>
+      <div class="cena" data-step="5" data-lugar="topo">
+        <p class="fala"><time>Atenção aos nomes parecidos</time>O <b>Conselho Europeu</b> e o <b>Conselho da União Europeia</b> são instituições da União. O <b>Conselho da Europa</b> é outra organização.</p>
+        <p class="nota" data-em="nce" data-t="0.8" data-lado="cima">os líderes</p>
+        <p class="nota" data-em="ncu" data-t="1.6" data-lado="cima">os ministros</p>
+        <p class="nota aviso" data-em="coe" data-t="2.6" data-lado="cima">não pertence à União</p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho pares">
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="20" rx="18" ry="7"/><path d="M24 27v14M15 41h18"/></svg><b>direção</b></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><path d="M6 38c0-12 14-12 14 0Z"/><circle cx="35" cy="14" r="5"/><path d="M28 38c0-12 14-12 14 0Z"/></svg><b>cidadãos</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18 24 6l19 12Z"/><path d="M10 18v18M19 18v18M29 18v18M38 18v18M5 41h38"/></svg><b>governos</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 11v3M24 34v3M11 24h3M34 24h3M15 15l2 2M31 31l2 2M33 15l-2 2M17 31l-2 2"/></svg><b>toda a União</b></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine tabuleiro eu3d" id="nasce-uma-lei" data-src="e3d-5b 66" data-parte="1" data-nav="Animação: Como nasce uma lei" data-cap="Como nasce uma lei">
+<article class="slide cine tabuleiro m3d claro" id="nasce-uma-lei" data-lugar="lado" data-src="e3d-5b 66" data-parte="1" data-nav="Animação: Como nasce uma lei" data-cap="Como nasce uma lei">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">1 · Quem decide?</p>
-    <h2>Como nasce uma lei europeia?</h2></div>
-    <div class="stack legendas">
-      <p><time>1 · A Comissão propõe</time>Prepara a proposta de lei. Só ela pode propor. Exemplo: um carregador comum para telemóveis, o USB-C.</p>
-      <p data-step="1"><time>2 · O Parlamento debate e vota</time>Pode aprovar, alterar ou rejeitar.</p>
-      <p data-step="2"><time>3 · O Conselho debate e vota</time>Os ministros dos 27 negoceiam com o Parlamento até chegarem a um texto comum.</p>
-      <p data-step="3"><time>4 · A lei é aprovada</time>Aplica-se em todos os países (regulamento) ou é passada para a lei de cada país (diretiva). O carregador comum foi aprovado em 2022: Diretiva (UE) 2022/2380.</p>
-      <p data-step="4"><time>Depois · Tribunal de Justiça</time>No Luxemburgo, com um juiz por país. Interpreta o direito da União e garante que é aplicado da mesma forma em todos os países.</p>
+    <div class="mensagem">
+    <h2>Como nasce uma lei europeia?</h2>
+    <div class="stack falas">
+      <div class="cena" data-lugar="topo">
+        <p class="fala"><time>1 · A Comissão propõe</time>Só ela pode propor leis. Exemplo: um <b>carregador comum</b> para telemóveis, o USB-C.</p>
+        <p class="nota" data-em="fic.velhas" data-t="0.9" data-lado="cima">cada marca com o seu</p>
+        <p class="nota" data-em="fic.nova" data-t="2.8" data-lado="cima">um para todos</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>2 · O Parlamento debate e vota</time>Pode <b>aprovar</b>, <b>alterar</b> ou <b>rejeitar</b>.</p>
+        <p class="pequena">Verde: a favor. Vermelho: contra. É um desenho, não o resultado real.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>3 · O Conselho debate e vota</time>Os <b>ministros dos 27</b> negoceiam com o Parlamento até chegarem a um texto comum.</p>
+      </div>
+      <div class="cena" data-step="3" data-lugar="topo">
+        <p class="fala"><time>4 · A lei é aprovada</time>O carregador comum foi aprovado em 2022: Diretiva (UE) 2022/2380.</p>
+        <p class="definicao"><b>Regulamento ou diretiva?</b>O <em>regulamento</em> aplica-se logo em todos os países. A <em>diretiva</em> é passada para a lei de cada país.</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Depois · Tribunal de Justiça</time>No Luxemburgo, com um juiz por país. Garante que a lei é aplicada <b>da mesma forma</b> em todos os países.</p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h20l7 7v31H11Z"/><path d="M17 17h14M17 24h14"/><circle cx="30" cy="34" r="4"/></svg><b>propõe</b><span>Comissão</span></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h32v18H8ZM16 24V7h16v17"/><path d="M20 14l3 4 6-7"/></svg><b>vota</b><span>Parlamento</span></li>
+      <li data-step="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h32v18H8ZM16 24V7h16v17"/><path d="M20 14l3 4 6-7"/></svg><b>vota</b><span>Conselho</span></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 4v10M33 4v10M10 14h28v8c0 8-6 13-14 13S10 30 10 22ZM24 35v9"/></svg><b>aplica-se</b><span>27 países</span></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36M14 42h20M8 14h32M8 14 3 28h10ZM40 14l-5 14h10Z"/></svg><b>controla</b><span>Tribunal</span></li>
+    </ol>
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-chaves" data-src="a5-chaves" data-parte="1" data-nav="Diagrama: duas chaves para cada lei" data-cap="Duas chaves">
+<article class="slide cine dg claro" id="a5-chaves" data-src="a5-chaves" data-parte="1" data-nav="Diagrama: duas chaves para cada lei" data-cap="Duas chaves">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">1 · Quem decide?</p>
     <h2>O teu voto chega a Bruxelas por dois caminhos</h2></div>
@@ -1471,7 +1676,7 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide cine dg" id="a5-cidadao" data-src="a5-cidadao" data-parte="2" data-nav="Diagrama: quem é cidadão europeu?" data-cap="Quem é cidadão?">
+<article class="slide cine dg claro" id="a5-cidadao" data-src="a5-cidadao" data-parte="2" data-nav="Diagrama: quem é cidadão europeu?" data-cap="Quem é cidadão?">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
     <h2>Quem é cidadão europeu? Uma só pergunta decide</h2></div>
@@ -1480,7 +1685,7 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-viagem" data-src="a5-viagem" data-parte="2" data-nav="Diagrama: a Inês muda-se para Munique" data-cap="Cinco direitos">
+<article class="slide cine dg claro" id="a5-viagem" data-src="a5-viagem" data-parte="2" data-nav="Diagrama: a Inês muda-se para Munique" data-cap="Cinco direitos">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
     <h2>A Inês muda-se para Munique: o que pode fazer?</h2></div>
@@ -1489,7 +1694,7 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-carta" data-src="a5-carta" data-parte="2" data-nav="Diagrama: a Carta dos Direitos Fundamentais" data-cap="A Carta">
+<article class="slide cine dg claro" id="a5-carta" data-src="a5-carta" data-parte="2" data-nav="Diagrama: a Carta dos Direitos Fundamentais" data-cap="A Carta">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
     <h2>A Carta dos Direitos Fundamentais: seis colunas</h2></div>
@@ -1498,7 +1703,7 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-espelho" data-src="a5-espelho" data-parte="2" data-nav="Diagrama: o meu direito é o teu dever" data-cap="Direito e dever">
+<article class="slide cine dg claro" id="a5-espelho" data-src="a5-espelho" data-parte="2" data-nav="Diagrama: o meu direito é o teu dever" data-cap="Direito e dever">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
     <h2>A cada direito corresponde um dever</h2></div>
@@ -1507,7 +1712,7 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-iniciativa" data-src="a5-iniciativa" data-parte="2" data-nav="Simulação: um milhão de assinaturas" data-cap="Iniciativa">
+<article class="slide cine dg claro" id="a5-iniciativa" data-src="a5-iniciativa" data-parte="2" data-nav="Simulação: um milhão de assinaturas" data-cap="Iniciativa">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">2 · O que ganho com isso?</p>
     <h2>Iniciativa de Cidadania Europeia: duas condições ao mesmo tempo</h2></div>
@@ -1528,7 +1733,7 @@
   <div class="gend" hidden><span class="ic xl"><svg stroke-width="0" viewBox="0 0 576 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"></path></svg></span><h3>Fim do jogo!</h3><p class="gfinal"></p><button class="btn ghost gagain">Jogar outra vez</button></div></div>
 </article>
 
-<article class="slide cine dg" id="a5-dentro-fora" data-src="a5-dentro-fora" data-parte="3" data-nav="Diagrama: de dentro ou de fora?" data-cap="Dentro ou fora?">
+<article class="slide cine dg claro" id="a5-dentro-fora" data-src="a5-dentro-fora" data-parte="3" data-nav="Diagrama: de dentro ou de fora?" data-cap="Dentro ou fora?">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
     <h2>Ameaças à União: de dentro ou de fora?</h2></div>
@@ -1537,7 +1742,7 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-domino" data-src="a5-domino" data-parte="3" data-nav="Diagrama: o efeito dominó" data-cap="Dominó">
+<article class="slide cine dg claro" id="a5-domino" data-src="a5-domino" data-parte="3" data-nav="Diagrama: o efeito dominó" data-cap="Dominó">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
     <h2>Uma guerra à porta: o efeito dominó</h2></div>
@@ -1546,7 +1751,7 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-globalizacao" data-src="a5-globalizacao" data-parte="3" data-nav="Simulação: a globalização" data-cap="Globalização">
+<article class="slide cine dg claro" id="a5-globalizacao" data-src="a5-globalizacao" data-parte="3" data-nav="Simulação: a globalização" data-cap="Globalização">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
     <h2>Globalização: o mesmo cursor, dois efeitos</h2></div>
@@ -1555,7 +1760,7 @@
   </div>
 </article>
 
-<article class="slide cine dg" id="a5-clima" data-src="a5-clima" data-parte="3" data-nav="Mapa: o clima muda de forma diferente" data-cap="Clima">
+<article class="slide cine dg claro" id="a5-clima" data-src="a5-clima" data-parte="3" data-nav="Mapa: o clima muda de forma diferente" data-cap="Clima">
   <div class="cine-corpo">
     <div class="dg-topo"><p class="kicker">3 · O que pode correr mal?</p>
     <h2>O clima não muda da mesma maneira em toda a Europa</h2></div>
@@ -1564,7 +1769,7 @@
   </div>
 </article>
 
-<article class="slide cine abertura" id="a5-resumo" data-src="a5-resumo" data-parte="4" data-nav="Resumo: três perguntas, três respostas" data-cap="Resumo">
+<article class="slide cine abertura claro" id="a5-resumo" data-src="a5-resumo" data-parte="4" data-nav="Resumo: três perguntas, três respostas" data-cap="Resumo">
   <div class="cine-corpo">
     <p class="kicker">Para levar desta aula</p>
     <h2>Três perguntas, três respostas</h2>
@@ -1661,18 +1866,44 @@
      in the sidebar and on every slide (aula5.css, section 4). Nothing here is needed for lesson 5. -->
 <section class="lesson extra" data-title="Quadro institucional">
 
-<article class="slide cine tabuleiro eu3d" id="tribunais-banco" data-src="e3d-5c 67" data-nav="Animação: Os tribunais e o banco" data-cap="Os tribunais e o banco">
+<article class="slide cine tabuleiro m3d claro" id="tribunais-banco" data-lugar="lado" data-src="e3d-5c 67" data-nav="Animação: Os tribunais e o banco" data-cap="Os tribunais e o banco">
   <div class="cine-corpo">
     <div class="palco"></div>
-    <div><p class="kicker">Animação</p>
-    <h2>Os tribunais, o banco e os outros órgãos</h2></div>
-    <div class="stack legendas">
-      <p><time>Tribunal de Contas Europeu · Luxemburgo</time>Desde 1977, 27 membros. Controla a execução do orçamento e verifica, com auditorias, se os fundos são bem usados. Não julga: avisa o organismo antifraude (OLAF).</p>
-      <p data-step="1"><time>Banco Central Europeu · Frankfurt</time>Desde 1998. Gere o euro, emite as notas, decide as taxas de juro e mantém a inflação controlada.</p>
-      <p data-step="2"><time>Outros órgãos</time>Comité Económico e Social Europeu (empregadores, trabalhadores e sociedade civil), Comité das Regiões (autoridades locais e regionais), Provedor de Justiça Europeu (queixas de má administração) e Banco Europeu de Investimento (financia projetos).</p>
-      <p data-step="3"><time>Estrasburgo · fora da União</time>E o Tribunal Europeu dos Direitos Humanos? Faz cumprir a Convenção Europeia dos Direitos Humanos, mas pertence ao Conselho da Europa, não à União.</p>
-      <p data-step="4"><time>O quadro completo</time>Instituições que decidem, tribunais que controlam, um banco que gere o euro: todos com poderes definidos nos tratados.</p>
+    <div class="mensagem">
+    <h2>Os tribunais, o banco e os outros órgãos</h2>
+    <div class="stack falas">
+      <div class="cena">
+        <p class="fala"><time>Tribunal de Contas Europeu · Luxemburgo</time>Controla o <b>orçamento</b>: verifica, com auditorias, se o dinheiro é bem usado.</p>
+        <p class="pequena">Desde 1977, 27 membros. Não julga: avisa o organismo antifraude (OLAF).</p>
+      </div>
+      <div class="cena" data-step="1">
+        <p class="fala"><time>Banco Central Europeu · Frankfurt</time>Desde 1998. Gere o <b>euro</b> e autoriza a emissão das notas.</p>
+      </div>
+      <div class="cena" data-step="2">
+        <p class="fala"><time>A inflação</time>Quando os preços sobem depressa, o banco sobe as <b>taxas de juro</b>: pedir dinheiro fica mais caro e os preços abrandam.</p>
+      </div>
+      <div class="cena" data-step="3" data-lugar="topo">
+        <p class="fala"><time>Outros órgãos</time>Ouvem, protegem e financiam.</p>
+        <p class="nota" data-em="org.o0" data-t="1.0" data-lado="cima" data-longe="60">empregadores e trabalhadores</p>
+        <p class="nota" data-em="org.o1" data-t="1.8" data-lado="cima" data-longe="60">regiões e municípios</p>
+        <p class="nota" data-em="org.o2" data-t="2.6" data-lado="cima" data-longe="60">queixas dos cidadãos</p>
+        <p class="nota" data-em="org.o3" data-t="3.4" data-lado="cima" data-longe="60">paga projetos</p>
+      </div>
+      <div class="cena" data-step="4">
+        <p class="fala"><time>Estrasburgo · fora da União</time>E o <b>Tribunal Europeu dos Direitos Humanos</b>? Pertence ao Conselho da Europa, não à União.</p>
+        <p class="pequena">Faz cumprir a Convenção Europeia dos Direitos Humanos.</p>
+      </div>
+      <div class="cena" data-step="5" data-lugar="topo">
+        <p class="fala"><time>O quadro completo</time>Instituições que decidem, tribunais que controlam, um banco que gere o euro: todos com poderes definidos nos <b>tratados</b>.</p>
+      </div>
     </div>
+    </div>
+    <ol class="trilho pares">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/></svg><b>controla as contas</b></li>
+      <li data-step="1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13"/></svg><b>gere o euro</b></li>
+      <li data-step="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19v10h8l20 10V9L14 19ZM14 29l3 11h6l-3-9M39 18c4 3 4 9 0 12"/></svg><b>ouvem e financiam</b></li>
+      <li data-step="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36M14 42h20M8 14h32M8 14 3 28h10ZM40 14l-5 14h10Z"/></svg><b>fora da União</b></li>
+    </ol>
   </div>
 </article>
 
@@ -2283,9 +2514,12 @@
 <script src="app.js"></script>
 <script src="fundadores.js"></script>
 <script src="assets/vendor/three.min.js"></script>
-<script src="tabuleiro.js"></script>
+<script src="mundo-mapa.js"></script>
+<script src="modelos3d.js"></script>
+<script src="modelos-tema.js"></script>
+<script src="estudio3d.js"></script>
+<script src="mundo3d.js"></script>
 <script src="europa-mapa.js"></script>
-<script src="europa3d.js"></script>
 <!-- aula 5: diagramas interativos (ver README, «Lesson 5») -->
 <script src="aula5.js"></script>
 <!-- aula extra «Chernobyl e o fim da URSS»: contornos dos países e simulações (ver README) -->

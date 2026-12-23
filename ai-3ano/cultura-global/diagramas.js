@@ -3,17 +3,19 @@
 
    A diagram slide is written in index.html as:
 
-     <article class="slide cine dg" id="…" data-src="note-key" data-nav="…" data-cap="…">
+     <article class="slide cine dg claro diagrama" data-lugar="topo" id="…" data-src="note-key" data-nav="…" data-cap="…">
        <div class="cine-corpo">
-         <div class="dg-topo"><p class="kicker">…</p><h2>…</h2></div>
+         <div class="mensagem"><h2>…</h2><div class="falas"><p class="fala dg-frase"></p></div></div>
+                                                          ← the sentence of each build is written here (api.diz)
          <div class="dg-palco" data-dg="NAME"></div>      ← this file draws the diagram NAME here
          <div class="dg-rodape"></div>                    ← sliders, if the diagram has one
        </div>
      </article>
 
-   Every diagram is one SVG drawing of 1200 × 700 units. It gives back
-   { passos, pinta(p) }: how many builds it has and how to draw build p from scratch
-   (so going back, jumping from the menu and entering backwards all work).
+   Every diagram is one SVG drawing, 1200 units wide. It gives back
+   { passos, caixa, pinta(p) }: how many builds it has, the part of the drawing that is
+   used [x, y, width, height], and how to draw build p from scratch (so going back,
+   jumping from the menu and entering backwards all work).
 
    WHERE TO CHANGE A TEXT: every sentence the students read is in a table at the top
    of its diagram (PERCURSO, CADEIAS, CASOS, COLUNAS…). Adding a case to a table adds
@@ -102,6 +104,39 @@
     } };
   }
 
+  /** Small line drawings (48 × 48) that say at a glance what a box is about. */
+  const ICONES = {
+    mundo: "M42 24a18 18 0 1 1-36 0 18 18 0 0 1 36 0ZM6 24h36M24 6c-12 11-12 25 0 36M24 6c12 11 12 25 0 36",
+    navio: "M4 30h40l-6 11H10ZM9 30V19h7v11M18 30V19h7v11M27 30V19h7v11M38 30V14h4",
+    vela: "M5 33h38l-6 9H11ZM24 33V5M22 8C12 12 9 20 9 28h13ZM27 12c8 3 11 9 11 16H27Z",
+    aviao: "M24 4c3 0 3 5 3 13l17 10v5l-17-5-1 10 6 4v3l-8-2-8 2v-3l6-4-1-10-17 5v-5l17-10c0-8 0-13 3-13Z",
+    conversa: "M6 8h36v24H22l-10 9v-9H6ZM14 17h20M14 24h13",
+    moeda: "M41 24a17 17 0 1 1-34 0 17 17 0 0 1 34 0ZM31 16c-8-5-16 0-16 8s8 13 16 8M11 21h13M11 27h13",
+    fabrica: "M5 42V20l11 7v-7l11 7v-7l11 7V6h5v36ZM13 34h5M24 34h5",
+    elo: "M20 28l8-8M17 21l-6 6c-6 6 4 16 10 10l6-6M31 27l6-6c6-6-4-16-10-10l-6 6",
+    planta: "M24 43V20M24 28C12 28 8 20 8 12c10 0 16 6 16 16ZM24 22c0-10 6-15 16-15 0 9-5 15-16 15Z",
+    volta: "M39 15a18 18 0 1 0 3 12M41 6v10H31",
+    caixa: "M5 14l19-8 19 8v22l-19 8-19-8ZM5 14l19 8 19-8M24 22v22",
+    loja: "M6 20 10 7h28l4 13ZM9 20v22h30V20M19 42V29h10v13M6 20c0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0 0 6 9 6 9 0",
+    sobe: "M5 36l12-12 8 7 17-19M31 11h11v11",
+    desce: "M5 12l12 12 8-7 17 19M31 37h11V26",
+    roda: "M32 24a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5",
+    juntar: "M4 8l12 10M16 8v10H6M44 8 32 18M32 8v10h10M4 42l12-10M16 42V32H6M44 42 32 32M32 42V32h10M21 25h6",
+    banco: "M5 18 24 6l19 12ZM10 18v18M19 18v18M29 18v18M38 18v18M5 41h38",
+    casa: "M6 23 24 7l18 16M11 20v22h26V20M20 42V29h8v13",
+    juro: "M12 38 36 10M19 14a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM39 34a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z",
+    alerta: "M24 6 44 40H4ZM24 18v11M24 34v1",
+    nao: "M42 24a18 18 0 1 1-36 0 18 18 0 0 1 36 0ZM12 12l24 24",
+    mao: "M4 20l9-6 11 5 11-5 9 6M13 14v15l11 9 11-9V14M19 27l5-4 5 4",
+    jornal: "M6 9h30v32H10c-3 0-4-2-4-4ZM36 17h6v20c0 5-6 5-6 0M12 16h18M12 24h8M12 31h8M25 24h5v7h-5Z",
+    mala: "M5 15h38v26H5ZM17 15V7h14v8M15 15v26M33 15v26",
+    cultura: "M8 8c10 4 22 4 32 0 2 18-4 30-16 34C12 38 6 26 8 8ZM15 20h6M27 20h6M17 29c4 4 10 4 14 0",
+    voto: "M8 24h32v18H8ZM16 24V7h16v17M20 14l3 4 6-7",
+  };
+  /** An icon in a round frame, centred on (x, y). */
+  const icone = (nome, x, y, raio = 32) => el("g", { class: "icone", transform: `translate(${x} ${y}) scale(${raio / 32})` }, [
+    el("circle", { cx: 0, cy: 0, r: 32 }), el("path", { d: ICONES[nome], transform: "translate(-20.4 -20.4) scale(.85)" })]);
+
   const DIAGRAMAS = {};          // DIAGRAMAS.name = (api) => ({ passos, pinta(p) })
 
   /* ==========================================================================
@@ -117,15 +152,15 @@
      ========================================================================== */
   DIAGRAMAS.mapa = function (api) {
     const PERCURSO = [
-      { q: "O que é a globalização?", r: "O mundo ligado: o que acontece longe mexe connosco." },
-      { q: "Como funciona?", r: "Cadeias de abastecimento, três dimensões, multinacionais." },
-      { q: "Como começou?", r: "Capitalismo comercial: o lucro vem do comércio à distância." },
-      { q: "O que a acelerou?", r: "Capitalismo industrial: máquinas, matérias-primas e mercados." },
-      { q: "E hoje, o que a move?", r: "Capitalismo financeiro: o dinheiro circula sem fronteiras." },
-      { q: "E as notícias, como viajam?", r: "Aldeia global: a informação chega em segundos." },
-      { q: "E as pessoas?", r: "Migrações: quem parte leva consigo a sua cultura." },
-      { q: "O que acontece às culturas?", r: "Homogeneização e hibridismo, ao mesmo tempo." },
-      { q: "E se fôssemos nós a decidir?", r: "Cada decisão de uma empresa tem ganhos e custos." },
+      { i: "mundo", q: "O que é a globalização?", r: "O mundo ligado: o que acontece longe mexe connosco." },
+      { i: "roda", q: "Como funciona?", r: "Cadeias de abastecimento, três dimensões, multinacionais." },
+      { i: "vela", q: "Como começou?", r: "Capitalismo comercial: o lucro vem do comércio à distância." },
+      { i: "fabrica", q: "O que a acelerou?", r: "Capitalismo industrial: máquinas, matérias-primas e mercados." },
+      { i: "moeda", q: "E hoje, o que a move?", r: "Capitalismo financeiro: o dinheiro circula sem fronteiras." },
+      { i: "jornal", q: "E as notícias, como viajam?", r: "Aldeia global: a informação chega em segundos." },
+      { i: "mala", q: "E as pessoas?", r: "Migrações: quem parte leva consigo a sua cultura." },
+      { i: "cultura", q: "O que acontece às culturas?", r: "Homogeneização e hibridismo, ao mesmo tempo." },
+      { i: "voto", q: "E se fôssemos nós a decidir?", r: "Cada decisão de uma empresa tem ganhos e custos." },
     ];
     const FILAS = ["O que é e como funciona", "Como chegámos aqui", "O que muda nas nossas vidas"];
     // the sentence that ties the previous lesson to today's
@@ -144,7 +179,7 @@
     };
     const aqui = Number(api.palco.dataset.aqui || 0);
     const todo = aqui === 0, revisao = aqui === 10;
-    const X = [30, 420, 810], Y = [78, 263, 448], W = 360, H = 150;
+    const X = [30, 420, 810], Y = [44, 284, 524], W = 360, H = 186;
     const pos = (i) => { const f = Math.floor(i / 3), c = i % 3; return { x: X[f % 2 ? 2 - c : c], y: Y[f] }; };
     const nos = PERCURSO.map((c, i) => {
       const { x, y } = pos(i);
@@ -161,16 +196,19 @@
         el("circle", { cx: x + 36, cy: y + 38, r: 23, class: "bola" }), texto(x + 36, y + 39, String(i + 1), "t2 b meio num"),
         texto(x + 72, y + 39, quebra(c.q, 19), "t2 b perg"),
       ]);
-      const resp = texto(x + 22, y + 108, quebra(c.r, 30), "t1 resp");
-      g.append(resp);
+      const desenho = icone(c.i, x + 48, y + 128, 30);
+      const resp = texto(x + 92, y + 129, quebra(c.r, 26), "t1 resp");
+      g.append(desenho, resp);
       api.svg.append(g);
-      return { g, resp, chega };
+      return { g, resp, desenho, chega };
     });
-    const filas = FILAS.map((f, i) => api.svg.appendChild(texto(600, Y[i] - 17, f.toUpperCase(), "t1 fila meio")));
-    // the linking sentence sits right under the last row on the screen
-    const linha = todo || revisao ? 2 : Math.floor((aqui - 1) / 3);
-    const frase = api.svg.appendChild(texto(600, Math.min(652, Y[linha] + H + 62), "", "t2 meio"));
+    const filas = FILAS.map((f, i) => api.svg.appendChild(texto(600, Y[i] - 20, f.toUpperCase(), "t1 fila meio")));
+    // only the rows in use are framed; with one or two boxes the drawing comes closer
+    const linhas = todo || revisao ? 3 : Math.floor((aqui - 1) / 3) + 1;
+    if (aqui === 1) filas[0].setAttribute("x", X[0] + W / 2); if (aqui === 1) [...filas[0].children].forEach((s) => s.setAttribute("x", X[0] + W / 2));
+    const largura = aqui === 1 ? 640 : aqui === 2 ? 900 : 1200;
     return {
+      caixa: [aqui === 1 ? -110 : aqui === 2 ? -45 : 0, 0, largura, [250, 480, 720][linhas - 1]],
       passos: todo || revisao ? 9 : aqui === 1 ? 1 : 2,
       pinta(p) {
         const feitos = todo ? 0 : revisao ? p : aqui - 1;
@@ -181,10 +219,10 @@
         nos.forEach((n, i) => {
           ver(n.g, caixaVista(i)); if (n.chega) ver(n.chega, setaVista(i));
           marca(n.g, "feito", i < feitos); marca(n.g, "hoje", i + 1 === hoje && !(todo && p >= 9));
-          ver(n.resp, i < feitos);
+          ver(n.resp, i < feitos); ver(n.desenho, i < feitos || i + 1 === hoje);
         });
         filas.forEach((f, i) => ver(f, caixaVista(i * 3)));
-        frase.escreve(quebra(LIGA[aqui] || "", 76)); ver(frase, todo || revisao ? p >= 9 : p >= 1);
+        api.diz((todo || revisao ? p >= 9 : p >= 1) ? LIGA[aqui] : "");
       },
     };
   };
@@ -196,7 +234,7 @@
   DIAGRAMAS.cadeia = function (api) {
     const CADEIAS = {
       // Aula 1: why does a T-shirt come from so far away?
-      porque: { regra: "Globalização: os países ficam ligados e dependentes uns dos outros.", nos: [
+      porque: { regra: "Globalização: os países ficam ligados e dependentes uns dos outros.", icones: "navio conversa moeda fabrica elo mundo", nos: [
         ["Para começar", "Transportes baratos", "Um contentor leva milhares de t-shirts: cada uma viaja por poucos cêntimos."],
         ["E", "Comunicações rápidas", "A encomenda chega à fábrica, do outro lado do mundo, em segundos."],
         ["E", "Salários diferentes", "Coser a mesma t-shirt custa muito menos noutros países."],
@@ -205,7 +243,7 @@
         ["Logo", "Interdependência", "Se um elo da cadeia falha, o produto falta em todo o lado."],
       ] },
       // Aula 1: has the world always been this connected? The potato, the sailing ship and the plane
-      antes: { regra: "Quando viajar e comunicar fica rápido e barato, tudo começa a circular.", nos: [
+      antes: { regra: "Quando viajar e comunicar fica rápido e barato, tudo começa a circular.", icones: "planta vela aviao conversa mundo volta", nos: [
         ["Há 500 anos", "Já havia trocas", "A batata nasceu nos Andes. Chegou à Europa de navio, no século XVI."],
         ["Mas", "Viajar era lento", "Em 1500, a armada de Cabral demorou 44 dias de Lisboa ao Brasil, à vela."],
         ["Hoje", "Viajar é rápido", "A mesma viagem, de avião, faz-se em cerca de 10 horas."],
@@ -214,7 +252,7 @@
         ["Logo", "É um processo", "A globalização não tem data: começou há séculos e continua a acontecer."],
       ] },
       // Aula 3: the cycle of commercial capitalism
-      comercial: { ciclo: true, regra: "Capitalismo comercial: o lucro vem do comércio.", nos: [
+      comercial: { ciclo: true, regra: "Capitalismo comercial: o lucro vem do comércio.", icones: "caixa vela loja moeda volta sobe", nos: [
         ["Para começar", "Comprar barato, longe", "Pimenta na Índia, onde é abundante."],
         ["Depois", "Transportar", "Meses de viagem por mar, com risco de naufrágio."],
         ["E", "Vender caro, perto", "Na Europa a pimenta é rara: vale muito mais."],
@@ -223,7 +261,7 @@
         ["A cada volta", "Acumular capital", "O comerciante enriquece: cresce a burguesia."],
       ] },
       // Aula 4: from the steam engine to the oligopoly
-      industrial: { regra: "Capitalismo industrial: o lucro vem da produção.", nos: [
+      industrial: { regra: "Capitalismo industrial: o lucro vem da produção.", icones: "roda fabrica planta caixa mundo juntar", nos: [
         ["Para começar", "Máquina a vapor", "Uma máquina faz o trabalho de muitas pessoas."],
         ["Então", "Produzir muito mais", "A fábrica substitui a oficina: maquinofatura."],
         ["Mas", "Faltam matérias-primas", "Algodão, carvão, borracha: vão buscar-se a outros continentes."],
@@ -232,7 +270,7 @@
         ["Entretanto", "Concentração", "As empresas maiores compram as mais pequenas: oligopólios."],
       ] },
       // Aula 5B: what a bank does (the context the 2008 slides need: interest, and banks lending to banks)
-      banco: { regra: "Um banco empresta dinheiro que não é dele: vive da confiança.", nos: [
+      banco: { regra: "Um banco empresta dinheiro que não é dele: vive da confiança.", icones: "moeda casa juro sobe banco alerta", nos: [
         ["Para começar", "Depósitos", "As famílias guardam o dinheiro no banco. O banco paga-lhes um juro pequeno."],
         ["Com esse dinheiro", "Empréstimos", "O banco empresta a quem quer comprar casa ou abrir uma empresa."],
         ["Em troca", "Juros", "Quem pede emprestado devolve mais do que recebeu: o juro é o preço do dinheiro."],
@@ -241,7 +279,7 @@
         ["Mas", "E se não lhe pagam?", "Se o banco não recebe o que emprestou, os outros deixam de lhe emprestar."],
       ] },
       // Aula 5C (was in aula 5 until 21 December 2026): the crisis of 2008, from houses in the United States to jobs in Portugal
-      crise: { regra: "Globalização financeira: uma crise num país chega a todos.", nos: [
+      crise: { regra: "Globalização financeira: uma crise num país chega a todos.", icones: "casa caixa desce banco nao mao", nos: [
         ["2000 a 2006", "Crédito fácil", "Nos Estados Unidos, os bancos emprestam para comprar casa a quem não vai conseguir pagar."],
         ["Depois", "Dívidas em pacotes", "Esses empréstimos são vendidos a bancos do mundo inteiro."],
         ["2007", "As prestações falham", "As casas perdem valor e os pacotes também."],
@@ -251,13 +289,13 @@
       ] },
     };
     const C = CADEIAS[api.palco.dataset.cadeia]; const n = C.nos.length;
-    const W = 340, H = 175, X = [30, 430, 830], Y = [28, 268];
+    const W = 340, H = 232, X = [30, 430, 830], Y = [6, 306], ICO = C.icones.split(" ");
     const pos = (i) => ({ x: i < 3 ? X[i] : X[5 - i], y: Y[i < 3 ? 0 : 1] });
     const nos = C.nos.map(([liga, titulo, frase], i) => {
       const { x, y } = pos(i);
       const g = el("g", { class: "no" }, [
-        caixa(x, y, W, H), texto(x + 22, y + 28, (i + 1) + " · " + liga.toUpperCase(), "t1 fila"),
-        texto(x + 22, y + 64, titulo, "t2 b"), texto(x + 22, y + 126, quebra(frase, 30), "t1 resp"),
+        caixa(x, y, W, H), icone(ICO[i], x + 52, y + 50), texto(x + 100, y + 50, liga, "t2 b f-alperce"),
+        texto(x + 22, y + 112, titulo, "t3 b"), texto(x + 22, y + 174, quebra(frase, 31), "t1 resp"),
       ]);
       if (i > 0) {                                   // the arrow that arrives at this box
         const a = pos(i - 1);
@@ -268,12 +306,11 @@
       api.svg.append(g);
       return g;
     });
-    const volta = api.svg.appendChild(el("g", {}, [seta(X[0] + W / 2, Y[1] - 6, X[0] + W / 2, Y[0] + H + 6, "seta forte"), texto(X[0] + W / 2 + 18, (Y[0] + H + Y[1]) / 2, "e outra vez…", "t1 f-alperce")]));
-    const regra = api.svg.appendChild(texto(600, 560, quebra(C.regra, 44), "t4 meio"));
-    const aviso = api.svg.appendChild(texto(600, 668, C.ciclo ? "Um ciclo: cada volta começa com mais dinheiro do que a anterior." : "", "t1 meio"));
-    return { passos: n, pinta(p) {
+    const volta = api.svg.appendChild(el("g", {}, [seta(X[0] + W / 2, Y[1] - 6, X[0] + W / 2, Y[0] + H + 6, "seta forte"), texto(X[0] + W / 2 + 18, (Y[0] + H + Y[1]) / 2, "e outra vez…", "t2 b f-alperce")]));
+    return { passos: n, caixa: [20, 0, 1160, 545], pinta(p) {
       nos.forEach((g, i) => { ver(g, i <= p); marca(g, "hoje", i === p && p < n); });
-      ver(volta, !!C.ciclo && p >= n); ver(regra, p >= n); ver(aviso, p >= n);
+      ver(volta, !!C.ciclo && p >= n);
+      api.diz(p >= n ? "*" + C.regra + "*" + (C.ciclo ? " E cada volta começa com mais dinheiro." : "") : "");
     } };
   };
 
@@ -304,7 +341,6 @@
     svg.append(texto(330, BASE + 46, T.oferta2, "t1 meio"));
     svg.append(caixa(474, BASE - ALT, 48, ALT, "barra vazia", 24));
     const preco = svg.appendChild(caixa(474, BASE - 110, 48, 110, "barra preco", 24));
-    const estado = svg.appendChild(texto(40, 600, T.aberto, "t2"));
     const dom = T.domino.map((d, i) => {
       const y = 70 + i * 150;
       const g = el("g", { class: "no" }, [caixa(640, y, 520, 112), texto(900, y + 57, d, "t2 meio")]);
@@ -312,8 +348,7 @@
       svg.append(g); return g;
     });
     const liga = svg.appendChild(seta(540, 300, 628, 300 - 174, "seta fraca"));
-    const regra = svg.appendChild(texto(600, 640, quebra(T.regra, 60), "t4 meio"));
-    svg.append(texto(1160, 22, T.modelo, "t0 fim"));
+    svg.append(texto(1160, 540, T.modelo, "t0 fim"));
 
     // the slider: how much oil passes (100 = strait open)
     const rotulo = document.createElement("label"); rotulo.className = "dg-cursor";
@@ -328,17 +363,17 @@
       const h = 110 + (100 - v) * 2.1;                  // the price rises as supply falls
       preco.setAttribute("y", BASE - h); preco.setAttribute("height", h);
       input.value = Math.round(v); saida.textContent = Math.round(v) + " %";
-      estado.escreve(v > 60 ? T.aberto : T.fechado);
+      if (api.passo() < 5) api.diz(v > 60 ? T.aberto : T.fechado);
     }
     function desliza() { v += (alvo - v) * 0.12; if (Math.abs(alvo - v) < 0.6) v = alvo; desenha(); quadro = v === alvo ? 0 : requestAnimationFrame(desliza); }
     input.addEventListener("input", () => { cancelAnimationFrame(quadro); quadro = 0; v = alvo = Number(input.value); desenha(); });
     for (const ev of ["change", "pointerup", "touchend"]) input.addEventListener(ev, () => input.blur());
     input.addEventListener("keydown", (e) => e.stopPropagation());
-    return { passos: 5, pinta(p) {
+    return { passos: 5, caixa: [30, 52, 1140, 520], pinta(p) {
       alvo = p >= 1 ? 12 : 100; if (!quadro) quadro = requestAnimationFrame(desliza);
       dom.forEach((g, i) => { ver(g, p >= i + 2); marca(g, "hoje", p === i + 2); });
       ver(liga, p >= 2);
-      ver(regra, p >= 5); ver(estado, p < 5);
+      if (p >= 5) api.diz("*" + T.regra + "*"); else desenha();
     } };
   };
 
@@ -376,8 +411,7 @@
     });
     const facto = svg.appendChild(texto(580, 530, "", "t2"));
     const pontos = CASOS.map((c, i) => svg.appendChild(el("circle", { cx: 60 + i * 34, cy: 536, r: 10, class: "ponto" })));
-    const regra = svg.appendChild(texto(600, 640, quebra(REGRA, 60), "t4 meio"));
-    return { passos: C.passos, pinta(p) {
+    return { passos: C.passos, caixa: [30, 50, 1140, 520], pinta(p) {
       const { i, respondido, regra: fim } = C.le(p); const c = CASOS[i];
       if (!respondido) escolhas.length = i;            // going back forgets the class's answers
       nome.escreve(c.marca); nome.setAttribute("y", c.logo ? 370 : 275); setor.escreve(c.setor);
@@ -391,7 +425,7 @@
       });
       facto.escreve(quebra(c.facto, 46)); ver(facto, respondido);
       pontos.forEach((pt, k) => { marca(pt, "feito", k < i || (k === i && respondido)); marca(pt, "hoje", k === i); });
-      ver(regra, fim);
+      api.diz(fim ? "*" + REGRA + "*" : "");
     } };
   };
 
@@ -430,26 +464,25 @@
     const responde = (k) => { const { i, respondido } = C.le(api.passo()); if (respondido) return; escolhas[i] = k; som(k === T.casos[i].col); api.ir(2 * i + 1); };
     const colunas = T.colunas.map(([titulo, quando, lucro], k) => {
       const g = clicavel(el("g", { class: "coluna" }, [
-        caixa(X[k], 14, W, 396), texto(X[k] + W / 2, 44, titulo, "t3 b meio"),
-        texto(X[k] + W / 2, 80, quando, "t1 meio"), texto(X[k] + W / 2, 110, lucro, "t1 meio resp"),
-        el("line", { x1: X[k] + 20, x2: X[k] + W - 20, y1: 132, y2: 132, class: "linha" }),
+        caixa(X[k], 176, W, 396), texto(X[k] + W / 2, 206, titulo, "t3 b meio"),
+        texto(X[k] + W / 2, 242, quando, "t1 meio"), texto(X[k] + W / 2, 272, lucro, "t1 meio resp"),
+        el("line", { x1: X[k] + 20, x2: X[k] + W - 20, y1: 294, y2: 294, class: "linha" }),
       ]), () => responde(k), titulo);
       svg.append(g); return g;
     });
     // the place of each case inside its column, once it is answered
     const conta = T.colunas.map(() => 0);
     const fichas = T.casos.map((c) => {
-      const y = 146 + conta[c.col]++ * 86;
+      const y = 308 + conta[c.col]++ * 86;
       const g = el("g", { class: "ficha" }, [caixa(X[c.col] + 16, y, W - 32, 74, "placa ficha", 10), texto(X[c.col] + W / 2, y + 38, quebra("✔ " + c.curto, nc === 3 ? 24 : 40), "t1 meio")]);
       svg.append(g); return g;
     });
-    const caso = svg.appendChild(el("g", {}, [caixa(110, 430, 980, 118, "placa forte")]));
-    const fala = caso.appendChild(texto(600, 490, "", "t3 meio"));
-    const porque = svg.appendChild(texto(600, 592, "", "t2 meio"));
-    const dica = svg.appendChild(texto(600, 592, "Toquem na coluna certa.", "t1 meio"));
-    const regra = svg.appendChild(texto(600, 500, quebra(T.regra, 52), "t4 meio"));
-    const pontos = T.casos.map((c, i) => svg.appendChild(el("circle", { cx: 600 + (i - (T.casos.length - 1) / 2) * 34, cy: 660, r: 10, class: "ponto" })));
-    return { passos: C.passos, pinta(p) {
+    const caso = svg.appendChild(el("g", {}, [caixa(110, 4, 980, 104, "placa forte")]));
+    const fala = caso.appendChild(texto(600, 57, "", "t3 meio"));
+    const porque = svg.appendChild(texto(600, 142, "", "t2 meio"));
+    const dica = svg.appendChild(texto(600, 142, "Toquem na coluna certa.", "t1 meio"));
+    const pontos = T.casos.map((c, i) => svg.appendChild(el("circle", { cx: 600 + (i - (T.casos.length - 1) / 2) * 34, cy: 600, r: 10, class: "ponto" })));
+    return { passos: C.passos, caixa: [20, 0, 1160, 618], pinta(p) {
       const { i, respondido, regra: fim } = C.le(p); const c = T.casos[i];
       if (!respondido) escolhas.length = i;
       fichas.forEach((f, k) => ver(f, k < i || (k === i && respondido)));
@@ -459,7 +492,7 @@
       ver(porque, respondido && !fim); ver(dica, !respondido);
       colunas.forEach((g, k) => { marca(g, "certa", respondido && !fim && k === c.col); marca(g, "errada", errou && !fim && k === escolhas[i]); });
       pontos.forEach((pt, k) => { marca(pt, "feito", k < i || (k === i && respondido)); marca(pt, "hoje", k === i && !fim); });
-      ver(regra, fim);
+      api.diz(fim ? "*" + T.regra + "*" : "");
     } };
   };
 
@@ -490,14 +523,13 @@
     const sai = svg.appendChild(texto(300, 430, T.sai, "t2 b meio f-alperce")), entra = svg.appendChild(texto(900, 430, T.entra, "t2 b meio f-alperce"));
     const lista = (x, linhas, cls) => svg.appendChild(el("g", {}, [texto(x, 130, linhas[0], "t2 b meio " + cls)].concat(linhas.slice(1).map((l, k) => texto(x, 172 + k * 36, l, "t2 meio")))));
     const empurra = lista(190, T.empurra, "f-errado"), atrai = lista(1010, T.atrai, "f-certo");
-    const fala = svg.appendChild(texto(600, 590, "", "t3 meio"));
-    return { passos: T.falas.length - 1, pinta(p) {
+    return { passos: T.falas.length - 1, caixa: [30, 24, 1140, 492], pinta(p) {
       ana.style.transform = `translate(${p >= 1 ? 900 : 300}px, 372px)`;
       ver(caminho, p >= 1);
       marca(esq, "aceso", p === 2 || p === 5); marca(dir, "aceso", p === 3 || p === 5);
       ver(sai, p === 2 || p >= 5); ver(entra, p === 3 || p >= 5);
       ver(empurra, p >= 4); ver(atrai, p >= 4);
-      fala.escreve(quebra(T.falas[Math.min(p, T.falas.length - 1)], 58));
+      api.diz(T.falas[Math.min(p, T.falas.length - 1)]);
     } };
   };
 
@@ -520,12 +552,11 @@
       { pergunta: "Um vídeo mostra más condições na nossa fábrica e torna-se viral.", a: "Ignoramos: daqui a uma semana já ninguém fala disto.", b: "Melhoramos os salários e as condições da fábrica.",
         efeitos: [[-2, 0, 0], [-1, 0, 0]], real: 1, conceito: "Aldeia global · aula 6", vida: "Nos anos 1990, as denúncias sobre fábricas na Ásia obrigaram a Nike a mudar as regras para os fornecedores." },
     ];
+    const CURTO = [["Fabricar\nem Portugal", "Fabricar\nno Vietname"], ["Vender só\nem Portugal", "Vender em\n50 países"], ["Crescer\ndevagar", "Vender ações\nna bolsa"], ["O mesmo\nanúncio para\ntodos", "Um anúncio\nem cada país"], ["Ignorar\no vídeo", "Melhorar a\nfábrica"]];   // the choices, for the last build
     const REGRA = "Não há decisão sem custos: o que uns ganham, outros podem perder.";
     const C = passosDeCasos(CASOS.length), escolhas = [];
     const svg = api.svg;
     const escolhe = (k) => { const { i, respondido } = C.le(api.passo()); if (respondido) return; escolhas[i] = k; api.ir(2 * i + 1); };
-    const numero = svg.appendChild(texto(40, 34, "", "t1 fila"));
-    const pergunta = svg.appendChild(texto(40, 84, "", "t3 b"));
     const opcoes = ["A", "B"].map((letra, k) => {
       const x = 40 + k * 580;
       const rot = texto(x + 92, 216, "", "t2");
@@ -534,7 +565,8 @@
     });
     const conceito = svg.appendChild(texto(40, 336, "", "t1 fila"));
     const vida = svg.appendChild(texto(40, 392, "", "t2"));
-    const regra = svg.appendChild(texto(600, 250, quebra(REGRA, 48), "t4 meio"));
+    const resumo = svg.appendChild(el("g", {}, [texto(40, 160, "As decisões que tomámos", "t3 b")]));
+    const cartoes = CASOS.map((c, k) => { const rot = texto(145 + k * 228, 292, "", "t2 meio"); resumo.append(caixa(40 + k * 228, 200, 210, 170), el("circle", { cx: 145 + k * 228, cy: 200, r: 22, class: "bola" }), texto(145 + k * 228, 201, String(k + 1), "t2 b meio num"), rot); return rot; });
     const CX = 760, U = 110;                           // centre of the meters and the width of one point
     const medidores = MEDIDORES.map((m, k) => {
       const y = 484 + k * 68;
@@ -544,11 +576,12 @@
       return { barra, sinal };
     });
     svg.append(texto(CX - 3 * U, 466, "perde", "t1"), texto(CX + 3 * U, 466, "ganha", "t1 fim"));
-    return { passos: C.passos, pinta(p) {
+    return { passos: C.passos, caixa: [30, 124, 1160, 560], pinta(p) {
       const { i, respondido, regra: fim } = C.le(p); const c = CASOS[i];
       if (!respondido) escolhas.length = i;
       const feita = (k) => (escolhas[k] != null ? escolhas[k] : CASOS[k].real);      // no vote: what companies usually do
-      numero.escreve("DECISÃO " + (i + 1) + " DE " + CASOS.length); pergunta.escreve(quebra(c.pergunta, 66));
+      api.diz(fim ? "*" + REGRA + "*" : c.pergunta, fim ? "" : `Decisão ${i + 1} de ${CASOS.length} · votem de braço no ar`);
+      cartoes.forEach((t, k) => t.escreve(CURTO[k][feita(k)])); ver(resumo, fim);
       opcoes.forEach((o, k) => {
         o.rot.escreve(quebra(k === 0 ? c.a : c.b, 32));
         marca(o.g, "certa", respondido && feita(i) === k); marca(o.g, "fora", respondido && feita(i) !== k);
@@ -556,7 +589,6 @@
       });
       conceito.escreve("O QUE ESTÁ EM JOGO: " + c.conceito.toUpperCase() + "   ·   NA VIDA REAL:"); ver(conceito, respondido && !fim);
       vida.escreve(quebra(c.vida, 86)); ver(vida, respondido && !fim);
-      ver(numero, !fim); ver(pergunta, !fim); ver(regra, fim);
       const total = [0, 0, 0], ate = respondido ? i : i - 1;
       for (let k = 0; k <= ate; k++) CASOS[k].efeitos[feita(k)].forEach((e, m) => { total[m] += e; });
       medidores.forEach((m, k) => {
@@ -575,11 +607,20 @@
     palco.append(svg);
     // on a phone the drawing scrolls sideways: that swipe must not change slide
     palco.addEventListener("touchstart", (e) => { if (palco.scrollWidth > palco.clientWidth + 4) e.stopPropagation(); }, { passive: true });
+    const frase = slide.querySelector(".dg-frase"); let dito = null;
     const api = { slide, palco, svg, rodape: slide.querySelector(".dg-rodape"),
+      /** The sentence above the drawing; *this* is in bold. hora = the small line over it. */
+      diz(s, hora = "") {
+        if (dito === hora + "|" + s) return; dito = hora + "|" + s;
+        frase.replaceChildren(...s.split("*").map((parte, i) => (i % 2 ? Object.assign(document.createElement("b"), { textContent: parte }) : parte)).filter(Boolean));
+        if (hora) frase.prepend(Object.assign(document.createElement("time"), { textContent: hora }));
+        frase.style.animation = "none"; void frase.offsetWidth; frase.style.animation = "";   // the new sentence comes in, as on the other slides
+      },
       passo: () => Number(slide.dataset.at || 0),
       ir: (k) => { if (typeof setStep === "function") setStep(slide, k); else slide.dataset.at = k; } };
     let d;
     try { d = fabrica(api); } catch (erro) { console.error(palco.dataset.dg, erro); continue; }
+    if (d.caixa) svg.setAttribute("viewBox", d.caixa.join(" "));
     // app.js counts a slide's builds by its [data-step] elements: one invisible marker per build
     for (let k = 1; k <= d.passos; k++) slide.insertAdjacentHTML("beforeend", `<i class="dg-marca" data-step="${k}"></i>`);
     const pinta = () => d.pinta(Math.min(api.passo(), d.passos));

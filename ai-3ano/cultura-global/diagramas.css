@@ -1,117 +1,115 @@
 /* ==========================================================================
-   Diagrams that show the logic of the theme (drawn by diagramas.js).
-   A diagram slide uses the dark film screen of the lessons (filme.css):
+   Diagrams that show the logic of the theme (drawn by diagramas.js), in the light look
+   of claro.css (22 December 2026): pastel boxes, navy for what is being said now.
 
-     <article class="slide cine dg">
+     <article class="slide cine dg claro diagrama" data-lugar="topo">
        <div class="cine-corpo">
-         <div class="dg-topo">      kicker and title
+         <div class="mensagem">     the question, and the sentence of each build (.dg-frase)
          <div class="dg-palco" data-dg="NAME">   diagramas.js draws the SVG diagram NAME here
          <div class="dg-rodape">    optional controls (a slider)
 
-   The drawing is 1200 × 700 units. Type sizes, in those units: 21 (labels),
-   25 (body), 30 (questions), 38 (the rule), 54 (a big name). Nothing smaller
-   than 21, except the «modelo simplificado» warning: the classroom screen is small.
+   The drawing is 1200 units wide. Type sizes, in those units: 22 (labels),
+   26 (body), 31 (titles), 54 (a big name). Nothing smaller than 22, except the
+   «modelo simplificado» warning: the classroom screen is small.
    ========================================================================== */
 
-.slide.cine.dg.current { grid-template-columns: 1fr; }
-.dg .cine-corpo { justify-content: flex-start; gap: .35rem; padding: 3.3rem 2.2rem .8rem; }
-.dg-topo { margin-right: 4.6rem; }                               /* clear of the teacher's tools on the right */
-.dg-topo h2 { font-size: 1.55rem; }
-.dg-palco { position: relative; flex: 1 1 0; min-height: 15rem; margin-right: 3.4rem; }
-.dg-palco svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dg-rodape { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; min-height: 3.5rem; margin-right: 17rem; }   /* clear of the navigation pill */
-.dg-rodape:empty { min-height: 3.5rem; }
-.dg-marca { display: none; }
+.dg.diagrama { --placa: #fff; --risco: #C9BFAF; --azul: #DCE8F1; --verde: #DDEBD7; --verde-risco: #7FA876; --verde-letra: #44693C; --rosa: #F6DEDA; --rosa-risco: #C27B72; --rosa-letra: #9A4238; --pessego: #F8E1D1; }
+.dg.claro.diagrama .cine-corpo { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); justify-content: stretch; padding-bottom: 4.4rem; }
+.dg.claro.diagrama .mensagem { right: auto; }
+@media (min-width: 901px) { .claro .indice:has(li:nth-child(5)):not(:has(li:nth-child(6))) { grid-template-columns: repeat(5, 1fr); } }   /* an opening with five questions: one row */
+.dg.claro.diagrama .falas { min-height: 2.3rem; }
+.dg.claro.diagrama .falas:has(.dg-frase:empty) { border-color: transparent; }
+.dg.claro.diagrama .fala.dg-frase { font-size: 1.75rem; animation: fala-entra .55s var(--ease); }
+.dg-rodape { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; margin: 0 14rem -3.2rem 0; }   /* clear of the navigation pill */
+.dg-rodape:empty { display: none; }
 
 /* ---------- Text ---------- */
-.dg svg text { dominant-baseline: middle; font-family: var(--sans); fill: #F6F3EC; }
-.dg svg .t0 { font-size: 17px; fill: #9aa3ab; }
-.dg svg .t1 { font-size: 21px; fill: #DDD5C6; }
-.dg svg .t2 { font-size: 25px; }
-.dg svg .t3 { font-size: 30px; }
-.dg svg .t4 { font-size: 38px; font-family: var(--serif); font-weight: 700; fill: #F0A673; }
-.dg svg .t5 { font-size: 54px; font-family: var(--serif); }
-.dg svg .b { font-weight: 700; }
-.dg svg .meio { text-anchor: middle; }
-.dg svg .fim { text-anchor: end; }
-.dg svg .f-alperce { fill: #F0A673; }
-.dg svg .f-certo { fill: #8CC084; }
-.dg svg .f-errado { fill: #E8826B; }
-.dg svg .fila { letter-spacing: .12em; fill: #F0A673; font-weight: 700; }
-.dg svg .resp { fill: #DDD5C6; }
-
-/* ---------- Showing and hiding (a build never leaves a ghost behind) ---------- */
-.dg svg .some { opacity: 0 !important; pointer-events: none !important; }
-.dg svg [data-v] { transition: opacity .55s var(--ease); }
+.diagrama svg text { text-anchor: start; }
+.diagrama svg .t0 { font-size: 18px; fill: #6B7680; }
+.diagrama svg .t1 { font-size: 22px; fill: #4A5560; }
+.diagrama svg .t2 { font-size: 26px; }
+.diagrama svg .t3 { font-size: 31px; }
+.diagrama svg .t5 { font-size: 54px; font-family: var(--serif); }
+.diagrama svg .b { font-weight: 700; }
+.diagrama svg .meio { text-anchor: middle; }
+.diagrama svg .fim { text-anchor: end; }
+.diagrama svg .f-alperce { fill: var(--realce); }
+.diagrama svg .f-certo { fill: var(--verde-letra); }
+.diagrama svg .f-errado { fill: var(--rosa-letra); }
+.diagrama svg .fila { letter-spacing: .1em; fill: #4F6C84; font-weight: 700; }
 
 /* ---------- Shapes ---------- */
-.dg svg .placa { fill: #1D2831; stroke: rgba(246, 243, 236, .28); stroke-width: 2; transition: stroke .4s, fill .4s; }
-.dg svg .placa.forte { stroke: #F0A673; stroke-width: 3; }
-.dg svg .placa.ficha { fill: #24323d; stroke: #8CC084; }
-.dg svg .linha { stroke: rgba(246, 243, 236, .4); stroke-width: 2; }
-.dg svg .seta line { stroke: #DDD5C6; stroke-width: 4; stroke-linecap: round; }
-.dg svg .seta path { fill: #DDD5C6; }
-.dg svg .seta.forte line { stroke: #F0A673; stroke-width: 6; }
-.dg svg .seta.forte path { fill: #F0A673; }
-.dg svg .seta.fraca line { stroke: rgba(246, 243, 236, .35); stroke-dasharray: 6 9; }
-.dg svg .seta.fraca path { fill: rgba(246, 243, 236, .35); }
-.dg svg .bola { fill: #F0A673; }
-.dg svg .num { fill: #12191F; }
-.dg svg .ponto { fill: none; stroke: rgba(246, 243, 236, .5); stroke-width: 2; }
-.dg svg .ponto.feito { fill: #8CC084; stroke: #8CC084; }
-.dg svg .ponto.hoje { stroke: #F0A673; stroke-width: 4; }
-.dg svg .peao path, .dg svg .peao circle { fill: #F0A673; stroke: #12191F; stroke-width: 3; }
-.dg svg .peao.ana { transition: transform 1.4s var(--ease); }
+.diagrama svg .placa { fill: var(--placa); stroke: var(--risco); stroke-width: 2; transition: stroke .4s, fill .4s; }
+.diagrama svg .placa.forte { fill: var(--pessego); stroke: #DF9F79; stroke-width: 2; }
+.diagrama svg .placa.ficha { fill: var(--verde); stroke: none; }
+.diagrama svg .linha { stroke: var(--risco); stroke-width: 2; }
+.diagrama svg .seta line { stroke: var(--marca); stroke-width: 4; stroke-linecap: round; }
+.diagrama svg .seta path { fill: var(--marca); }
+.diagrama svg .seta.forte line { stroke: var(--realce); stroke-width: 6; }
+.diagrama svg .seta.forte path { fill: var(--realce); }
+.diagrama svg .seta.fraca line { stroke: #9AA5AE; stroke-dasharray: 6 9; }
+.diagrama svg .seta.fraca path { fill: #9AA5AE; }
+.diagrama svg .bola { fill: var(--marca); }
+.diagrama svg .num { fill: #fff; }
+.diagrama svg .icone circle { fill: var(--azul); }
+.diagrama svg .icone path { fill: none; stroke: var(--marca); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.diagrama svg .ponto { fill: none; stroke: #9AA5AE; stroke-width: 2; }
+.diagrama svg .ponto.feito { fill: var(--verde-risco); stroke: var(--verde-risco); }
+.diagrama svg .ponto.hoje { stroke: var(--marca); stroke-width: 4; }
+.diagrama svg .peao path, .diagrama svg .peao circle { fill: #DF9F79; stroke: #fff; stroke-width: 3; }
+.diagrama svg .peao.ana { transition: transform 1.4s var(--ease); }
 
-/* a box of a chain or of the thread: today's is lit, the ones already answered are green */
-.dg svg .no.hoje > .placa { stroke: #F0A673; stroke-width: 4; fill: #2a3742; }
-.dg svg .no.feito > .placa { stroke: #8CC084; }
-.dg svg .no.feito .bola { fill: #8CC084; }
+/* a box of a chain or of the thread: today's is navy, the ones already answered are pastel */
+.diagrama svg .no.hoje > .placa { fill: var(--marca); stroke: var(--marca); }
+.diagrama svg .no.hoje > text:not(.num), .diagrama svg .no.hoje > text:not(.num) tspan { fill: #fff; }
+.diagrama svg .no.hoje > text.f-alperce { fill: #F3C9AC; }
+.diagrama svg .no.hoje > .bola { fill: #F3C9AC; } .diagrama svg .no.hoje > .num { fill: var(--marca); }
+.diagrama svg .no.feito > .placa { fill: var(--verde); stroke: none; }
 
 /* things the class can press */
-.dg svg .botao { cursor: pointer; outline: none; }
-.dg svg .botao:hover > .placa, .dg svg .botao:focus-visible > .placa { stroke: #F6F3EC; stroke-width: 4; }
-.dg svg .opcao.certa > .placa, .dg svg .coluna.certa > .placa { stroke: #8CC084; stroke-width: 5; fill: #22352b; }
-.dg svg .opcao.errada > .placa, .dg svg .coluna.errada > .placa { stroke: #E8826B; stroke-width: 5; stroke-dasharray: 12 8; }
-.dg svg .opcao.errada text { text-decoration: line-through; }
-.dg svg .opcao.fora { opacity: .35; }
-.dg svg .opcao.certa .sinal, .dg svg .f-certo { fill: #8CC084; }
+.diagrama svg .botao { cursor: pointer; outline: none; }
+.diagrama svg .botao:hover > .placa, .diagrama svg .botao:focus-visible > .placa { stroke: var(--marca); stroke-width: 4; }
+.diagrama svg .opcao.certa > .placa, .diagrama svg .coluna.certa > .placa { fill: var(--verde); stroke: var(--verde-risco); stroke-width: 5; }
+.diagrama svg .opcao.errada > .placa, .diagrama svg .coluna.errada > .placa { fill: var(--rosa); stroke: var(--rosa-risco); stroke-width: 5; stroke-dasharray: 12 8; }
+.diagrama svg .coluna.certa ~ .ficha > .placa { fill: #fff; }
+.diagrama svg .opcao.errada text { text-decoration: line-through; }
+.diagrama svg .opcao.fora { opacity: .4; }
+.diagrama svg .opcao.certa .sinal { fill: var(--verde-letra); }
 
 /* bars and meters */
-.dg svg .barra { fill: #8CC084; transition: width .7s var(--ease), x .7s var(--ease); }
-.dg svg .barra.menos { fill: #E8826B; }
-.dg svg .barra.vazia { fill: rgba(246, 243, 236, .08); stroke: rgba(246, 243, 236, .28); stroke-width: 2; }
-.dg svg .barra.procura { fill: #7FB0D0; }
-.dg svg .barra.oferta { fill: #DDD5C6; }
-.dg svg .barra.preco { fill: #F0A673; }
+.diagrama svg .barra { fill: #9CC293; transition: width .7s var(--ease), x .7s var(--ease); }
+.diagrama svg .barra.menos { fill: #DE9D95; }
+.diagrama svg .barra.vazia { fill: #fff; stroke: var(--risco); stroke-width: 2; }
+.diagrama svg .barra.procura { fill: #9FC0D8; }
+.diagrama svg .barra.oferta { fill: #E3CC8B; }
+.diagrama svg .barra.preco { fill: #DF9F79; }
 
 /* two countries and the border between them */
-.dg svg .pais { fill: #1D2831; stroke: rgba(246, 243, 236, .28); stroke-width: 2; transition: fill .5s, stroke .5s; }
-.dg svg .pais.aceso { fill: #2f3f4b; stroke: #F0A673; stroke-width: 5; }
-.dg svg .fronteira { stroke: #F6F3EC; stroke-width: 4; stroke-dasharray: 14 12; }
+.diagrama svg .pais { fill: #EAF1E6; stroke: var(--risco); stroke-width: 2; transition: fill .5s, stroke .5s; }
+.diagrama svg .pais + .pais { fill: var(--azul); }
+.diagrama svg .pais.aceso { stroke: var(--marca); stroke-width: 6; }
+.diagrama svg .fronteira { stroke: var(--marca); stroke-width: 4; stroke-dasharray: 14 12; }
 
 /* the slider under a diagram */
-.dg-cursor { display: flex; align-items: center; gap: .8rem; font-size: 1.05rem; color: #F6F3EC; }
-.dg-cursor input { width: 16rem; accent-color: #F0A673; }
-.dg-cursor output { min-width: 3.6rem; font-weight: 700; color: #F0A673; }
+.dg-cursor { display: flex; align-items: center; gap: .8rem; font-size: 1.15rem; color: var(--tinta); }
+.dg-cursor input { width: 16rem; accent-color: var(--marca); }
+.dg-cursor output { min-width: 3.6rem; font-weight: 700; color: var(--realce); }
 
-/* ---------- Phone: the drawing keeps its size and scrolls sideways ---------- */
+/* ---------- Phone: the drawing keeps its size and scrolls sideways (claro.css, section 6) ---------- */
 @media (max-width: 900px) {
-  .dg .cine-corpo { padding: 3.2rem 1rem 7.5rem; }
-  .dg-topo { margin-right: 0; }
-  .dg-topo h2 { font-size: 1.2rem; }
-  .dg-palco { margin-right: 0; overflow-x: auto; min-height: 21rem; }
-  .dg-palco svg { position: static; width: 40rem; height: 23.4rem; }
-  .dg-rodape { margin-right: 0; min-height: 0; }
-  .dg-cursor input { width: 9rem; }
+  .dg.claro.diagrama .cine-corpo { padding-bottom: 6.6rem; }
+  .dg.claro.diagrama .falas { min-height: 0; }
+  .dg.claro.diagrama .fala.dg-frase { font-size: 1.15rem; }
+  .dg-rodape { margin: 0; }
+  .dg-cursor { font-size: .9rem; } .dg-cursor input { width: 8rem; }
 }
 
 
 /* ---------- A definition written as a chain (slide «definicao», aula 1): term = part → part ---------- */
-.definicao { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: 1rem 1.3rem; border-radius: 6px; background: var(--navy); color: var(--paper); font-size: 1.3rem; line-height: 1.3; }
-.definicao b { font: 700 1.8rem var(--serif); color: var(--apricot); }
-.definicao i { font-style: normal; font-weight: 700; color: var(--apricot); }
-.definicao span { padding: .15rem .7rem; border-radius: 6px; background: rgba(255, 255, 255, .12); }
+.slide:not(.claro) .definicao { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: 1rem 1.3rem; border-radius: 6px; background: var(--navy); color: var(--paper); font-size: 1.3rem; line-height: 1.3; }
+.slide:not(.claro) .definicao b { font: 700 1.8rem var(--serif); color: var(--apricot); }
+.slide:not(.claro) .definicao i { font-style: normal; font-weight: 700; color: var(--apricot); }
+.slide:not(.claro) .definicao span { padding: .15rem .7rem; border-radius: 6px; background: rgba(255, 255, 255, .12); }
 
 /* ---------- Extra content (as in «Cidadania europeia», aula5.css) ----------
    A <section class="lesson extra"> holds material that is not part of the lessons as taught:
@@ -125,15 +123,22 @@
 #toc ol.extra a[aria-current] { color: var(--paper); }
 .toc-group.extra.primeiro { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--sand); }
 
-/* ---------- The map of the Persian Gulf (slide «golfo»): names over a map and two satellite views ---------- */
-.dg.golfo svg text { paint-order: stroke; stroke: rgba(18, 25, 31, .85); stroke-width: 5px; stroke-linejoin: round; }
-.dg.golfo svg .nome-pais { font-size: 24px; font-weight: 700; letter-spacing: .06em; }
-.dg.golfo svg .mar { font-size: 25px; font-family: var(--serif); font-style: italic; fill: #BFE3F2; }
-.dg.golfo svg .mar.grande { font-size: 38px; }
-.dg.golfo svg .cidade { fill: #F6F3EC; stroke: #12191F; stroke-width: 2; }
-.dg.golfo svg .capital { fill: #F0A673; stroke: #12191F; stroke-width: 2; }
-.dg.golfo svg .moldura { fill: none; stroke: rgba(246, 243, 236, .5); stroke-width: 2; }
-.dg.golfo svg .guia { fill: none; stroke: #F6F3EC; stroke-width: 2; }
-.dg.golfo svg .guia.forte { stroke: #F0A673; stroke-width: 3; }
-.dg.golfo svg .alvo { fill: none; stroke: #F0A673; stroke-width: 4; }
-.dg.golfo svg .rota { fill: none; stroke: #F0A673; stroke-width: 4; stroke-dasharray: 12 9; }
+/* ---------- The map of the Persian Gulf (slide «golfo»): names over a map and two satellite views ----------
+   On the map the names are navy; on the satellite photographs (.foto) they are white with a dark edge. */
+.diagrama.golfo svg text { paint-order: stroke; stroke: rgba(255, 255, 255, .85); stroke-width: 5px; stroke-linejoin: round; }
+.diagrama.golfo svg.foto text:not(.lado) { fill: #fff; stroke: rgba(18, 25, 31, .8); }
+.diagrama.golfo svg text.lado { stroke: none; }
+.diagrama.golfo svg .t1 { font-size: 21px; }
+.diagrama.golfo svg .nome-pais { font-size: 24px; font-weight: 700; letter-spacing: .04em; }
+.diagrama.golfo svg .mar { font-size: 25px; font-family: var(--serif); font-style: italic; fill: #2F5F7E; }
+.diagrama.golfo svg.foto text.mar { fill: #D5EEF8; }
+.diagrama.golfo svg .mar.grande { font-size: 38px; }
+.diagrama.golfo svg.foto text.f-alperce:not(.lado) { fill: #F9CDAF; }
+.diagrama.golfo svg .cidade { fill: #fff; stroke: var(--marca); stroke-width: 3; }
+.diagrama.golfo svg .capital { fill: var(--realce); stroke: #fff; stroke-width: 2; }
+.diagrama.golfo svg .moldura { fill: none; stroke: var(--risco); stroke-width: 2; }
+.diagrama.golfo svg .guia { fill: none; stroke: var(--marca); stroke-width: 2; }
+.diagrama.golfo svg.foto .guia { stroke: #fff; }
+.diagrama.golfo svg .guia.forte, .diagrama.golfo svg.foto .guia.forte { stroke: #F0A673; stroke-width: 3; }
+.diagrama.golfo svg .alvo { fill: none; stroke: #F0A673; stroke-width: 4; }
+.diagrama.golfo svg .rota { fill: none; stroke: #F0A673; stroke-width: 4; stroke-dasharray: 12 9; }

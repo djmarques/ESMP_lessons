@@ -1,6 +1,6 @@
 # CLC 6 · Culturas de urbanismo e mobilidade
 
-Site interativo das aulas de Cultura, Língua e Comunicação 6 (formação de adultos), para projetar na sala. Tem 294 slides:
+Site interativo das aulas de Cultura, Língua e Comunicação 6 (formação de adultos), para projetar na sala. Tem 315 slides:
 
 - o **programa** (núcleo gerador, os quatro DR e o percurso da casa ao mundo, avaliação, o trabalho de grupo e o quadro «Onde está cada DR?»);
 - **DR1 · A casa** (aulas 1 a 7): casa e lar; arquitetura hostil; o que faz uma casa boa (critérios, preço, oferta e procura, crise de 2008, conforto térmico, anúncio); o Ramalhete; a casa dos avós; obras em casa (com «Planear a casa para o lazer»); reclamar e requerer;
@@ -33,10 +33,14 @@ Os slides com o botão **Responder no telemóvel** mostram um código QR: os for
 | --- | --- |
 | `index.html` | Todo o conteúdo: um `<section class="slide">` por slide |
 | `style.css` | Aspeto (cores e tipos de letra da apresentação original) |
+| `claro.css` | O aspeto claro das animações: cores, a frase ao lado ou por cima da imagem, os gráficos (ver «O aspeto claro») |
 | `app.js` | Comportamento: navegação, passos, questionários, temporizadores, códigos QR |
 | `widgets.js` | Simulações e animações interativas (ver abaixo) |
 | `notes.js` | Notas do formador, uma por slide |
+| `estudio3d.js` | Luz, materiais e peças simples das cenas 3D |
+| `modelos3d.js`, `modelos-tema.js` | Os modelos 3D (casas, pessoas, árvores, veículos…) |
 | `bairro3d.js` | Aula 3 · o bairro da D. Rosa em 3D (ver abaixo) |
+| `mundo3d.js` | Aula 5 · as onze cenas em 3D (ver abaixo) |
 | `crise2008.js` | Aula 3 · a crise de 2008 em animações (ver abaixo) |
 | `assets/vendor/three.min.js` | three.js, versão 160 (desenho 3D; licença MIT), guardado aqui para funcionar sem internet |
 
@@ -130,7 +134,7 @@ Os exemplos completos estão em `index.html`.
 
 ## O bairro da D. Rosa em 3D (`bairro3d.js`)
 
-Um tabuleiro 3D com 32 casas (os mesmos preços e cores da simulação «contagio») que atravessa a Aula 3 em cinco slides: «Qualidade de vida: da casa ao bairro», «A crise da habitação em números» (gráficos de barras ao lado do tabuleiro), «Quem decide o preço de uma casa?», «Oferta e procura no bairro» (sliders de procura, oferta e juros) e «Uma venda cara sobe a rua toda» (botões que constroem uma estação de metro, um supermercado ou um viaduto). Cada clique (→) muda a câmara e as peças. No telemóvel, o tabuleiro fica em cima e os cartões por baixo.
+Um bairro em 3D com 32 casas (os mesmos preços da simulação «contagio», escritos à frente de cada casa em milhares de euros) que atravessa a Aula 3 em cinco slides: «Qualidade de vida: da casa ao bairro», «A crise da habitação em números» (gráficos de barras ao lado da cena), «Quem decide o preço de uma casa?», «Oferta e procura no bairro» (sliders de procura, oferta e juros) e «Uma venda cara sobe a rua toda» (botões que constroem uma estação de metro, um supermercado ou um viaduto). Cada clique (→) muda a câmara e as peças. A frase, os gráficos, as barras e os botões ficam numa coluna à esquerda (`.b3d-col`), a cena à direita (`.b3d-palco`). No telemóvel: a frase em cima, depois a cena, depois os botões.
 
 O slide «Uma casa fria… e quente» usa o mesmo motor 3D para mostrar a casa da D. Rosa em corte: botões de inverno e verão e de sete medidas (isolar o telhado e as paredes, janelas eficientes, vedar frinchas, sombreamento exterior, ventilar à noite, telhado claro), bolas que mostram o calor a passar e a temperatura dentro de casa. O modelo de calor está na função `thermal` (ilustrativo).
 
@@ -154,7 +158,7 @@ Onze slides na Aula 3, entre «Jogo rápido: o preço» e «Esta semana: a habit
 | Apostas sobre apostas | `apostas` | o seguro contra o incumprimento e as apostas à volta |
 | A bolha rebenta | `bolha` | crédito fácil, preços a subir, a bolha, o dominó de 2008 |
 
-Cada clique (→) é um passo da história; a faixa por baixo do quadro mostra a legenda desse passo e, no fim, a definição. As peças andam sempre para o sítio que o passo atual lhes dá, por isso andar para trás (←) também funciona. Para mudar a história de uma cena, edita a função `pose` dessa cena em `SCENES`, no `crise2008.js`; para mudar as legendas, edita os `<p>` dentro de `.c08-leg` no `index.html`. Os sons usam o mesmo botão 🔊 dos jogos.
+Cada clique (→) é um passo da história; a frase desse passo está ao lado ou por cima da cena e, no fim, aparece a definição. As peças andam sempre para o sítio que o passo atual lhes dá, por isso andar para trás (←) também funciona. Para mudar a história de uma cena, edita a função `pose` dessa cena em `SCENES`, no `crise2008.js`; para mudar as legendas, edita os `<p>` dentro de `.c08-leg` no `index.html`. Os sons usam o mesmo botão 🔊 dos jogos.
 
 Os números das cenas são ilustrativos (padaria de 10 000 €; fatias de 70%, 20% e 10%; juros de 4%, 8% e 15%). Os factos históricos têm fonte no próprio slide e nas notas: índice S&P/Case-Shiller (preços das casas nos Estados Unidos), Federal Reserve History e FDIC. O «20 vezes» das apostas é o número dito no filme. Se o navegador não tiver 3D, o quadro avisa e as legendas contam a história.
 
@@ -164,12 +168,12 @@ Cada simulação é um `<div class="wg" data-widget="nome"></div>` no `index.htm
 
 | Nome | Slide | O que faz |
 | --- | --- | --- |
-| `curvas` | Aula 3 · A procura, A oferta, O equilíbrio, Experimenta | quadro escuro ao estilo Manim; `data-modo` escolhe o slide; no último, sliders de procura, oferta e juros |
-| `clima` | Aula 3 · O clima está a mudar | quadro escuro: temperatura média por década, ondas de calor por ano, anos mais quentes, extremos de calor e de frio |
+| `curvas` | Aula 3 · A procura, A oferta, O equilíbrio, Experimenta | gráfico que se desenha peça a peça; `data-modo` escolhe o slide; no último, sliders de procura, oferta e juros |
+| `clima` | Aula 3 · O clima está a mudar | gráficos: temperatura média por década, ondas de calor por ano, anos mais quentes, extremos de calor e de frio |
 | `anuncio` | Aula 3 · A estrutura de um anúncio | cada clique acende uma parte do anúncio fictício e mostra a definição; clicar numa parte também |
 | `calcpreco` | Aula 3 · Quanto pedir? | método da comparação para o preço e a renda dos três imóveis da atividade de escrita |
-| `oferta` | Aula 3 · Oferta e procura no bairro | só aparece se o navegador não tiver 3D (substitui o tabuleiro) |
-| `contagio` | Aula 3 · Uma venda cara sobe a rua toda | só aparece se o navegador não tiver 3D (substitui o tabuleiro) |
+| `oferta` | Aula 3 · Oferta e procura no bairro | só aparece se o navegador não tiver 3D (substitui o bairro em 3D) |
+| `contagio` | Aula 3 · Uma venda cara sobe a rua toda | só aparece se o navegador não tiver 3D (substitui o bairro em 3D) |
 | `quinze` | Aula 8 · A cidade dos 15 minutos | o que se alcança a pé, de bicicleta ou de carro |
 | `renda` | Aula 8 · A renda locativa | as curvas aparecem a cada clique (→); no fim, a estação de metro |
 | `ruralurb` | Aula 9 · De aldeia a cidade | barra que transforma a paisagem |
@@ -217,7 +221,7 @@ Secção «Projeto · Avaliação final», antes das oficinas: cinco slides com 
 
 Só restava uma aula de conteúdos. As antigas aulas 5 a 24 passaram a conteúdo extra, para os formandos lerem ao preparar a apresentação final, e há uma aula única de 50 minutos com o essencial.
 
-- **Aula 5 · Do bairro ao mundo** (14 slides, a seguir à aula 4): abertura; onze cópias de slides das antigas aulas (id do original com o prefixo `u-`, por exemplo `u-a17-pdm`); jogo de oito perguntas (`u-jogo`, atividade `jogo-essencial`); «Onde ler mais» (`u-ler`, ligações para as aulas extra, por DR). Plano ao minuto na nota do formador de `u-abertura`.
+- **Aula 5 · Do bairro ao mundo** (15 slides, a seguir à aula 4): abertura; onze cópias de slides das antigas aulas (id do original com o prefixo `u-`, por exemplo `u-a17-pdm`); jogo de oito perguntas (`u-jogo`, atividade `jogo-essencial`); «Onde ler mais» (`u-ler`, ligações para as aulas extra, por DR). Plano ao minuto na nota do formador de `u-abertura`.
 - As cópias são independentes dos originais: para mudar um texto nos dois sítios, mudar o original e a cópia.
 - **Conteúdo extra**: as antigas aulas 5 a 24, completas e com os mesmos ids, no fim da página; `data-lesson` passou de «Aula N · título» a «Extra · título». A etiqueta «Conteúdo extra» vem de uma regra no fim de style.css. Para devolver uma aula extra ao percurso: mudar o `data-lesson` dos seus slides e movê-los.
 - As oficinas e as apresentações perderam o número de aula (`data-lesson="Projeto · Oficina do DR1"`, …).
@@ -231,11 +235,23 @@ Os onze slides de conteúdo da «Aula 5 · Do bairro ao mundo» passaram a cenas
 | Ficheiro | O que tem |
 | --- | --- |
 | `mundo3d.js` | As onze cenas e o motor. Precisa de `assets/vendor/three.min.js` (three.js, versão 160, licença MIT), que já servia a aula 3. |
-| `style.css`, bloco «Aula 5 · Do bairro ao mundo: 3D scenes» | O palco (`.m3-palco`) e as etiquetas (`.m3-nome`, `.m3-def`, `.m3-faixa`, `.m3-num`). |
+| `style.css`, bloco «Aula 5 · Do bairro ao mundo: 3D scenes» | O palco (`.m3-palco`) e as etiquetas (`.m3-nome`). As cores e a frase (`.m3-msg`) estão em `claro.css`, secção 5. |
 | `notes.js`, chaves `u-…` | O que cada clique faz em cada cena, a pergunta a fazer à turma e o rigor. |
 
-- **Como é uma cena.** Uma tabela, não uma gravação: para cada peça, onde está a partir de cada passo (`S.p`); a câmara de cada passo (`S.cam`); as etiquetas e os passos em que aparecem (`S.nome`, `S.def`, `S.faixa`). Recuar um passo funciona sozinho. Os passos contam-se pelos `<i class="m3-marca" data-step="n">` do slide.
-- **Mudar um texto**: procurá-lo em `mundo3d.js`, na cena respetiva. Os conceitos aparecem dentro da imagem, ao lado daquilo que nomeiam.
+- **Como é uma cena.** Uma tabela, não uma gravação: para cada peça, onde está a partir de cada passo (`S.p`); a câmara de cada passo (`S.cam`); as etiquetas e os passos em que aparecem (`S.nome`). Recuar um passo funciona sozinho. Os passos contam-se pelos `<i class="m3-marca" data-step="n">` do slide.
+- **Mudar um texto**: a frase de cada passo está no `index.html`, dentro de `.m3-msg` do slide; as etiquetas curtas sobre os modelos estão em `mundo3d.js`, na cena respetiva.
 - **Sem 3D (WebGL)**: cada slide mostra o slide original em 2D, guardado no bloco `.m3-fallback`.
-- **Cenas**: materiais (mapa de Portugal e quatro casas) · reclamar (duas cartas) · quinze (o círculo dos 15 minutos) · urbano (aldeia e cidade) · pendular (automóveis e autocarro em vaivém) · pdm (tabuleiro do concelho) · piramide (as normas) · estado (seis formas de comunicar) · migrar (dois países e uma fronteira) · partir (repulsão, atração, obstáculos) · integrar (três plataformas).
+- **Cenas**: materiais (mapa de Portugal e quatro casas) · reclamar (duas cartas) · quinze (o círculo dos 15 minutos) · urbano (aldeia e cidade) · pendular (automóveis e autocarro em vaivém) · pdm (o mapa do concelho) · piramide (as normas) · estado (seis formas de comunicar) · migrar (dois países, uma fronteira e, no fim, um país em guerra) · partir (repulsão, atração, obstáculos) · integrar (três bairros).
 - Versões anteriores: archive, sufixo 2026-12-02c.
+
+## O aspeto claro (22 de dezembro de 2026)
+
+As animações das aulas 3 e 5 deixaram o fundo azul-escuro. As regras são as mesmas dos outros sites:
+
+- **A frase primeiro.** A ideia de cada passo está por cima da imagem ou ao lado dela, nunca por baixo. Nas cenas da aula 5, o atributo `data-lugar="topo"` ou `data-lugar="lado"` do slide decide; escolhe-se conforme o espaço de que a cena precisa.
+- **Cada modelo é uma palavra da frase.** Se a frase diz «escola fechada», vê-se uma escola fechada. As peças estão pousadas na página, só com uma sombra.
+- **Cores.** Tons pastel; o azul-escuro fica para o passo atual, as definições e as setas; o laranja queimado para as palavras-chave. Estão no início de `claro.css`.
+- **A faixa** (`.m3-trilho`) constrói o raciocínio um termo de cada vez: primeiro o termo, depois a seta, depois aquilo a que ela liga.
+- **Esquema em 2D «Qual das duas cartas escrevo?»** (`u-a7-decidir`): um desenho SVG dentro do `index.html`; cada caso é um grupo com `data-step`. Os textos mudam-se diretamente lá.
+- No bairro da D. Rosa, clicar entre duas casas escolhe a mais próxima.
+- Versões anteriores: `archive`, sufixo 2026-12-22.

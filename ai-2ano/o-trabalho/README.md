@@ -7,7 +7,7 @@ Site interativo do tema-problema 6.1, para projetar na sala e para os alunos est
 3. Labor, obra e ação (Hannah Arendt)
 4. História do trabalho I e II (cenas animadas: da recoleção ao comércio triangular; da manufatura aos sindicatos; a civilização industrial: energia, fábricas, crises)
 5. Organizar o trabalho I (Smith, Taylor, Ford)
-6. Do Toyotismo ao desemprego: uma só aula de 50 minutos com o Toyotismo, o teletrabalho, o direito do trabalho (com o contrato coletivo) e a taxa de desemprego, ligados por um tabuleiro 3D que atravessa a aula
+6. Do Toyotismo ao desemprego: uma só aula de 50 minutos com o Toyotismo, o teletrabalho, o direito do trabalho (com o contrato coletivo) e a taxa de desemprego, ligados por uma história em 3D que atravessa a aula
 
 Recursos extra (não foram dados nas aulas; ficam no fim do índice, para consulta e para os alunos mais curiosos): Organizar o trabalho II (a crise dos modelos, kaizen, automação, globalização, plataformas), Direito do trabalho (contratos, Constituição), Emprego e desemprego (setores de atividade, precariedade, consequências, medidas), Jovens, idade e formação, Currículo, entrevista e IA, Marx e os seus críticos.
 
@@ -63,7 +63,7 @@ Peças disponíveis: `card` (variantes `blue`, `peach`, `dark`), `grid g2` / `g3
 
 ## Cenas animadas (lições 6 e 7)
 
-Os slides com a classe `cena` têm um desenho SVG (`.palco`) em que o trabalhador é sempre a figura laranja com um ponto branco no peito e quem manda é a figura azul-escura. Por baixo ficam as definições (`ddef mini`) e a «ficha» com as mesmas perguntas em todas as épocas (`ficha`).
+Os slides com a classe `cena` têm um desenho SVG (`.palco`) em que o trabalhador é sempre a figura laranja com um ponto branco no peito e quem manda é a figura azul-escura. As definições (`ddef mini`) e a «ficha» com as mesmas perguntas em todas as épocas (`ficha`) escrevem-se por baixo do desenho, no `index.html`; o `conceitos.js` põe a do clique atual por cima da imagem e deixa as anteriores em baixo, pequenas, como lembrete.
 
 - `data-step="n"` continua a fazer aparecer elementos, dentro e fora do desenho.
 - Para mover ou trocar coisas num clique, o `app.js` acrescenta ao slide as classes `ge1`, `ge2`… («o passo é pelo menos n»). As regras de cada cena estão no fim do `style.css` (por exemplo `#s-h-exodo.ge3 #exo-g { transform: translateX(345px) }`).
@@ -95,7 +95,7 @@ Bloco novo de 19 slides, entre a revisão da história do trabalho e «5 · Orga
 
 ## Civilização industrial: indução, mariposas e previsões (23 de novembro de 2026)
 
-- **«Animação: turbina e dínamo»** (`s-ci-dinamo`): a animação 3D está dentro do quadro escuro, ao lado de um osciloscópio (fluxo e tensão) e de uma equação de cada vez. A cena está em `industria3d.js` (secção 3); os textos e as equações estão no `index.html`. Os números que mudam têm `data-ind="…"` e são preenchidos pela cena.
+- **«Animação: turbina e dínamo»** (`s-ci-dinamo`): a animação 3D está ao lado de um osciloscópio (fluxo e tensão) e de uma equação de cada vez. A cena está em `industria3d.js` (secção 3); os textos e as equações estão no `index.html`. Os números que mudam têm `data-ind="…"` e são preenchidos pela cena.
 - **Mariposas** (`s-ci-mariposa-caca`, `s-ci-mariposa-dados`, `s-ci-mariposa-geracoes`): o jogo e o modelo estão em `civind.js` (secções 7 e 8). Os números das experiências reais estão escritos no `index.html` (cartões `md-grelha`).
 - **Previsões** (`ci-prev`): a turma vota antes de ver a resposta. Para criar outra, copia o bloco `<div class="ci-prev" data-certa="c">` (acrescenta a classe `claro` num slide de fundo branco) e muda as opções; `data-certa` diz qual é a certa.
 - **Colunas lado a lado dentro de um slide 3D**: a classe `lado-a-lado` na grelha diz ao `industria3d.js` que a coluna vizinha não fica por baixo da animação (para calcular a altura).
@@ -123,27 +123,37 @@ Faltava dar tudo o que vinha depois de «5 · Organizar o trabalho I» e só hav
 - As atividades no telemóvel continuam a funcionar: dependem do endereço do slide, que não mudou. O questionário e o jogo novos ganham sozinhos o botão do telemóvel (ver `comum/LEIA-ME.md`).
 - Para voltar à ordem antiga: os quatro ficheiros de antes estão em `archive/`, com a data 2026-11-27 (`index`, `notes`, `style`, `README`); o `percurso3d.js` pode ficar, porque sem os slides `s-sx-…` não faz nada.
 
-### O tabuleiro 3D que atravessa a aula (`percurso3d.js`)
+### A história em 3D que atravessa a aula (`percurso3d.js`)
 
-Um só tabuleiro com quatro paragens (a fábrica, a casa, a mesa das regras, a fila do desemprego). O trabalhador (a peça laranja com o ponto branco) caminha de paragem em paragem. A mesma cena aparece em cinco slides, e cada um retoma a história onde o anterior a deixou:
+O mesmo trabalhador (camisola laranja) aparece em cinco slides, e cada um retoma a história onde o anterior a deixou:
 
-| Slide | Momentos | O que se vê |
-| --- | --- | --- |
-| `s-sx-abertura` | 0 a 2 | o tabuleiro inteiro; a crise do Fordismo (linha e armazém cheio); a Toyota (a encomenda, depois o produto) |
-| `s-sx-casa` | 2 a 3 | o trabalhador vai para casa; o portátil liga-se à empresa |
-| `s-sx-mesa` | 3 a 5 | um trabalhador e um empregador, contrato individual; depois o sindicato, a associação de empregadores e o contrato coletivo |
-| `s-sx-fila` | 5 a 7 | a fábrica sai do tabuleiro; a fila; a conta da taxa (16 pessoas, 6 inativas, 10 ativas, 2 desempregadas: 20 %) |
-| `s-sx-fim` | 8 | o tabuleiro inteiro, com uma ideia por paragem |
+| Slide | O que se vê |
+| --- | --- |
+| `s-sx-abertura` | os quatro sítios em fila; a crise do Fordismo (linha e armazém cheio); a Toyota (a encomenda, depois o produto) |
+| `s-sx-casa` | a Toyota; depois a casa, com o portátil ligado à empresa |
+| `s-sx-mesa` | um trabalhador e um empregador, contrato individual; depois o sindicato, a associação de empregadores e o contrato coletivo |
+| `s-sx-fila` | a fábrica noutro país e a fila do centro de emprego; a conta da taxa (16 pessoas, 6 inativas, 10 ativas, 2 desempregadas: 20 %) |
+| `s-sx-fim` | os quatro sítios, com uma ideia por sítio |
 
-- A história é uma tabela: no `percurso3d.js`, `SCRIPT` diz onde está cada peça a partir de cada momento, `SHOTS` diz o que a câmara enquadra, e as etiquetas estão em `label(…)`. As legendas por baixo da imagem estão no `index.html` (um `<p>` por clique, dentro de `.i3d-leg`).
-- Um slide mostra o momento `BASE[id do slide]` mais o número de cliques dados. Para o tabuleiro aparecer noutro slide, cria o slide com as classes `ci i3d-slide p3d` e acrescenta o seu endereço a `BASE`.
-- Usa o `assets/vendor/three.min.js` e o aspeto das outras animações 3D (classes `.i3d-…`), mas tem o seu próprio desenhador. Sem WebGL, as legendas contam a história.
+- No `percurso3d.js`, cada cenário é uma função em `SETS`, e a tabela `SLIDES` diz que cenário se vê em cada clique de cada slide. As etiquetas estão em `S.label(…)`. As frases e as definições estão no `index.html`, dentro de `.i3d-leg`.
+- A definição (`.i3d-def`) tem `data-def="nome"`; no cenário, `S.liga('nome', objeto, …)` desenha a seta até ao objeto que ela define.
+- Usa o desenhador do `industria3d.js` (o ficheiro acrescenta as suas cenas a `window.INDUSTRIA3D_CENAS`). Sem WebGL, as frases contam a história.
 
 ## 27 de novembro de 2026 (b): os conceitos dentro da imagem
 
 As definições por baixo das animações não prendiam os alunos, porque não tinham correspondência visual. Duas mudanças, só na lição 6:
 
-- **Tabuleiro 3D** (`percurso3d.js`): cada conceito nasce dentro da imagem, num cartão posto num canto livre e ligado por uma linha ao objeto que o mostra, e as partes da definição aparecem uma de cada vez: Toyotismo e just in time (depois de o produto sair), teletrabalho (quando o trabalhador chega a casa), contrato individual e contrato coletivo (sobre o papel), desempregado (sobre o trabalhador, na fila) e taxa de desemprego (as palavras da fórmula têm as cores das etiquetas das pessoas). No código: `conceito(nome, partes)`, `after(momento, segundos)` e, no fim de cada `label(…)`, o sítio do cartão na imagem (frações da largura e da altura).
+- **História em 3D** (`percurso3d.js`): cada conceito está ligado por uma seta ao objeto que o mostra (desde 22 de dezembro de 2026, a partir da caixa azul-escura ao lado da imagem).
 - **Cenas 2D** (`conceitos.js`, novo): no clique em que uma definição aparece, fica maior e sobe para junto da imagem até ao clique seguinte, e uma linha liga-a (ou liga cada uma das suas partes, cada uma com a sua cor) ao que ela descreve na imagem, que fica contornado. Por omissão, o alvo é o que a imagem revela nesse mesmo clique; a tabela `ALVO`, no início do ficheiro, afina slide a slide. Nenhum slide foi alterado por dentro.
-- Para ligar isto nas outras cenas do site (história do trabalho, organizar o trabalho I), muda `ONDE` no início do `conceitos.js` para `() => true` e vê cada cena: onde a linha não apontar para o sítio certo, acrescenta uma linha a `ALVO`.
+- Desde 22 de dezembro de 2026 está ligado em todas as cenas 2D do site. Onde a linha não apontar para o sítio certo, acrescenta uma linha a `ALVO`, no início do `conceitos.js`.
 - As versões de antes desta mudança estão em `archive/`, com a data 2026-11-27b.
+
+## O aspeto claro (22 de dezembro de 2026)
+
+As animações deixaram o fundo azul-escuro e o tabuleiro. As regras são as mesmas dos outros sites:
+
+- **A frase primeiro.** A ideia de cada passo está por cima da imagem ou ao lado dela, nunca por baixo. Nas animações 3D decide o atributo `data-lugar="topo"` ou `data-lugar="lado"` de `.i3d-corpo`; escolhe-se conforme o espaço de que a cena precisa. Nos desenhos com barras (física do vapor, mariposas, ciclos) a frase está em `.msg-topo` ou `.defs-topo`.
+- **Cada modelo é uma palavra da frase.** Se a frase diz «fila do centro de emprego», vê-se a fila à porta do centro. As peças estão pousadas na página, só com uma sombra.
+- **Cores.** Tons pastel; o azul-escuro fica para o passo atual, as definições e as setas; o laranja queimado para as palavras-chave. Estão no início de `claro.css`, que se carrega depois dos outros estilos.
+- **Ficheiros novos**: `claro.css` (o aspeto), `estudio3d.js` (luz, materiais e sombras), `modelos3d.js` (peças comuns) e `modelos-tema.js` (as peças deste tema: máquina de fiar, automóveis, centro de emprego…). As pessoas vêm de `../../psicologia/m4-aprendizagem/neuro-modelos.js`: se mudares essa pasta de sítio, muda o caminho no `index.html`.
+- Versões anteriores: `archive`, sufixo 2026-12-22.

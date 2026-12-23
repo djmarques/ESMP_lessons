@@ -49,13 +49,15 @@ window.NOTES = {
  "A última frase deixa a pergunta da aula 2: como é que esta ligação funciona, na prática?"
 ],
 "a1-viagem": [
+ "O que se vê: a loja em Lisboa e o telemóvel; a mesa de projeto e o computador (Califórnia); a mina de cobalto e a bateria; o processador e o ecrã; a linha de montagem; depois o mapa, com o navio a passar pelo Suez e a cadeia inteira. A tira por baixo junta um elo de cada vez: pede à turma que diga o elo seguinte antes de avançar.",
  "O exemplo é simplificado mas realista para um telemóvel de gama alta: projeto nos Estados Unidos, processador fabricado em Taiwan, ecrã na Coreia do Sul, montagem na China. Um aparelho real tem peças de dezenas de países.",
  "Cobalto: em 2025 a República Democrática do Congo extraiu cerca de 73% do cobalto do mundo (Serviço Geológico dos Estados Unidos, Mineral Commodity Summaries 2026). Vale a pena dizer que parte dessa extração é feita em minas artesanais, com trabalho infantil documentado: liga à aula 3 (quem paga o preço).",
  "Cerca de 80% do volume do comércio internacional de mercadorias viaja por mar (Conferência das Nações Unidas sobre Comércio e Desenvolvimento). A duração da viagem da China à Europa pelo Suez, cerca de um mês, é uma ordem de grandeza: depende do porto e das escalas.",
  "No mapa, o navio que traz o cobalto parte da costa da Tanzânia (Dar es Salaam), um dos portos por onde sai o minério do Congo.",
- "Penúltimo momento, a cadeia de abastecimento: os cinco elos são numerados sobre o mapa (matérias-primas, peças, montagem, transporte, venda). A definição não está no manual; é a habitual: conjunto das etapas e das empresas por que um produto passa, da matéria-prima ao consumidor. Os mesmos cinco números voltam no capítulo do estreito de Ormuz, aplicados ao petróleo."
+ "Penúltimo momento, a cadeia de abastecimento: os cinco elos aparecem numerados sobre o mapa (matérias-primas, peças, montagem, transporte, venda). A definição não está no manual; é a habitual: conjunto das etapas e das empresas por que um produto passa, da matéria-prima ao consumidor. Os mesmos cinco números voltam no capítulo do estreito de Ormuz, aplicados ao petróleo."
 ],
 "a1-elo": [
+ "O que se vê: a fila de navios da China para Roterdão; o Ever Given atravessado no canal; a fila à espera; na Europa, a fábrica parada e a loja com as prateleiras vazias. Pergunta antes do quarto momento: quem é que, em Portugal, dá por isto?",
  "Facto real: o porta-contentores Ever Given encalhou no canal do Suez a 23 de março de 2021 e bloqueou-o durante seis dias, até 29 de março. Ia da Malásia para Roterdão. Chegaram a estar parados cerca de 400 navios; pelo canal passa cerca de 12% do comércio mundial.",
  "É este o mecanismo a fixar: interdependência. Pergunta para a turma: que outros «elos» podem falhar? (Uma pandemia, uma guerra, uma greve num porto, uma seca no canal do Panamá.)",
  "A definição de globalização económica está abreviada; a do manual: «crescente interligação e interdependência entre os países, em resultado de processos de liberalização dos mercados e da crescente mobilidade e interconexão das pessoas, exponenciadas pelo desenvolvimento da rede de transportes e pela revolução tecnológica».",
@@ -72,7 +74,8 @@ window.NOTES = {
  "O nome: «Golfo Pérsico» é o nome corrente em português; em vários países árabes diz-se «Golfo Arábico». O mapa foi desenhado a partir do Natural Earth (domínio público)."
 ],
 "a2-ormuz": [
- "A mesma cadeia de cinco elos, agora com o petróleo: 1 extração (Golfo Pérsico), 2 transporte (petroleiros, pelo estreito de Ormuz), 3 refinação, 4 distribuição, 5 consumo. A fábrica do terceiro momento é a fábrica de montagem do telemóvel: a energia e os plásticos também fazem parte da cadeia dele.",
+ "O que se vê: as torres de petróleo à volta do Golfo; os petroleiros a sair pelo estreito; as rotas para a Ásia e para a Europa; a refinaria, o posto de combustível e a fábrica; os navios parados dos dois lados; a refinaria à espera e o preço a subir no posto; os dois oleodutos; as quatro passagens estreitas (Ormuz, Suez, Malaca e Panamá).",
+ "A mesma cadeia de cinco elos, agora com o petróleo: 1 extração (Golfo Pérsico), 2 transporte (petroleiros, pelo estreito de Ormuz), 3 refinação, 4 distribuição, 5 consumo. A fábrica do quarto momento é a fábrica de montagem do telemóvel: a energia e os plásticos também fazem parte da cadeia dele.",
  "Antes da crise (dados de 2024, Administração de Informação de Energia dos Estados Unidos): passavam pelo estreito cerca de 20 milhões de barris por dia, o equivalente a um quinto do consumo mundial de petróleo, e cerca de um quinto do comércio mundial de gás natural liquefeito, sobretudo do Catar. Segundo a Agência Internacional de Energia, cerca de 80% seguia para a Ásia.",
  "A crise: a guerra começou a 28 de fevereiro de 2026, com ataques dos Estados Unidos e de Israel ao Irão; o Irão fechou o estreito aos navios estrangeiros. A Organização Marítima Internacional estimou em cerca de 1000 os navios e 20 mil os tripulantes retidos no Golfo. A Agência Internacional de Energia chamou-lhe a maior interrupção de abastecimento da história do mercado do petróleo; o preço do barril de Brent chegou a estar mais de 60% acima do valor de antes do conflito, no fim de abril; a 11 de março os países membros acordaram libertar 400 milhões de barris das reservas de emergência.",
  "É uma guerra em curso, e a turma pode ter opiniões fortes. O diapositivo descreve o mecanismo (o que passa no estreito, para onde vai, o que acontece ao preço) e não toma partido sobre a guerra: vale a pena manter essa separação na aula.",
@@ -81,10 +84,12 @@ window.NOTES = {
  "Perguntas para a turma: o preço do gasóleo lá em casa mudou este ano? O que mais ficou caro por causa da energia e do transporte? Que outros produtos dependem de uma só passagem ou de um só país (lembrar o cobalto do Congo, da aula 1)?"
 ],
 "a2-dimensoes": [
- "Três cores, que se mantêm até ao fim do tema: pêssego para as mercadorias (económica), dourado para o dinheiro (financeira), lilás para a cultura (cultural). As linhas são ilustrativas, não representam fluxos medidos.",
+ "O que se vê: um momento por dimensão. Contentores e navios (económica), moedas entre as bolsas (financeira), notas de música e filmes (cultural). No primeiro e no último momento circulam as três ao mesmo tempo.",
+ "Três cores, que se mantêm até ao fim do tema: pêssego para as mercadorias (económica), dourado para o dinheiro (financeira), lilás para a cultura (cultural). As cores das linhas do mapa são essas. As linhas são ilustrativas, não representam fluxos medidos.",
  "No último momento, a pergunta do tema aparece pela primeira vez. Pedir duas ou três opiniões rápidas, sem corrigir: voltam a ser pedidas na aula 8, quando a turma classificar casos concretos."
 ],
 "a2-multinacionais": [
+ "O que se vê: a sede; as fábricas e as lojas noutros países, ligadas à sede; o dinheiro de cada país a voltar para a sede, onde a pilha de moedas cresce; o dono e o monte do lucro.",
  "A empresa do mapa é inventada (sede nos Estados Unidos). O manual distingue pouco «multinacional» de «transnacional»; se perguntarem: a transnacional já não tem um país de origem dominante, a gestão e a produção estão espalhadas.",
  "Capitalismo: é a definição do manual. Serve de ponte para as aulas 3 a 5."
 ],
@@ -92,17 +97,20 @@ window.NOTES = {
  "Plano (cerca de 50 minutos): o fio do tema, 2 minutos; a rota das especiarias, 10; diagrama do ciclo do lucro, 6; o comércio triangular, 10; quem ficou rico?, 7; jogo, 8; conversa final, o que sobrar. Ligação a Portugal: é a parte do tema em que a história do país é a história do mundo."
 ],
 "a3-especiarias": [
+ "O que se vê: a rota antiga; quatro intermediários de mão em mão, com a pilha de moedas a crescer de um para o outro (o segundo momento é novo); a viagem de Vasco da Gama; a de Colombo; os entrepostos; os produtos novos em cima de uma banca. As pilhas de moedas mostram a ideia, não são preços reais. Pergunta depois do segundo momento: como é que Portugal podia vender a pimenta mais barata do que Veneza?",
  "Datas: Colombo chega às Caraíbas em 1492; Vasco da Gama chega a Calecute em maio de 1498. No mapa, a rota do Cabo é esquemática. A rota antiga (mar Vermelho, Alexandria, Veneza) era dominada por mercadores muçulmanos e venezianos.",
  "Os dois objetivos da expansão são os do teu diapositivo: uma rota alternativa ao Mediterrâneo e a evangelização.",
  "Produtos: açúcar (Brasil), chá (China), café (originário da Etiópia, difundido a partir da Arábia), tabaco (Caraíbas), cacau (México), algodão (Índia). A origem no mapa é a zona de produção, não o porto de embarque."
 ],
 "a3-triangulo": [
+ "O que se vê: a carga que sai da Europa; no segundo momento, apenas os navios e umas grilhetas, sem figuras de pessoas (é uma escolha, para não fazer da escravatura um boneco); os produtos que voltam; a mina de prata. É um momento para falar devagar.",
  "Números da base de dados SlaveVoyages: cerca de 12,5 milhões de africanos embarcados entre 1501 e 1866; cerca de 10,7 milhões chegaram vivos; perto de 1,8 milhões morreram na travessia. Portugal e o Brasil transportaram quase metade (cerca de 5,8 milhões).",
  "As mercadorias levadas para África (tecidos, armas, aguardente) e a expressão «comércio triangular» não estão no manual: são o enquadramento habitual dos programas de História. O manual fala em «tráfico intercontinental de seres humanos (escravatura)» e «exploração da mão de obra de povos nativos».",
  "Potosí (na atual Bolívia): minas de prata exploradas pelos espanhóis com trabalho forçado dos povos andinos (a mita)."
 ],
 "a3-burguesia": [
- "A balança pesa a riqueza: o prato que desce é o que tem mais. De início só a nobreza (terra); com o comércio entra a burguesia (navios, mercadorias, papéis de crédito) e a balança acaba por pender para ela.",
+ "O que se vê: a balança só com terra e nobreza; os navios, as mercadorias e as letras de câmbio da burguesia no outro prato; a balança a pender; por fim, o mercador que compra barato num lado e vende caro no outro.",
+ "A balança pesa a riqueza: o prato que desce é o que tem mais.",
  "O cartão final junta os termos do quadro do manual para a fase comercial: manufatura, mercantilismo (com protecionismo e metalismo), moeda e letras de câmbio, escravatura, colonialismo metropolitano."
 ],
 "a4": [
@@ -110,17 +118,21 @@ window.NOTES = {
  "Se quiseres ir mais fundo na máquina a vapor, a aula do 11.º ano tem a animação do comboio e a física da caldeira e do pistão: ai-2ano/o-trabalho/index.html#s-ci-vapor."
 ],
 "a4-revolucoes": [
+ "O que se vê: a Declaração de Independência com treze selos, um por colónia; as três ordens (clero e nobreza em cima do povo) que passam a estar ao mesmo nível; o Estado afastado, a ver as empresas competir. O texto da Declaração está resumido em português.",
  "Declaração de Independência dos Estados Unidos: Filadélfia, 4 de julho de 1776. Revolução Francesa: 1789. O manual junta-as como «conjunto de transformações políticas, sociais e económicas» que permitem à burguesia tornar-se classe dominante."
 ],
 "a4-vapor": [
+ "O que se vê: a mesma máquina cresce de momento para momento (carvão e fornalha, caldeira, pistão e roda, tear e operários). No último, o dono da fábrica de um lado e os operários, juntos, do outro.",
  "Esquema simplificado: fornalha, caldeira, cilindro com pistão, roda e tear. Na máquina real há ainda a biela, as válvulas e o condensador (a grande melhoria de Watt, patenteada em 1769).",
  "Sequência a pedir aos alunos, por palavras deles: carvão → calor → vapor → pistão → roda → tear. É o mecanismo que explica a maquinofatura.",
  "Operariado e movimento socialista: como no teu diapositivo. Liga ao que a turma do 11.º estudou sobre sindicatos e direito à greve."
 ],
 "a4-mercados": [
+ "O que se vê: a fábrica e as peças de tecido; o algodão a chegar da Índia e dos Estados Unidos; os tecidos a sair para as colónias; o comboio e o navio a vapor. O último momento é novo: separa os transportes dos mercados, para cada imagem dizer uma só coisa.",
  "O algodão da indústria inglesa vinha sobretudo do sul dos Estados Unidos (produzido por pessoas escravizadas até 1865) e da Índia. Os tecidos eram vendidos no mercado nacional e nas colónias. As rotas são esquemáticas (a da Índia contorna África; o canal do Suez só abre em 1869)."
 ],
 "a4-oligopolio": [
+ "O que se vê: oito fábricas de camisas, cada uma com a sua cor, e a etiqueta do preço; ficam três; fica uma, e o preço sobe; por fim, a lei entre duas fábricas.",
  "Os preços (10, 14, 25) são um exemplo inventado para mostrar o mecanismo; dizê-lo à turma. O manual diz: «a propriedade industrial é detida por uma minoria, originando-se os oligopólios».",
  "A primeira grande lei de defesa da concorrência é o Sherman Act (Estados Unidos, 1890). Hoje, em Portugal, quem vigia é a Autoridade da Concorrência e, na União Europeia, a Comissão Europeia: boa ligação ao tema anterior.",
  "Pergunta para a turma: conhecem mercados com poucas empresas? (Telecomunicações, combustíveis, sistemas operativos dos telemóveis.)"
@@ -129,16 +141,19 @@ window.NOTES = {
  "Plano (cerca de 45 minutos): o fio do tema, 2 minutos; a Bolsa, 11; 1929, 7; a fábrica muda de país, 7; três fases (classificar seis casos), 7; jogo, 7. A crise de 2008 saiu desta aula a 21 de dezembro de 2026 e tem agora duas aulas próprias, 5B e 5C; o diagrama de seis passos está no fim da 5C. É a aula mais abstrata: vale a pena parar em cada momento da Bolsa e pedir a um aluno que diga o que aconteceu."
 ],
 "a5-bolsa": [
+ "O que se vê: a fábrica dividida em ações; a Bolsa entre a empresa e os investidores, com as moedas a passar; o gráfico do preço, dia a dia; a compra, em baixo; a venda, em cima; o painel de cotações e quem grita «compro».",
  "Os valores são inventados: cada barra é o preço da ação num dia; compra a 14 euros, venda a 39, ganho de 25. A empresa só recebe dinheiro na primeira venda das ações; depois, as ações passam de investidor para investidor.",
  "Especulação, segundo o manual: lucros «gerados no curto prazo, por meio da exploração das flutuações de preços de ativos, como ações, moedas, commodities (matérias-primas) ou imóveis».",
- "As últimas barras do gráfico (a vermelho) só aparecem no capítulo seguinte: a queda."
+ "A queda só aparece no capítulo seguinte."
 ],
 "a5-crash": [
+ "O que se vê: Wall Street e todos a gritar «compro»; os mesmos a gritar «vendo» e o gráfico a cair; o banco, a fábrica e a loja fechados e a fila de quem ficou sem trabalho; hoje, as bolsas ligadas umas às outras.",
  "A queda da Bolsa de Nova Iorque foi no fim de outubro de 1929 (quinta-feira 24 e terça-feira 29). Muitos pequenos investidores tinham comprado ações com dinheiro emprestado. Seguiu-se a Grande Depressão dos anos 1930.",
  "O manual situa aqui o início do capitalismo financeiro («surgiu no final dos anos 1920… abalado pela crise bolsista de 1929, consolidou-se com a globalização económica a partir da segunda metade do século XX»)."
 ],
 "a5-deslocalizar": [
- "Exemplo inventado: uma fábrica alemã que se muda para o Vietname. As três razões do cartão são as do manual. Pergunta: quem ganha e quem perde? (A empresa e os consumidores, com preços mais baixos; os novos trabalhadores, com emprego; quem ficou sem trabalho no país de origem.)",
+ "O que se vê: dois países lado a lado. A fábrica está no primeiro; a sede passa a dirigir a distância; a fábrica muda de país e os trabalhadores ficam sem ela; os produtos voltam de navio e o lucro fica na sede. Os dois países não têm nome, de propósito: o exemplo pode ser o que a turma conhecer.",
+ "Exemplo inventado (podes dizer: uma fábrica alemã que se muda para o Vietname). As três razões do cartão são as do manual. Pergunta: quem ganha e quem perde? (A empresa e os consumidores, com preços mais baixos; os novos trabalhadores, com emprego; quem ficou sem trabalho no país de origem.)",
  "Liga à aula 1: a montagem do telemóvel na China é uma deslocalização."
 ],
 "a5-fases": [
@@ -194,9 +209,9 @@ window.NOTES = {
  "Se faltar tempo, cortar «Apostas sobre apostas» (mas então explicar em duas frases o que é a «aposta contra as casas» antes do jogo: um seguro que só paga se as hipotecas falharem). O jogo também pode abrir a aula seguinte."
 ],
 "a5c-contagio": [
- "Diapositivo novo, oito momentos: é aqui que a crise de 2008 passa a ser uma aula sobre globalização. A crise sai dos Estados Unidos por três caminhos, e convém que a turma os saiba dizer no fim: as finanças (bancos de todo o mundo tinham comprado os pacotes), o comércio (menos compras, menos encomendas para as fábricas que exportam) e a confiança (com medo, famílias e empresas adiam gastos em todo o lado). Depois, as dívidas dos Estados europeus e Portugal.",
+ "Diapositivo com nove momentos (Portugal ocupa dois: o empréstimo e os cortes, depois o desemprego e a emigração): é aqui que a crise de 2008 passa a ser uma aula sobre globalização. A crise sai dos Estados Unidos por três caminhos, e convém que a turma os saiba dizer no fim: as finanças (bancos de todo o mundo tinham comprado os pacotes), o comércio (menos compras, menos encomendas para as fábricas que exportam) e a confiança (com medo, famílias e empresas adiam gastos em todo o lado). Depois, as dívidas dos Estados europeus e Portugal.",
  "Liga ao que já foi dado: o segundo momento é o diagrama do banco (bancos emprestam a bancos); o quarto é a cadeia de abastecimento da aula 1 a andar para trás (o navio é o mesmo da viagem do telemóvel); o último lembra «Interdependência», da aula 1.",
- "Factos e fontes. Lehman Brothers: falência a 15 de setembro de 2008. Comércio mundial: menos 12 % em volume em 2009, a maior queda em mais de 70 anos (Organização Mundial do Comércio). Recessão: «a recessão mais profunda desde a Segunda Guerra Mundial» (FMI, relatório anual de 2009). Países a vermelho no quinto momento: economias cujo produto interno bruto caiu em 2009 (base de dados do World Economic Outlook, FMI); só estão pintados alguns, os maiores. A China (mais 9 %) e a Índia continuaram a crescer, tal como a Polónia e a Austrália, que por isso ficam a cinzento. Pedidos de ajuda: Grécia, maio de 2010; Irlanda, novembro de 2010; Portugal, 7 de abril de 2011, com 78 mil milhões de euros da União Europeia e do FMI (Comissão Europeia). Desemprego em Portugal: 16,3 % em 2013 (Instituto Nacional de Estatística, Estatísticas do Emprego, 4.º trimestre de 2013; a série revista da Pordata dá 16,2 %). Emigração: cerca de 120 mil saídas em 2013, o máximo do século (Observatório da Emigração).",
+ "Factos e fontes. Lehman Brothers: falência a 15 de setembro de 2008. Comércio mundial: menos 12 % em volume em 2009, a maior queda em mais de 70 anos (Organização Mundial do Comércio). Recessão: «a recessão mais profunda desde a Segunda Guerra Mundial» (FMI, relatório anual de 2009). Países a vermelho no quinto momento: economias cujo produto interno bruto caiu em 2009 (base de dados do World Economic Outlook, FMI); só estão pintados alguns, os maiores. A China (mais 9 %) e a Índia continuaram a crescer, tal como a Polónia e a Austrália, que por isso não estão a vermelho. Pedidos de ajuda: Grécia, maio de 2010; Irlanda, novembro de 2010; Portugal, 7 de abril de 2011, com 78 mil milhões de euros da União Europeia e do FMI (Comissão Europeia). Desemprego em Portugal: 16,3 % em 2013 (Instituto Nacional de Estatística, Estatísticas do Emprego, 4.º trimestre de 2013; a série revista da Pordata dá 16,2 %). Emigração: cerca de 120 mil saídas em 2013, o máximo do século (Observatório da Emigração).",
  "Cuidado com a simplificação: a crise portuguesa não foi só consequência de 2008. Portugal crescia pouco desde 2000 e tinha dívida e défice altos; a crise financeira e depois a crise das dívidas na zona euro fizeram subir os juros a que o Estado conseguia pedir emprestado. Liga ao diapositivo da obrigação: quem empresta a quem está em dificuldades exige mais juro.",
  "A linha de pessoas entre Lisboa e Paris, no sétimo momento, é um exemplo: os principais destinos da emigração portuguesa nesses anos foram o Reino Unido, a Suíça, a França e a Alemanha."
 ],
@@ -217,32 +232,38 @@ window.NOTES = {
  "Plano (cerca de 50 minutos): o fio do tema, 2 minutos; o mundo encolhe, 8; a notícia viaja, 8; a aldeia global, 14; jogo, 8. Os três fatores que favorecem a globalização cultural (transportes, tecnologias de informação e comunicação, circulação de pessoas) estão no índice desta abertura; o terceiro é a aula 7."
 ],
 "a6-corrida": [
+ "O que se vê: a nau, o navio a vapor e o avião na mesma travessia, cada um à sua velocidade (não estão à escala: a nau seria muito mais lenta do que se vê). Depois, os produtos de longe, cada um no seu lugar de origem.",
  "1500: a armada de Cabral saiu de Lisboa a 9 de março e avistou terra a 22 de abril, 44 dias depois. Hoje: um voo direto Lisboa–Rio de Janeiro demora cerca de 10 horas.",
  "A confirmar se quiseres usar o número com rigor: «cerca de duas semanas» para um navio a vapor por volta de 1900 é uma ordem de grandeza (os paquetes da época faziam Lisboa–Rio em 11 a 14 dias), não um valor de uma fonte única.",
  "No último momento, os produtos são os do manual: chá da China, café, lã («ovelhas da Austrália») e vinho do Porto."
 ],
 "a6-noticia": [
+ "O que se vê: a carta e a nau; o cabo no fundo do Atlântico, com um telégrafo em cada ponta; a rádio e a televisão, um a emitir e muitos a receber; os telemóveis, todos a emitir e todos a receber. Pergunta no último momento: se todos podem publicar, quem confirma se é verdade? A rádio, a televisão e os jornais perderam a exclusividade (esta frase saiu do diapositivo: diz-se em voz alta).",
  "A carta de Pero Vaz de Caminha tem a data de 1 de maio de 1500 e seguiu para Lisboa num navio da armada. O primeiro cabo telegráfico transatlântico duradouro ficou a funcionar em 1866, entre a Irlanda e a Terra Nova (houve um primeiro, em 1858, que durou poucas semanas).",
  "Internet: cerca de 6 mil milhões de utilizadores em 2025, perto de três quartos da população mundial; 2,2 mil milhões continuam fora (União Internacional das Telecomunicações, Facts and Figures 2025).",
- "As linhas azuis do último momento lembram os cabos submarinos de fibra ótica, por onde passa quase todo o tráfego entre continentes; o traçado é esquemático."
+ "Quase todo o tráfego da internet entre continentes passa por cabos submarinos de fibra ótica: o cabo de 1866 teve muitos descendentes."
 ],
 "a6-aldeia": [
+ "O que se vê: uma aldeia onde a notícia corre de porta em porta; o vídeo a chegar aos telemóveis de seis cidades; a mesma aldeia à volta do globo; a cultura a sair de um só centro, sem nada a voltar; por fim, dois grupos que dão e recebem.",
  "McLuhan: o manual dá 1964 (Understanding Media). A expressão já aparece em The Gutenberg Galaxy, de 1962; por isso o diapositivo diz «anos 1960».",
- "O vídeo que sai da Coreia do Sul é um exemplo inventado (podes trocar por um caso que a turma conheça). As luzes acendem-se por ordem de distância.",
- "As três dificuldades são as do quadro amarelo do manual: assimetria, identidade, exclusão. A linha fina que vai de África para a América mostra a assimetria: muito num sentido, pouco no outro.",
+ "O vídeo que sai da Coreia do Sul é um exemplo inventado (podes trocar por um caso que a turma conheça). Os telemóveis aparecem um a um.",
+ "As três dificuldades são as do quadro amarelo do manual: assimetria, identidade, exclusão. No mapa, tudo sai dos Estados Unidos e nada volta: é a assimetria, exagerada para se ver.",
  "Multiculturalismo e interculturalidade: como no manual («reconhecer a existência de múltiplas culturas não é suficiente… práticas interculturais, isto é, intercâmbios culturais respeitosos»)."
 ],
 "a7": [
  "Plano (cerca de 50 minutos): o fio do tema, 2 minutos; oito mil milhões, 7; diagrama «Emigrar ou imigrar», 6; porque se parte?, 10; pesquisa sobre Portugal, 12; jogo, 8. Atenção à turma: pode haver alunos migrantes ou filhos de migrantes; a pesquisa pede o que as pessoas trouxeram, não de onde vem cada um."
 ],
 "a7-populacao": [
+ "O que se vê: uma barra por cada mil milhões de pessoas, com o ano em que lá chegámos; as duas últimas são previsões; os grupos de pessoas acima e abaixo do Equador; o litoral cheio e o interior vazio. Pergunta no primeiro momento: quantos anos entre o primeiro e o segundo milhar de milhão? E entre o sétimo e o oitavo?",
  "Nações Unidas, World Population Prospects 2024: 8 mil milhões em novembro de 2022; máximo de cerca de 10,3 mil milhões em meados da década de 2080. O manual dá 9 mil milhões em 2037 e 10,3 mil milhões em 2080.",
- "«80% em 10% da superfície» e «mais de 90% a norte do Equador» são os valores do manual. As 80 luzes são grandes cidades e servem só para dar a ideia da distribuição: não estão à escala da população."
+ "«80% em 10% da superfície» e «mais de 90% a norte do Equador» são os valores do manual. Os grupos de pessoas estão em grandes cidades e servem só para dar a ideia da distribuição: não estão à escala da população.",
+ "Anos das barras: 1804, 1927, 1960, 1974, 1987, 1999, 2011 e 2022 são as datas habituais, apresentadas pelas Nações Unidas na altura. Os primeiros são estimativas, e a revisão mais recente antecipa um ano os 6 mil milhões (1998). Os 9 mil milhões em 2037 são a previsão das Nações Unidas; para os 10 mil milhões não há um ano certo, por isso a barra diz «anos 2080», perto do máximo."
 ],
 "a7-migrar": [
- "Exemplos reais de causas e destinos: Síria (guerra; Turquia e Alemanha), Ucrânia (guerra; Polónia), Venezuela (crise económica e política; Colômbia), Bangladesh e Etiópia (pobreza, cheias, seca; Arábia Saudita), México (Estados Unidos). As setas são ilustrativas.",
+ "O que se vê: a migração interna e a internacional, a sair do mesmo sítio; o que empurra quem parte; o que atrai; uma pessoa em cada 27 (304 milhões em 8,2 mil milhões dá 3,7%); o encontro de quem chega com quem já cá vivia.",
+ "Exemplos reais de causas e destinos: Síria (guerra; Turquia e Alemanha), Ucrânia (guerra; Polónia), Venezuela (crise económica e política; Colômbia), Bangladesh e Etiópia (pobreza, cheias, seca; Arábia Saudita), México (Estados Unidos). Os exemplos já não estão no diapositivo: usa-os como resposta às perguntas da turma.",
  "Nações Unidas, International Migrant Stock 2024: 304 milhões de migrantes internacionais em 2024, 3,7% da população mundial (eram 154 milhões em 1990).",
- "Último momento: as cores são «culturas». Pergunta para a turma: exemplos de encontros pacíficos? E de tensões?"
+ "Último momento: os dois grupos têm cores diferentes e trocam. Pergunta para a turma: exemplos de encontros pacíficos? E de tensões?"
 ],
 "a7-portugal": [
  "Os números mudam todos os anos, por isso o diapositivo não os dá: os alunos procuram e indicam o ano e a fonte. Fontes a aceitar: Observatório da Emigração, Agência para a Integração, Migrações e Asilo (AIMA), PORDATA, Instituto Nacional de Estatística.",
@@ -255,17 +276,20 @@ window.NOTES = {
  "Listas do manual (Top global Spotify 2024). Respostas: nove das dez canções são cantadas em inglês (a exceção é «Gata Only», em espanhol); nos artistas, três cantam em espanhol (Bad Bunny, Peso Pluma, Feid). Serve para as duas leituras do debate: homogeneização (quase tudo em inglês) e sinais de mistura (o espanhol a entrar)."
 ],
 "a8-america": [
+ "O que se vê: o restaurante, o automóvel, o frigorífico, a televisão e o cinema; o mapa da Guerra Fria; o muro a cair e a fila em Moscovo; o mapa de hoje; três menus diferentes na mesma cadeia.",
  "Em vez de linhas a sair dos Estados Unidos, o mapa segue uma única cadeia de restaurantes: ficam a azul os países onde ela tem restaurantes. Cinco momentos: Estados Unidos (o estilo de vida americano); Guerra Fria (só o bloco capitalista; a União Soviética fica a vermelho); 1990 (Moscovo, China, e Portugal em 1991); hoje (homogeneização cultural); e a adaptação local (Índia, Portugal), que abre a porta ao hibridismo.",
  "Perguntas: «porque é que não havia restaurantes destes em Moscovo antes de 1990?»; no momento «Hoje», «o que mostra o mapa sobre África?» (a globalização não chega a todo o lado por igual: é a assimetria da aula 6).",
  "Datas e números: primeiro restaurante em 1940, em San Bernardino, Califórnia; Canadá, 1967; Japão, Países Baixos, Alemanha e Austrália, 1971; França, 1972; Reino Unido, 1974; Brasil, 1979; Moscovo, 31 de janeiro de 1990, com mais de 30 mil clientes no primeiro dia (história oficial da empresa); China, 1990; Portugal, 1991; 45 356 restaurantes no fim de 2025; saída da Rússia em 2022. No mapa de «Hoje» só estão pintados os países que o tabuleiro conhece: faltam vários onde a cadeia também existe, sobretudo na América Central e no Médio Oriente; em África está no Egito, em Marrocos, na África do Sul e nas Maurícias.",
  "Rigor: o manual situa o nascimento do estilo de vida americano depois da I Guerra Mundial e a sua difusão mundial depois de 1989; a cadeia de restaurantes é só o exemplo escolhido para o tornar visível (o cinema, a música e o inglês seguem o mesmo caminho). Na Alemanha, a cadeia abriu em 1971 apenas na parte ocidental. A sopa no menu português é do meu conhecimento geral; o pastel de nata vem da página oficial da empresa."
 ],
 "a8-consumo": [
- "Oito grupos de peões, cada um com a sua cor. Com a publicidade, um a um, ficam todos da mesma cor: homogeneização do consumo. Parar antes do terceiro clique e perguntar o que vai acontecer.",
+ "O que se vê: oito grupos no mapa, cada um com a sua cor; uma rua de lojas cheias; o cartaz que todos veem, e todos a ficar da mesma cor; o monte de compras de um lado e a mina do outro.",
+ "Ficar todos da mesma cor é a homogeneização do consumo. Parar antes do terceiro clique e perguntar o que vai acontecer.",
  "Consumo e consumismo: o manual diz que o consumismo «implica a extração e utilização não necessárias de recursos naturais, agravando a crise ambiental e acentuando as assimetrias e as desigualdades entre países desenvolvidos e países em desenvolvimento»."
 ],
 "a8-hibrido": [
- "Primeiro a aculturação (os três grupos ficam da cor da cultura dominante), depois a resposta: Bollywood (Índia), a culinária japonesa e o fado, exemplos do manual. No fim, cada grupo recupera a sua cor e as trocas fazem-se em todos os sentidos.",
+ "O que se vê: uma pessoa a escolher roupa, música e tempos livres; o grupo mais pequeno a ganhar a cor do maior; a dança e o cinema indianos; a cozinha japonesa e o fado a viajar; Portugal e Brasil a trocar música nos dois sentidos.",
+ "Bollywood, a culinária japonesa e o fado são exemplos do manual.",
  "World Music: o manual situa as origens nas décadas de 1960–1970. O fado é Património Cultural Imaterial da Humanidade (UNESCO, 2011).",
  "Outros exemplos que a turma conhece e que não estão no manual: o K-pop, o anime, o reggaeton, o afrobeats."
 ],

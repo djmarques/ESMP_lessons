@@ -15,19 +15,24 @@ fonts, icons and QR codes, which load from Google Fonts and cdnjs).
 | `index.html` | All the content: one `<article class="slide">` per slide, grouped by lesson |
 | `style.css` | Appearance: the deck's palette (navy, burnt orange, sand) and typefaces (Cambria, Calibri) |
 | `app.js` | Behaviour: navigation, step-by-step builds, quizzes, research tasks, sorting activity, notes |
-| `fundadores.css`, `fundadores.js` | Lessons 3, 4 and 5, staged as films (each lesson is its own film): slides with the class `cine` get a dark screen, a large photograph, a year in the background that follows the builds (`data-ano`), a chapter bar and a Reproduzir button (seconds per build: `SECONDS_PER_BUILD` in `fundadores.js`) |
-| `tabuleiro.js` | Lesson 3, slide `#tabuleiro`: the 3D board animation. `SCRIPT` says where each piece stands at each build and `CAMERA` where the camera is; the captions are in `index.html` |
-| `europa3d.js` | Lessons 4 and 5: one 3D board for seven chapters (slides with the class `eu3d`). A 3D map of Europe (each country raised from its real outline), a tower of the things the countries share, and a square where the institutions rise. `FRAMES` lists, build by build, only what changes (countries that join, a block, a treaty, the camera shot); `SHOTS` are the camera shots. The canvas moves from chapter to chapter and the camera glides, so there is no cut. Captions are in `index.html`, one per build. Styles: section 5c of `fundadores.css` |
-| `europa-mapa.js` | The country outlines for `europa3d.js`: Natural Earth 1:50m (public domain), via the world-atlas package, projected (Lambert azimuthal equal-area, centred on 52° N 10° E, as in the European Union's maps) and simplified. Made by `tools/build_map.js` (`npm i world-atlas@2 topojson-client@3`, then `node tools/build_map.js europa-mapa.js`) |
-| `assets/vendor/three.min.js` | three.js (release 160, MIT licence), the library that draws the 3D board. Kept in the repository so the animation also works without internet |
+| `filme.css`, `fundadores.js` | Lessons 3, 4 and 5 and the Chernobyl extra, staged as films (each lesson is its own film): slides with the class `cine` get a chapter bar, a Reproduzir button (seconds per build: `SECONDS_PER_BUILD` in `fundadores.js`) and a year in the background that follows the builds (`data-ano`) |
+| `claro.css` | The light look of 22 December 2026 (class `claro`): paper background, pastels, navy for what has to stand out, and the message above or beside the picture. See «The light look» below |
+| `fundadores.css` | The portrait slides of lesson 3 (`cine claro retratos`) and the round photographs inside the 3D pictures |
+| `mundo3d.js` | The eight 3D animations (slides with the class `m3d`): the engine and, in the table `CAPITULOS`, what happens at each build of each slide (the key is the slide's `id`): camera, countries, pieces, routes |
+| `modelos3d.js`, `modelos-tema.js` | The 3D models: the ones shared with the other lesson sites, and the ones made for this theme (the hemicycle with 720 seats, the Berlin Wall, the open border, the tower of things in common…) |
+| `estudio3d.js` | Light, shadows, materials and pastel colours of the 3D scenes |
+| `mundo-mapa.js` | Country outlines of the 3D map: Natural Earth (public domain) |
+| `europa-mapa.js` | The country outlines for the climate map of lesson 5 (`aula5.js`): Natural Earth 1:50m (public domain), via the world-atlas package, projected (Lambert azimuthal equal-area, centred on 52° N 10° E, as in the European Union's maps) and simplified. Made by `tools/build_map.js` (`npm i world-atlas@2 topojson-client@3`, then `node tools/build_map.js europa-mapa.js`) |
+| `assets/vendor/three.min.js` | three.js (release 160, MIT licence), the library that draws the 3D scenes. Kept in the repository so the animation also works without internet |
 | `assets/fundadores/` | The founders' portraits (`monnet.webp`, `schuman.webp`, `adenauer.webp`, `churchill.webp`, `delors.webp`) |
 | `chernobyl.js`, `chernobyl.css` | The extra lesson after lesson 4, «Chernobyl e o fim da URSS»: the simulations (wave and energy, electromagnetic spectrum, alpha, beta and gamma, radiation in the body, the reactor and the accident, the maps) and their styles. See «Extra lesson» below |
 | `chernobyl-mapa.js` | Country outlines from Portugal to the Pacific, in longitude and latitude, for the maps of the extra lesson: Natural Earth 1:50m (public domain). Made by `tools/build_mapa_urss.js` (`npm i world-atlas@2 topojson-client@3 topojson-simplify@3`, then `node tools/build_mapa_urss.js chernobyl-mapa.js`) |
 | `aula5.js`, `aula5.css` | Lesson 5, «Instituições, cidadania e desafios»: the ten interactive diagrams (slides with the classes `cine dg`), the three-part chapter bar of the lesson, and the mark of the extra content. See «Lesson 5» below |
 | `notes.js` | Speaker notes from the PowerPoint deck (generated: do not edit by hand) |
 | `assets/` | Images taken from the deck: the enlargement maps, the CE mark, the charger illustrations |
+| `tools/check_capitulos.js` | Checks `CAPITULOS` against `index.html`: every slide has its chapter, every build its scene, every piece and country exists (`node tools/check_capitulos.js`) |
 | `tools/extract_notes.py` | Rebuilds `notes.js` from a `.pptx` |
-| `archive/` | Earlier versions of the files, by date (for example `index_2026-11-27.html`: the site before the extra lesson; `index_2026-11-30.html`: the site with lessons 5 to 8 as four separate lessons) |
+| `archive/` | Earlier versions of the files, by date (for example `index_2026-11-27.html`: the site before the extra lesson; `index_2026-11-30.html`: the site with lessons 5 to 8 as four separate lessons; `…_2026-12-22…`: the dark look, with the 3D board of `tabuleiro.js` and `europa3d.js`) |
 
 ## Publish on GitHub Pages
 
@@ -102,6 +107,18 @@ python tools/extract_notes.py Area_Integracao_12ano_tema_5.2_v2.pptx notes.js
 | `class="sort"` | Drag a chip into a column (Enter or Space moves it with the keyboard); "Repor cartões" resets. Give columns `data-bin="x"` and chips `data-answer="x"` to add a "Verificar" button; set the number of columns with `style="--n:4"` |
 | `<details name="…">` in `.accordion` | Click-to-open panels; panels sharing a name open one at a time |
 
+## The light look (22 December 2026)
+
+Every film slide has the class `claro`. The rules behind it:
+
+- The message is above the picture (`data-lugar="topo"`) or beside it (`"lado"`), never at the bottom. A single scene can choose its own place: `<div class="cena" data-lugar="topo">`.
+- Each 3D model is a word of the sentence it illustrates. Pieces stand on the page with only a soft shadow: there is no board.
+- Pastel colours; navy only for the current item, definitions and a few details; burnt orange for key words.
+- The strip at the bottom (`<ol class="trilho">`) builds the logic one idea at a time; with the class `pares` it is a list without arrows.
+
+**To change a sentence of a 3D slide**, edit its `.cena` in `index.html`; notes over the picture are `<span class="nota" data-em="piece">`.
+**To change what the picture does**, edit the same build in `CAPITULOS` (`mundo3d.js`), then run `node tools/check_capitulos.js`.
+
 ## Extra lesson: Chernobyl and the end of the Soviet Union
 
 Added on 27 November 2026, after the students' questions in lesson 4. It is its own group in the sidebar («Aula 4 · Extra»),
@@ -118,12 +135,12 @@ right after «Revisão da aula 4», and it can be skipped without affecting less
 | `ch-fim`, `ch-ue` | Maps: one country becomes fifteen; three former Soviet republics join the European Union |
 | `ch-debate`, `ch-quiz` | A timed debate in pairs and a revision quiz |
 
-**How a simulation slide is written.** The slide has the classes `cine tabuleiro rad`. Inside it,
+**How a simulation slide is written.** The slide has the classes `cine rad claro` and `data-lugar="topo"` or `"lado"` (where the message goes). Inside it,
 `<div class="palco rad-palco" data-sim="onda">` names the simulation (`onda`, `espectro`, `tipos`, `corpo`, `reator`, `mapa`;
-`reator` and `mapa` also take `data-cena`). The captions in `<div class="stack legendas">` are the builds: the simulation reads
+`reator` and `mapa` also take `data-cena`). The scenes in `<div class="stack falas">` (one `<div class="cena">` per build) are the message: a sentence (`.fala`) and, under it, the details (`.pequena`): the simulation reads
 how many are shown and draws that moment, so the arrow keys, the sidebar and the Reproduzir button all work as in lessons 3 to 5.
 
-**To change a caption**, edit its text in `index.html`. **To change what the picture does at a build**, look in `chernobyl.js` for
+**To change a sentence**, edit its text in `index.html`. **To change what the picture does at a build**, look in `chernobyl.js` for
 the simulation (`SIMS.reator`, `SIMS.mapa`…): the accident is the table `ROTEIRO`, the maps are `CENAS` (which camera at each
 build) and the function `paint` (the colour of each country at each build). Every text drawn on the pictures is in that file too.
 
@@ -151,7 +168,7 @@ logic is what stays (who decides, what a citizen gets, what can go wrong), not l
 | Slide (`#id`) | What it is |
 |---|---|
 | `aula-5` | Opening, with the three questions |
-| `quatro-vozes`, `nasce-uma-lei` | The two 3D chapters kept from the old lesson 5 (`europa3d.js`) |
+| `quatro-vozes`, `nasce-uma-lei` | The two 3D chapters of the old lesson 5 (`mundo3d.js`) |
 | `a5-chaves` | The two routes of a vote (European and national elections) and a lock that needs two keys: click the Parliament or the Council to approve or reject |
 | `a5-jogo-1` | Quick game, 4 questions |
 | `a5-cidadao` | One question decides who is a citizen of the Union: six people, the class votes |
@@ -166,14 +183,14 @@ logic is what stays (who decides, what a citizen gets, what can go wrong), not l
 | `a5-clima` | Map: climate change by region, from north to south (outlines from `europa-mapa.js`) |
 | `a5-resumo`, `a5-jogo-final`, `a5-revisao` | Summary, final game (8 questions) and the quiz to study at home |
 
-**How a diagram slide is written.** The slide has the classes `cine dg`. Inside it, `<div class="dg-palco" data-dg="name">` names
+**How a diagram slide is written.** The slide has the classes `cine dg claro`. Inside it, `<div class="dg-palco" data-dg="name">` names
 the diagram (`chaves`, `cidadao`, `viagem`, `carta`, `espelho`, `iniciativa`, `dentrofora`, `domino`, `globalizacao`, `clima`) and
 `<div class="dg-rodape">` holds its sliders and buttons, if it has any. Each diagram says how many builds it has, so the arrow
 keys, the sidebar and the Reproduzir button work as in the other film slides; clicking inside the picture also works.
 
 **To change a text or a case**, open `aula5.js` and look for the diagram by its name (`DIAGRAMAS.cidadao`, `DIAGRAMAS.domino`…):
 every text students read is in the tables at the top of that diagram (`CASOS`, `PARAGENS`, `PECAS`, `REGIOES`, `T`). A line break
-in a text is `\n`; a part between asterisks (`*assim*`) is set in bold. Adding a case to `cidadao`, `viagem` or `dentrofora` adds
+in a text is `\n`; a part between asterisks (`*assim*`) is set in bold. The conclusion of a diagram appears under the title (`conclusao`), not at the bottom. Adding a case to `cidadao`, `viagem` or `dentrofora` adds
 its two builds by itself.
 
 **The chapter bar** of this lesson shows its parts, not one chip per slide: the parts are named in the section's `data-partes`

@@ -1,22 +1,28 @@
 /* ==========================================================================
    Aula 4 · Extra: «Chernobyl e o fim da União Soviética».
-   Loaded after style.css and fundadores.css and uses their tokens and their film screen:
-   every simulation slide is  class="slide cine tabuleiro rad"  (dark screen, chapter bar,
-   picture behind the text), drawn by chernobyl.js.
+   Loaded after claro.css and uses its light look (22 December 2026). Every simulation slide is
+   class="slide cine rad claro", drawn by chernobyl.js, and data-lugar says where its message goes:
+   "topo" (above the picture) or "lado" (beside it).
 
-     1. Layout of a simulation slide (title row, free space, controls, caption)
+     1. Layout of a simulation slide (message, free space for the picture, controls)
      2. Controls: sliders and choice buttons
      3. The formula that builds term by term
      4. The light slides: figures, "said / showed" pairs, the block that cracks
      5. Phones
    ========================================================================== */
 
-/* ---------- 1. Layout: title on top, free space for the picture, controls, caption ---------- */
-.rad .cine-corpo { justify-content: flex-start; gap: .5rem; }
-.rad-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-right: 4.6rem; }   /* clear of the teacher's tools */
-.rad-meio { flex: 1; min-height: 9rem; pointer-events: none; }      /* the canvas shows through here; chernobyl.js measures it */
-.rad .legendas { max-width: 46rem; }
-.rad .legendas p { font-size: 1.12rem; }
+/* ---------- 1. Layout: the message, the free space for the picture, the controls ---------- */
+.slide.rad.claro .cine-corpo { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: .6rem 1.4rem; box-sizing: border-box; height: 100%; min-height: 0; padding: 3.5rem 5.2rem 1.1rem 2.2rem; }
+.slide.rad.claro .cine-corpo:not(:has(.rad-controlos)) { padding-bottom: 4.4rem; }      /* clear of the navigation pill */
+.rad.claro .mensagem, .rad.claro[data-lugar] .mensagem { position: relative; inset: auto; width: auto; }
+.rad-meio { min-width: 0; min-height: 0; pointer-events: none; }      /* the canvas shows through here; chernobyl.js measures it */
+.rad.claro[data-lugar="lado"] .cine-corpo { grid-template: minmax(0, 1fr) auto / 34% minmax(0, 1fr); }
+.rad.claro[data-lugar="lado"] .mensagem { grid-row: 1 / -1; }
+.rad.claro .pequena { margin-top: .35rem; } .rad.claro[data-lugar="lado"] .pequena { margin-top: 1rem; }
+.rad.claro[data-lugar="topo"] .fala { font-size: 1.6rem; }
+.rad.claro[data-lugar="topo"] .falas { min-height: 6.6rem; }          /* the same room at every build, so the picture does not jump */
+.rad .fala time i { font-style: normal; text-transform: none; }         /* α, not a capital A */
+#ch-onda .mensagem { margin-right: 29rem; }                             /* the formula builds at the right of the message */
 
 /* The opening has five chapters: keep them on one row (the shared rule would wrap the fifth). */
 #ch-abertura .indice { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -28,31 +34,31 @@
 .rad .capitulos, #ch-abertura .capitulos { overflow-x: auto; scrollbar-width: none; }
 
 /* ---------- 2. Controls ---------- */
-.rad-controlos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; margin-right: 4.6rem; font-size: 1rem; color: var(--sand); }
+.rad-controlos { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; min-height: 3rem; margin-right: 13.5rem; font-size: 1.1rem; color: var(--slate); }   /* clear of the navigation pill */
 .rad-controlos label { display: flex; align-items: center; gap: .7rem; flex: 1 1 22rem; max-width: 46rem; }
 .rad-controlos b { color: var(--tinta); white-space: nowrap; }
-.rad-controlos span { white-space: nowrap; font-size: .9rem; }
+.rad-controlos span { white-space: nowrap; font-size: 1rem; }
 .rad-controlos .grupo { display: flex; align-items: center; gap: .4rem; }
 .rad-controlos input[type=range] { flex: 1; min-width: 8rem; height: 2rem; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.rad-controlos input[type=range]::-webkit-slider-runnable-track { height: .5rem; border-radius: 99px; background: rgba(246, 243, 236, .25); }
-.rad-controlos input[type=range]::-moz-range-track { height: .5rem; border-radius: 99px; background: rgba(246, 243, 236, .25); }
-.rad-controlos input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; margin-top: -.6rem; border: 3px solid var(--tinta); border-radius: 50%; background: var(--orange); }
-.rad-controlos input[type=range]::-moz-range-thumb { width: 1.4rem; height: 1.4rem; border: 3px solid var(--tinta); border-radius: 50%; background: var(--orange); }
-.rad-controlos button { padding: .3rem 1rem; border: 2px solid var(--cor, var(--apricot)); border-radius: 99px; background: none; color: var(--tinta); font-weight: 700; }
-.rad-controlos button[aria-pressed="true"] { background: var(--cor, var(--apricot)); color: #12191F; }
-.rad-controlos button:hover { filter: brightness(1.15); }
-.rad-controlos [data-valor="alfa"] { --cor: #F0A673; }
-.rad-controlos [data-valor="beta"] { --cor: #7FB0D0; }
-.rad-controlos [data-valor="gama"] { --cor: #E8C65A; }
+.rad-controlos input[type=range]::-webkit-slider-runnable-track { height: .5rem; border-radius: 99px; background: #DDD5C6; }
+.rad-controlos input[type=range]::-moz-range-track { height: .5rem; border-radius: 99px; background: #DDD5C6; }
+.rad-controlos input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; margin-top: -.6rem; border: 3px solid #fff; border-radius: 50%; background: var(--marca); box-shadow: 0 .1rem .4rem rgba(70, 50, 25, .35); }
+.rad-controlos input[type=range]::-moz-range-thumb { width: 1.4rem; height: 1.4rem; border: 3px solid #fff; border-radius: 50%; background: var(--marca); }
+.rad-controlos button { padding: .3rem .9rem; border: 2px solid var(--cor, var(--marca)); border-radius: 99px; background: #fff; color: var(--tinta); font-size: 1rem; font-weight: 700; }
+.rad-controlos button[aria-pressed="true"] { background: var(--cor, var(--marca)); color: #fff; }
+.rad-controlos button:hover { filter: brightness(.95); }
+.rad-controlos [data-valor="alfa"] { --cor: #B0603B; }
+.rad-controlos [data-valor="beta"] { --cor: #3F77A3; }
+.rad-controlos [data-valor="gama"] { --cor: #8F6A0E; }
 /* A control that belongs to a later build is not just invisible: it takes no clicks either. */
 .rad-controlos[data-step]:not(.on) { visibility: hidden; }
 
 /* ---------- 3. The formula: one term per build, each with its name underneath ---------- */
-.rad-formula { display: flex; align-items: flex-start; gap: .8rem; margin: 0; }
-.rad-formula > span { display: grid; justify-items: center; gap: .1rem; }
-.rad-formula b { font: italic 700 2.5rem/1 var(--serif); color: var(--tinta); }
-.rad-formula .sinal b { font-style: normal; color: var(--sand); }
-.rad-formula small { max-width: 8.5rem; font-size: .8rem; line-height: 1.15; text-align: center; color: var(--apricot); }
+.rad-formula { position: absolute; z-index: 2; top: 4.6rem; right: 5.4rem; display: flex; align-items: flex-start; gap: .9rem; margin: 0; }
+.rad-formula > span { display: grid; justify-items: center; gap: .2rem; }
+.rad-formula b { font: italic 700 3.1rem/1 var(--serif); color: var(--marca); }
+.rad-formula .sinal b { font-style: normal; color: var(--slate); }
+.rad-formula small { max-width: 8.5rem; font-size: 1rem; line-height: 1.15; text-align: center; color: #A2502E; }
 
 /* ---------- 4. The light slides ---------- */
 /* Figures: cards with a large number, three to a row. */
@@ -90,13 +96,14 @@
 
 /* ---------- 5. Phones ---------- */
 @media (max-width: 900px) {
-  .rad-topo { flex-direction: column; align-items: flex-start; gap: .3rem; margin-right: 0; }
-  .rad-formula b { font-size: 1.6rem; }
-  .rad-formula small { max-width: 5.5rem; font-size: .68rem; }
-  .rad-meio { min-height: 15rem; }
-  .rad-controlos { margin-right: 3.6rem; font-size: .9rem; }
-  .rad-controlos label { flex-basis: 100%; }
-  .rad .legendas p { font-size: 1rem; }
+  .slide.rad.claro .cine-corpo, .slide.rad.claro[data-lugar="lado"] .cine-corpo { display: flex; flex-direction: column; height: auto; min-height: 100%; padding: 3.6rem 1rem 6.4rem; }
+  .rad.claro[data-lugar="topo"] .falas { min-height: 0; } .rad.claro[data-lugar="topo"] .fala { font-size: 1.2rem; }
+  #ch-onda .mensagem { margin-right: 0; }
+  .rad-formula { position: relative; top: 0; right: 0; }
+  .rad-formula b { font-size: 1.7rem; } .rad-formula small { max-width: 5.5rem; font-size: .8rem; }
+  .rad-meio { flex: 1 1 17rem; min-height: 17rem; }
+  .rad-controlos { margin-right: 3.2rem; font-size: .95rem; } .rad-controlos .grupo { flex-wrap: wrap; }
+  .rad-controlos label { flex-basis: auto; }
   #ch-abertura .indice { grid-template-columns: 1fr 1fr; }
   #ch-abertura .display { font-size: 2.1rem; }
   .ch-numeros { grid-template-columns: 1fr 1fr; }

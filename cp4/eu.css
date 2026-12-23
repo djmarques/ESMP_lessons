@@ -25,14 +25,14 @@
 #e-rede .ask { margin-top: 8px; max-width: none; }
 
 /* ---------- 2. A cena «llm» ---------- */
-/* O esquema é largo e baixo: a legenda fica por baixo do palco (.leg3d.fora), e o palco ocupa a altura que sobra no ecrã. */
+/* O esquema é largo e baixo: a mensagem fica por cima do palco (.leg3d.fora), e o palco ocupa a altura que sobra no ecrã. */
 .palco3d.llm { height: clamp(300px, calc(100vh - 372px), 540px); min-height: 0; }
 #e-llm .leg3d.fora > p { font-size: 22px; }
-.palco3d.llm .et3d.ficha { padding: 2px 14px; border-radius: 9px; background: var(--cream); color: var(--navy); font: 700 21px var(--head); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
-.palco3d.llm .et3d.ficha.nova { background: #FFE28A; }
-.palco3d.llm .et3d.ficha.vazia { background: none; border: 2px dashed var(--accent); color: var(--accent); box-shadow: none; }
-.palco3d.llm .et3d.barra { background: none; padding: 0; color: var(--cream); font: 700 20px var(--body); translate: -50% 50%; }
-.palco3d.llm .et3d.pct { background: none; padding: 0; color: #FFE28A; font: 700 19px var(--body); translate: 50% 50%; }
+.palco3d.llm .et3d.ficha { display: block; overflow: visible; margin: 0; padding: 2px 14px; border-radius: 9px; background: #DDEAF3; color: var(--navy); font: 700 21px var(--head); box-shadow: var(--sombra); }
+.palco3d.llm .et3d.ficha.nova { background: #F6CDB0; }
+.palco3d.llm .et3d.ficha.vazia { background: none; border: 2px dashed var(--orange); color: var(--orange); box-shadow: none; }
+.palco3d.llm .et3d.barra { background: none; box-shadow: none; padding: 0; color: var(--navy); font: 700 20px var(--body); translate: -50% 50%; }
+.palco3d.llm .et3d.pct { background: none; box-shadow: none; padding: 0; color: var(--orange); font: 700 19px var(--body); translate: 50% 50%; }
 
 /* ---------- 3. Sê tu o modelo ---------- */
 .llm-jogo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: stretch; }
@@ -73,6 +73,11 @@
 .eu-lin[data-step].on > p { opacity: 1; transform: none; }
 #e-comparar .ask { margin-top: 18px; font-size: 26px; }
 
+@media (max-width: 860px) {                                      /* phones: the sizes of neuro3d.css */
+  .slide.eu h2, .slide.jc h2 { font-size: 26px; } .slide.eu .leg3d > p { font-size: 18px; }
+  .slide.eu .et3d, .slide.eu .et3d.conceito { font-size: 13px; } .slide.eu .et3d b, .slide.eu .et3d.conceito b { font-size: 15px; } .slide.eu .et3d.peq { font-size: 12px; }
+  .palco3d.llm .et3d.ficha, .palco3d.llm .et3d.barra, .palco3d.llm .et3d.pct { font-size: 13px; padding: 1px 6px; }
+}
 @media (max-width: 900px) {
   .llm-jogo { grid-template-columns: 1fr; } .llm-texto { font-size: 28px; }
   .eu-comp { grid-template-columns: 1fr 1fr; } .eu-cab:first-child { display: none; } .eu-lin .eu-q { grid-column: 1 / -1; padding-top: 6px; }

@@ -62,7 +62,8 @@
   layer.append(wires);
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(28, 1.6, 0.1, 400);
-  scene.add(new T.HemisphereLight(0xffffff, 0x27323b, 1.8));
+  const hemi = new T.HemisphereLight(0xffffff, 0x27323b, 1.8);
+  scene.add(hemi);
   const sun = new T.DirectionalLight(0xfff0dc, 2.5);
   sun.position.set(-12, 26, 16);
   sun.castShadow = true;
@@ -70,7 +71,9 @@
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 90 });
   sun.shadow.bias = -0.0005;
   sun.shadow.radius = 4;
-  scene.add(sun);
+  scene.add(sun, sun.target);
+  // the light, more realistic look (estudio3d.js), for the slides with the class "claro"
+  const E = window.ESTUDIO3D ? window.ESTUDIO3D(T, renderer, scene) : null;
 
   /* ---------- Colours: the site's palette ---------- */
   const C = {
@@ -78,6 +81,7 @@
     creme: 0xf6f3ec, foco: 0xf0a673, laranja: 0xa44a16, azul: 0x2f6e9e, ceu: 0x7fb0d0, verde: 0x5e7a3a, ouro: 0xd9b24c,
     roxo: 0xb07ab0, vermelho: 0xb5432f, escuro: 0x2e353c, cinza: 0x6b7680, navy: 0x1e2a33, madeira: 0x8a6a46, carvao: 0x22262b,
   };
+  const C_ESCURO = Object.assign({}, C);                       // setLook() switches C between the dark palette and the clear one
   const cor = (c, fallback = C.foco) => (typeof c === "number" ? c : C[c] !== undefined ? C[c] : fallback);
   // what travels on a route: its colour, how long one trip takes (seconds) and whether it sails or flies
   const TIPOS = {
@@ -85,7 +89,7 @@
     aviao: { cor: C.creme, dur: 4.5 }, mercadorias: { cor: C.foco, dur: 4, pontos: true }, dinheiro: { cor: C.ouro, dur: 3, pontos: true },
     cultura: { cor: C.roxo, dur: 3.6, pontos: true }, dados: { cor: C.ceu, dur: 1.6, pontos: true }, gente: { cor: C.creme, dur: 7 },
     fio: { cor: C.ceu, dur: 1.2, pontos: true, mar: true }, carta: { cor: C.creme, dur: 9, mar: true },
-    ajuda: { cor: C.ceu, dur: 6 },
+    ajuda: { cor: C.ceu, dur: 6 }, camiao: { cor: C.creme, dur: 9 }, caixas: { cor: C.vermelho, dur: 5 },
     agua: { cor: C.ceu, dur: 7, pontos: true }, sujo: { cor: 0x9a5a2c, dur: 7, pontos: true },   // a river (use with alt: 0), clean or dirty
   };
 
@@ -169,17 +173,18 @@
     macau: [113.5, 22.2], shenzhen: [114.1, 22.6], xangai: [121.5, 31.2], pequim: [116.4, 39.9], taiwan: [121, 23.8], seul: [127, 37.5], toquio: [139.7, 35.7], sydney: [151.2, -33.9],
     kolwezi: [25.5, -10.7], daressalam: [39.3, -6.8], mina: [-1.35, 5.1], luanda: [13.2, -8.8], lagos: [3.4, 6.5], cabo: [18.5, -34.4], adisabeba: [38.7, 9],
     california: [-121.9, 37.3], hollywood: [-118.3, 34.1], novaiorque: [-74, 40.7], filadelfia: [-75.2, 39.95], novaorleaes: [-90.1, 29.95], detroit: [-83, 42.3],
-    mexico: [-99.1, 19.4], caraibas: [-70.5, 18.6], baia: [-38.5, -13], rio: [-43.2, -22.9], saopaulo: [-46.6, -23.5], potosi: [-65.8, -19.6], lima: [-77, -12],
+    mexico: [-99.1, 19.4], toronto: [-79.4, 43.7], buenosaires: [-58.4, -34.6], caraibas: [-70.5, 18.6], baia: [-38.5, -13], rio: [-43.2, -22.9], saopaulo: [-46.6, -23.5], potosi: [-65.8, -19.6], lima: [-77, -12],
     ormuz: [56.45, 26.5], rastanura: [50.1, 26.6], ghawar: [49.2, 24.9], basra: [47.6, 30.6], abudhabi: [54.2, 24.0], khuzestan: [49.6, 31.6], yanbu: [38.1, 24.1], fujairah: [56.4, 25.2],
     jamnagar: [70, 22.4], ningbo: [121.8, 29.9], panama: [-79.7, 9.1],
     genebra: [6.14, 46.2], viena: [16.37, 48.2], haia: [4.3, 52.08], bruxelas: [4.35, 50.85], roma: [12.5, 41.9], bona: [7.1, 50.73], nairobi: [36.82, -1.29], cartum: [32.5, 15.6], niamey: [2.1, 13.5], biafra: [7.5, 5.6], kinshasa: [15.3, -4.3],
     washington: [-77.04, 38.9], reiquiavique: [-21.9, 64.1], budapeste: [19.04, 47.5], gaza: [34.4, 31.4], cabul: [69.2, 34.5], saofrancisco: [-122.4, 37.77], vancouver: [-123.1, 49.28], amchitka: [-178, 51.5], otava: [-75.7, 45.4], brasilia: [-47.9, -15.8],
     maputo: [32.6, -25.97], praia: [-23.5, 14.9], bissau: [-15.6, 11.86], saotome: [6.7, 0.3], malabo: [8.8, 3.75], dili: [125.6, -8.55],
-    madrid: [-3.7, 40.42], wuhan: [114.3, 30.6], zurique: [8.54, 47.37], joanesburgo: [28.05, -26.2],
+    madrid: [-3.7, 40.42], teerao: [51.4, 35.7], wuhan: [114.3, 30.6], zurique: [8.54, 47.37], joanesburgo: [28.05, -26.2],
     atlantico: [-35, 30], atlsul: [-15, -15], indico: [70, -12], pacifico: [-150, 10],
   };
   const SEA = { x0: -19.7, x1: 19.7, z0: -9.9, z1: 8.0 };
-  scene.add(box(SEA.x1 - SEA.x0, 0.5, SEA.z1 - SEA.z0, C.mar, 0, -0.25, (SEA.z0 + SEA.z1) / 2), box(SEA.x1 - SEA.x0 + 0.5, 0.3, SEA.z1 - SEA.z0 + 0.5, C.borda, 0, -0.52, (SEA.z0 + SEA.z1) / 2));
+  const mapa = new T.Group(); scene.add(mapa);                 // the sea, its rim and the countries
+  mapa.add(box(SEA.x1 - SEA.x0, 0.5, SEA.z1 - SEA.z0, C.mar, 0, -0.25, (SEA.z0 + SEA.z1) / 2), box(SEA.x1 - SEA.x0 + 0.5, 0.3, SEA.z1 - SEA.z0 + 0.5, C.borda, 0, -0.52, (SEA.z0 + SEA.z1) / 2));
 
   /** Polygons [[outline, holes…], …] in map units → one extruded geometry, lying on y = 0. */
   function slab(polys, depth) {
@@ -202,18 +207,29 @@
     const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
     return new T.LineSegments(g, lineMat);
   }
+  /** Outlines that cross the edge of the map (Chukotka in Russia, one of the islands of Fiji) are cut in two there: without this a strip of land crosses the whole ocean. */
+  function corta(polys) {
+    const out = [];
+    for (const poly of polys) {
+      const ring = poly[0], sides = { l: [], r: [] };
+      if (!ring.some((p, i) => Math.abs(p[0] - ring[(i + 1) % ring.length][0]) > 10)) { out.push(poly); continue; }
+      ring.forEach((p) => sides[p[0] < 0 ? "l" : "r"].push(p));
+      for (const k in sides) if (sides[k].length > 2) out.push([sides[k]]);
+    }
+    return out;
+  }
   const tiles = {};                                            // ISO numeric code → the country's slab
   for (const id in MAPA.countries) {
-    const polys = MAPA.countries[id];
+    const polys = corta(MAPA.countries[id]);
     const material = clay(C.terra, { roughness: 0.75 });
     const land = mesh(slab(polys, 0.3), material); land.castShadow = false;   // flat land only receives shadows: lighter for the classroom computer
     const m = group(land, outline(polys, 0.302));
     m.position.y = -0.14;
-    scene.add(m);
+    mapa.add(m);
     const big = polys.map((p) => p[0]).sort((a, b) => b.length - a.length)[0];   // the label stands in the middle of the largest piece
     let x0 = 99, x1 = -99, y0 = 99, y1 = -99;
     for (const [x, y] of big) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    tiles[id] = { m, mat: material, x: (x0 + x1) / 2, z: -(y0 + y1) / 2, y: -0.14, color: new T.Color(C.terra) };
+    tiles[id] = { m, land, mat: material, x: (x0 + x1) / 2, z: -(y0 + y1) / 2, y: -0.14, color: new T.Color(C.terra) };
   }
   // where a few large countries should carry their name and their notes (the middle of the outline is not always a good spot)
   const CENTROS = { US: [-98, 39], CA: [-105, 57], RU: [60, 60], CN: [104, 35], IN: [79, 22], BR: [-52, -10], FR: [2.5, 46.8], GB: [-1.5, 52.8], ID: [114, -1], JP: [138.5, 36.5], PT: [-8, 39.6], ES: [-2.9, 38.5],
@@ -575,7 +591,7 @@
   const VISTAS = {
     mundo: [-128, -38, 152, 64], atlantico: [-100, -36, 30, 58], europa: [-14, 33, 34, 60], eurasia: [-16, -12, 136, 56], americas: [-128, -36, -30, 56], atlnorte: [-130, 20, 48, 70],
     africaeuropa: [-22, -12, 62, 52], crises: [-12, 0, 82, 56], portugal: [-34, 26, 24, 56],
-    iberia: [-11.8, 35.4, 2.2, 44.4, 0.45],
+    iberia: [-11.8, 35.4, 2.2, 44.4, 0.45], peninsula: [-10.6, 36.2, 0.6, 44.2, 1.0], mundoalto: [-126, -40, 150, 66, 3.6],   // light look: a little closer; and the world with room for tall buildings
     oesteafrica: [-16, 2, 20, 22, 0.9],   // close on West Africa, where ring vaccination was first tried
     britanha: [-12, 47, 6, 60],           // Britain, for Jenner and the first vaccine   // very close: a fifth number makes the camera box lower, so the shot can go closer (use with k)
   };
@@ -619,273 +635,263 @@
     /* ---------- Aula 1 · Porque é que os países se juntam? (rewritten on 14 December 2026: few concepts, no previous knowledge) ---------- */
     // «Até onde manda um governo?»: a State, its border, a river that crosses it, and a treaty (the Albufeira Convention, 1998)
     fronteira: [
-      { cam: "iberia", k: 0.3, paises: { PT: "foco" }, pecas: { gov: { tipo: "templo", em: "lisboa", s: 0.52 } } },
-      { cam: "iberia", paises: { ES: "azul" }, pecas: { gov2: { tipo: "templo", em: "madrid", s: 0.52 } } },
-      { cam: "iberia", rotas: { rio: { de: [-1.8, 40.3], para: [-9.2, 38.72], via: VIA.tejo, tipo: "agua", n: 16, alt: 0, linha: 0.95 } } },
-      { cam: "iberia", pecas: { fab: { tipo: "fabrica", em: [-6.0, 40.25], s: 0.8, cor: "cinza" } },
-        rotas: { rio: null, alto: { de: [-1.8, 40.3], para: [-6.1, 39.78], via: VIA.tejoAlto, tipo: "agua", n: 9, alt: 0, linha: 0.95 }, sujo: { de: [-6.1, 39.78], para: [-9.2, 38.72], via: VIA.tejoBaixo, tipo: "sujo", n: 14, alt: 0, linha: 0.95, t: 0.8 } }, onda: { em: [-6.1, 39.78], cor: "vermelho", raio: 0.5 } },
-      { cam: "iberia", onda: { em: "lisboa", cor: "vermelho", raio: 0.45 } },
-      { cam: "iberia", pecas: { mr: { tipo: "mesaredonda", em: [-6.9, 38.3], n: 2, raio: 0.9, s: 0.62 } },
-        rotas: { v1: { de: "lisboa", para: [-6.9, 38.3], tipo: "aviao", uma: true, linha: 0.35 }, v2: { de: "madrid", para: [-6.9, 38.3], tipo: "aviao", uma: true, t: 0.4, linha: 0.35 } } },
-      { cam: "iberia", pecas: { trat: { tipo: "papeis", em: [-6.9, 38.3], y: 0.11, s: 0.75 } }, rotas: { sujo: null, alto: null, v1: null, v2: null, rio: { de: [-1.8, 40.3], para: [-9.2, 38.72], via: VIA.tejo, tipo: "agua", n: 16, alt: 0, linha: 0.95 } } },
+      { cam: { mesa: [6.4, 4.4, 2.2, -2.9, 0], alto: 0.6 }, mesa: true, pecas: { pt: { tipo: "estado", m: [-2.9, 0], y: 0.001, cor: "azul", w: 4.6, d: 4.6, casas: false }, gov: { tipo: "governo", m: [-3.6, -1.1], y: 0.28, cor: "azul", t: 1.6 }, gente: { tipo: "pessoas", m: [-2.7, 0.35], y: 0.28, n: 8, colunas: 4, cor: "creme", s: 1.15, t: 0.8 }, casas: { tipo: "casas", m: [-1.7, -1.4], y: 0.28, t: 0.5 }, lei: { tipo: "leis", m: [-4.3, 1.1], y: 0.28, texto: ["LEIS DE", "PORTUGAL"], cor: "azul", t: 2.6 } } },
+      { cam: { mesa: [11.6, 4.4, 2.2, 0.4, 0], alto: 0.6 }, pecas: { es: { tipo: "estado", semente: 2, m: [3.0, 0], y: 0.001, cor: "laranja", w: 6.0, d: 4.6, casas: false }, gov2: { tipo: "governo", m: [3.9, -1.1], y: 0.28, cor: "laranja", t: 0.6 }, gente2: { tipo: "pessoas", m: [3.4, 0.5], y: 0.28, n: 8, colunas: 4, cor: "creme", s: 1.15, t: 0.9 }, can: { tipo: "cancela", m: [-0.3, 0.6], comp: 2.9, t: 1 }, lei: { m: [-1.25, 1.0] }, lei2: { tipo: "leis", m: [0.9, 1.0], y: 0.28, texto: ["LEIS DE", "ESPANHA"], cor: "laranja", t: 1.8 } } },
+      { cam: "peninsula", k: 0.34, mesa: false, limpa: true, paises: { PT: "azul", ES: "laranja" }, rotas: { rio: { de: [-1.8, 40.3], para: [-9.2, 38.72], via: VIA.tejo, tipo: "agua", cor: "rio", n: 16, alt: 0, linha: 0.95 } } },
+      { cam: { mesa: [11.6, 4.4, 2.2, 0.4, 0], alto: 0.6 }, k: 0, mesa: true, limpa: true, pecas: { pt: { tipo: "estado", m: [-2.9, 0], y: 0.001, cor: "azul", w: 4.6, d: 4.6, casas: false }, es: { tipo: "estado", semente: 2, m: [3.0, 0], y: 0.001, cor: "laranja", w: 6.0, d: 4.6, casas: false }, gov: { tipo: "governo", m: [-3.6, -1.1], y: 0.28, cor: "azul" }, gente: { tipo: "pessoas", m: [-2.7, 0.2], y: 0.28, n: 8, colunas: 4, cor: "creme", s: 1.15 }, casas: { tipo: "casas", m: [-1.7, -1.4], y: 0.28 }, can: { tipo: "cancela", m: [-0.3, -0.7], comp: 1.7 },
+        agua: { tipo: "rio", m: [0, 0], y: 0.28 }, fab: { tipo: "fabrica", rio: true, m: [3.4, 0.15], y: 0.28, s: 1.25, t: 0.6 } } },
+      { cam: { mesa: [11.6, 4.4, 2.2, 0.4, 0], alto: 0.6 }, pecas: { gente: null, lei: { tipo: "leis", m: [-0.95, 0.0], de: [-3.4, 0.2], anda: true, y: 0.28, s: 1.15, texto: ["LEIS DE", "PORTUGAL"], cor: "azul", bate: true } } },
+      { cam: { mesa: [4.8, 3.4, 1.9], alto: 0.6 }, limpa: true, pecas: { mr: { tipo: "cimeira", m: [0, 0.2], n: 2, cores: ["azul", "laranja"], s: 1.35, texto: "o rio Tejo" }, f1: { tipo: "governo", m: [-2.6, -1.3], cor: "azul", texto: "PORTUGAL", s: 0.8 }, f2: { tipo: "governo", m: [2.6, -1.3], cor: "laranja", texto: "ESPANHA", s: 0.8 } } },
+      { cam: { mesa: [3.6, 2.0, 1.7, 0, 0], alto: 0.75 }, limpa: true, pecas: { trat: { tipo: "documento", m: [0, 0], s: 1.35, titulo: "TRATADO", linhas: ["Minho", "Lima", "Douro", "Tejo", "Guadiana"], selos: 2, coresSelos: ["azul", "laranja"], direita: "1998" } } },
     ],
     // «E quando o problema é de todos os países?»: a pandemic, the World Health Organization and smallpox
     doenca: [
-      { cam: "mundo", semnomes: true, rotas: varios("v", [["lisboa", "novaiorque"], ["londres", "dubai"], ["dubai", "singapura"], ["toquio", "california"], ["saopaulo", "lisboa"], ["paris", "lagos"], ["pequim", "frankfurt"], ["sydney", "singapura"]], ([de, para], i) => ({ de, para, tipo: "aviao", n: 1, t: i * 0.25, linha: 0.4 })) },
-      { cam: "mundo", todos: "vermelho", onda: { em: "wuhan", cor: "vermelho", raio: 30 } },
-      { cam: "portugal", paises: { PT: "foco" }, rotas: varios("v", [0, 1, 2, 3, 4, 5, 6, 7], () => null) },
-      { cam: "mundo", todos: "ceu", paises: { PT: null, US: "cinza", AR: "cinza" }, pecas: { oms: { tipo: "sede", em: "genebra", s: 1.1, cor: "creme" } } },
-      { cam: "mundo", rotas: Object.assign(varios("i", ["lagos", "deli", "saopaulo", "pequim", "mexico", "cabo"], (em, i) => ({ de: em, para: "genebra", tipo: "dados", n: 5, t: 0.3 + i * 0.2, linha: 0.4 })),
-        varios("a", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ de: "genebra", para: em, tipo: "aviao", n: 1, t: 4 + i * 0.3, linha: 0.35 }))) },
-      { cam: "mundo", rotas: varios("i", [0, 1, 2, 3, 4, 5], () => null), pecas: varios("h", ["kinshasa", "daca", "lima", "cabul", "lagos", "deli"], (em, i) => ({ tipo: "tenda", em, cruz: true, s: 0.9, t: 0.4 + i * 0.3 })) },
-      { cam: "mundo", rotas: varios("a", [0, 1, 2, 3], () => null) },
+      { cam: "mundoalto", semnomes: true, rotas: Object.assign(varios("v", [["lisboa", "novaiorque"], ["londres", "dubai"], ["dubai", "singapura"], ["toquio", "california"], ["paris", "lagos"], ["pequim", "frankfurt"], ["sydney", "singapura"]], ([de, para], i) => ({ de, para, tipo: "aviao", n: 1, t: i * 0.25, linha: 0.4 })), { barco: { de: "saopaulo", para: "lisboa", via: [[-30, -8], [-24, 18]], tipo: "vapor", n: 2, linha: 0.4 }, estrada: { de: [22, 52], para: [95, 56], tipo: "camiao", n: 2, alt: 0, linha: 0.4 } }) },
+      { cam: "mundoalto", todos: "vermelho", rotas: { barco: null, estrada: null }, pecas: varios("x", ["wuhan", "toquio", "deli", "teerao", "roma", "paris", "novaiorque", "saopaulo", "california", "lagos", "cabo", "sydney", "mexico"], (em, i) => ({ tipo: "virus", em, s: i ? 0.75 : 1.15, fase: i, t: i ? 0.8 + i * 0.35 : 0 })) },
+      { cam: { mesa: [7.4, 4.2, 2.3], alto: 0.55 }, mesa: true, limpa: true, todos: null, pecas: { t1: { tipo: "estado", m: [-2.1, 0], cor: "azul", w: 3.8, d: 3.6, casas: false }, t2: { tipo: "estado", m: [2.3, 0], cor: "laranja", w: 3.8, d: 3.6, semente: 2, casas: false }, h: { tipo: "hospital", m: [-2.5, -0.6], y: 0.28, s: 1.05 }, d: { tipo: "pessoas", m: [-2.2, 0.9], y: 0.28, n: 6, cor: "azul", s: 1.1 }, can: { tipo: "cancela", m: [0.1, 0.5], comp: 2.6 }, d2: { tipo: "pessoas", m: [2.6, 0.6], y: 0.28, n: 6, cor: "laranja", s: 1.1 }, vi: { tipo: "viruspassa", m: [0, 0], y: 0.28, t: 0.6 } } },
+      { cam: "mundoalto", mesa: false, limpa: true, todos: "ceu", paises: { US: "cinza", AR: "cinza" }, pecas: { oms: { tipo: "casaorg", em: "genebra", s: 1.15, texto: "SAÚDE" } } },
+      { cam: "mundoalto", rotas: Object.assign(varios("i", ["lagos", "deli", "saopaulo", "pequim", "mexico", "cabo"], (em, i) => ({ de: em, para: "genebra", tipo: "dados", cor: "navy", n: 5, t: 0.3 + i * 0.2, linha: 0.35 })),
+        varios("a", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ de: "genebra", para: em, tipo: "aviao", n: 1, t: 2.5 + i * 0.3, linha: 0.35 }))), pecas: varios("h", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ tipo: "vacina", em, s: 1.0, t: 4 + i * 0.4 })) },
+      { cam: { mesa: [5.6, 1.6, 2.2], alto: 0.35 }, mesa: true, limpa: true, todos: null, pecas: { fim: { tipo: "variola", m: [0, 0] } } },
+      { cam: { mesa: [10.0, 2.6, 2.2, 0, 0.1], alto: 0.45 }, limpa: true, pecas: { s1: { tipo: "placar", m: [-3.9, 1.5], texto: "PAÍSES" }, s2: { tipo: "placar", m: [0, 1.5], texto: "TRATADO", t: 1.4 }, s3: { tipo: "placar", m: [3.7, 1.5], texto: "SEDE", t: 2.6 }, paises: { tipo: "delegacoes", m: [-3.9, 0.1], n: 6 }, trat: { tipo: "documento", m: [0, 0.1], titulo: "TRATADO", linhas: ["cooperar", "partilhar", "vacinar"], selos: 12, t: 1.4 }, sede: { tipo: "casaorg", m: [3.7, -0.1], s: 1.15, texto: "SAÚDE", t: 2.6 } } },
     ],
     // «Cinco problemas, cinco organizações»: the map the rest of the theme fills in
     cinco: [
-      { cam: "mundo", semnomes: true, todos: "ceu", pecas: { onu: { tipo: "onu", em: "novaiorque", s: 1.0 } } },
-      { cam: "mundo", todos: null, pecas: Object.assign({ onu: { s: 0.5 }, oms: { tipo: "sede", em: "genebra", s: 1.0, cor: "creme" } }, varios("h", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ tipo: "tenda", em, cruz: true, s: 0.9, t: 1 + i * 0.3 }))),
-        rotas: varios("a", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ de: "genebra", para: em, tipo: "dados", n: 5, t: 0.6 + i * 0.3, linha: 0.4 })) },
-      { cam: "europa", paises: Object.assign(grupo("UE", "azul"), { PT: "foco" }), pecas: Object.assign({ onu: null, oms: null, ue: { tipo: "sede", em: "bruxelas", s: 0.6, cor: "ouro" } }, varios("h", [0, 1, 2, 3], () => null)), rotas: varios("a", [0, 1, 2, 3], () => null) },
-      { cam: "atlnorte", limpa: true, semnomes: true, paises: Object.assign(grupo("NATO", "azul"), { PT: "foco" }), pecas: { esc: { tipo: "escudo", em: [-38, 46], s: 1.5 } } },
-      { cam: "mundo", limpa: true, semnomes: true, todos: "verde", pecas: { fifa: { tipo: "bola", em: "zurique", s: 1.3 } } },
+      { cam: "mundoalto", semnomes: true, todos: "ceu", pecas: { onu: { tipo: "onu", em: "novaiorque", s: 1.15 }, paz: { tipo: "pomba", em: [-38, 34], s: 1.3, t: 1.4 } } },
+      { cam: "mundoalto", todos: null, pecas: Object.assign({ onu: { s: 0.6 }, paz: null, oms: { tipo: "casaorg", em: "genebra", s: 1.0, texto: "SAÚDE" } }, varios("h", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ tipo: "vacina", em, s: 1.0, t: 1 + i * 0.3 }))),
+        rotas: varios("a", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ de: "genebra", para: em, tipo: "dados", cor: "navy", n: 5, t: 0.6 + i * 0.3, linha: 0.4 })) },
+      { cam: [-13, 34, 36, 66], limpa: true, paises: Object.assign(grupo("UE", "azul"), { PT: "foco" }), pecas: { ue: { tipo: "estrelas", em: "bruxelas", s: 0.8, dx: 0.4, t: 0.5 }, c1: { tipo: "cancela", em: [-1, 43.2], comp: 1.6, s: 0.75, aberta: true, t: 0.8 } }, rotas: { cam: { de: "lisboa", para: "berlim", via: [[-3.7, 40.4], [-1, 43.3], [2.3, 48.8]], tipo: "camiao", n: 3, alt: 0, linha: 0.5, dur: 12 } } },
+      { cam: [-130, 24, 48, 70], limpa: true, semnomes: true, paises: Object.assign(grupo("NATO", "azul"), { PT: "foco" }), pecas: { esc: { tipo: "escudo", em: [-38, 44], s: 1.45, texto: "NATO" } } },
+      { cam: { mesa: [5.4, 3.0, 2.0], alto: 0.5 }, mesa: true, limpa: true, pecas: { campo: { tipo: "campo", m: [0, 0] }, fifa: { tipo: "bola", m: [-0.9, 0.7], y: 0.12, s: 1.2 }, taca: { tipo: "taca", m: [1.2, 0.1], y: 0.12, s: 1.35, t: 1 } } },
     ],
     /* ---------- Conteúdo extra · «A varíola e a Organização Mundial da Saúde» (15 December 2026) ----------
        The two other animations of this block are not here: they are in variola3d.js, because they
        happen inside a body and inside a cell, not on the map. */
     "var-erradicacao": [
-      { cam: "britanha", paises: { GB: "foco" },
-        pecas: { vaca: { tipo: "vaca", em: [-2.6, 51.6], s: 2.2 }, jen: { tipo: "peao", em: [-1.1, 51.0], cor: "creme", s: 1.8 } } },
-      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("VARIOLA67", "vermelho"), { GB: null }),
-        pecas: { vaca: null, jen: null } },
-      { cam: "mundo", semnomes: true, pecas: { oms: { tipo: "sede", em: "genebra", s: 0.85, cor: "creme" } },
+      { cam: { mesa: [7.0, 3.2, 2.6, -0.3, 0.1], alto: 0.42 }, mesa: true, pecas: { cam: { tipo: "estado", m: [-0.3, 0], y: 0.001, cor: "verde", w: 6.6, d: 3.0 }, vaca: { tipo: "vaca", m: [-1.7, 0.2], y: 0.28, s: 1.25 }, or: { tipo: "peao", m: [0.5, 0.5], y: 0.28, cor: "roxo", s: 1.3 }, jen: { tipo: "peao", m: [2.0, 0.3], y: 0.28, cor: "creme", s: 1.6 } } },
+      { cam: "mundoalto", mesa: false, limpa: true, semnomes: true, paises: grupo("VARIOLA67", "vermelho") },
+      { cam: "mundoalto", semnomes: true, pecas: { oms: { tipo: "casaorg", texto: "OMS", em: "genebra", s: 0.85 } },
         rotas: varios("v", ["lagos", "deli", "saopaulo", "cartum", "nairobi", "daca"], (em, i) => ({ de: "genebra", para: em, tipo: "ajuda", n: 4, t: 0.5 + i * 0.25, linha: 0.45 })) },
-      { cam: "atlantico", pecas: { fr: { tipo: "frasco", em: [-56, 8], s: 6.5 }, ag: { tipo: "agulha", em: [-32, 4], s: 5.5 } },
-        rotas: varios("v", [0, 1, 2, 3, 4, 5], () => null) },
-      { cam: "oesteafrica", k: 0.75, pecas: Object.assign({ fr: null, ag: null, caso: { tipo: "peao", em: [4, 11], cor: "vermelho", s: 0.8 } },
-        varios("a", [[2.2, 12.4], [5.8, 12.4], [1.6, 10.2], [6.4, 10.2], [4, 13.6], [4, 8.9]], (em, i) => ({ tipo: "pessoas", em, n: 3, cor: "ceu", s: 0.6, t: 0.6 + i * 0.3 }))),
-        onda: { em: [4, 11], cor: "ceu", raio: 3.4 } },
-      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("VARIOLA_AMERICAS", "ceu"), grupo("VARIOLA_ASIA", "ceu")),
-        pecas: Object.assign({ caso: null }, varios("a", [0, 1, 2, 3, 4, 5], () => null)) },
-      { cam: "mundo", paises: Object.assign(grupo("VARIOLA_AFRICA", "ceu"), { SO: "foco" }), onda: { em: [46, 5], cor: "foco", raio: 8 } },
+      { cam: { mesa: [7.0, 3.0, 4.2, 0, 0], alto: 0.4 }, mesa: true, limpa: true, pecas: { fr: { tipo: "frasco", m: [-1.4, 0], s: 3.2 }, ag: { tipo: "agulha", m: [1.4, 0], s: 3.0 } } },
+      { cam: { mesa: [6.0, 5.0, 1.4, 0, 0], alto: 0.8 }, limpa: true, pecas: { an: { tipo: "anel", m: [0, 0] } } },
+      { cam: "mundoalto", mesa: false, limpa: true, semnomes: true, paises: Object.assign(grupo("VARIOLA67", "vermelho"), grupo("VARIOLA_AMERICAS", "ceu"), grupo("VARIOLA_ASIA", "ceu")) },
+      { cam: "mundoalto", paises: Object.assign(grupo("VARIOLA_AFRICA", "ceu"), { SO: "foco" }), onda: { em: [46, 5], cor: "foco", raio: 8 } },
     ],
     /* ---------- Conteúdo extra (opened lesson 1 until 14 December 2026) ---------- */
     ordem: [
-      { cam: "mundo", rotas: { m1: { de: "shenzhen", para: "sines", via: VIA.suezEuropa, tipo: "cargueiro", n: 3 }, d1: { de: "novaiorque", para: "londres", tipo: "dinheiro", n: 7 }, d2: { de: "londres", para: "toquio", tipo: "dinheiro", n: 8, alt: 4 },
-        i1: { de: "california", para: "mumbai", tipo: "dados", n: 8, alt: 4.6 }, i2: { de: "saopaulo", para: "lagos", tipo: "dados", n: 5 } } },
-      { cam: "mundo", paises: { US: "azul" }, rotas: Object.assign({ m1: null, d1: null, d2: null, i1: null, i2: null }, varios("o", ["mexico", "saopaulo", "lisboa", "lagos", "mumbai", "xangai", "sydney"], (em, i) => ({ de: "california", para: em, tipo: "dinheiro", n: 4, t: 0.4 + i * 0.3, linha: 0.4 }))),
-        pecas: Object.assign({ sede: { tipo: "sede", em: "california", s: 1.2 } }, varios("f", ["mexico", "saopaulo", "lisboa", "londres", "berlim", "lagos", "cabo", "dubai", "mumbai", "xangai", "toquio", "sydney"], (em, i) => ({ tipo: i % 3 ? "loja" : "fabrica", em, s: 0.85, t: 0.3 + i * 0.22 }))) },
-      { cam: "portugal", paises: { PT: "foco" }, pecas: { gov: { tipo: "templo", em: [-7.6, 41.2], s: 0.65 } } },
-      { cam: "mundo", paises: { PT: null, US: null }, onda: { em: "novaiorque", cor: "vermelho", raio: 26 } },
-      { cam: "mundo", limpa: true, pecas: { mr: { tipo: "mesaredonda", em: [-34, 30], n: 10, raio: 1.3, s: 1.5 } },
-        rotas: varios("v", ["lisboa", "novaiorque", "saopaulo", "lagos", "londres", "mexico"], (em, i) => ({ de: em, para: [-34, 30], tipo: "aviao", uma: true, t: i * 0.25, linha: 0.35 })) },
-      { cam: "mundo" },
+      { cam: "mundoalto", semnomes: true, rotas: { m1: { de: "shenzhen", para: "sines", via: VIA.suezEuropa, tipo: "cargueiro", n: 3 }, d1: { de: "novaiorque", para: "londres", tipo: "dinheiro", n: 7 }, d2: { de: "londres", para: "toquio", tipo: "dinheiro", n: 8, alt: 4 }, i1: { de: "california", para: "mumbai", tipo: "dados", n: 8, alt: 4.6 }, i2: { de: "saopaulo", para: "lagos", tipo: "dados", n: 5 } } },
+      { cam: "mundoalto", limpa: true, paises: { US: "azul" }, pecas: Object.assign({ sede: { tipo: "casaorg", texto: "SEDE", em: "california", s: 0.95, dx: 0.6 } }, varios("f", ["mexico", "saopaulo", "lisboa", "berlim", "lagos", "mumbai", "xangai", "sydney"], (em, i) => ({ tipo: i % 2 ? "loja" : "fabrica", em, s: 0.75, t: 0.6 + i * 0.25 }))),
+        rotas: varios("o", ["mexico", "saopaulo", "lisboa", "lagos", "mumbai", "xangai"], (em, i) => ({ de: "california", para: em, tipo: "dinheiro", n: 4, t: 0.6 + i * 0.25, linha: 0.4 })) },
+      { cam: { mesa: [10.4, 3.4, 2.2, 0, 0], alto: 0.5 }, mesa: true, limpa: true, pecas: { e1: { tipo: "estado", m: [-2.8, 0], y: 0.001, cor: "verde", w: 5, d: 3.4, casas: false }, gov: { tipo: "governo", m: [-3.3, -0.2], y: 0.28, cor: "verde", s: 0.95 }, e2: { tipo: "estado", m: [2.8, 0], y: 0.001, cor: "laranja", w: 5, d: 3.4, casas: false, semente: 3 }, ca: { tipo: "cancela", m: [0, 0], comp: 1.6 }, fa: { tipo: "fabrica", m: [2.8, -0.4], y: 0.28, s: 0.95 }, din: { tipo: "moedas", m: [0, 0], a: [-1.9, 0.6, 0.9], b: [2.2, 0.6, 0.9], t: 0.8 } } },
+      { cam: "mundoalto", mesa: false, limpa: true, semnomes: true, todos: "vermelho", onda: { em: "novaiorque", cor: "vermelho", raio: 26 } },
+      { cam: { mesa: [6.6, 4.4, 1.7], alto: 0.75 }, mesa: true, limpa: true, todos: null, pecas: { mr: { tipo: "cimeira", m: [0, 0], n: 10, texto: "REGRAS COMUNS", s: 1.2 } } },
+      { cam: { mesa: [7.4, 2.6, 2.2, 0, 0.2], alto: 0.5 }, limpa: true, pecas: { doc: { tipo: "documento", m: [-1.9, 0.2], s: 1.2, titulo: "TRATADO", linhas: ["regras", "membros", "órgãos"], selos: 12 }, org: { tipo: "casaorg", m: [1.9, -0.2], s: 1.35, texto: ["ORGANIZAÇÃO", "INTERNACIONAL"], lt: 2.0, at: 0.55, t: 1 } } },
     ],
     bolsa: [
-      { cam: "mesa", mesa: true, pecas: { emp: { tipo: "fabrica", m: [-6.6, -1.6], s: 1.3 }, bol: { tipo: "templo", m: [6.6, -1.6], s: 1.5 }, ac: { tipo: "papeis", m: [-4.6, -1.2], de: [-6.6, -1.2], t: 1.2 } } },
-      { cam: "mesa", pecas: { ac: { m: [4.4, -1.2] }, din: { tipo: "moedas", m: [-4.8, -1.4], de: [5.0, -1.4], t: 1.6 }, inv: { tipo: "pessoas", m: [4.6, 0.6], n: 5, cor: "foco" } } },
-      { cam: "mesa", pecas: { gr: { tipo: "grafico", m: [0, 1.6], ate: 9 }, inv: { s: 0 } } },
-      { cam: "mesa", pecas: { gr: { compra: true } } },
-      { cam: "mesa", pecas: { gr: { venda: true } } },
-      { cam: "mundo", mesa: false, pecas: { emp: null, bol: null, ac: null, din: null, inv: null, gr: null, b1: { tipo: "templo", em: "novaiorque", s: 0.7 }, b2: { tipo: "templo", em: "londres", s: 0.6, dz: -0.4 }, b3: { tipo: "templo", em: "toquio", s: 0.7 }, b4: { tipo: "templo", em: "xangai", s: 0.6 }, b5: { tipo: "templo", em: "frankfurt", s: 0.55, dx: 1.0, dz: 0.5 } },
-        rotas: { d1: { de: "novaiorque", para: "londres", tipo: "dinheiro", n: 7 }, d2: { de: "londres", para: "toquio", tipo: "dinheiro", n: 8, alt: 4 }, d3: { de: "frankfurt", para: "xangai", tipo: "dinheiro", n: 7, alt: 3 }, d4: { de: "novaiorque", para: "saopaulo", tipo: "dinheiro", n: 5 }, d5: { de: "lisboa", para: "novaiorque", tipo: "dinheiro", n: 5, alt: 2 }, d6: { de: "toquio", para: "sydney", tipo: "dinheiro", n: 4 } } },
+      { cam: { mesa: [5.2, 3.4, 1.7, 0, 0.1], alto: 0.5 }, mesa: true, pecas: { emp: { tipo: "fabrica", m: [0, -1.3], s: 1.3 }, ac: { tipo: "acoes", m: [0, 0.5], t: 0.8 } } },
+      { cam: { mesa: [10.6, 2.8, 2.1, 0, 0.1], alto: 0.42 }, limpa: true, pecas: { emp: { tipo: "fabrica", m: [-4.0, -0.2], s: 1.2 }, bol: { tipo: "banco", m: [0, -0.2], s: 1.3, texto: "BOLSA" }, inv: { tipo: "delegacoes", m: [3.9, 0.3], n: 6, s: 1.1 }, din: { tipo: "moedas", m: [0, 0], a: [3.0, 0.8, 1.1], b: [-3.6, 0.8, 1.1], t: 1.6 } } },
+      { cam: { mesa: [7.8, 2.4, 3.2, 0, 0.1], alto: 0.3 }, limpa: true, pecas: { gr: { tipo: "cotacao", m: [0, 0] } } },
+      { cam: { mesa: [7.8, 2.4, 3.2, 0, 0.1], alto: 0.3 }, pecas: { gr: { compra: true } } },
+      { cam: { mesa: [7.8, 2.4, 3.6, 0, 0.1], alto: 0.3 }, pecas: { gr: { venda: true } } },
+      { cam: "mundoalto", mesa: false, limpa: true, semnomes: true, pecas: varios("b", ["paris", "novaiorque", "londres", "toquio", "xangai"], (em, i) => ({ tipo: "banco", texto: "BOLSA", em, s: 0.65, s2: 1, dx: i === 0 ? 0.7 : i === 2 ? -0.5 : 0, dz: i === 0 ? 0.7 : i === 2 ? -0.5 : 0, t: i * 0.3 })),
+        rotas: { d1: { de: "novaiorque", para: "londres", tipo: "dinheiro", n: 7 }, d2: { de: "londres", para: "toquio", tipo: "dinheiro", n: 8, alt: 4 }, d4: { de: "novaiorque", para: "saopaulo", tipo: "dinheiro", n: 5 }, d6: { de: "toquio", para: "sydney", tipo: "dinheiro", n: 4 } } },
     ],
     /* ---------- Aula 2 · Quem manda no mundo? ---------- */
     multipolar: [
-      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("UE", "azul"), { US: "azul", JP: "azul" }) },
-      { cam: "mundo", paises: { CN: "laranja" } },
-      { cam: "mundo", paises: { IN: "ouro", PH: "ouro", VN: "ouro" } },
-      { cam: "mundo", paises: { RU: "roxo", AU: "roxo", ZA: "roxo" } },
-      { cam: "mundo", paises: Object.assign(grupo("SUBSARIANA", "escuro"), grupo("LATINA", "escuro"), grupo("ASIAPERIF", "escuro")),
-        rotas: { p1: { de: "lagos", para: "roterdao", via: [[-12, 3], [-19, 22], [-11, 44], [-4, 49.5]], tipo: "cargueiro", n: 2 }, p2: { de: "saopaulo", para: "xangai", via: [[-20, -32], [18, -37], [60, -20], [100, -8], [118, 15]], tipo: "cargueiro", n: 3 }, p3: { de: "kolwezi", para: "novaiorque", tipo: "mercadorias", n: 6 } } },
-      { cam: "mundo", rotas: { p1: null, p2: null, p3: null } },
+      { cam: "mundoalto", semnomes: true, paises: Object.assign(grupo("UE", "azul"), { US: "azul", JP: "azul" }), pecas: { us: { tipo: "cidade", em: [-90, 39], n: 7, alto: 2.3, s: 0.8 }, ue: { tipo: "cidade", em: [9, 48.5], n: 6, alto: 2.0, s: 0.75, t: 0.8 }, jp: { tipo: "cidade", em: [138.5, 36.5], n: 4, alto: 1.7, s: 0.7, t: 1.6 } } },
+      { cam: "mundoalto", paises: { CN: "laranja" }, pecas: { cn: { tipo: "cidade", em: [108, 34], n: 7, alto: 2.3, cor: "laranja", s: 0.85 } } },
+      { cam: "mundoalto", paises: { IN: "ouro", PH: "ouro", VN: "ouro" }, pecas: { in: { tipo: "grua", em: [78, 21], s: 0.68 }, ph: { tipo: "grua", em: [122.5, 13], s: 0.55, t: 0.8 }, vn: { tipo: "grua", em: [106.5, 14], s: 0.55, t: 1.6 } } },
+      { cam: "mundoalto", paises: { RU: "roxo", AU: "roxo", ZA: "roxo" }, pecas: { ru: { tipo: "cidade", em: [50, 57], n: 4, alto: 1.4, cor: "roxo", s: 0.75 }, au: { tipo: "cidade", em: [134, -25], n: 4, alto: 1.4, cor: "roxo", s: 0.75, t: 0.8 }, za: { tipo: "cidade", em: [24, -29], n: 4, alto: 1.3, cor: "roxo", s: 0.7, t: 1.6 } } },
+      { cam: "mundoalto", paises: Object.assign(grupo("SUBSARIANA", "cinza"), grupo("LATINA", "cinza"), grupo("ASIAPERIF", "cinza")), pecas: { m1: { tipo: "minerio", em: [8, 9], s: 0.85 }, m2: { tipo: "minerio", em: [-58, -12], s: 0.85, t: 0.5 }, m3: { tipo: "minerio", em: [25, -9], s: 0.85, t: 1 } },
+        rotas: { p1: { de: "lagos", para: "roterdao", via: [[-12, 3], [-19, 22], [-11, 44], [-4, 49.5]], tipo: "cargueiro", n: 2, linha: 0.4 }, p2: { de: "saopaulo", para: "xangai", via: [[-20, -32], [18, -37], [60, -20], [100, -8], [118, 15]], tipo: "cargueiro", n: 3, linha: 0.4 } } },
+      { cam: "mundoalto", rotas: { p1: null, p2: null }, pecas: { m1: null, m2: null, m3: null } },
     ],
     g7g20: [
-      { cam: "mundo", paises: grupo("G7", "foco") },
-      { cam: "mundo" },
-      { cam: [-20, 30, 120, 74], paises: { RU: "vermelho", UA: "ceu" } },
-      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("G20", "laranja"), grupo("G7", "foco"), { UA: null }) },
-      { cam: "mundo", paises: Object.assign(grupo("UE", "azul"), { FR: "foco", DE: "foco", IT: "foco" }, grupo("AFRICA", "verde"), { ZA: "laranja" }) },
-      { cam: "mundo", pecas: { mr: { tipo: "mesaredonda", em: [-36, 26], n: 21, raio: 1.6, s: 1.25 } } },
+      { cam: { mesa: [5.4, 5.0, 1.7], alto: 0.75 }, mesa: true, pecas: { mr: { tipo: "cimeira", m: [0, 0], n: 7, texto: "G7", s: 1.3 } } },
+      { cam: { mesa: [8.6, 3.4, 1.4, 0, 0.1], alto: 0.6 }, limpa: true, pecas: { pr: { tipo: "proporcao", m: [0, 0], fase: 2 } } },
+      { cam: { mesa: [7.4, 5.8, 1.7, 0.3, 0], alto: 0.75 }, limpa: true, pecas: { g8: { tipo: "cimeira", m: [0, 0], n: 8, texto: "G8", cores: ["azul", "laranja", "verde", "ouro", "roxo", "vermelho", "ceu", "creme"], s: 1.3, sai: 5 } } },
+      { cam: "mundoalto", mesa: false, limpa: true, semnomes: true, paises: Object.assign(grupo("G20", "laranja"), grupo("G7", "azul")) },
+      { cam: "mundoalto", paises: Object.assign(grupo("UE", "ceu"), { FR: "azul", DE: "azul", IT: "azul" }, grupo("AFRICA", "verde"), { ZA: "laranja" }) },
+      { cam: { mesa: [7.4, 6.4, 1.7], alto: 0.85 }, mesa: true, limpa: true, pecas: { g20: { tipo: "cimeira", m: [0, 0], n: 21, texto: "G20", s: 1.15 } } },
     ],
     /* ---------- Aula 3 · A crise de 2008: quem socorre um país? (21 December 2026) ----------
        Three short chapters, one idea each, after the two 2008 slides of this lesson (crise2008.js):
        how the crisis reached Portugal, how the International Monetary Fund works, and the troika. */
     // «Como é que a crise chegou a Portugal?»
     contagio: [
-      { cam: "atlnorte", paises: { US: "vermelho" }, pecas: { leh: { tipo: "templo", em: "novaiorque", s: 0.9, cor: "vermelho", t: 0.6 } }, onda: { em: "novaiorque", cor: "vermelho", raio: 12 } },
-      { cam: "mundo", rotas: varios("c", ["londres", "frankfurt", "paris", "lisboa", "toquio", "saopaulo"], (em, i) => ({ de: "novaiorque", para: em, tipo: "dinheiro", n: 4, t: 0.3 + i * 0.35, linha: 0.4 })), onda: { em: "novaiorque", cor: "vermelho", raio: 30 } },
-      { cam: "mundo", semnomes: true, rotas: varios("c", [0, 1, 2, 3, 4, 5], () => null), todos: "vermelho" },
-      { cam: [-30, 30, 40, 62], todos: null, semnomes: true, paises: { US: null, GR: "vermelho", IE: "vermelho", PT: "vermelho" }, pecas: { leh: null } },
+      { cam: { mesa: [6.9, 2.6, 2.1, 0.2, 0.1], alto: 0.4 }, mesa: true, pecas: { leh: { tipo: "banco", m: [-0.7, -0.2], s: 1.5, texto: "LEHMAN|BROTHERS", cai: true }, pac: { tipo: "pacotes", m: [2.6, 0.4], s: 0.95, t: 0.4 } } },
+      { cam: "mundoalto", mesa: false, limpa: true, paises: { US: "vermelho" }, rotas: varios("c", ["londres", "frankfurt", "paris", "lisboa", "toquio", "saopaulo"], (em, i) => ({ de: "novaiorque", para: em, tipo: "caixas", n: 3, t: 0.3 + i * 0.35, linha: 0.4 })), pecas: varios("b", ["londres", "frankfurt", "paris", "lisboa", "toquio", "saopaulo"], (em, i) => ({ tipo: "banco", em, s: 0.6, mau: true, dx: [-0.5, 0.75, 0, -0.5, 0, 0][i], dz: [-0.6, -0.2, 0.55, 0.9, 0, 0][i], t: 0.6 + i * 0.35 })) },
+      { cam: { mesa: [11.2, 3.0, 2.0, 0.1, 0.2], alto: 0.42 }, mesa: true, limpa: true, pecas: { ban: { tipo: "banco", m: [-4.3, 0], s: 1.05, texto: "SEM CRÉDITO", mau: true }, fab: { tipo: "fabrica", m: [-1.4, -0.1], s: 1.1, parada: true, t: 0.8 }, loj: { tipo: "loja", m: [1.0, 0.1], s: 1.05, fechada: true, t: 1.4 }, fil: { tipo: "fila", m: [4.6, 0.3], n: 5, t: 2.4 } } },
+      { cam: [-26, 31, 34, 60], mesa: false, limpa: true, semnomes: true, paises: { GR: "vermelho", IE: "vermelho", PT: "vermelho" }, pecas: { g1: { tipo: "governo", em: [22, 39.4], cor: "vermelho", s: 0.55, t: 1 }, g2: { tipo: "governo", em: [-8, 53.2], cor: "vermelho", s: 0.55, t: 1.8 }, g3: { tipo: "governo", em: [-8, 39.6], cor: "vermelho", s: 0.55, t: 2.6 } } },
     ],
     // «Quem empresta a um país a quem ninguém empresta?»: the Fund as a common pot (the game of lesson 1), with Iceland in 2008 as the example
     fmi: [
-      { cam: "atlnorte", pecas: { fmi: { tipo: "sede", em: "washington", s: 1.0, cor: "ceu", t: 0.6 } } },
-      { cam: "mundo", semnomes: true, todos: "ceu",
-        rotas: varios("q", ["londres", "berlim", "lisboa", "toquio", "pequim", "deli", "brasilia", "cabo", "sydney"], (em, i) => ({ de: em, para: "washington", tipo: "dinheiro", n: 3, t: 0.4 + i * 0.25, linha: 0.35 })) },
-      { cam: "atlnorte", todos: null, paises: { IS: "vermelho" }, rotas: varios("q", [0, 1, 2, 3, 4, 5, 6, 7, 8], () => null), onda: { em: "reiquiavique", cor: "vermelho", raio: 8 } },
-      { cam: "atlnorte", rotas: { emp: { de: "washington", para: "reiquiavique", tipo: "dinheiro", n: 5, t: 0.6 } }, pecas: { acordo: { tipo: "papeis", em: "reiquiavique", s: 0.9, dx: 1.1, t: 1.6 } } },
-      { cam: "atlnorte", paises: { IS: "verde" }, rotas: { emp: null, dev: { de: "reiquiavique", para: "washington", tipo: "dinheiro", n: 5, t: 0.6 } } },
-      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("G20", "laranja"), { IS: null }), pecas: { acordo: null, mr: { tipo: "mesaredonda", em: [-36, 26], n: 20, raio: 1.6, s: 1.25, t: 0.8 } },
-        rotas: Object.assign({ dev: null }, varios("f", ["reiquiavique", "budapeste", "kiev", "varsovia", "mexico"], (em, i) => ({ de: "washington", para: em, tipo: "dinheiro", n: 3, t: 2.4 + i * 0.3, linha: 0.35 }))) },
+      { cam: { mesa: [6.0, 3.6, 2.4, 0, 0.1], alto: 0.5 }, mesa: true, pecas: { fmi: { tipo: "fundo", m: [0, -0.2], n: 8, nivel: 0.12 } } },
+      { cam: { mesa: [5.4, 3.6, 2.6, 0, 0.1], alto: 0.5 }, pecas: { fmi: { fluxo: "entra", nivel: 0.55 } } },
+      { cam: { mesa: [10.4, 3.6, 2.4, 1.6, 0.1], alto: 0.5 }, pecas: { fmi: { fluxo: "", nivel: 0.55, m: [-1.4, -0.2] }, il: { tipo: "estado", m: [4.2, 0.1], y: 0.001, cor: "ceu", w: 5.0, d: 3.2, casas: false }, i1: { tipo: "banco", m: [2.6, -0.5], y: 0.28, s: 0.62, texto: "BANCO", cai: true, t: 0.8 }, i2: { tipo: "banco", m: [4.2, -0.6], y: 0.28, s: 0.62, texto: "BANCO", cai: true, t: 1.3 }, i3: { tipo: "banco", m: [5.8, -0.5], y: 0.28, s: 0.62, texto: "BANCO", cai: true, t: 1.8 }, pede: { tipo: "delegado", m: [2.9, 0.75], y: 0.28, cor: "ceu", s: 1.1, t: 2.4 } } },
+      { cam: { mesa: [10.4, 3.6, 2.4, 1.6, 0.1], alto: 0.5 }, pecas: { fmi: { nivel: 0.45 }, i1: null, i2: null, i3: null, vai: { tipo: "moedas", m: [0, 0], a: [-1.2, 2.0, 0], b: [3.0, 0.5, 0.7], t: 0.8 }, cond: { tipo: "quadro", m: [4.8, -0.2], y: 0.28, titulo: "EM TROCA", linhas: ["gastar menos", "mais impostos", "arrumar os bancos"], bolas: true, w: 2.1, h: 1.5, t: 1.8 } } },
+      { cam: { mesa: [10.4, 3.6, 2.4, 1.6, 0.1], alto: 0.5 }, pecas: { fmi: { nivel: 0.57 }, vai: null, cond: null, b1: { tipo: "banco", m: [3.7, -0.5], y: 0.28, s: 0.7, texto: "BANCO", cor: "verde" }, b2: { tipo: "loja", m: [5.6, -0.3], y: 0.28, s: 0.7, cor: "verde", t: 0.5 }, vem: { tipo: "moedas", m: [0, 0], a: [3.0, 0.5, 0.7], b: [-1.2, 2.2, 0], t: 1 } } },
+      { cam: { mesa: [6.4, 5.4, 2.6, 0, 0.2], alto: 0.6 }, limpa: true, pecas: { g20: { tipo: "cimeira", m: [-1.1, 1.3], n: 20, texto: "G20", s: 0.85 }, f20: { tipo: "fundo", m: [1.6, -1.2], n: 0, nivel: 1, s: 1.15, t: 0.8 } } },
     ],
     // «E quando foi Portugal a pedir ajuda?»: the loan of 2011, the troika, the conditions, what they cost and the end of the programme
     troika: [
-      { cam: "portugal", paises: { PT: "foco" }, pecas: { gov: { tipo: "templo", em: "lisboa", s: 0.6, t: 0.5 } }, onda: { em: "lisboa", cor: "vermelho", raio: 5 } },
-      { cam: [-84, 14, 44, 64], pecas: { ue: { tipo: "sede", em: "bruxelas", s: 0.8, cor: "azul", t: 0.5 }, fmi: { tipo: "sede", em: "washington", s: 1.0, cor: "ceu", t: 0.8 } },
-        rotas: { t1: { de: "bruxelas", para: "lisboa", tipo: "dinheiro", n: 5, t: 1.6 }, t2: { de: "washington", para: "lisboa", tipo: "dinheiro", n: 4, t: 2 } } },
-      { cam: [-84, 14, 44, 64], pecas: { bce: { tipo: "templo", em: "frankfurt", s: 0.7, dx: 0.9, t: 0.5 } },
-        rotas: { t1: null, t2: null, v1: { de: "bruxelas", para: "lisboa", tipo: "aviao", n: 1, t: 1.2, linha: 0.35 }, v2: { de: "frankfurt", para: "lisboa", tipo: "aviao", n: 1, t: 1.8, linha: 0.35 }, v3: { de: "washington", para: "lisboa", tipo: "aviao", n: 1, t: 2.4, linha: 0.35 } } },
-      { cam: "portugal", rotas: { v1: null, v2: null, v3: null }, pecas: { mem: { tipo: "papeis", em: "lisboa", s: 0.9, dx: -1.2, t: 0.6 } } },
-      { cam: "portugal", rotas: { e1: { de: "lisboa", para: "paris", tipo: "gente", n: 2, alt: 0, t: 0.8 }, e2: { de: "lisboa", para: "londres", tipo: "gente", n: 2, alt: 0, t: 1.4 } } },
-      { cam: [-84, 14, 44, 64], pecas: { mem: null, bce: null }, rotas: { e1: null, e2: null, dev: { de: "lisboa", para: "washington", tipo: "dinheiro", n: 4, t: 1.2 } } },
+      { cam: { mesa: [8.6, 3.0, 2.3, 0, 0.2], alto: 0.42 }, mesa: true, pecas: { gov: { tipo: "governo", m: [-2.7, -0.5], cor: "verde", texto: "PORTUGAL", s: 1.15 }, con: { tipo: "contas", m: [-2.7, 0.95], s: 0.85, t: 0.8 }, jur: { tipo: "juros", m: [2.6, -0.1], s: 1.1, t: 1.8 } } },
+      { cam: { mesa: [5.6, 2.9, 2.0, 0, 0.2], alto: 0.42 }, limpa: true, pecas: { emp: { tipo: "emprestimo", m: [0, 0], partes: [[["União Europeia", "52 mil milhões €"], 26, "azul"], [["FMI", "26 mil milhões €"], 13, "ouro"]] } } },
+      { cam: { mesa: [9.4, 3.2, 2.2, 0.2, 0.1], alto: 0.45 }, limpa: true, pecas: { gov: { tipo: "governo", m: [-3.4, -0.4], cor: "verde", texto: "PORTUGAL", s: 1.1 }, tri: { tipo: "trio", m: [1.9, 0.2], nomes: [["Comissão", "Europeia"], ["Banco Central", "Europeu"], ["Fundo Monetário", "Internacional"]], s: 0.95, t: 0.5 } } },
+      { cam: { mesa: [8.6, 2.4, 1.8, 0, 0.1], alto: 0.4 }, limpa: true, pecas: { sal: { tipo: "corte", m: [-2.9, 0], s: 1.05, texto: "SALÁRIOS" }, imp: { tipo: "quadro", m: [0, 0], titulo: "IMPOSTOS", linhas: ["mais altos"], w: 1.8, h: 1.1, letra: 90, t: 1 }, ven: { tipo: "venda", m: [2.8, 0.1], s: 1.15, t: 2 } } },
+      { cam: { mesa: [9.6, 2.8, 1.9, 0.1, 0.2], alto: 0.42 }, limpa: true, pecas: { lo1: { tipo: "loja", m: [-3.7, 0], s: 1.05, fechada: true }, lo2: { tipo: "loja", m: [-1.9, -0.2], s: 0.95, cor: "azul", fechada: true, t: 0.5 }, emi: { tipo: "emigrantes", m: [-0.8, 0.8], n: 6, longe: 4.0, t: 1.2 }, av: { tipo: "aviao", m: [3.6, 0.2], s: 1.25, t: 0.8 } } },
+      { cam: { mesa: [5.6, 2.9, 2.0, 0, 0.2], alto: 0.42 }, limpa: true, pecas: { dev: { tipo: "emprestimo", m: [0, 0], partes: [[["União Europeia", "ainda a pagar"], 26, "azul"], [["FMI", "pago em 2018"], 13, "ouro"]], pago: 1 } } },
     ],
     /* ---------- Aula 4 · O que é uma organização internacional? ---------- */
+    // «Do problema ao tratado» (rewritten on 22 December 2026 for the light look): each thing on the board is a word of the sentence.
+    // Two States with different telegraphs, rules and prices and a wire that stops at the border; the conference of Paris; the treaty,
+    // with one answer for each problem; the headquarters, open; the gate where whoever wants to joins
     nascer: [
-      { cam: "mesa", mesa: true, pecas: { e1: { tipo: "peao", m: [-6.2, -2.2], cor: "azul", s: 1.3 }, e2: { tipo: "peao", m: [6.2, -2.2], cor: "laranja", s: 1.3 }, e3: { tipo: "peao", m: [-6.2, 2.2], cor: "verde", s: 1.3 }, e4: { tipo: "peao", m: [6.2, 2.2], cor: "roxo", s: 1.3 },
-        r1: { tipo: "papeis", m: [-5.0, -2.2] }, r2: { tipo: "papeis", m: [5.0, -2.2] }, r3: { tipo: "papeis", m: [-5.0, 2.2] }, r4: { tipo: "papeis", m: [5.0, 2.2] },
-        fio: { tipo: "antena", m: [0, 0.2], cor: "ceu", s: 1.2 } } },
-      { cam: "mesa", pecas: { fio: null, mr: { tipo: "mesaredonda", m: [0, 0.2], n: 8, sentados: 0, s: 1.4 }, e1: { m: [-2.9, -1.4] }, e2: { m: [2.9, -1.4] }, e3: { m: [-2.9, 1.9] }, e4: { m: [2.9, 1.9] } } },
-      { cam: "mesa", pecas: { r1: null, r2: null, r3: null, r4: null, trat: { tipo: "papeis", m: [0, 0.2], y: 0.92, s: 1.5 } } },
-      { cam: "mesa", pecas: { sede: { tipo: "sede", m: [6.0, -1.9], s: 1.3, cor: "ceu" }, func: { tipo: "pessoas", m: [6.0, -0.2], n: 4, cor: "ceu" } } },
-      { cam: "mesa", pecas: { mr: { sentados: 8 } } },
-      { cam: "mesa" },
+      { cam: { mesa: [12.4, 5.0, 1.7], alto: 0.75 }, mesa: true, pecas: {
+        p1: { tipo: "estado", m: [-3.7, 0], y: 0.001, cor: "azul", lado: 1 }, p2: { tipo: "estado", semente: 2, m: [3.7, 0], y: 0.001, cor: "laranja", lado: -1 },
+        a1: { tipo: "morse", nome: "APARELHO", m: [-4.3, -1.0], y: 0.3, s: 1.15 }, a2: { tipo: "mostrador", m: [4.3, -1.0], y: 0.3, s: 1.2 },
+        e1: { tipo: "delegado", m: [-2.1, -1.5], y: 0.3, cor: "azul" }, e2: { tipo: "delegado", m: [2.1, -1.5], y: 0.3, cor: "laranja" },
+        r1: { tipo: "regras", m: [-5.1, 1.3], y: 0.3, cor: "azul", grosso: 0.3 }, r2: { tipo: "regras", m: [5.1, 1.3], y: 0.3, cor: "laranja", grosso: 0.12 },
+        c1: { tipo: "precos", m: [-2.7, 1.5], y: 0.3, cor: "azul", n: 7 }, c2: { tipo: "precos", m: [3.0, 1.5], y: 0.3, cor: "laranja", n: 3, prata: true },
+        fr: { tipo: "fronteira", m: [0, 0], y: 0.001 }, cor: { tipo: "correio", m: [0, 0], y: 0.001, ax: 4.5, t: 0.8 } } },
+      { cam: { mesa: [5.4, 6.4, 2.5, 0, -0.9], alto: 0.8 }, mesa: true, pecas: { fr: null, cor: null, p1: null, p2: null, a1: null, a2: null, r1: null, r2: null, c1: null, c2: null, conf: { tipo: "conferencia", m: [0, 0], s: 1.2, t: 0.6 }, arco: { tipo: "arco", m: [0, -3.5], y: 0.001, s: 1.05, t: 0.3 },
+        e1: { m: [-1.5, -1.5], y: 0.001, s: 0.85 }, e2: { m: [1.5, -1.5], y: 0.001, s: 0.85 }, e3: { tipo: "delegado", m: [-1.5, 1.5], de: [-6, 5], y: 0.001, cor: "verde", s: 0.85, t: 0.4 }, e4: { tipo: "delegado", m: [1.5, 1.5], de: [6, 5], y: 0.001, cor: "ouro", s: 0.85, t: 0.4 } } },
+      { cam: { mesa: [3.0, 1.9, 1.7, 0, -0.1] }, pecas: { trat: { tipo: "tratado", m: [0, 0.05], y: 0.92, s: 1.12, t: 0.5 } } },
+      { cam: { mesa: [8.8, 5.2, 5.0, -0.7, 0.4], alto: 0.42 }, mesa: true, pecas: { conf: null, trat: null, arco: null, rec: { tipo: "recinto", m: [0, 0], y: 0.001 }, sede: { tipo: "sedeaberta", m: [-0.4, -1.6], y: 0.12, s: 1.12, t: 0.4 },
+        t1: { tipo: "estado", m: [-4.0, 2.05], y: 0.12, cor: "azul", w: 2.5, d: 2.1, casas: false }, t2: { tipo: "estado", semente: 3, m: [2.5, 2.05], y: 0.12, cor: "laranja", w: 2.5, d: 2.1, casas: false }, a4: { tipo: "morse", m: [-4.05, 2.3], y: 0.42, s: 0.85, t: 0.8 }, a3: { tipo: "morse", m: [2.55, 2.3], y: 0.42, s: 0.85, t: 0.8 }, fios: { tipo: "linha", m: [0, 0], y: 0.12, a: [-4.0, 1.35], b: [2.5, 1.35], t: 1.6 },
+        e1: { m: [-4.9, 1.5], y: 0.42, s: 0.9 }, e2: { m: [3.45, 1.5], y: 0.42, s: 0.9 }, e3: { m: [-4.4, -1.0], y: 0.13, s: 0.95 }, e4: { m: [3.5, -1.3], y: 0.13, s: 0.95 } } },
+      { cam: { mesa: [15.6, 6.8, 5.1, 2.3, 1.1], alto: 0.5 }, mesa: true, pecas: { ade: { tipo: "adesao", m: [0, 0], y: 0.001, porta: [4.6, 2.95], via: [3.4, 3.6], dentro: [[0.2, 3.4], [-1.1, 3.55]], fora: [9.2, 2.5], t: 0.3 } } },
+      { cam: { mesa: [15.6, 6.8, 5.1, 2.3, 1.1], alto: 0.5 }, pecas: { ade: { pronto: true } } },
     ],
     abrangencia: [
-      { cam: "mundo", todos: "ceu", semnomes: true },
-      { cam: "mundo", todos: null, paises: grupo("AFRICA", "verde"), pecas: { ua: { tipo: "sede", em: "adisabeba", s: 0.8 } } },
-      { cam: "mundo", paises: grupo("AMERICAS", "ouro") },
-      { cam: "mundo", paises: grupo("UE", "azul") },
-      { cam: "mundo", limpa: true, semnomes: false, paises: grupo("CPLP", "foco"),
-        rotas: varios("l", ["brasilia", "luanda", "maputo", "praia", "bissau", "saotome", "malabo", "dili"], (em, i) => ({ de: "lisboa", para: em, tipo: "cultura", n: 5, t: i * 0.2, linha: 0.5 })) },
+      { cam: [-168, -52, 178, 78, 4.5], todos: "roxo", semnomes: true, pecas: { onu: { tipo: "onu", em: "novaiorque", s: 0.9, t: 1 }, omc: { tipo: "sede", em: "genebra", s: 0.7, cor: "ouro", t: 2 }, fmi: { tipo: "sede", em: "washington", s: 0.7, cor: "verde", dx: -0.9, dz: 0.5, t: 3 } } },
+      { cam: [-20, -36, 54, 38], todos: null, paises: grupo("AFRICA", "verde"), pecas: { onu: null, omc: null, fmi: null, ua: { tipo: "uniaoafricana", em: "adisabeba", s: 0.95 } } },
+      { cam: [-128, -54, -34, 62], pecas: { ua: null, oea: { tipo: "sede", em: "washington", s: 0.8, cor: "ouro", t: 0.6 } }, paises: Object.assign(grupo("AFRICA", null), grupo("AMERICAS", "ouro")) },
+      { cam: [-13, 34, 36, 69], pecas: { oea: null, ue: { tipo: "estrelas", em: "bruxelas", s: 0.9, dx: 0.5, t: 0.5 } }, paises: Object.assign(grupo("AMERICAS", null), grupo("UE", "azul")) },
+      { cam: [-82, -36, 135, 56], limpa: true, semnomes: false, paises: grupo("CPLP", "laranja"),
+        pecas: varios("b", ["brasilia", "lisboa", "maputo", "dili"], (em, i) => ({ tipo: "balao", em, texto: ["oi!", "olá!", "olá!", "olá!"][i], cor: "navy", dx: [2.3, 1.7, 3.2, 0][i], dz: [-0.9, -0.9, -0.3, -0.7][i], s: 0.9, fase: i, t: 1 + i * 0.4 })),
+        rotas: varios("l", ["brasilia", "luanda", "maputo", "praia", "bissau", "saotome", "malabo", "dili"], (em, i) => ({ de: "lisboa", para: em, tipo: "cultura", cor: "navy", n: 5, t: i * 0.2, linha: 0.6 })) },
     ],
     /* ---------- Aula 5 · Juntar economias ---------- */
     degraus: [
-      { cam: "mesa", mesa: true, pecas: { int: { tipo: "integracao", m: [1.0, 0.1], fase: 0 } } },
-      { cam: "mesa", pecas: { int: { fase: 1 } } },
-      { cam: "mesa", pecas: { int: { fase: 2 } } },
-      { cam: "mesa", pecas: { int: { fase: 3 } } },
-      { cam: "mesa", pecas: { int: { fase: 4 } } },
-      { cam: "mesa" },
+      { cam: { mesa: [9.2, 2.7, 3.4, 0, 0.15], alto: 0.62 }, mesa: true, pecas: { int: { tipo: "mercado", m: [0, 0], fase: 0 } } },
+      { cam: { mesa: [9.2, 2.7, 3.4, 0, 0.15], alto: 0.62 }, pecas: { int: { fase: 1 } } },
+      { cam: { mesa: [9.2, 2.7, 3.4, 0, 0.15], alto: 0.62 }, pecas: { int: { fase: 2 } } },
+      { cam: { mesa: [9.2, 2.7, 3.4, 0, 0.15], alto: 0.62 }, pecas: { int: { fase: 3 } } },
+      { cam: { mesa: [9.2, 2.7, 3.4, 0, 0.15], alto: 0.62 }, pecas: { int: { fase: 4 } } },
+      { cam: { mesa: [9.2, 2.7, 3.4, 0, 0.15], alto: 0.62 } },
     ],
     mapa: [
-      { cam: "americas", paises: grupo("USMCA", "azul") },
-      { cam: "americas", paises: grupo("MERCOSUL", "verde") },
-      { cam: "atlantico", semnomes: true, paises: grupo("UE", "ouro") },
-      { cam: "mundo", limpa: true, semnomes: true, paises: Object.assign(grupo("APEC", "ceu"), grupo("CEI", "roxo"), grupo("SADC", "verde")) },
-      { cam: "atlnorte", limpa: true, paises: grupo("NATO", "azul"), pecas: { esc: { tipo: "escudo", em: [-38, 46], s: 1.5 } } },
-      { cam: [-82, -14, 72, 48], limpa: true, paises: grupo("OPEP", "ouro"), pecas: { t1: { tipo: "torre", em: "ghawar", t: 0.4 }, t2: { tipo: "torre", em: "basra", t: 0.7 }, t3: { tipo: "torre", em: [8, 5], t: 1.0 }, t4: { tipo: "torre", em: [-65, 8], t: 1.3 }, t5: { tipo: "torre", em: [16, 28], t: 1.6 }, t6: { tipo: "torre", em: [3, 30], t: 1.9 } } },
-      { cam: "mundo", limpa: true, paises: grupo("OCDE", "ceu") },
-      { cam: "portugal", limpa: true, semnomes: false, paises: { PT: "foco" }, pecas: { pt: { tipo: "peao", em: "lisboa", cor: "foco" } } },
+      { cam: "americas", paises: grupo("USMCA", "azul"), rotas: { a1: { de: "mexico", para: "novaiorque", via: [[-98, 30]], tipo: "camiao", n: 2 }, a2: { de: "toronto", para: "mexico", via: [[-100, 40], [-104, 28]], tipo: "camiao", n: 2 } } },
+      { cam: [-92, -56, -20, 14], limpa: true, paises: grupo("MERCOSUL", "verde"), rotas: { a3: { de: "saopaulo", para: "buenosaires", tipo: "camiao", n: 2 } } },
+      { cam: "europa", limpa: true, semnomes: true, paises: grupo("UE", "azul") },
+      { cam: "mundoalto", limpa: true, semnomes: true, paises: Object.assign(grupo("APEC", "ceu"), grupo("CEI", "roxo"), grupo("SADC", "verde")) },
+      { cam: "atlnorte", limpa: true, paises: grupo("NATO", "azul"), pecas: { esc: { tipo: "escudo", texto: "NATO", em: [-36, 44], s: 1.3 } } },
+      { cam: [-82, -14, 72, 48], limpa: true, paises: grupo("OPEP", "ouro"), pecas: { t1: { tipo: "petroleo", em: "ghawar", s: 0.8, t: 0.4 }, t3: { tipo: "petroleo", em: [8, 7], s: 0.8, t: 0.9 }, t4: { tipo: "petroleo", em: [-65, 8], s: 0.8, t: 1.3 }, t5: { tipo: "petroleo", em: [9, 28], s: 0.8, t: 1.8 } } },
+      { cam: "mundoalto", limpa: true, paises: grupo("OCDE", "ceu") },
+      { cam: "peninsula", limpa: true, semnomes: true, paises: { PT: "foco" } },
     ],
     /* ---------- Aula 6 · A ONU por dentro ---------- */
     fundacao: [
-      { cam: "eurasia", semnomes: true, paises: Object.fromEntries("DE PL FR GB IT RU UA BY CN JP NL BE GR AT CZ HU RO PH".split(" ").map((k) => [k, "escuro"])), onda: { em: "berlim", cor: "vermelho", raio: 16 } },
-      { cam: "mundo", limpa: true, paises: { US: "azul" }, pecas: { carta: { tipo: "livro", em: "saofrancisco", s: 1.3 } },
-        rotas: varios("d", ["londres", "moscovo", "paris", "rio", "alexandria", "deli", "sydney", "mexico", "pequim"], (em, i) => ({ de: em, para: "saofrancisco", tipo: "aviao", uma: true, t: i * 0.2, linha: 0.3 })) },
-      { cam: "mundo" },
-      { cam: "mundo", todos: "ceu", paises: { US: null }, rotas: varios("d", [0, 1, 2, 3, 4, 5, 6, 7, 8], () => null) },
-      { cam: "mundo", pecas: { carta: null, ny: { tipo: "onu", em: "novaiorque", s: 1.0 }, ge: { tipo: "onu", em: "genebra", s: 0.55, dx: -0.4 }, vi: { tipo: "onu", em: "viena", s: 0.55, dx: 0.6 }, na: { tipo: "onu", em: "nairobi", s: 0.55 } } },
+      { cam: { mesa: [7.2, 2.9, 2.0, 0, 0], alto: 0.4 }, mesa: true, pecas: { rui: { tipo: "ruinas", m: [0, 0], n: 5 } } },
+      { cam: { mesa: [4.6, 2.4, 2.2, 0, 0.2], alto: 0.7 }, limpa: true, pecas: { carta: { tipo: "documento", m: [0, 0], s: 1.7, titulo: "CARTA", linhas: ["das", "Nações", "Unidas"], bolas: false, letra: 84, selos: 50 } } },
+      { cam: { mesa: [8.0, 3.4, 2.9, 0, 0.1], alto: 0.35 }, limpa: true, pecas: { pil: { tipo: "pilares", m: [0, 0], texto: "ONU", textos: [["paz e", "segurança"], ["direitos", "humanos"], ["Estado de", "Direito"], ["desenvol-", "vimento"]] } } },
+      { cam: "mundoalto", mesa: false, limpa: true, semnomes: true, todos: "ceu" },
+      { cam: "mundoalto", pecas: { ny: { tipo: "nacoes", em: "novaiorque", s: 1.0 }, ge: { tipo: "nacoes", em: "genebra", s: 0.6, dx: -0.6, t: 1 }, vi: { tipo: "nacoes", em: "viena", s: 0.6, dx: 0.9, t: 1.8 }, na: { tipo: "nacoes", em: "nairobi", s: 0.6, t: 2.6 } } },
     ],
     orgaos: [
-      { cam: "mesa", mesa: true, pecas: { ag: { tipo: "hemiciclo", m: [-5.4, -1.7], s: 1.05 } } },
-      { cam: "mesa", pecas: { cs: { tipo: "conselho", m: [0, -1.5], s: 0.7 } } },
-      { cam: "mesa", pecas: { sec: { tipo: "onu", m: [5.8, -1.9], s: 1.15 }, sg: { tipo: "peao", m: [4.5, -0.6], cor: "foco", s: 1.2 } } },
-      { cam: "mesa", pecas: { tij: { tipo: "templo", m: [-5.8, 2.1], s: 1.1 }, bal: { tipo: "justica", m: [-4.2, 2.5] } } },
-      { cam: "mesa", pecas: { eco: { tipo: "mesaredonda", m: [0, 2.3], n: 12, s: 0.8 } } },
-      { cam: "mesa", pecas: { a1: { tipo: "tenda", m: [4.3, 2.2], cruz: true }, a2: { tipo: "sacos", m: [5.5, 2.7], t: 0.5 }, a3: { tipo: "livro", m: [6.7, 2.1], s: 0.7, t: 1.0 }, a4: { tipo: "arvore", m: [5.5, 1.4], n: 3, t: 1.5 } } },
-      { cam: "mesa" },
+      { cam: { mesa: [8.4, 5.6, 1.6, 0, -1.2], alto: 0.75 }, mesa: true, pecas: { ag: { tipo: "assembleia", m: [0, 0.6] } } },
+      { cam: { mesa: [5.8, 5.2, 1.6, 0, -0.1], alto: 0.8 }, limpa: true, pecas: { cs: { tipo: "seguranca", m: [0, 0] } } },
+      { cam: { mesa: [5.4, 4.4, 1.6, 0, -0.5], alto: 0.6 }, limpa: true, pecas: { sec: { tipo: "secretariado", m: [0, 0] } } },
+      { cam: { mesa: [5.0, 2.2, 1.8, 0, 0.1], alto: 0.5 }, limpa: true, pecas: { tij: { tipo: "tribunal", m: [0, 0] } } },
+      { cam: { mesa: [7.4, 3.6, 1.8, 0.5, 0], alto: 0.6 }, limpa: true, pecas: { eco: { tipo: "economico", m: [0, 0] } } },
+      { cam: { mesa: [10.4, 2.6, 2.0, 0, 0.2], alto: 0.45 }, limpa: true, pecas: { a1: { tipo: "hospital", m: [-4.0, -0.1], s: 1.1 }, a2: { tipo: "sacos", m: [-1.4, 0.2], s: 1.05, texto: "ALIMENTOS", t: 0.8 }, a3: { tipo: "escola", m: [1.4, 0], s: 0.95, t: 1.6 }, a4: { tipo: "arvores", m: [4.2, 0], s: 1.7, n: 6, t: 2.4 } } },
+      { cam: { mesa: [12.6, 7.4, 1.6, 0, 0.5], alto: 0.8 }, limpa: true, pecas: { ag: { tipo: "assembleia", m: [-4.0, -1.0], s: 0.5 }, cs: { tipo: "seguranca", m: [0, -1.6], s: 0.72, t: 0.5 }, sec: { tipo: "secretariado", m: [4.1, -1.2], s: 0.66, t: 1 }, tij: { tipo: "tribunal", m: [-4.0, 2.1], s: 0.72, t: 1.5 }, eco: { tipo: "economico", m: [0, 2.0], s: 0.6, t: 2 }, a1: { tipo: "hospital", m: [3.4, 2.1], s: 0.7, t: 2.5 }, a2: { tipo: "sacos", m: [5.0, 2.3], s: 0.65, texto: "ALIMENTOS", t: 2.8 } } },
     ],
     veto: [
-      { cam: "mesa", mesa: true, pecas: { cs: { tipo: "conselho", m: [0, 0.2], s: 1.45 } } },
-      { cam: "mesa", pecas: { cs: { voto: "SSSSSSSSSNNNAAA" } } },
-      { cam: "mesa", pecas: { cs: { voto: "SSNSSSSSSSSSSSS" } } },
-      { cam: "mesa", pecas: { cs: { voto: "SNSNSSSSSSSSSNN" } } },
-      { cam: "mesa", pecas: { cs: { voto: "" } } },
+      { cam: { mesa: [5.8, 5.0, 1.7, 0, 0.1], alto: 0.8 }, mesa: true, pecas: { cs: { tipo: "seguranca", m: [0, 0], voto: "" } } },
+      { cam: { mesa: [5.8, 5.0, 1.7, 0, 0.1], alto: 0.8 }, pecas: { cs: { voto: "SSSSSSSSSNNNAAA" }, ct: { tipo: "contagem", m: [0, 2.4], sim: 9, nao: 3, texto: "APROVADA" } } },
+      { cam: { mesa: [5.8, 5.0, 1.7, 0, 0.1], alto: 0.8 }, pecas: { cs: { voto: "SSNSSSSSSSSSSSS" }, ct: null, c2: { tipo: "contagem", m: [0, 2.4], sim: 14, nao: 1, texto: "VETADA" } } },
+      { cam: { mesa: [5.8, 5.0, 1.7, 0, 0.1], alto: 0.8 }, pecas: { cs: { voto: "SNSNSSSSSSSSSNN" }, c2: null, c3: { tipo: "contagem", m: [0, 2.4], sim: 11, nao: 4, texto: "SEM DECISÃO" } } },
+      { cam: { mesa: [5.8, 5.0, 1.7, 0, 0.1], alto: 0.8 }, pecas: { cs: { voto: "" }, c3: null } },
     ],
     /* ---------- Aula 7 · Direitos humanos ---------- */
     dudh: [
-      { cam: "europa", paises: { FR: "azul" }, pecas: { decl: { tipo: "livro", em: "paris", s: 1.2 } } },
-      { cam: "europa" },
-      { cam: "mundo", todos: "ceu", semnomes: true, paises: { FR: null }, luzes: 70 },
-      { cam: "portugal", todos: null, luzes: 0, semnomes: false, paises: { PT: "escuro" }, pecas: { decl: { s: 0.9 } } },
+      { cam: { mesa: [4.6, 2.6, 2.3, 0, 0.2], alto: 0.7 }, mesa: true, pecas: { decl: { tipo: "documento", m: [0, 0], s: 1.7, titulo: ["DECLARAÇÃO", "UNIVERSAL"], linhas: ["dos Direitos", "Humanos"], bolas: false, letra: 80, selos: 0, direita: "30 artigos", linhasDir: ["vida", "liberdade", "justiça", "opinião", "educação"], cor: "azul" } } },
+      { cam: { mesa: [5.4, 2.4, 1.9, 0, 0], alto: 0.5 }, limpa: true, pecas: { gen: { tipo: "cravos", texto: ["LIVRES E IGUAIS"], n: 12, m: [0, 0], semcravo: true } } },
+      { cam: "mundoalto", mesa: false, limpa: true, todos: "ceu", semnomes: true, luzes: 0, pecas: varios("g", ["lisboa", "lagos", "deli", "pequim", "saopaulo", "novaiorque", "nairobi", "sydney", "moscovo", "lima"], (em, i) => ({ tipo: "criancas", em, n: 5, r: 0.8, s: 0.95, bola: false, t: i * 0.2 })) },
+      { cam: { mesa: [5.4, 3.0, 2.2, 0, 0], alto: 0.5 }, mesa: true, limpa: true, todos: null, pecas: { cela: { tipo: "cela", m: [0.5, -0.3], s: 1.25 }, decl: { tipo: "documento", m: [-2.0, 1.0], s: 0.85, titulo: "DIREITOS", linhas: ["liberdade", "opinião"], selos: 0, direita: "1948", cor: "azul", t: 0.8 } } },
     ],
     aljube: [
-      { cam: "mesa", mesa: true, pecas: { cela: { tipo: "prisao", m: [-4.8, -0.8], s: 1.5 } } },
-      { cam: "mesa" },
-      { cam: "mesa", pecas: { pide: { tipo: "peao", m: [-2.3, 0.9], de: [-2.3, 3.4], cor: "carvao", s: 1.3 } } },
-      { cam: "mesa", pecas: { jor: { tipo: "jornal", m: [0.9, -1.1], s: 1.25, cortado: true } } },
-      { cam: "mesa", pecas: { grp: { tipo: "pessoas", m: [5.2, 0.4], n: 7, cor: "creme", s: 1.2 }, pol: { tipo: "peao", m: [3.6, 0.6], de: [1.0, 3.2], cor: "carvao", s: 1.3, t: 1.5 } } },
-      { cam: "mesa", pecas: { cela: { aberta: true }, pide: null, pol: null, jor: { cortado: false }, grp: { cor: "foco" }, c1: { tipo: "cravo", m: [-2.4, 1.6], s: 1.7 }, c2: { tipo: "cravo", m: [3.4, 2.0], s: 1.5, t: 0.6 }, c3: { tipo: "cravo", m: [0.6, 2.4], s: 1.3, t: 1.1 } } },
+      { cam: { mesa: [4.6, 2.8, 2.4, 0, 0.1], alto: 0.42 }, mesa: true, pecas: { cela: { tipo: "cela", m: [0, 0], s: 1.35 } } },
+      { cam: { mesa: [5.6, 2.8, 2.2, 0, 0.1], alto: 0.45 }, limpa: true, pecas: { cas: { tipo: "casas", m: [-1.7, -0.6], s: 1.6 }, lev: { tipo: "detido", m: [0.6, 0.6], t: 0.6 }, ce: { tipo: "cela", m: [2.0, -0.7], s: 0.8 } } },
+      { cam: { mesa: [5.2, 2.6, 2.8, 0.2, 0], alto: 0.42 }, limpa: true, pecas: { int: { tipo: "interrogatorio", m: [0, 0] } } },
+      { cam: { mesa: [4.0, 2.2, 3.0, 0, 0], alto: 0.35 }, limpa: true, pecas: { jor: { tipo: "censura", m: [0, 0] } } },
+      { cam: { mesa: [5.4, 3.0, 2.0, 0.2, 0.3], alto: 0.55 }, limpa: true, pecas: { reu: { tipo: "reuniao", m: [0, 0] } } },
+      { cam: { mesa: [6.2, 3.0, 2.0, 0, 0], alto: 0.5 }, limpa: true, pecas: { cra: { tipo: "cravos", m: [-1.2, 0.6], n: 12 }, cel: { tipo: "cela", m: [2.0, -1.4], s: 0.9, aberta: true } } },
     ],
     /* ---------- Aula 8 · Organizações não governamentais ---------- */
     ong: [
-      { cam: "europa", paises: { GB: "ouro" }, pecas: { ai: { tipo: "ativista", em: "londres", cor: "ouro" } },
-        rotas: varios("c", ["lisboa", "moscovo", "istambul", "berlim"], (em, i) => ({ de: "londres", para: em, tipo: "dados", n: 5, t: 1 + i * 0.4, linha: 0.4 })) },
-      { cam: [-180, 34, -104, 66], limpa: true, paises: { CA: "verde", US: "azul" }, rotas: { barco: { de: "vancouver", para: "amchitka", via: [[-128, 50], [-140, 54], [-160, 53]], tipo: "vapor", uma: true, dur: 9 } } },
-      { cam: "mundo", rotas: { barco: { parado: true } }, onda: { em: "amchitka", cor: "verde", raio: 20 }, luzes: { n: 70, de: "amchitka" } },
-      { cam: "africaeuropa", limpa: true, luzes: 0, paises: { FR: "azul", NG: "ouro" }, pecas: { hosp: { tipo: "tenda", em: "biafra", cruz: true, s: 1.2 } }, rotas: { med: { de: "paris", para: "biafra", tipo: "aviao", n: 2 } } },
-      { cam: "mundo", limpa: true, pecas: { ai: { tipo: "ativista", em: "londres", cor: "ouro" }, gp: { tipo: "arvore", em: "vancouver", n: 3 }, h1: { tipo: "tenda", em: "biafra", cruz: true }, h2: { tipo: "tenda", em: "cabul", cruz: true, t: 0.5 }, h3: { tipo: "tenda", em: "cartum", cruz: true, t: 0.9 }, h4: { tipo: "tenda", em: "caraibas", cruz: true, t: 1.3 },
-        a2: { tipo: "ativista", em: "saopaulo", cor: "ouro", t: 1.7 }, a3: { tipo: "ativista", em: "deli", cor: "ouro", t: 2.0 }, g2: { tipo: "arvore", em: [-60, -5], n: 3, t: 2.3 }, g3: { tipo: "arvore", em: [114, 0], n: 3, t: 2.6 } } },
-      { cam: "mundo", rotas: varios("q", ["lisboa", "novaiorque", "toquio", "sydney", "saopaulo", "berlim", "mexico"], (em, i) => ({ de: em, para: "londres", tipo: "dinheiro", n: 4, t: i * 0.25, linha: 0.4 })) },
+      { cam: { mesa: [10.2, 2.9, 2.2, 0.2, 0.1], alto: 0.42 }, mesa: true, pecas: { car: { tipo: "cartas", m: [-2.9, 0.2], s: 1.05, texto: ["AMNISTIA", "INTERNACIONAL"], para: [4.4, 1.0, -0.3] }, gov: { tipo: "governo", m: [2.4, -0.3], cor: "vermelho", s: 1.05 }, cel: { tipo: "cela", m: [4.6, -0.2], s: 0.75 } } },
+      { cam: [-186, 32, -106, 66], mesa: false, limpa: true, semnomes: true, paises: { CA: "verde", US: "azul" }, pecas: { bar: { tipo: "barco", em: [-150, 44], s: 1.05 } }, rotas: { barco: { de: "vancouver", para: "amchitka", via: [[-128, 50], [-140, 54], [-160, 53]], tipo: "dados", n: 5 } } },
+      { cam: { mesa: [13.0, 2.7, 2.2, 1.3, 0], alto: 0.4 }, mesa: true, limpa: true, pecas: { bar2: { tipo: "barco", m: [-3.1, 0], s: 1.1, guarda: true, texto: "GREENPEACE" }, not: { tipo: "noticias", m: [5.9, 0.2], s: 1.0, texto: ["BARCO", "TRAVADO"], t: 2.4 } } },
+      { cam: { mesa: [10.4, 2.6, 2.0, 0.2, 0.2], alto: 0.42 }, limpa: true, pecas: { t: { tipo: "tenda", m: [-2.8, -0.2], n: 2, cruz: true, s: 1.4 }, d: { tipo: "doente", m: [0.7, 0.3], s: 1.25, t: 0.6 }, f: { tipo: "fila", m: [4.3, 0.4], n: 4, cor: "ouro", texto: "MÉDICOS", s: 0.95, t: 1.2 } } },
+      { cam: { mesa: [11.2, 3.0, 2.0, 0, 0.2], alto: 0.42 }, limpa: true, pecas: { car2: { tipo: "cartas", m: [-3.9, 0], s: 0.9, texto: "DIREITOS HUMANOS", n: 3, para: [2.0, 2.4, -0.8] }, bar3: { tipo: "barco", m: [0.4, 0], s: 0.95, t: 0.6, texto: "GREENPEACE" }, d2: { tipo: "doente", m: [3.9, 0.1], s: 1.2, t: 1.2 } } },
+      { cam: { mesa: [4.8, 3.6, 2.5, 0, 0.1], alto: 0.5 }, limpa: true, pecas: { fun: { tipo: "fundo", m: [0, 0], n: 8, nivel: 0.4, fluxo: "entra", texto: "DONATIVOS" } } },
     ],
     pressao: [
-      { cam: "mesa", mesa: true, pecas: { gov: { tipo: "templo", m: [5.9, -1.3], s: 1.5, cor: "cinza" }, cela: { tipo: "prisao", m: [3.3, -1.9], s: 0.9 } } },
-      { cam: "mesa", pecas: { ong: { tipo: "ativista", m: [-5.8, 0.6], cor: "ouro", s: 1.3 }, rel: { tipo: "papeis", m: [-4.5, 1.0], t: 1.5 } } },
-      { cam: "mesa", pecas: { tv: { tipo: "antena", m: [-3.4, -2.0], cor: "ceu", s: 1.2 }, pub: { tipo: "pessoas", m: [-1.2, 1.2], n: 9, cor: "creme", s: 1.3, t: 1.2 } } },
-      { cam: "mesa", pecas: { pub: { m: [3.0, 1.2], cor: "foco" }, ong: { m: [1.4, 0.2] }, placa: { tipo: "cartaz", m: [3.0, 2.7], s: 0.8, t: 1.5 } } },
-      { cam: "mesa", pecas: { gov: { cor: "creme" }, cela: { aberta: true } } },
-      { cam: "mesa", pecas: { hosp: { tipo: "tenda", m: [-6.2, 2.4], cruz: true, s: 1.3 }, com: { tipo: "sacos", m: [-4.6, 2.8], s: 1.3, t: 0.6 }, esc: { tipo: "livro", m: [-3.0, 2.4], s: 0.8, cor: "verde", t: 1.2 } } },
+      { cam: { mesa: [5.8, 2.6, 2.0, 0, 0], alto: 0.45 }, mesa: true, pecas: { gov: { tipo: "governo", m: [-1.4, -0.3], cor: "vermelho", texto: "ESTADO", s: 1.25 }, cela: { tipo: "cela", m: [1.8, 0], s: 0.95, t: 0.8 } } },
+      { cam: { mesa: [4.6, 2.4, 2.4, 0.1, 0], alto: 0.4 }, limpa: true, pecas: { rel: { tipo: "relatorio", m: [0.4, 0], s: 1.1 }, ong: { tipo: "peao", m: [-1.3, 0.4], cor: "ouro", s: 1.5 } } },
+      { cam: { mesa: [5.4, 2.0, 1.9, 0, 0.1], alto: 0.35 }, limpa: true, pecas: { not: { tipo: "noticias", m: [0, 0], s: 1.15, texto: ["PRESO SEM", "JULGAMENTO"] } } },
+      { cam: { mesa: [6.6, 3.2, 2.2, 0.2, -0.2], alto: 0.5 }, limpa: true, pecas: { pro: { tipo: "protesto", m: [-0.9, 0.4], n: 12 }, gov: { tipo: "governo", m: [2.4, -1.6], cor: "vermelho", texto: "ESTADO", s: 1.1 } } },
+      { cam: { mesa: [5.8, 2.6, 2.0, 0, 0.3], alto: 0.45 }, limpa: true, pecas: { gov: { tipo: "governo", m: [-1.5, -0.3], cor: "verde", texto: "ESTADO", s: 1.2 }, cela: { tipo: "cela", m: [1.7, -0.2], s: 0.95, aberta: true } } },
+      { cam: { mesa: [9.8, 2.4, 1.9, 0, 0.2], alto: 0.42 }, limpa: true, pecas: { hos: { tipo: "tenda", m: [-3.3, 0], n: 2, cruz: true, s: 1.3 }, com: { tipo: "sacos", m: [0, 0.2], texto: "ALIMENTOS", s: 1.2, t: 0.7 }, esc: { tipo: "escola", m: [3.2, 0], s: 1.0, t: 1.4 } } },
     ],
     /* ---------- Aula 9 · A ONU no terreno: fome, saúde e crianças ---------- */
     ods: [
-      { cam: "mesa", mesa: true, pecas: { o: { tipo: "ods", m: [0, 0.3], ate: 8, s: 1.25 } } },
-      { cam: "mesa", pecas: { o: { ate: 17 } } },
-      { cam: "mesa", pecas: { o: { destaque: [1, 2, 3, 4] } } },
-      { cam: "mesa", pecas: { o: { destaque: [13, 14, 15] } } },
-      { cam: "mesa", pecas: { o: { destaque: [] } } },
+      { cam: { mesa: [5.0, 2.4, 2.6, 0, 0], alto: 0.12 }, mesa: true, pecas: { o: { tipo: "objetivos", m: [0, 0], ate: 8, milenio: true } } },
+      { cam: { mesa: [7.0, 2.6, 3.3, 0, 0], alto: 0.12 }, limpa: true, pecas: { p: { tipo: "objetivos", m: [0, 0], ate: 17 } } },
+      { cam: { mesa: [8.8, 4.6, 3.4, 0, 0.9], alto: 0.25 }, pecas: { p: { destaque: [1, 2, 3, 4] } } },
+      { cam: { mesa: [8.8, 4.6, 3.4, 0, 0.9], alto: 0.25 }, pecas: { p: { destaque: [13, 14, 15] } } },
+      { cam: { mesa: [7.0, 2.6, 3.3, 0, 0], alto: 0.12 }, pecas: { p: { destaque: [] } } },
     ],
     fome: [
-      { cam: "mundo", semnomes: true, paises: Object.assign(grupo("SUBSARIANA", "laranja"), { IN: "ouro", PK: "ouro", BD: "ouro", AF: "ouro", YE: "ouro", SY: "ouro", HT: "ouro" }) },
-      { cam: "africaeuropa", paises: { IT: "azul" }, pecas: { fao: { tipo: "sede", em: "roma", s: 0.8, cor: "ceu" }, c1: { tipo: "terra", em: [0, 13], s: 0.55, t: 1.5 }, c2: { tipo: "terra", em: [36, 3], s: 0.55, t: 2.0 }, c3: { tipo: "terra", em: [24, -13], s: 0.55, t: 2.5 } },
-        rotas: varios("k", [[0, 13], [36, 3], [24, -13]], (em, i) => ({ de: "roma", para: em, tipo: "dados", n: 5, t: 1 + i * 0.5, linha: 0.4 })) },
-      { cam: "africaeuropa", pecas: { s1: { tipo: "sacos", em: "niamey", s: 1.1, t: 2 }, s2: { tipo: "sacos", em: "cartum", s: 1.1, t: 2.6 } },
-        rotas: { k0: null, k1: null, k2: null, v1: { de: "roma", para: "niamey", tipo: "aviao", n: 2 }, v2: { de: "dubai", para: "cartum", tipo: "aviao", n: 2 }, v3: { de: [32.6, 30.6], para: "gaza", tipo: "ajuda", n: 3, alt: 0, dur: 5 } } },
-      { cam: [18, 8, 54, 40], k: 0.6, rotas: { v3: { parado: true } } },
-      { cam: "africaeuropa", k: 0, rotas: { v3: { parado: false } } },
+      { cam: { mesa: [14.0, 2.0, 1.9, 0, 0.3], alto: 0.4 }, mesa: true, pecas: { pra: { tipo: "pratos", m: [0, 0], n: 13 } } },
+      { cam: { mesa: [6.2, 3.0, 2.0, 0.3, 0], alto: 0.55 }, limpa: true, pecas: { la: { tipo: "lavoura", m: [0, 0] } } },
+      { cam: { mesa: [10.6, 2.6, 1.9, 0, 0.1], alto: 0.42 }, limpa: true, pecas: { co: { tipo: "comboio", m: [-1.4, 0.5], longe: 7, n: 3 }, fi: { tipo: "fila", m: [3.9, 0], n: 5, cor: "ouro", texto: "COMIDA", s: 0.95 } } },
+      { cam: { mesa: [12.4, 2.8, 2.1, 0.3, 0.1], alto: 0.42 }, limpa: true, pecas: { cp: { tipo: "comboio", m: [-2.2, 0.5], longe: 6.6, n: 3, parado: true }, ru: { tipo: "ruinas", m: [2.3, -0.4], n: 2, t: 0.6 }, ra: { tipo: "racao", m: [5.5, 0.6], s: 0.9, t: 2 } } },
+      { cam: { mesa: [11.4, 2.8, 2.2, 0, 0.1], alto: 0.45 }, limpa: true, pecas: { la: { tipo: "lavoura", m: [-3.0, 0], s: 0.95 }, co2: { tipo: "comboio", m: [3.3, 0.4], longe: 4.8, n: 2, t: 0.6 } } },
     ],
     criancas: [
-      { cam: "mundo", pecas: Object.assign({ un: { tipo: "onu", em: "novaiorque", s: 0.8 } }, varios("k", ["lagos", "daca", "lima", "cabul", "kinshasa"], (em, i) => ({ tipo: "pessoas", em, n: 4, cor: "foco", s: 0.8, t: 1 + i * 0.3 }))) },
-      { cam: "mundo", todos: "ceu", semnomes: true, paises: { US: "cinza" }, pecas: { conv: { tipo: "livro", em: [-32, 34], s: 1.6 } } },
-      { cam: "mundo" },
-      { cam: "mundo", todos: null, paises: { US: null, CH: "azul" }, pecas: Object.assign({ conv: null, un: null, oms: { tipo: "sede", em: "genebra", s: 0.8, cor: "ceu" } }, varios("k", [0, 1, 2, 3, 4], () => null), varios("h", ["kinshasa", "daca", "lima", "cabul"], (em, i) => ({ tipo: "tenda", em, cruz: true, t: 1 + i * 0.4 }))),
-        rotas: varios("a", ["kinshasa", "daca", "lima", "cabul", "toquio", "lisboa"], (em, i) => ({ de: "genebra", para: em, tipo: "dados", n: 5, t: 0.6 + i * 0.3, linha: 0.4 })) },
-      { cam: "mundo" },
+      { cam: { mesa: [5.8, 3.2, 1.9, 0.1, 0.1], alto: 0.5 }, mesa: true, pecas: { un: { tipo: "casaorg", texto: "UNICEF", m: [0.2, -1.6], s: 1.15 }, k: { tipo: "criancas", m: [0, 0.8], n: 8, r: 1.5, t: 0.5 } } },
+      { cam: { mesa: [4.6, 2.5, 2.3, 0, 0.2], alto: 0.68 }, limpa: true, pecas: { conv: { tipo: "documento", m: [0, 0], s: 1.7, titulo: "CONVENÇÃO", linhas: ["sobre os", "Direitos", "da Criança"], bolas: false, letra: 80, selos: 24, cor: "laranja" } } },
+      { cam: { mesa: [7.8, 3.4, 2.4, 0, 0.1], alto: 0.35 }, limpa: true, pecas: { pil: { tipo: "pilares", m: [0, 0], texto: "CRIANÇAS", textos: [["não", "discriminação"], ["interesse", "da criança"], ["sobrevivência e", "desenvolvimento"], ["opinião", "da criança"]] } } },
+      { cam: "mundoalto", mesa: false, limpa: true, semnomes: true, pecas: Object.assign({ oms: { tipo: "casaorg", texto: "OMS", em: "genebra", s: 0.8 } }, varios("h", ["kinshasa", "daca", "mexico", "cabul"], (em, i) => ({ tipo: "tenda", em, cruz: true, s: 0.9, t: 1 + i * 0.4 }))),
+        rotas: varios("a", ["kinshasa", "daca", "mexico", "cabul"], (em, i) => ({ de: "genebra", para: em, tipo: "dados", n: 5, t: 0.6 + i * 0.3, linha: 0.4 })) },
+      { cam: { mesa: [9.4, 2.4, 2.1, 0, 0.2], alto: 0.42 }, mesa: true, limpa: true, pecas: { pr: { tipo: "pratos", m: [-3.2, 0], n: 1, s: 1.2 }, do: { tipo: "doente", m: [0, 0.1], s: 1.15, t: 1.2 }, ca: { tipo: "carteira", m: [3.3, 0], s: 1.2, t: 2.4 } } },
     ],
     /* ---------- Aula 10 · A ONU no terreno: refugiados, população, ambiente e cultura ---------- */
     refugiados: [
-      { cam: "crises", paises: { SY: "vermelho", UA: "vermelho", AF: "vermelho", SD: "vermelho" }, pecas: { o1: { tipo: "pessoas", em: "damasco", n: 5 }, o2: { tipo: "pessoas", em: "kiev", n: 5 }, o3: { tipo: "pessoas", em: "cabul", n: 5 }, o4: { tipo: "pessoas", em: "cartum", n: 5 } } },
-      { cam: "crises", paises: { TR: "azul", PL: "azul", DE: "azul", IR: "azul", PK: "azul", TD: "azul", EG: "azul" }, pecas: { o1: { s: 0 }, o2: { s: 0 }, o3: { s: 0 }, o4: { s: 0 } },
-        rotas: { g1: { de: "damasco", para: [36, 38.5], tipo: "gente", n: 2, alt: 0 }, g2: { de: "kiev", para: "varsovia", tipo: "gente", n: 2, alt: 0 }, g2b: { de: "kiev", para: "berlim", tipo: "gente", n: 2, alt: 0, via: [[22, 51]] }, g3: { de: "cabul", para: [57, 33], tipo: "gente", n: 2, alt: 0 }, g3b: { de: "cabul", para: [71.5, 31], tipo: "gente", n: 2, alt: 0 },
-          g4: { de: "cartum", para: [20, 13.5], tipo: "gente", n: 2, alt: 0 }, g4b: { de: "cartum", para: [31, 27], tipo: "gente", n: 2, alt: 0 } } },
-      { cam: "mundo" },
-      { cam: "crises", paises: { CH: "ouro" }, pecas: { ac: { tipo: "sede", em: "genebra", s: 0.7, cor: "ceu" }, t1: { tipo: "tenda", em: [36, 38.5], n: 4, cor: "ceu", t: 1 }, t2: { tipo: "tenda", em: [20, 13.5], n: 4, cor: "ceu", t: 1.5 }, t3: { tipo: "tenda", em: [71.5, 31], n: 4, cor: "ceu", t: 2 } } },
-      { cam: "mundo", paises: { CA: "verde" }, pecas: { loc: { tipo: "pessoas", em: "berlim", n: 5, cor: "verde", dz: 0.5 } },
-        rotas: { g1: null, g2: null, g2b: null, g3: null, g3b: null, g4: null, g4b: null, volta: { de: [36, 38.5], para: "damasco", tipo: "gente", n: 2, alt: 0 }, novo: { de: [71.5, 31], para: "otava", tipo: "aviao", n: 1, alt: 5 } } },
+      { cam: { mesa: [11.2, 2.4, 2.0, -0.8, 0.1], alto: 0.42 }, mesa: true, pecas: { fu: { tipo: "fuga", m: [0, 0], longe: 7 } } },
+      { cam: "crises", mesa: false, limpa: true, semnomes: true, paises: { SY: "vermelho", UA: "vermelho", AF: "vermelho", SD: "vermelho", TR: "azul", PL: "azul", IR: "azul", PK: "azul", TD: "azul", EG: "azul" },
+        rotas: { g1: { de: "damasco", para: [36, 38.5], tipo: "gente", n: 2, alt: 0 }, g2: { de: "kiev", para: "varsovia", tipo: "gente", n: 2, alt: 0 }, g3: { de: "cabul", para: [57, 33], tipo: "gente", n: 2, alt: 0 }, g3b: { de: "cabul", para: [71.5, 31], tipo: "gente", n: 2, alt: 0 }, g4: { de: "cartum", para: [20, 13.5], tipo: "gente", n: 2, alt: 0 }, g4b: { de: "cartum", para: [31, 27], tipo: "gente", n: 2, alt: 0 } } },
+      { cam: { mesa: [8.8, 3.2, 1.6, 0, 0], alto: 0.55 }, mesa: true, limpa: true, pecas: { um: { tipo: "umem", m: [0, 0], n: 70, colunas: 14 } } },
+      { cam: { mesa: [6.4, 3.4, 1.9, 0, -0.3], alto: 0.55 }, limpa: true, pecas: { cam: { tipo: "tenda", m: [0, -0.6], n: 6, cor: "ceu", s: 1.2 }, sin: { tipo: "placar", m: [0, 1.0], texto: ["AGÊNCIA DA ONU", "PARA OS REFUGIADOS"], w: 2.6, h: 0.6, escuro: true }, fam: { tipo: "pessoas", m: [2.3, 0.9], n: 5, cor: "foco", s: 1.5, t: 0.8 }, fa2: { tipo: "pessoas", m: [-2.4, 0.9], n: 4, cor: "ouro", s: 1.5, t: 1.2 } } },
+      { cam: { mesa: [8.6, 2.8, 2.3, 0, 0.3], alto: 0.38 }, limpa: true, pecas: { por: { tipo: "portas", m: [0, 0], textos: [["REGRESSAR", "a casa"], ["FICAR", "no país que acolheu"], ["RECOMEÇAR", "noutro país"]] } } },
     ],
     populacao: [
-      { cam: "mesa", mesa: true, pecas: { pop: { tipo: "barras", m: [0, 0.6], v: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10.3], k: 0.3, ate: 1, proj: 8 } } },
-      { cam: "mesa", pecas: { pop: { ate: 2 } } },
-      { cam: "mesa", pecas: { pop: { ate: 8 } } },
-      { cam: "mesa", pecas: { pop: { ate: 10 } } },
-      { cam: "mesa", pecas: { fam: { tipo: "pessoas", m: [-6.2, 3.0], n: 6, cor: "foco", s: 1.2 }, hosp: { tipo: "tenda", m: [6.3, 2.9], cruz: true, s: 1.2 } } },
+      { cam: { mesa: [4.6, 2.4, 1.6, -3.4, 0.3], alto: 0.4 }, mesa: true, pecas: { pop: { tipo: "degrausgente", m: [0, 0], v: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], anos: ["1804", "1927", "1960", "1974", "1987", "1999", "2011", "2022", "", "anos 2080"], k: 0.42, ate: 1, proj: 8 } } },
+      { cam: { mesa: [4.6, 2.4, 1.6, -3.4, 0.3], alto: 0.4 }, pecas: { pop: { ate: 2 } } },
+      { cam: { mesa: [9.8, 5.6, 4.9, 0, 0.9], alto: 0.25 }, pecas: { pop: { ate: 8 } } },
+      { cam: { mesa: [9.8, 5.6, 4.9, 0, 0.9], alto: 0.25 }, pecas: { pop: { ate: 10 } } },
+      { cam: { mesa: [9.2, 3.8, 2.0, 0, 0.3], alto: 0.42 }, limpa: true, pecas: { hos: { tipo: "hospital", m: [-3.0, -0.2], s: 1.2 }, fam: { tipo: "criancas", m: [0, 0.2], n: 6, t: 0.7 }, esc: { tipo: "escola", m: [3.1, 0], s: 1.0, t: 1.4 } } },
     ],
     planeta: [
-      { cam: [-24, -38, 62, 42], paises: { KE: "verde" }, pecas: { pn: { tipo: "sede", em: "nairobi", s: 0.8, cor: "verde" }, a1: { tipo: "arvore", em: [22, -1], n: 5, t: 1.2 }, a2: { tipo: "arvore", em: [12, 6], n: 4, t: 1.6 }, a3: { tipo: "arvore", em: [29, -9], n: 4, t: 2 } } },
-      { cam: "mundo", rotas: { l1: { de: "xangai", para: [150, 28], tipo: "mercadorias", n: 9, alt: 0 }, l2: { de: "lagos", para: "atlsul", tipo: "mercadorias", n: 8, alt: 0 }, l3: { de: "mumbai", para: "indico", tipo: "mercadorias", n: 8, alt: 0 }, l4: { de: "novaiorque", para: "atlantico", tipo: "mercadorias", n: 8, alt: 0 }, l5: { de: "rio", para: [-25, -32], tipo: "mercadorias", n: 6, alt: 0 } } },
-      { cam: "europa", limpa: true, paises: { FR: "azul", PT: "foco" }, pecas: { un: { tipo: "sede", em: "paris", s: 0.8, cor: "ceu" }, tb: { tipo: "forte", em: "lisboa", bandeira: "verde", s: 0.5, dx: -0.5, dz: 0.2 } }, rotas: { r: { de: "paris", para: "lisboa", tipo: "cultura", n: 5 } } },
-      { cam: "mundo", limpa: true, paises: { DE: "azul" }, pecas: { unv: { tipo: "sede", em: "bona", s: 0.7, cor: "ceu" } },
-        rotas: { w1: { de: "saopaulo", para: "maputo", tipo: "aviao", n: 1 }, w2: { de: "deli", para: "nairobi", tipo: "aviao", n: 1 }, w3: { de: "lisboa", para: "dili", tipo: "aviao", n: 1, alt: 5 }, w4: { de: "mexico", para: "lima", tipo: "aviao", n: 1 }, w5: { de: "lagos", para: "cartum", tipo: "aviao", n: 1 }, w6: { de: "toquio", para: "daca", tipo: "aviao", n: 1 } } },
-      { cam: "mundo" },
+      { cam: { mesa: [7.4, 4.8, 2.9, 0, 0.7], alto: 0.42 }, mesa: true, pecas: { ver: { tipo: "verde", m: [0, 0], s: 1.15 } } },
+      { cam: { mesa: [6.0, 3.4, 1.4, 0, 0], alto: 0.6 }, limpa: true, pecas: { pla: { tipo: "plastico", m: [0, 0] } } },
+      { cam: { mesa: [5.0, 2.6, 3.7, 0.2, 0], alto: 0.28 }, limpa: true, pecas: { bel: { tipo: "belem", m: [0, 0], s: 1.15 } } },
+      { cam: { mesa: [6.4, 2.2, 1.9, 0, 0.3], alto: 0.42 }, limpa: true, pecas: { vol: { tipo: "voluntarios", m: [0, 0] } } },
+      { cam: { mesa: [13.4, 5.2, 2.0, 0, 0.4], alto: 0.6 }, limpa: true, pecas: { la: { tipo: "lavoura", m: [-4.9, -1.2], s: 0.72 }, cr: { tipo: "criancas", m: [-1.6, -1.2], n: 6, s: 0.85, t: 0.4 }, ho: { tipo: "hospital", m: [1.4, -1.4], s: 0.9, t: 0.8 }, te: { tipo: "tenda", m: [4.7, -1.2], n: 3, cor: "ceu", s: 0.85, t: 1.2 }, ve: { tipo: "verde", m: [-3.6, 2.0], s: 0.7, t: 1.6 }, be: { tipo: "belem", m: [0.3, 1.9], s: 0.62, t: 2 }, vo: { tipo: "voluntarios", m: [4.0, 2.0], s: 0.75, t: 2.4 } } },
     ],
   };
 
@@ -921,10 +927,10 @@
   function goalOf(spec, out) {
     if (spec.m) return out.set(MESA.x + spec.m[0], spec.y || 0.06, MESA.z + spec.m[1]);
     const [x, z] = place(spec.em);
-    return out.set(x + (spec.dx || 0), 0.17 + (spec.y || 0), z + (spec.dz || 0));
+    return out.set(x + (spec.dx || 0), (claro ? 0.38 : 0.17) + (spec.y || 0), z + (spec.dz || 0));   // light look: a country in colour stands higher, and the pieces stand on it
   }
   function makePiece(key, spec) {
-    const obj = (PROPS[spec.tipo] || PROPS.caixas)(spec);
+    const obj = ((claro && E.props[spec.tipo]) || PROPS[spec.tipo] || PROPS.caixas)(spec);
     obj.scale.setScalar(0.001); obj.visible = false; scene.add(obj);
     const p = { obj, s: 0, born: false, mesa: !!spec.m };
     pieces[key] = p;
@@ -934,7 +940,7 @@
     const kind = TIPOS[spec.tipo] || TIPOS.mercadorias;
     const a = place(spec.de), b = place(spec.para), mid = (spec.via || []).map(([lon, lat]) => geo(lon, lat));
     const flat = [a, ...mid, b], pts = [];
-    if (kind.mar || spec.alt === 0) flat.forEach(([x, z]) => pts.push(new T.Vector3(x, kind.mar ? 0.06 : 0.34, z)));
+    if (kind.mar || spec.alt === 0) flat.forEach(([x, z]) => pts.push(new T.Vector3(x, kind.mar ? 0.06 : claro ? 0.41 : 0.34, z)));
     else {                                                     // an arc in the air, through the points
       let total = 0; const acc = [0];
       for (let i = 1; i < flat.length; i++) { total += Math.hypot(flat[i][0] - flat[i - 1][0], flat[i][1] - flat[i - 1][1]); acc.push(total); }
@@ -946,16 +952,16 @@
       }
     }
     const curve = new T.CatmullRomCurve3(pts, false, "catmullrom", 0.35);
-    const SEG = 120, lineMaterial = new T.MeshBasicMaterial({ color: kind.cor, transparent: true, opacity: spec.linha === undefined ? 0.75 : spec.linha });
+    const SEG = 120, lineMaterial = new T.MeshBasicMaterial({ color: spec.cor === undefined ? kind.cor : cor(spec.cor), transparent: true, opacity: spec.linha === undefined ? 0.75 : spec.linha });
     const line = new T.Mesh(new T.TubeGeometry(curve, SEG, kind.pontos ? 0.025 : 0.035, 5, false), lineMaterial);
     line.visible = false; line.position.y = 0.02; scene.add(line);
     const n = spec.n || 1, movers = [];
     let swarm = null;
     if (kind.pontos) {
-      swarm = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshStandardMaterial({ color: kind.cor, emissive: kind.cor, emissiveIntensity: 0.9 }), n);
+      swarm = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshStandardMaterial({ color: spec.cor === undefined ? kind.cor : cor(spec.cor), emissive: spec.cor === undefined ? kind.cor : cor(spec.cor), emissiveIntensity: 0.9 }), n);
       swarm.instanceMatrix.setUsage(T.DynamicDrawUsage); swarm.frustumCulled = false; swarm.castShadow = false; swarm.visible = false; scene.add(swarm);
     } else for (let i = 0; i < n; i++) {
-      const m = spec.tipo === "gente" ? walkers() : spec.tipo === "carta" ? group(vessel("nau"), letter()) : vessel(spec.tipo === "ajuda" ? "camiao" : spec.tipo);
+      const m = spec.tipo === "gente" ? walkers() : spec.tipo === "carta" ? group(vessel("nau"), letter()) : spec.tipo === "caixas" ? group(box(0.32, 0.32, 0.32, 0xdcc096, 0, 0, 0), box(0.33, 0.08, 0.33, C.vermelho, 0, 0.02, 0)) : vessel(spec.tipo === "ajuda" ? "camiao" : spec.tipo);
       if (spec.tipo === "carta") m.children[1].position.y = 0.75;
       m.visible = false; scene.add(m); movers.push(m);
     }
@@ -981,7 +987,7 @@
       cena.querySelectorAll(".nota").forEach((el, i) => {
         const wire = document.createElementNS(SVG, "path"), dot = document.createElementNS(SVG, "circle");
         dot.setAttribute("r", 4); wires.append(wire, dot);
-        notes.push({ el, cena, slide: slide.id, step, until: Number(el.dataset.ate || step), t: Number(el.dataset.t || 0.4 + i * 1.4), em: el.dataset.em || "@dir", side: el.dataset.lado || "cima", wire, dot, shown: false });
+        notes.push({ el, cena, slide: slide.id, step, until: Number(el.dataset.ate || step), t: Number(el.dataset.t || 0.4 + i * 1.4), em: el.dataset.em || "@dir", side: el.dataset.lado || "cima", longe: Number(el.dataset.longe || 0), wire, dot, shown: false });
       });
     });
   }
@@ -1027,9 +1033,63 @@
   const probe = new T.PerspectiveCamera();
   const stepOf = (el) => Number(el.dataset.at || 0);
 
+  /* ---------- The two looks ---------- */
+  let claro = false;
+  /** Dark board (the first look) or light studio (estudio3d.js): colours, light, sea, table. */
+  function setLook(on) {
+    on = on && !!E;
+    if (on === claro) return false;
+    claro = on;
+    Object.assign(C, on ? E.PALETA : C_ESCURO);
+    scene.environment = on ? E.luz() : null;
+    hemi.intensity = on ? 0.4 : 1.8; hemi.groundColor.setHex(on ? 0xd8cdbb : 0x27323b);
+    sun.intensity = on ? 2.3 : 2.5; sun.color.setHex(on ? 0xfff3e0 : 0xfff0dc);
+    const [sea, rim] = mapa.children;
+    if (!sea.userData.escuro) sea.userData.escuro = sea.material;
+    sea.material = on ? (sea.userData.claro = sea.userData.claro || new T.MeshPhysicalMaterial({ color: C.mar, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.55 })) : sea.userData.escuro;
+    rim.visible = !on; sea.scale.set(on ? 4 : 1, 1, on ? 4 : 1);   // light look: the sea has no edge
+    lineMat.color.setHex(C.fronteira); lineMat.opacity = on ? 0.55 : 0.7;
+    for (const id in tiles) { const tl = tiles[id]; tl.color.setHex(C.terra); tl.mat.bumpMap = on ? E.TEX.grao : null; tl.mat.bumpScale = 0.6; tl.mat.envMapIntensity = 0.6; tl.mat.needsUpdate = true; if (!on) tl.land.castShadow = false; }
+    mesa.children.forEach((m) => { m.visible = !on; });
+    E.chao.visible = on;
+    if (!on) { mapa.visible = true; sun.target.position.set(0, 0, 0); sun.position.set(-12, 26, 16); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30 }); sun.shadow.camera.updateProjectionMatrix(); }
+    return true;
+  }
+  /** Light look: what is on stage (the map or the board), and the lamp close to it, so that the shadows stay sharp. */
+  function setStage(st) {
+    const onTable = !!st.mesa, x = onTable ? MESA.x : 0, z = onTable ? MESA.z : -1, R = onTable ? 13 : 21;
+    mapa.visible = !onTable;
+    E.chao.position.y = onTable ? 0 : -0.68;
+    sun.intensity = onTable ? 2.3 : 1.7;
+    sun.target.position.set(x, 0, z); sun.position.set(x - 9, 20, z + 9);
+    Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R }); sun.shadow.camera.updateProjectionMatrix();
+  }
+  /** Light look: where the message goes in this build ("lado" = beside the picture, "topo" = above it): data-lugar on the scene, or on the slide. */
+  function setPlace(el, step) {
+    if (!el.dataset.lugarBase) el.dataset.lugarBase = el.dataset.lugar || "lado";
+    let place = el.dataset.lugarBase;
+    el.querySelectorAll(".cena").forEach((c) => { if (Number(c.dataset.step || 0) === step && c.dataset.lugar) place = c.dataset.lugar; });
+    if (window.innerWidth <= 900) place = "topo";
+    el.dataset.lugar = place;
+    // a long message beside the picture must not run into the strip below it: the letters get one size smaller
+    el.classList.remove("apertada");
+    const msg = el.querySelector(".mensagem"), strip = el.querySelector(".trilho");
+    if (strip && place === "lado" && msg.getBoundingClientRect().bottom > strip.getBoundingClientRect().top - 14) el.classList.add("apertada");
+  }
+
   /** The part of the picture not hidden by the title (top) and the sentence (bottom). */
   function freeArea() {
     const el = current.el, r = canvas.getBoundingClientRect();
+    if (claro) {                                               // the message is at the side or on top; the strip with the logic is at the bottom
+      const A = { x0: -0.96, x1: wide ? 1 - 2 * 74 / r.width : 0.94, y0: -0.8, y1: 0.86 };
+      const msg = el.querySelector(".mensagem").getBoundingClientRect(), strip = el.querySelector(".trilho");
+      if (el.dataset.lugar === "lado") A.x0 = 2 * (msg.right + 44 - r.left) / r.width - 1;
+      else A.y1 = 1 - 2 * (msg.bottom + 26 - r.top) / r.height;
+      current.el.style.setProperty("--fim-mensagem", Math.round(msg.bottom - r.top) + "px");   // the paper behind the words ends here (claro.css)
+      if (strip) { const b = strip.getBoundingClientRect(); if (b.height) A.y0 = 1 - 2 * (b.top - 40 - r.top) / r.height; }
+      if (A.y1 - A.y0 < 0.4) A.y0 = A.y1 - 0.4;
+      return A;
+    }
     let y0 = -0.92, y1 = 0.9;
     const head = el.querySelector(".cine-corpo > div:not(.palco):not(.falas)"), cap = el.querySelector(".falas");
     if (head) { const b = head.getBoundingClientRect(); y1 = Math.min(y1, 1 - 2 * (b.top + b.height * 0.45 - r.top) / r.height); }   // the board may pass a little under the title: the notes never do
@@ -1039,6 +1099,7 @@
   }
   /** A camera shot → the box of the board it must show. */
   function shotBox(cam) {
+    if (cam.mesa) { const [w, d, h = 1.6, x = 0, z = 0] = cam.mesa; return [MESA.x + x - w / 2, 0, MESA.z + z - d / 2, MESA.x + x + w / 2, h, MESA.z + z + d / 2]; }   // { mesa: [width, depth, height, x, z] }: a part of the board
     if (cam === "mesa") return [MESA.x - MESA.w / 2 - 0.3, 0, MESA.z - MESA.d / 2 - 0.3, MESA.x + MESA.w / 2 + 0.3, 3.2, MESA.z + MESA.d / 2 + 0.3];
     const [w, s, e, n] = Array.isArray(cam) ? cam : VISTAS[cam] || VISTAS.mundo;
     let x0 = 99, x1 = -99, z0 = 99, z1 = -99;
@@ -1069,7 +1130,9 @@
     }
     return { at, from: at.clone().addScaledVector(d, dist), dist };
   }
-  const aim = (st) => fitBox(shotBox(st.cam), st.cam === "mesa" ? [0, 0.95, 1] : [0, 1.55, 1]);
+  /** Light look: beside a column of text the picture is tall, so the camera looks from higher up and the board fills it. */
+  const tilt = () => { const A = freeArea(); return clamp(1.9 - (A.x1 - A.x0) / (A.y1 - A.y0) * camera.aspect * 0.62, 0.72, 1.35); };
+  const aim = (st) => fitBox(shotBox(st.cam), claro ? (st.mesa ? [0.06, st.cam.alto || tilt(), 1] : [0, 1.5, 1]) : st.cam === "mesa" ? [0, 0.95, 1] : [0, 1.55, 1]);   // cam.alto: how high the camera looks from (0.4 = almost from the front)
   function resize() {
     if (!canvas.parentElement) return;
     width = canvas.clientWidth || 1; height = canvas.clientHeight || 1;
@@ -1082,6 +1145,7 @@
 
   function setState(newSt, fresh) {
     current.st = newSt;
+    if (claro) { setPlace(current.el, newSt.passo); setStage(newSt); current.ajustado = false; }
     current.t0 = performance.now() / 1000 - (fresh && newSt.passo > 0 ? 99 : 0);   // arriving on a build that is already shown: nothing waits
     shot = aim(newSt);
     for (const name in newSt.pecas) if (!pieces[current.id + ":" + name]) makePiece(current.id + ":" + name, newSt.pecas[name]);
@@ -1116,6 +1180,7 @@
     const step = stepOf(current.el);
     if (step !== current.step) { current.step = step; setState(stateAt(current.id, step)); }
     const st = current.st, since = t - current.t0;
+    if (claro && !current.ajustado && since > 0.7) { current.ajustado = true; shot = aim(st); }   // the text has settled: aim again with its real size
     const prefix = current.id + ":";
 
     // countries: colour and height
@@ -1123,12 +1188,14 @@
     for (const code in st.paises) if (PAISES[code]) wanted[PAISES[code][0]] = cor(st.paises[code]);
     for (const id in tiles) {
       const tl = tiles[id], w = wanted[id] !== undefined ? wanted[id] : st.todos ? cor(st.todos) : undefined;
-      tl.y = ease(tl.y, w !== undefined ? 0.02 : -0.14, dt, 3);
+      tl.y = ease(tl.y, w !== undefined ? (claro ? 0.08 : 0.02) : -0.14, dt, 3);
+      if (claro) tl.land.castShadow = tl.y > -0.1;
       tl.color.lerp(colorGoal.setHex(w !== undefined ? w : C.terra), 1 - Math.exp(-dt * 3));
       tl.mat.color.copy(tl.color); tl.m.position.y = tl.y;
     }
     equator.visible = !!st.equador;
     mesa.position.y = ease(mesa.position.y, st.mesa ? 0 : -4, dt, 3); mesa.visible = mesa.position.y > -3.9;
+    if (claro) E.chao.position.y = st.mesa ? mesa.position.y : -0.68;
 
     // pieces: grow, shrink, glide or walk to where this build puts them
     for (const key in pieces) {
@@ -1220,7 +1287,7 @@
     const r = canvas.getBoundingClientRect();
     const project = (v) => { v.project(camera); return v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 ? [(v.x + 1) / 2 * width, (1 - v.y) / 2 * height] : null; };
     const placed = [];
-    for (const sel of [".cine-corpo > div:not(.palco):not(.falas)", ".falas", ".capitulos"]) {
+    for (const sel of [claro ? ".mensagem" : ".cine-corpo > div:not(.palco):not(.falas)", claro ? ".trilho" : ".falas", ".capitulos"]) {
       const e = current.el.querySelector(sel); if (!e) continue;
       const b = e.getBoundingClientRect(); if (b.width && b.height) placed.push({ x0: b.left - r.left - 6, x1: b.right - r.left + 6, y0: b.top - r.top - 6, y1: b.bottom - r.top + 6 });
     }
@@ -1256,24 +1323,25 @@
       const a = anchorOf(n, st, tmp2), p = a ? project(a) : null;
       let best = null;
       let strict = true;
-      const fits = (b) => b.x0 >= 4 && b.x1 <= width - 4 && b.y0 >= top - 4 && b.y1 <= bottom + 4 && placed.every((o) => (o.soft && !strict) || !overlap(b, o));
+      const L0 = claro ? (A.x0 + 1) / 2 * width : 4, L1 = claro ? (A.x1 + 1) / 2 * width : width - 4;
+      const fits = (b) => b.x0 >= L0 && b.x1 <= L1 && b.y0 >= top - 4 && b.y1 <= bottom + 4 && placed.every((o) => (o.soft && !strict) || !overlap(b, o));
       for (const pass of [true, false]) {                    // second pass: a note may cover a country's name, never another note
         strict = pass;
         if (best) break;
         if (p) {
           const order = [n.side, "cima", "dir", "esq", "baixo"].filter((s, i, arr) => arr.indexOf(s) === i);
-          search: for (const far of [gap, gap + 44, gap + 96, gap + 160]) for (const side of order) for (const slide of [0, -0.3, 0.3, -0.48, 0.48]) {
+          search: for (const far of [gap, gap + 44, gap + 96, gap + 160].map((v) => v + n.longe)) for (const side of order) for (const slide of [0, -0.3, 0.3, -0.48, 0.48]) {
             const cx = side === "dir" ? p[0] + far + w / 2 : side === "esq" ? p[0] - far - w / 2 : p[0] + slide * w;
             const cy = side === "cima" ? p[1] - far - h / 2 : side === "baixo" ? p[1] + far + h / 2 : p[1] + slide * h;
             const b = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 };
             if (fits(b)) { best = b; break search; }
           }
         } else {                                               // a free corner: stack from the top
-          const x = n.em === "@esq" ? 16 : n.em === "@centro" ? (width - w) / 2 : width - w - 16;
+          const x = n.em === "@esq" ? L0 + 12 : n.em === "@centro" ? (L0 + L1 - w) / 2 : L1 - w - 12;
           for (let y = top + 6; y < bottom - h; y += 8) { const b = { x0: x, x1: x + w, y0: y, y1: y + h }; if (fits(b)) { best = b; break; } }
         }
       }
-      if (!best) { const cx = clamp(p ? p[0] : width / 2, w / 2 + 6, width - w / 2 - 6), cy = clamp(p ? p[1] - gap - h / 2 : top + h, top + h / 2, bottom - h / 2); best = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; }
+      if (!best) { const cx = clamp(p ? p[0] : width / 2, w / 2 + L0 + 2, L1 - w / 2 - 2), cy = clamp(p ? p[1] - gap - h / 2 : top + h, top + h / 2, bottom - h / 2); best = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; }
       // glide to the place instead of jumping, so a note does not flicker when the camera drifts
       n.x = n.x === undefined || !n.wasShown ? best.x0 : ease(n.x, best.x0, dt, 9); n.y = n.y === undefined || !n.wasShown ? best.y0 : ease(n.y, best.y0, dt, 9);
       n.el.style.transform = `translate(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px)`;
@@ -1294,13 +1362,16 @@
     current = { el, id: el.id, step: stepOf(el), st: null, t0: 0 };
     palco.append(canvas, layer);
     el.classList.add("m3d-vivo");
+    const trocou = setLook(el.classList.contains("claro"));
     ro.disconnect(); ro.observe(palco);
     width = canvas.clientWidth || 1; height = canvas.clientHeight || 1;
     renderer.setSize(width, height, false);
     camera.aspect = width / height; camera.updateProjectionMatrix();
     setMode();
     setState(stateAt(el.id, current.step), true);
-    if (firstEnter) { look.copy(shot.at); eye.copy(shot.from); firstEnter = false; mesa.position.y = current.st.mesa ? 0 : -4; }
+    if (firstEnter || claro || trocou) {                       // no glide between the two looks, nor between the map and the board
+      look.copy(shot.at); eye.copy(shot.from); firstEnter = false; mesa.position.y = current.st.mesa ? 0 : -4;
+    }
     if (!running) { running = true; lastTime = performance.now(); requestAnimationFrame(frame); }
   }
 

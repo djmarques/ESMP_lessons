@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="claro.css">
 </head>
 <body>
 <!--
@@ -845,17 +846,19 @@
 <p class="kicker">Conceito · qualidade de vida · o bairro da D. Rosa</p>
 <h2>A qualidade de uma casa não acaba na porta</h2>
 <div class="b3d">
-  <div class="b3d-palco" role="img" aria-label="Tabuleiro 3D: o bairro da D. Rosa, com 32 casas, as ruas e os equipamentos">
-    <div class="b3d-lado">
-      <p class="b3d-intro">Esta é a <b>D. Rosa</b>. Vamos acompanhar o bairro dela durante toda a aula.</p>
-      <div class="card" data-step="1"><b>A casa:</b> os oito critérios.</div>
-      <div class="card blue" data-step="2"><b>O prédio:</b> elevador, escadas, condomínio, vizinhos.</div>
-      <div class="card peach" data-step="3"><b>A rua:</b> ruído, passeios, iluminação, estacionamento.</div>
-      <div class="card" data-step="4"><b>O bairro:</b> transportes, escolas, centro de saúde, jardins, cultura.</div>
-      <div class="card dark" data-step="5"><p style="margin:0"><b style="color:#fff">Qualidade de vida:</b> o bem-estar que resulta da casa <i>e</i> de tudo o que está à volta dela.</p></div>
-      <p class="ask" data-step="6">No DR2 vamos sair de casa: o que há (e o que falta) no vosso bairro?</p>
+  <div class="b3d-col">
+    <div class="m3-msg">
+      <div><p>Esta é a <b>D. Rosa</b>. Vamos acompanhar o bairro dela durante toda a aula.</p></div>
+      <div data-step="1"><p><b>A casa</b>: os oito critérios.</p></div>
+      <div data-step="2"><p><b>O prédio</b>: elevador, escadas, condomínio, vizinhos.</p></div>
+      <div data-step="3"><p><b>A rua</b>: ruído, passeios, iluminação, estacionamento.</p></div>
+      <div data-step="4"><p><b>O bairro</b>: transportes, escolas, centro de saúde, jardins, cultura.</p></div>
+      <div data-step="5"><p class="m3-def"><b>Qualidade de vida</b> <i>=</i> o bem-estar que resulta da casa e de tudo o que está à volta dela</p></div>
+      <div data-step="6"><p class="m3-ask">No DR2 vamos sair de casa: o que há (e o que falta) no vosso bairro?</p></div>
     </div>
+    <ol class="m3-trilho"><li data-step="1"><span>a casa</span></li><li data-step="2"><i>→</i><span>o prédio</span></li><li data-step="3"><i>→</i><span>a rua</span></li><li data-step="4"><i>→</i><span>o bairro</span></li></ol>
   </div>
+  <div class="b3d-palco" role="img" aria-label="Bairro 3D: a casa da D. Rosa, um prédio em corte, a rua e os equipamentos"></div>
 </div>
 <div class="b3d-fallback"><svg viewBox="0 0 420 380" aria-label="Círculos concêntricos: a casa, o prédio, a rua, o bairro">
     <g data-step="4"><circle cx="210" cy="190" r="180" fill="#F6F3EC" stroke="#C9D1D8"/><text x="210" y="36" text-anchor="middle" class="t" style="font-weight:700">o bairro</text></g>
@@ -881,18 +884,18 @@
 <p class="kicker">Atualidade · os números oficiais mais recentes</p>
 <h2>Uma casa boa… a que preço?</h2>
 <div class="b3d">
-  <div class="b3d-palco" role="img" aria-label="Tabuleiro 3D: o bairro da D. Rosa, com gráficos de barras dos preços das casas e das rendas">
-    <div class="b3d-lado pilha largo">
-      <svg class="b3d-grafico vazio" role="img" aria-label="Gráfico de barras"></svg>
-      <div class="card peach">As casas do bairro da D. Rosa custam <b>à volta de 200 mil €</b>. É muito ou pouco?</div>
-      <div class="card" data-step="1"><b>Casas vendidas</b>: em Portugal, metade das casas vendidas custou menos de <b>2 445 € por m²</b> e metade custou mais. Em Lisboa, mais do dobro.</div>
-      <div class="card" data-step="2"><b>Anúncios</b>: o preço pedido nos anúncios é mais alto do que o preço a que as casas se vendem.</div>
-      <div class="card blue" data-step="3">O T2 da D. Rosa tem 80 m²: 80 × 2 445 ≈ <b>196 000 €</b>. São <b>17 anos</b> de salário mínimo, sem gastar nada.</div>
-      <div class="card" data-step="4">Arrendar um T2 igual custa <b>814 € por mês</b> (Lisboa: 1 375 €). O salário mínimo líquido é <b>819 €</b>.</div>
-      <p class="ask" data-step="5">Quanto do salário mínimo líquido sobra depois de pagar essa renda?</p>
+  <div class="b3d-col">
+    <div class="m3-msg">
+      <div><p>As casas do bairro da D. Rosa custam <b>à volta de 200 mil euros</b>. É muito ou pouco?</p></div>
+      <div data-step="1"><p><b>Casas vendidas</b>: metade custou menos de <b>2 445 euros por metro quadrado</b>; metade custou mais.</p><p class="m3-sm">Em Lisboa, mais do dobro.</p></div>
+      <div data-step="2"><p><b>Anúncios</b>: o preço pedido é mais alto do que o preço a que as casas se vendem.</p></div>
+      <div data-step="3"><p>A casa da D. Rosa tem dois quartos e 80 metros quadrados. São <b>17 anos</b> de salário mínimo, sem gastar nada.</p><p class="m3-sm">80 × 2 445 ≈ 196 000 euros</p></div>
+      <div data-step="4"><p>Arrendar uma casa igual custa <b>814 euros por mês</b>.</p><p class="m3-sm">O salário mínimo líquido é 819 euros.</p></div>
+      <div data-step="5"><p class="m3-ask">Quanto do salário mínimo líquido sobra depois de pagar essa renda?</p></div>
     </div>
+    <svg class="b3d-grafico vazio" role="img" aria-label="Gráfico de barras"></svg><div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
   </div>
-  <div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
+  <div class="b3d-palco" role="img" aria-label="Bairro 3D da D. Rosa, com o preço de cada casa"></div>
 </div>
 <p class="source b3d-fonte">INE, Estatísticas de Preços da Habitação ao Nível Local, 2.º trimestre de 2026 (23 de outubro de 2026); INE, Estatísticas de Rendas da Habitação ao Nível Local, 2.º trimestre de 2026 (29 de setembro de 2026); idealista, índice de preços (preço pedido nos anúncios): Portugal, outubro de 2026; Lisboa, setembro de 2026; Decreto-Lei n.º 139/2025 (salário mínimo de 920 €; líquido 818,80 €).</p>
 <div class="b3d-fallback"><div class="grid g3">
@@ -908,16 +911,18 @@
 <p class="kicker">Geografia · o preço de uma casa</p>
 <h2>Quem decide o preço de uma casa?</h2>
 <div class="b3d">
-  <div class="b3d-palco" role="img" aria-label="Tabuleiro 3D: o bairro da D. Rosa com o preço de cada casa">
-    <div class="b3d-lado">
-      <div class="card peach" data-step="1"><p class="label">1 · A casa</p><h3>O que ela é</h3><p class="sm">área e tipologia · estado de conservação · certificado energético · andar, elevador, varanda</p></div>
-      <div class="card blue" data-step="2"><p class="label" style="color:var(--blue)">2 · O sítio</p><h3>Onde ela está</h3><p class="sm">acessibilidade (transportes, estradas) · serviços perto · vizinhança · vista, sol, ruído</p></div>
-      <div class="card" data-step="3"><p class="label">3 · O mercado</p><h3>Quem a quer</h3><p class="sm">quantas pessoas procuram casa · quantas casas há à venda · juros do crédito · turismo e investimento</p></div>
-      <div class="ddef mini" data-step="4"><span class="term">Preço de mercado</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">o valor em que comprador e vendedor se encontram</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">muda quando muda a procura ou a oferta</span></span></div></div>
-      <p class="ask" data-step="5">A mesma casa, igualzinha, custa o mesmo em Lisboa e em Bragança? Porquê?</p>
+  <div class="b3d-col">
+    <div class="m3-msg">
+      <div><p>Cada casa tem um preço. <b>Quem o decide?</b></p></div>
+      <div data-step="1"><p><b>A casa</b>: o que ela é.</p><p class="m3-sm">Área e número de quartos, estado de conservação, certificado energético, andar, elevador, varanda.</p></div>
+      <div data-step="2"><p><b>O sítio</b>: onde ela está.</p><p class="m3-sm">Transportes e estradas, serviços perto, vizinhança, vista, sol, ruído.</p></div>
+      <div data-step="3"><p><b>O mercado</b>: quem a quer.</p><p class="m3-sm">Quantas pessoas procuram casa, quantas casas há à venda, juros do crédito, turismo e investimento.</p></div>
+      <div data-step="4"><p class="m3-def"><b>Preço de mercado</b> <i>=</i> o valor em que comprador e vendedor se encontram; muda quando muda a procura ou a oferta</p></div>
+      <div data-step="5"><p class="m3-ask">A mesma casa, igualzinha, custa o mesmo em Lisboa e em Bragança? Porquê?</p></div>
     </div>
+    <ol class="m3-trilho"><li data-step="1"><span>a casa</span></li><li data-step="2"><i>+</i><span>o sítio</span></li><li data-step="3"><i>+</i><span>o mercado</span></li><li data-step="4"><i>→</i><span>o preço</span></li></ol><div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
   </div>
-  <div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
+  <div class="b3d-palco" role="img" aria-label="Bairro 3D da D. Rosa, com o preço de cada casa"></div>
 </div>
 <div class="b3d-fallback"></div>
 </section>
@@ -925,32 +930,58 @@
 <p class="kicker">Economia · a lei da procura e da oferta · 1 de 4</p>
 <h2>A procura: quantos querem comprar?</h2>
 <div class="quadro">
+  <div class="quadro-msg">
+    <p>Quantas pessoas querem comprar esta casa? <b>Depende do preço.</b></p>
+    <p data-step="1">De baixo para cima, <b>o preço</b>. Da esquerda para a direita, <b>quantas casas</b>.</p>
+    <p data-step="2">Se cada casa custar <b>225 mil euros</b>, só 2 pessoas querem comprar.</p>
+    <p data-step="3">A <b>200 mil euros</b>, já são 4.</p>
+    <p data-step="4">A <b>175 mil euros</b>, são 6.</p>
+    <p data-step="5">Quanto mais cara é a casa, <b>menos pessoas</b> a querem comprar.</p>
+    <div class="quadro-def" data-step="6"><span class="qd-term">Procura</span><span class="qd-eq">=</span><span class="qd-part">quantas pessoas querem comprar</span><span class="qd-op">→</span><span class="qd-part">e podem pagar, a cada preço</span></div>
+  </div>
   <div class="mn-wg" data-widget="curvas" data-modo="procura"></div>
-  <div class="quadro-def" data-step="6"><span class="qd-term">Procura</span><span class="qd-eq">=</span><span class="qd-part">quantas pessoas querem comprar</span><span class="qd-op">→</span><span class="qd-part">e podem pagar, a cada preço</span></div>
 </div>
 </section>
 <section class="slide manim-slide" id="a3-ofertad" data-dr="1,4" data-lesson="Aula 3 · O que faz uma casa boa?" data-title="A oferta">
 <p class="kicker">Economia · a lei da procura e da oferta · 2 de 4</p>
 <h2>A oferta: quantas casas há à venda?</h2>
 <div class="quadro">
+  <div class="quadro-msg">
+    <p>E do outro lado: quantas pessoas querem <b>vender</b>?</p>
+    <p data-step="1">É o mesmo gráfico. A tracejado, a procura.</p>
+    <p data-step="2">A <b>175 mil euros</b>, só 2 donos querem vender.</p>
+    <p data-step="3">A <b>200 mil euros</b>, já são 4.</p>
+    <p data-step="4">A <b>225 mil euros</b>, são 6.</p>
+    <p data-step="5">Quanto mais cara é a casa, <b>mais donos</b> a querem vender.</p>
+    <div class="quadro-def" data-step="6"><span class="qd-term">Oferta</span><span class="qd-eq">=</span><span class="qd-part">quantas casas há</span><span class="qd-op">→</span><span class="qd-part">à venda ou para arrendar, a cada preço</span></div>
+  </div>
   <div class="mn-wg" data-widget="curvas" data-modo="oferta"></div>
-  <div class="quadro-def" data-step="6"><span class="qd-term">Oferta</span><span class="qd-eq">=</span><span class="qd-part">quantas casas há</span><span class="qd-op">→</span><span class="qd-part">à venda ou para arrendar, a cada preço</span></div>
 </div>
 </section>
 <section class="slide manim-slide" id="a3-equilibrio" data-dr="1,4" data-lesson="Aula 3 · O que faz uma casa boa?" data-title="O equilíbrio">
 <p class="kicker">Economia · a lei da procura e da oferta · 3 de 4</p>
 <h2>O equilíbrio: onde se encontram?</h2>
 <div class="quadro">
+  <div class="quadro-msg">
+    <p>Quem compra quer pagar pouco. Quem vende quer receber muito. <b>Onde se encontram?</b></p>
+    <p data-step="1">As duas linhas <b>cruzam-se</b>.</p>
+    <p data-step="2">Caro de mais: <b>sobram casas</b>, e quem vende baixa o preço.</p>
+    <p data-step="3">Barato de mais: <b>faltam casas</b>, e quem compra oferece mais.</p>
+    <p data-step="4">Só a <b>200 mil euros</b> não sobra nem falta nenhuma casa.</p>
+    <div class="quadro-def" data-step="5"><span class="qd-term">Equilíbrio</span><span class="qd-eq">=</span><span class="qd-part">o preço em que</span><span class="qd-op">→</span><span class="qd-part">há tantos compradores como casas à venda</span></div>
+  </div>
   <div class="mn-wg" data-widget="curvas" data-modo="equilibrio"></div>
-  <div class="quadro-def" data-step="5"><span class="qd-term">Equilíbrio</span><span class="qd-eq">=</span><span class="qd-part">o preço em que</span><span class="qd-op">→</span><span class="qd-part">há tantos compradores como casas à venda</span></div>
 </div>
 </section>
 <section class="slide manim-slide" id="a3-curvas" data-dr="1,4" data-lesson="Aula 3 · O que faz uma casa boa?" data-title="Experimenta: procura e oferta">
 <p class="kicker">Economia · a lei da procura e da oferta · 4 de 4</p>
 <h2>Experimenta: o que faz mudar o preço?</h2>
 <div class="quadro">
+  <div class="quadro-msg">
+    <p>Mexam numa barra de cada vez: <b>o que faz subir o preço?</b></p>
+    <div class="quadro-def" data-step="1"><span class="qd-ask">E se chegarem mais compradores e não se construir nada?</span></div>
+  </div>
   <div class="mn-wg" data-widget="curvas" data-modo="explorar"></div>
-  <div class="quadro-def" data-step="1"><span class="qd-ask">E se chegarem mais compradores e não se construir nada?</span></div>
 </div>
 </section>
 <section class="slide b3d-slide" id="a3-oferta" data-dr="1,4" data-lesson="Aula 3 · O que faz uma casa boa?" data-title="Oferta e procura no bairro">
@@ -958,17 +989,17 @@
 <p class="kicker">Simulação · oferta e procura no bairro</p>
 <h2>O que faz subir (e descer) o preço?</h2>
 <div class="b3d">
-  <div class="b3d-palco" role="img" aria-label="Tabuleiro 3D: compradores e casas à venda no bairro da D. Rosa">
-    <div class="b3d-lado pilha">
-      <div class="card peach"><b>Início</b>: 4 compradores para 4 casas à venda. É o equilíbrio do gráfico: 200 mil €.</div>
-      <div class="card" data-step="1"><b>Procura ↑</b>: chegam mais 8 compradores (imigração, turismo, investimento). 12 para 4 casas: os preços sobem.</div>
-      <div class="card blue" data-step="2"><b>Oferta ↑</b>: um prédio novo põe 8 casas à venda. 12 casas para 12 compradores: o preço volta aos 200 mil €.</div>
-      <div class="card" data-step="3"><b>Juros ↑</b>: o crédito fica caro e 4 compradores desistem. Sobram casas: o preço desce.</div>
-      <p class="ask" data-step="4">Que duas coisas, juntas, fazem o preço disparar? E o que o faz descer?</p>
-    <svg class="b3d-mini" viewBox="0 0 236 142" role="img" aria-label="Gráfico da procura e da oferta, com o ponto de equilíbrio"></svg>
+  <div class="b3d-col">
+    <div class="m3-msg">
+      <div><p><b>4 compradores para 4 casas</b> à venda. É o equilíbrio do gráfico: 200 mil euros.</p></div>
+      <div data-step="1"><p><b>A procura sobe</b>: chegam mais 8 compradores. São 12 para 4 casas, e os preços sobem.</p><p class="m3-sm">Por exemplo: imigração, turismo, investimento.</p></div>
+      <div data-step="2"><p><b>A oferta sobe</b>: um prédio novo põe 8 casas à venda. O preço volta aos 200 mil euros.</p></div>
+      <div data-step="3"><p><b>Os juros sobem</b>: o crédito fica caro e 4 compradores desistem. O preço desce.</p></div>
+      <div data-step="4"><p class="m3-ask">Que duas coisas, juntas, fazem o preço disparar? E o que o faz descer?</p></div>
     </div>
+    <svg class="b3d-mini" viewBox="0 0 236 142" role="img" aria-label="Gráfico da procura e da oferta, com o ponto de equilíbrio"></svg><div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
   </div>
-  <div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
+  <div class="b3d-palco" role="img" aria-label="Bairro 3D da D. Rosa: compradores e casas à venda"></div>
 </div>
 <div class="b3d-fallback"><div class="wg" data-widget="oferta"></div></div>
 </section>
@@ -977,14 +1008,16 @@
 <p class="kicker">Simulação · o contágio dos preços</p>
 <h2>Porque é que a casa do vizinho também ficou mais cara?</h2>
 <div class="b3d">
-  <div class="b3d-palco" role="img" aria-label="Tabuleiro 3D: o bairro da D. Rosa; clicar numa casa vende-a mais cara">
-    <div class="b3d-lado pilha">
-      <div class="ddef mini" data-step="1"><span class="term">Avaliação por comparação</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">o banco e a imobiliária olham para</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">as casas parecidas vendidas ali perto</span></span><span class="pi" style="--i:2"><span class="op">→</span><span class="part">e usam esse preço como referência</span></span></div></div>
-      <div class="card blue" data-step="2">Cada dono pede, pelo menos, o que o vizinho conseguiu. A subida passa de casa em casa, <b>sem obras nenhumas</b>.</div>
-      <p class="ask" data-step="3">A D. Rosa não fez obras e a casa dela «vale» mais. Ficou mais rica? E o Tiago, o filho dela, que procura casa no bairro?</p>
+  <div class="b3d-col">
+    <div class="m3-msg">
+      <div><p>Uma casa do bairro vende-se <b>muito mais cara</b>. O que acontece às outras?</p></div>
+      <div data-step="1"><p class="m3-def"><b>Avaliação por comparação</b> <i>=</i> o banco e a imobiliária olham para as casas parecidas vendidas ali perto e usam esse preço como referência</p></div>
+      <div data-step="2"><p>Cada dono pede, pelo menos, o que o vizinho conseguiu. A subida passa de casa em casa, <b>sem obras nenhumas</b>.</p></div>
+      <div data-step="3"><p class="m3-ask">A D. Rosa não fez obras e a casa dela «vale» mais. Ficou mais rica? E o Tiago, o filho dela, que procura casa no bairro?</p></div>
     </div>
+    <div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
   </div>
-  <div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
+  <div class="b3d-palco" role="img" aria-label="Bairro 3D da D. Rosa: clicar numa casa vende-a mais cara"></div>
 </div>
 <div class="b3d-fallback"><div class="wg" data-widget="contagio"></div></div>
 </section>
@@ -1029,7 +1062,7 @@
   <div class="card blue" data-step="1"><p class="label" style="color:var(--blue)">2006 a 2012</p><p style="margin:0">Os preços caem <b>cerca de um terço</b>. Em setembro de 2008, vão à falência bancos que pareciam indestrutíveis.</p></div>
 </div>
 <div class="c08-mapa" data-step="2"><span>Ação</span><i>→</i><span>Longo ou curto</span><i>→</i><span>Obrigação</span><i>→</i><span>Hipotecas em pacote</span><i>→</i><span>Fatias</span><i>→</i><span>CDO</span><i>→</i><span>Apostas</span><i>→</i><span>A bolha</span></div>
-<div class="card dark" data-step="3"><p class="label">O filme</p><p style="margin:0;font-size:22px"><b style="color:#fff">A Queda de Wall Street</b> (<i>The Big Short</i>, de Adam McKay, 2015) conta a história de quem percebeu a tempo e apostou que tudo ia cair.</p>
+<div class="card dark" data-step="3"><p class="label">O filme</p><p style="margin:0;font-size:22px"><b>A Queda de Wall Street</b> (<i>The Big Short</i>, de Adam McKay, 2015) conta a história de quem percebeu a tempo e apostou que tudo ia cair.</p>
 <div class="c08-filme"><a class="btn orange" href="https://www.youtube.com/watch?v=xbiDrzTd8fE" target="_blank" rel="noopener">Ver o excerto 1</a><a class="btn orange" href="https://www.youtube.com/watch?v=A25EUhZGBws&t=1s" target="_blank" rel="noopener">Ver o excerto 2</a></div></div>
 <p class="ask" data-step="4">Como é que alguém ganha dinheiro quando tudo perde valor?</p>
 <p class="source">Preços das casas: índice S&P/Case-Shiller nacional (S&P Indices, comunicado de 28 de fevereiro de 2012).</p>
@@ -1216,20 +1249,20 @@
 <p class="kicker">Um critério esquecido · conforto térmico</p>
 <h2>Porque é que tantas casas são frias no inverno e quentes no verão?</h2>
 <div class="b3d">
-  <div class="b3d-palco" role="img" aria-label="Tabuleiro 3D: a casa da D. Rosa em corte, no inverno e no verão, com medidas para a melhorar">
-    <div class="b3d-lado pilha">
-      <svg class="b3d-grafico vazio" role="img" aria-label="Gráfico de barras"></svg>
-      <div class="card peach">É inverno na casa da D. Rosa. Olha para o termómetro por baixo: sem aquecimento, como está a casa?</div>
-      <div class="ddef mini" data-step="1"><span class="term">Conforto térmico</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">sentir-se bem com a temperatura da casa</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">sem frio nem calor: entre 18 e 25 °C</span></span></div></div>
-      <div class="ddef mini" data-step="2"><span class="term">Pobreza energética</span><span class="eq">=</span><div class="parts"><span class="pi" style="--i:0"><span class="part">não conseguir ter a energia de que se precisa</span></span><span class="pi" style="--i:1"><span class="op">→</span><span class="part">para aquecer, arrefecer, iluminar, ter água quente</span></span><span class="pi" style="--i:2"><span class="op">→</span><span class="part">por pouco rendimento, energia cara e casas pouco eficientes</span></span></div></div>
-      <div class="card blue" data-step="3"><b>Inverno</b>: liga as medidas nos botões. Por onde foge mais calor? O que muda no termómetro?</div>
-      <div class="card" data-step="4"><b>Verão</b>: agora o calor entra (as bolas amarelas são o sol). Que medidas ajudam a manter a casa fresca?</div>
-      <p class="ask" data-step="5">Que medida escolhias primeiro para a tua casa? Responde no telemóvel.</p>
+  <div class="b3d-col">
+    <div class="m3-msg">
+      <div><p>É inverno na casa da D. Rosa. <b>Sem aquecimento, como está a casa?</b></p></div>
+      <div data-step="1"><p class="m3-def"><b>Conforto térmico</b> <i>=</i> sentir-se bem com a temperatura da casa: entre 18 e 25 graus</p></div>
+      <div data-step="2"><p class="m3-def"><b>Pobreza energética</b> <i>=</i> não conseguir ter a energia de que se precisa, por pouco rendimento, energia cara e casas pouco eficientes</p></div>
+      <div data-step="3"><p><b>Inverno</b>: liguem as medidas nos botões. Por onde foge mais calor?</p></div>
+      <div data-step="4"><p><b>Verão</b>: agora o calor entra. Que medidas mantêm a casa fresca?</p><p class="m3-sm">As bolas amarelas são o sol.</p></div>
+      <div data-step="5"><p class="m3-ask">Que medida escolhias primeiro para a tua casa? Responde no telemóvel.</p></div>
     </div>
+    <svg class="b3d-grafico vazio" role="img" aria-label="Gráfico de barras"></svg><div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
   </div>
-  <div class="b3d-barra"><div class="wg-read b3d-read"></div><div class="wg-btns b3d-btns"></div></div>
+  <div class="b3d-palco" role="img" aria-label="Cena 3D: a casa da D. Rosa em corte, no inverno e no verão, com medidas para a melhorar"></div>
 </div>
-<p class="source b3d-fonte">OMS (pelo menos 18 °C no inverno); Diretiva (UE) 2023/1791 (pobreza energética, simplificada); INE, ICOR 2025; Eurostat 2024; ADENE (telhado: cerca de 30% das perdas de calor). Temperaturas e percentagens do tabuleiro: ilustrativas.</p>
+<p class="source b3d-fonte">OMS (pelo menos 18 °C no inverno); Diretiva (UE) 2023/1791 (pobreza energética, simplificada); INE, ICOR 2025; Eurostat 2024; ADENE (telhado: cerca de 30% das perdas de calor). Temperaturas e percentagens da cena: ilustrativas.</p>
 <div class="b3d-fallback"><div class="split" style="align-items:center">
   <div>
     <svg viewBox="0 0 440 210" aria-label="Barras: Portugal 15,7% e União Europeia 9,2% da população sem capacidade para manter a casa aquecida">
@@ -1251,13 +1284,16 @@
 <section class="slide manim-slide" id="a3-clima" data-dr="1,4" data-lesson="Aula 3 · O que faz uma casa boa?" data-title="O clima está a mudar">
 <p class="kicker">Ambiente · alterações climáticas · dados do IPMA e do INE</p>
 <h2>O clima está a mudar: e as nossas casas?</h2>
-<div class="quadro pilha">
+<div class="quadro">
+  <div class="quadro-msg">
+    <p>A casa foi feita para o clima de ontem. <b>E o de hoje?</b></p>
+    <div class="quadro-def" data-step="1"><span class="qd-term">Alterações climáticas</span><span class="qd-eq">=</span><span class="qd-part">mudança do clima ao longo de décadas</span><span class="qd-op">→</span><span class="qd-part">sobretudo pelos gases com efeito de estufa das atividades humanas</span></div>
+    <div class="quadro-def" data-step="2"><span class="qd-term">Onda de calor</span><span class="qd-eq">=</span><span class="qd-part">pelo menos 6 dias seguidos</span><span class="qd-op">→</span><span class="qd-part">com máximas 5 °C acima do normal (IPMA)</span></div>
+    <div class="quadro-def" data-step="3"><span class="qd-ask">Já não é um verão estranho: é uma tendência.</span></div>
+    <div class="quadro-def" data-step="4"><span class="qd-ask">Uma casa mal isolada sofre nas duas pontas: no frio que ainda há e no calor que vai haver mais.</span></div>
+    <div class="quadro-def" data-step="5"><span class="qd-ask">Como deve ser uma casa preparada para este clima?</span></div>
+  </div>
   <div class="mn-wg" data-widget="clima"></div>
-  <div class="quadro-def" data-step="1"><span class="qd-term">Alterações climáticas</span><span class="qd-eq">=</span><span class="qd-part">mudança do clima ao longo de décadas</span><span class="qd-op">→</span><span class="qd-part">sobretudo pelos gases com efeito de estufa das atividades humanas</span></div>
-  <div class="quadro-def" data-step="2"><span class="qd-term">Onda de calor</span><span class="qd-eq">=</span><span class="qd-part">pelo menos 6 dias seguidos</span><span class="qd-op">→</span><span class="qd-part">com máximas 5 °C acima do normal (IPMA)</span></div>
-  <div class="quadro-def" data-step="3"><span class="qd-ask">Já não é um verão estranho: é uma tendência.</span></div>
-  <div class="quadro-def" data-step="4"><span class="qd-ask">Uma casa mal isolada sofre nas duas pontas: no frio que ainda há e no calor que vai haver mais.</span></div>
-  <div class="quadro-def" data-step="5"><span class="qd-ask">Como deve ser uma casa preparada para este clima?</span></div>
 </div>
 <p class="source">INE, Estatísticas do Ambiente 2024 (médias por década 2005–2014 e 2015–2024); IPMA, boletins climatológicos anuais 2022 a 2025 e comunicado de julho de 2026; IPCC, 6.º relatório de avaliação, grupo de trabalho I (2021).</p>
 </section>
@@ -1485,10 +1521,21 @@
 <p class="sub">A casa · o bairro e o trabalho · as instituições · o mundo · onze cenas em 3D e um jogo</p>
 </section>
 
-<section class="slide m3-slide" id="u-a5-materiais" data-dr="1,2" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Quatro materiais, quatro regiões">
+<section class="slide m3-slide" data-lugar="lado" id="u-a5-materiais" data-dr="1,2" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Quatro materiais, quatro regiões">
 <p class="kicker">1 · A casa · Arquitetura tradicional</p>
 <h2>Quatro materiais, quatro regiões</h2>
-<div class="m3-palco" data-cena="materiais" role="img" aria-label="Mapa esquemático de Portugal em 3D com quatro casas tradicionais: granito, xisto, terra e madeira"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i><i class="m3-marca" data-step="5" hidden></i><i class="m3-marca" data-step="6" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>Cada região construía <b>com o que tinha perto</b>.</p></div>
+    <div data-step="1"><p><b>Granito</b>, no Norte e nas Beiras interiores: pedra dura, paredes grossas.</p><p class="m3-sm">Em baixo, a «loja», para os animais e as alfaias. Em cima, a habitação.</p></div>
+    <div data-step="2"><p><b>Xisto</b>, nas serras do Centro: pedra escura que se parte em lâminas.</p><p class="m3-sm">Também serve para o telhado (a lousa). É assim em aldeias como o Piódão.</p></div>
+    <div data-step="3"><p><b>Terra</b>, no Alentejo, no Algarve, no Ribatejo e na região de Aveiro.</p><p class="m3-sm"><b>Taipa</b>: terra apertada entre tábuas. <b>Adobe</b>: tijolos de barro secos ao sol. As paredes eram caiadas de branco.</p></div>
+    <div data-step="4"><p><b>Madeira</b>, no litoral: casas leves, de tábuas às riscas ou sobre estacas, por causa das cheias.</p><p class="m3-sm">Os palheiros da Costa Nova e de Mira; as casas avieiras do Tejo.</p></div>
+    <div data-step="5"><p class="m3-def"><b>Arquitetura tradicional</b> <i>=</i> a forma de construir de uma região, com os materiais que havia perto, adaptada ao clima e ao modo de vida, e passada de geração em geração</p></div>
+    <div data-step="6"><p class="m3-ask">A casa dos teus avós é de qual destas quatro? Ou de nenhuma?</p></div>
+  </div>
+  <div class="m3-palco" data-cena="materiais" role="img" aria-label="Mapa esquemático de Portugal em 3D com quatro casas tradicionais: granito, xisto, terra e madeira"></div>
+</div>
 <p class="source m3-fonte">Esquema: o mapa e a posição das casas são aproximados.</p>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
@@ -1498,10 +1545,19 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a7-diferenca" data-dr="1,3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Reclamação ou requerimento?">
+<section class="slide m3-slide" data-lugar="topo" id="u-a7-diferenca" data-dr="1,3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Reclamação ou requerimento?">
 <p class="kicker">1 · A casa · Conceito · dois documentos formais</p>
 <h2>Reclamação ou requerimento?</h2>
-<div class="m3-palco" data-cena="reclamar" role="img" aria-label="Cena 3D: da casa da Ana sai uma reclamação para a empresa da obra e um requerimento para a câmara municipal"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>Acabaram as obras em casa da Ana. <b>E começaram os problemas.</b></p></div>
+    <div data-step="1"><p>Entra água pela parede. Algo correu mal e a Ana <b>queixa-se à empresa</b>: é uma <b>reclamação</b>.</p><p class="m3-sm">Expõe o problema e pede uma solução. Onde: Livro de Reclamações (em papel ou eletrónico), email ou carta registada.</p></div>
+    <div data-step="2"><p>Agora precisa de pôr um andaime na rua. <b>Pede uma licença à câmara</b>: é um <b>requerimento</b>.</p><p class="m3-sm">Pede algo a que pode ter direito, quase sempre a uma entidade pública. Fecha com a fórmula «Pede deferimento».</p></div>
+    <div data-step="3"><p>As duas cartas têm <b>as mesmas quatro peças</b>. Os factos dizem o quê, quando e onde.</p></div>
+  </div>
+  <div class="m3-palco" data-cena="reclamar" role="img" aria-label="Cena 3D: da casa da Ana sai uma reclamação para a empresa da obra e um requerimento para a câmara municipal"></div>
+</div>
+<ol class="m3-trilho"><li data-step="1"><span>Algo correu mal</span></li><li data-step="1"><i>→</i><span>reclamação</span></li><li data-step="2"><span>Preciso de uma autorização</span></li><li data-step="2"><i>→</i><span>requerimento</span></li></ol>
 <p class="source m3-fonte">Livro de Reclamações eletrónico: livroreclamacoes.pt (Decreto-Lei n.º 74/2017).</p>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
@@ -1514,10 +1570,26 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a9-quinze" data-dr="1,2" data-lesson="Aula 5 · Do bairro ao mundo" data-title="A cidade dos 15 minutos">
+<section class="slide" id="u-a7-decidir" data-dr="1,3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Qual das duas escrevo?">
+<p class="kicker">1 · A casa · Esquema · como decidir</p>
+<h2>Qual das duas cartas escrevo?</h2>
+<div class="quadro-msg"><p>Uma pergunta chega para decidir. <b>Digam primeiro; depois, a resposta.</b></p></div>
+<div class="decidir-rola"><svg class="decidir" viewBox="0 0 1200 520" role="img" aria-label="Esquema: se algo correu mal, escrevo uma reclamação; se preciso de uma autorização, escrevo um requerimento; quatro casos distribuídos pelas duas colunas"><g><path class="losango" d="M600 14 L770 92 L600 170 L430 92 Z"/><text class="d-perg" text-anchor="middle"><tspan x="600" y="78">O que me leva</tspan><tspan x="600" y="106">a escrever?</tspan></text></g><g data-step="1"><path class="seta" d="M430 92 H372"/><path class="ponta" d="M356 92 l18 -9 v18 z"/><rect class="cx rec" x="30" y="22" width="322" height="140" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="191" y="58">Algo correu mal.</tspan></text><text class="d-nome" text-anchor="middle"><tspan x="191" y="96">Reclamação</tspan></text><text class="d-sm" text-anchor="middle"><tspan x="191" y="134">queixo-me e peço uma solução</tspan></text></g><g data-step="2"><path class="seta" d="M770 92 H828"/><path class="ponta" d="M844 92 l-18 -9 v18 z"/><rect class="cx req" x="848" y="22" width="322" height="140" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="1009" y="58">Preciso de uma autorização.</tspan></text><text class="d-nome" text-anchor="middle"><tspan x="1009" y="96">Requerimento</tspan></text><text class="d-sm" text-anchor="middle"><tspan x="1009" y="134">peço algo a que posso ter direito</tspan></text></g><g><g class="caso" data-step="3"><rect class="cx" x="420" y="262" width="360" height="118" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="600" y="308">A obra acabou dois meses</tspan><tspan x="600" y="334">depois do prazo combinado.</tspan></text><text class="d-ask" text-anchor="middle"><tspan x="600" y="416">Reclamação ou requerimento?</tspan></text></g><g class="caso" data-step="4"></g><g class="caso" data-step="5"><rect class="cx" x="420" y="262" width="360" height="118" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="600" y="308">Quero uma vistoria da câmara</tspan><tspan x="600" y="334">à casa com humidade.</tspan></text><text class="d-ask" text-anchor="middle"><tspan x="600" y="416">Reclamação ou requerimento?</tspan></text></g><g class="caso" data-step="6"></g><g class="caso" data-step="7"><rect class="cx" x="420" y="262" width="360" height="118" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="600" y="308">A loja não aceita trocar</tspan><tspan x="600" y="334">um aquecedor avariado.</tspan></text><text class="d-ask" text-anchor="middle"><tspan x="600" y="416">Reclamação ou requerimento?</tspan></text></g><g class="caso" data-step="8"></g><g class="caso" data-step="9"><rect class="cx" x="420" y="262" width="360" height="118" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="600" y="308">Preciso de ocupar o passeio</tspan><tspan x="600" y="334">com um contentor de obra.</tspan></text><text class="d-ask" text-anchor="middle"><tspan x="600" y="416">Reclamação ou requerimento?</tspan></text></g><g class="caso" data-step="10"></g><g class="caso" data-step="11"></g></g><g data-step="4"><path class="fio" d="M191 162 V238"/><rect class="cx rec" x="30" y="238" width="322" height="96" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="191" y="272">A obra acabou dois meses</tspan><tspan x="191" y="300">depois do prazo combinado.</tspan></text></g><g data-step="6"><path class="fio" d="M1009 162 V238"/><rect class="cx req" x="848" y="238" width="322" height="96" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="1009" y="272">Quero uma vistoria da câmara</tspan><tspan x="1009" y="300">à casa com humidade.</tspan></text></g><g data-step="8"><path class="fio" d="M191 346 V366"/><rect class="cx rec" x="30" y="366" width="322" height="96" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="191" y="400">A loja não aceita trocar</tspan><tspan x="191" y="428">um aquecedor avariado.</tspan></text></g><g data-step="10"><path class="fio" d="M1009 346 V366"/><rect class="cx req" x="848" y="366" width="322" height="96" rx="12"/><text class="d-tx" text-anchor="middle"><tspan x="1009" y="400">Preciso de ocupar o passeio</tspan><tspan x="1009" y="428">com um contentor de obra.</tspan></text></g><g data-step="11"><rect class="cx nav" x="400" y="262" width="400" height="150" rx="12"/><text class="d-fim" text-anchor="middle"><tspan x="600" y="303">A pergunta que decide:</tspan><tspan x="600" y="337">queixo-me do que aconteceu</tspan><tspan x="600" y="371">ou peço o que ainda não tenho?</tspan></text></g></svg></div>
+</section>
+
+<section class="slide m3-slide" data-lugar="lado" id="u-a9-quinze" data-dr="1,2" data-lesson="Aula 5 · Do bairro ao mundo" data-title="A cidade dos 15 minutos">
 <p class="kicker">2 · O bairro e o trabalho · Simulação · a cidade dos 15 minutos</p>
 <h2>Até onde chegas em 15 minutos?</h2>
-<div class="m3-palco" data-cena="quinze" role="img" aria-label="Bairro 3D: um círculo cresce a partir da casa da Ana e mostra o que fica a 15 minutos a pé e de bicicleta"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>A Ana sai de casa. <b>Onde chega em 15 minutos?</b></p></div>
+    <div data-step="1"><p><b>A pé</b>, chega a 1,25 quilómetros: <b>6 dos 14 lugares</b>.</p><p class="m3-sm">A 5 quilómetros por hora.</p></div>
+    <div data-step="2"><p><b>De bicicleta</b>, chega a 3,75 quilómetros: <b>12 dos 14 lugares</b>.</p><p class="m3-sm">A 15 quilómetros por hora. O hospital e a universidade ficam fora do círculo.</p></div>
+    <div data-step="3"><p class="m3-def"><b>Cidade dos 15 minutos</b> <i>=</i> trabalho, compras, saúde, escola e lazer a 15 minutos a pé ou de bicicleta</p><p class="m3-sm">Ideia do urbanista Carlos Moreno (2016), adotada em Paris a partir de 2020.</p></div>
+    <div data-step="4"><p class="m3-ask">O teu bairro passa no teste dos 15 minutos? O que teria de mudar?</p></div>
+  </div>
+  <div class="m3-palco" data-cena="quinze" role="img" aria-label="Bairro 3D: um círculo cresce a partir da casa da Ana e mostra o que fica a 15 minutos a pé e de bicicleta"></div>
+</div>
 <p class="source m3-fonte">Bairro inventado. O círculo mede a distância em linha reta; nas ruas, o percurso real é sempre um pouco mais longo.</p>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
@@ -1534,10 +1606,22 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a10-criterios" data-dr="2,3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Urbano ou rural?">
+<section class="slide m3-slide" data-lugar="topo" id="u-a10-criterios" data-dr="2,3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Urbano ou rural?">
 <p class="kicker">2 · O bairro e o trabalho · Geografia A · espaço urbano e espaço rural</p>
 <h2>O que faz de um lugar uma cidade?</h2>
-<div class="m3-palco" data-cena="urbano" role="img" aria-label="Cena 3D: uma aldeia à esquerda e uma cidade à direita, comparadas por quatro critérios"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i><i class="m3-marca" data-step="5" hidden></i><i class="m3-marca" data-step="6" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>Uma aldeia e uma cidade. <b>Que diferenças vês?</b></p></div>
+    <div data-step="1"><p><b>Densidade</b>: quantas pessoas vivem em cada quilómetro quadrado.</p></div>
+    <div data-step="2"><p><b>Atividades</b>: em que se trabalha.</p></div>
+    <div data-step="3"><p><b>Paisagem</b>: o que se vê.</p></div>
+    <div data-step="4"><p><b>Modo de vida</b>: como se vive.</p></div>
+    <div data-step="5"><p>Entre as duas não há uma linha: <b>há uma gradação</b>.</p><p class="m3-sm">O Instituto Nacional de Estatística classifica cada freguesia numa destas três classes.</p></div>
+    <div data-step="6"><p class="m3-ask">A tua terra é urbana, rural ou fica no meio? Porquê?</p></div>
+  </div>
+  <div class="m3-palco" data-cena="urbano" role="img" aria-label="Cena 3D: uma aldeia à esquerda e uma cidade à direita, comparadas por quatro critérios"></div>
+</div>
+<ol class="m3-trilho"><li data-step="1"><span>Densidade</span></li><li data-step="2"><span>Atividades</span></li><li data-step="3"><span>Paisagem</span></li><li data-step="4"><span>Modo de vida</span></li></ol>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
 <div class="grid g4">
@@ -1551,10 +1635,20 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a13-pendular" data-dr="2" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Movimentos pendulares">
+<section class="slide m3-slide" data-lugar="topo" id="u-a13-pendular" data-dr="2" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Movimentos pendulares">
 <p class="kicker">2 · O bairro e o trabalho · Geografia A · movimentos pendulares</p>
 <h2>Todos os dias, para dentro e para fora</h2>
-<div class="m3-palco" data-cena="pendular" role="img" aria-label="Cena 3D: automóveis e um autocarro vão todos os dias dos bairros para o centro e regressam"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i><i class="m3-marca" data-step="5" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p class="m3-def"><b>Movimentos pendulares</b> <i>=</i> as deslocações diárias de casa para o trabalho ou para a escola, e o regresso</p></div>
+    <div data-step="1"><p>De manhã, <b>para dentro</b> do centro.</p></div>
+    <div data-step="2"><p>Ao fim do dia, <b>para fora</b>.</p></div>
+    <div data-step="3"><p><b>34,1%</b> das pessoas trabalhavam num concelho diferente daquele onde moravam.</p></div>
+    <div data-step="4"><p>Quase três em cada quatro iam <b>de automóvel</b>. Uma em cada oito ia a pé.</p></div>
+    <div data-step="5"><p>O autocarro demora <b>mais do dobro</b> do automóvel.</p><p class="m3-sm">Tempo médio da viagem de casa ao trabalho (Censos 2021).</p></div>
+  </div>
+  <div class="m3-palco" data-cena="pendular" role="img" aria-label="Cena 3D: automóveis e um autocarro vão todos os dias dos bairros para o centro e regressam"></div>
+</div>
 <p class="source m3-fonte">INE, «O que nos dizem os Censos 2021 sobre dinâmicas territoriais» (2023). Esquema: o autocarro demora 43,5 / 18,8 vezes o tempo do automóvel.</p>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
@@ -1571,10 +1665,20 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a17-pdm" data-dr="3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="O que é o PDM?">
+<section class="slide m3-slide" data-lugar="lado" id="u-a17-pdm" data-dr="3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="O que é o PDM?">
 <p class="kicker">3 · As instituições · Conceito · Plano Diretor Municipal</p>
 <h2>O PDM: o mapa das regras do concelho</h2>
-<div class="m3-palco" data-cena="pdm" role="img" aria-label="Tabuleiro 3D de um concelho: os usos do solo, as condicionantes, o regulamento e as etapas de aprovação do plano"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p class="m3-def"><b>Plano Diretor Municipal</b> <i>=</i> a estratégia de desenvolvimento do concelho e as regras de uso de todo o seu território</p></div>
+    <div data-step="1"><p>Peça 1: a <b>planta de ordenamento</b>. É o mapa dos usos: o que pode haver em cada zona.</p></div>
+    <div data-step="2"><p>Peça 2: a <b>planta de condicionantes</b>. É o mapa das proibições: onde não se pode construir.</p><p class="m3-sm">Reservas agrícola e ecológica, património, linhas elétricas, estradas.</p></div>
+    <div data-step="3"><p>Peça 3: o <b>regulamento</b>. É o texto: artigos com o que se pode e não se pode fazer em cada zona.</p></div>
+    <div data-step="4"><p>E quem o faz? <b>Quatro etapas</b>, e numa delas podes opinar.</p></div>
+  </div>
+  <div class="m3-palco" data-cena="pdm" role="img" aria-label="Mapa 3D de um concelho: os usos do solo, as condicionantes, o regulamento e as etapas de aprovação do plano"></div>
+</div>
+<ol class="m3-trilho"><li data-step="1"><span>Planta de ordenamento</span></li><li data-step="2"><i>+</i><span>Planta de condicionantes</span></li><li data-step="3"><i>+</i><span>Regulamento</span></li><li data-step="4"><i>→</i><span>Plano aprovado</span></li></ol>
 <p class="source m3-fonte">Concelho inventado. Lei n.º 31/2014, de 30 de maio; Decreto-Lei n.º 80/2015, de 14 de maio (Regime Jurídico dos Instrumentos de Gestão Territorial).</p>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
@@ -1592,10 +1696,22 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a18-piramide" data-dr="3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="A hierarquia das normas">
+<section class="slide m3-slide" data-lugar="lado" id="u-a18-piramide" data-dr="3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="A hierarquia das normas">
 <p class="kicker">3 · As instituições · Língua e instituições · a hierarquia dos documentos legais</p>
 <h2>De onde vêm as regras? A pirâmide das normas</h2>
-<div class="m3-palco" data-cena="piramide" role="img" aria-label="Pirâmide 3D das normas: Constituição, lei e decreto-lei, decreto regulamentar, portaria, despacho"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i><i class="m3-marca" data-step="5" hidden></i><i class="m3-marca" data-step="6" hidden></i><i class="m3-marca" data-step="7" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p class="m3-ask">Quem manda mais: um despacho, uma lei ou a Constituição?</p></div>
+    <div data-step="1"><p>No topo, a <b>Constituição</b>: a lei fundamental.</p><p class="m3-sm">Feita pela Assembleia da República.</p></div>
+    <div data-step="2"><p>Por baixo, a <b>lei</b> e o <b>decreto-lei</b>.</p><p class="m3-sm">A lei é da Assembleia da República; o decreto-lei é do Governo.</p></div>
+    <div data-step="3"><p>Depois, o <b>decreto regulamentar</b>: pormenoriza as leis.</p><p class="m3-sm">Do Governo.</p></div>
+    <div data-step="4"><p>A <b>portaria</b>.</p><p class="m3-sm">De um ou mais ministros, em nome do Governo.</p></div>
+    <div data-step="5"><p>E o <b>despacho</b>: uma decisão concreta.</p><p class="m3-sm">De um membro do Governo ou de um dirigente.</p></div>
+    <div data-step="6"><p>Uma norma de baixo <b>não pode contrariar</b> uma norma de cima. Se contrariar, é ilegal.</p><p class="m3-sm">Se contrariar a Constituição, é inconstitucional.</p></div>
+    <div data-step="7"><p>As câmaras também fazem <b>regulamentos municipais</b>, que têm de respeitar as leis.</p><p class="m3-sm">Por exemplo, sobre o alojamento local.</p></div>
+  </div>
+  <div class="m3-palco" data-cena="piramide" role="img" aria-label="Pirâmide 3D das normas: Constituição, lei e decreto-lei, decreto regulamentar, portaria, despacho"></div>
+</div>
 <p class="source m3-fonte">As leis e os decretos-leis são promulgados pelo Presidente da República antes de serem publicados.</p>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
@@ -1616,10 +1732,22 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a20-estado" data-dr="3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Como fala o Estado connosco?">
+<section class="slide m3-slide" data-lugar="topo" id="u-a20-estado" data-dr="3" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Como fala o Estado connosco?">
 <p class="kicker">3 · As instituições · Instituições · formas de comunicação do Estado com os cidadãos</p>
 <h2>Como fala o Estado connosco?</h2>
-<div class="m3-palco" data-cena="estado" role="img" aria-label="Cena 3D: as formas de o Estado comunicar com os cidadãos, do Diário da República ao balcão"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i><i class="m3-marca" data-step="5" hidden></i><i class="m3-marca" data-step="6" hidden></i><i class="m3-marca" data-step="7" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>O Estado fala connosco <b>de seis maneiras</b>. Três são para todos; três são só contigo.</p></div>
+    <div data-step="1"><p>Fala a todos no <b>Diário da República</b>, onde as leis são publicadas.</p><p class="m3-sm">Só valem depois de lá estarem. É gratuito, na Internet.</p></div>
+    <div data-step="2"><p>Fala a todos no <b>edital</b> e no <b>aviso</b>, para que ninguém diga que não sabia.</p><p class="m3-sm">Na câmara, na junta e nos seus sítios na Internet: obras, cortes de rua, concursos, consultas.</p></div>
+    <div data-step="3"><p>Fala a todos <b>no próprio local</b>: o sinal de trânsito, a placa da obra com o número do alvará.</p></div>
+    <div data-step="4"><p>Fala contigo numa <b>notificação</b>: tem o teu nome e <b>um prazo</b> para responderes.</p><p class="m3-sm">Não é para guardar na gaveta.</p></div>
+    <div data-step="5"><p>E ouve-te numa <b>consulta pública</b>: pergunta antes de decidir.</p><p class="m3-sm">Há portais próprios: ConsultaLEX (leis do Governo) e Participa.pt (ambiente).</p></div>
+    <div data-step="6"><p>Atende-te num <b>balcão</b> ou no <b>portal gov.pt</b>: pedir, pagar, marcar, reclamar.</p><p class="m3-sm">Loja de Cidadão, Espaço Cidadão, junta de freguesia.</p></div>
+    <div data-step="7"><p class="m3-ask">Qual foi a última vez que o Estado falou contigo? Por que meio? Percebeste à primeira?</p></div>
+  </div>
+  <div class="m3-palco" data-cena="estado" role="img" aria-label="Cena 3D: as formas de o Estado comunicar com os cidadãos, do Diário da República ao balcão"></div>
+</div>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
 <div class="split" style="align-items:start;gap:24px">
@@ -1641,10 +1769,20 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a23-conceitos" data-dr="4" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Migrar, emigrar, imigrar">
+<section class="slide m3-slide" data-lugar="topo" id="u-a23-conceitos" data-dr="4" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Migrar, emigrar, imigrar">
 <p class="kicker">4 · O mundo · Conceitos · Cultura</p>
 <h2>Quatro palavras para quem muda de lugar</h2>
-<div class="m3-palco" data-cena="migrar" role="img" aria-label="Cena 3D: dois países e uma fronteira; pessoas que mudam de casa, saem, chegam e fogem"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i><i class="m3-marca" data-step="5" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>A Ana, o Rui e a Amina têm a mala feita. <b>Que nome tem cada viagem?</b></p></div>
+    <div data-step="1"><p class="m3-def"><b>Migração</b> <i>=</i> mudar de residência, de forma duradoura</p></div>
+    <div data-step="2"><p class="m3-def"><b>Emigração</b> <i>=</i> sair do próprio país</p></div>
+    <div data-step="3"><p class="m3-def"><b>Imigração</b> <i>=</i> entrar noutro país, para lá viver</p></div>
+    <div data-step="4"><p class="m3-def"><b>Êxodo rural</b> <i>=</i> a saída em massa do campo para a cidade</p></div>
+    <div data-step="5"><p class="m3-def"><b>Refugiado</b> <i>=</i> quem foge do seu país por perseguição, guerra ou violência e tem direito a proteção internacional</p><p class="m3-sm">Convenção de Genebra, 1951.</p></div>
+  </div>
+  <div class="m3-palco" data-cena="migrar" role="img" aria-label="Cena 3D: dois países e uma fronteira; pessoas que mudam de casa, saem, chegam e fogem"></div>
+</div>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
 <div class="palco"><svg viewBox="0 0 1000 200" aria-label="Uma pessoa sai de um país e entra noutro: para um é emigrante, para o outro imigrante">
@@ -1666,10 +1804,20 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a23-balanca" data-dr="4" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Porque se parte?">
+<section class="slide m3-slide" data-lugar="topo" id="u-a23-balanca" data-dr="4" data-lesson="Aula 5 · Do bairro ao mundo" data-title="Porque se parte?">
 <p class="kicker">4 · O mundo · Simulação · repulsão, atração e obstáculos</p>
 <h2>O que faz uma pessoa partir?</h2>
-<div class="m3-palco" data-cena="partir" role="img" aria-label="Cena 3D: lugar de origem e lugar de destino, com fatores de repulsão, de atração e obstáculos no meio"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>O Rui vive aqui. <b>O que o faria partir?</b></p></div>
+    <div data-step="1"><p><b>Repulsão</b>: o que o empurra para fora do lugar de origem.</p></div>
+    <div data-step="2"><p><b>Atração</b>: o que o puxa para o lugar de destino.</p></div>
+    <div data-step="3"><p><b>Obstáculos</b>: o que fica no caminho.</p></div>
+    <div data-step="4"><p>O Rui parte quando as razões são <b>mais fortes do que os obstáculos</b>.</p></div>
+  </div>
+  <div class="m3-palco" data-cena="partir" role="img" aria-label="Cena 3D: lugar de origem e lugar de destino, com fatores de repulsão, de atração e obstáculos no meio"></div>
+</div>
+<ol class="m3-trilho"><li data-step="1"><span>Repulsão</span></li><li data-step="2"><i>+</i><span>Atração</span></li><li data-step="3"><i>contra</i><span>Obstáculos</span></li><li data-step="4"><i>→</i><span>Parte</span></li></ol>
 <p class="source m3-fonte">Modelo dos fatores de repulsão e de atração, com obstáculos intermédios: Everett Lee (1966). Esquema ilustrativo.</p>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
@@ -1683,10 +1831,20 @@
 </div>
 </section>
 
-<section class="slide m3-slide" id="u-a27-integrar" data-dr="4" data-lesson="Aula 5 · Do bairro ao mundo" data-title="O que é integrar?">
+<section class="slide m3-slide" data-lugar="topo" id="u-a27-integrar" data-dr="4" data-lesson="Aula 5 · Do bairro ao mundo" data-title="O que é integrar?">
 <p class="kicker">4 · O mundo · Sociologia · modelos de integração</p>
 <h2>Integrar é tornar-se igual, ou viver junto?</h2>
-<div class="m3-palco" data-cena="integrar" role="img" aria-label="Cena 3D: três plataformas mostram a assimilação, o multiculturalismo e a interculturalidade"></div><i class="m3-marca" data-step="1" hidden></i><i class="m3-marca" data-step="2" hidden></i><i class="m3-marca" data-step="3" hidden></i><i class="m3-marca" data-step="4" hidden></i><i class="m3-marca" data-step="5" hidden></i>
+<div class="m3-corpo">
+  <div class="m3-msg">
+    <div><p>Uns já cá estavam. Outros chegam. <b>Como vivem juntos?</b></p></div>
+    <div data-step="1"><p><b>Assimilação</b>: quem chega abandona a sua cultura e adota a do país.</p></div>
+    <div data-step="2"><p><b>Multiculturalismo</b>: cada comunidade mantém a sua cultura, lado a lado.</p></div>
+    <div data-step="3"><p><b>Interculturalidade</b>: as culturas convivem, trocam e mudam-se umas às outras.</p></div>
+    <div data-step="4"><p class="m3-def"><b>Integração</b> <i>=</i> um processo de duas vias: quem chega adapta-se, e a sociedade que acolhe também</p></div>
+    <div data-step="5"><p class="m3-ask">O que deve mudar quem chega? E o que deve mudar quem já cá estava?</p></div>
+  </div>
+  <div class="m3-palco" data-cena="integrar" role="img" aria-label="Cena 3D: três grupos de pessoas mostram a assimilação, o multiculturalismo e a interculturalidade"></div>
+</div>
 <!-- without WebGL (no 3D), the original 2D slide shows instead -->
 <div class="m3-fallback">
 <div class="grid g3">
@@ -4543,6 +4701,9 @@ Fantasma a errar em salas de recordações...
 <script src="app.js"></script>
 <script src="widgets.js"></script>
 <script src="assets/vendor/three.min.js"></script>
+<script src="modelos3d.js"></script>
+<script src="modelos-tema.js"></script>
+<script src="estudio3d.js"></script>
 <script src="bairro3d.js"></script>
 <script src="crise2008.js"></script>
 <!-- Aula 5 · Do bairro ao mundo: eleven 3D scenes (needs three.min.js, loaded above) -->

@@ -17,7 +17,7 @@ Treze slides novos no fim do site (ids `e-…`, grupo «Fecho · Onde mora o eu?
 | Slide | O que é | De onde vem |
 | --- | --- | --- |
 | `e-abertura` | A pergunta da aula | novo |
-| `e-onde` | 3D, anatomia real: o crânio com a barra de Gage, o cérebro, os neurónios como pontos de luz | novo (cena `eu`) |
+| `e-onde` | 3D, anatomia real: o crânio com a barra de Gage, o navio de Teseu a trocar de tábuas, o cérebro, os neurónios como pontos de luz | novo (cena `eu`) |
 | `e-neuronio` | 3D: dois neurónios; somar, limiar, tudo ou nada | Psicologia (cena `piramidal`) |
 | `e-jogo-neuronio` | Jogo de turma «Sê um neurónio» | Psicologia |
 | `e-ligar` | 3D: aprender um caminho reforça as ligações (plasticidade) | Psicologia (cena `hebb`) |
@@ -32,7 +32,7 @@ Treze slides novos no fim do site (ids `e-…`, grupo «Fecho · Onde mora o eu?
 
 **Ficheiros novos nesta pasta:** `eu3d.js` (as três cenas 3D novas), `eu.js` (o modelo de linguagem de brincar; as palavras e as probabilidades estão na tabela `MODELO`) e `eu.css`. O resto vem de `../psicologia/m4-aprendizagem/` (`neuro3d.js`, `neuro3d.css`, `neuro-feixes.js`, `jogos-cerebro.js`, `jogos-cerebro.css`, `neuronio-ia.js`, `neuronio-ia.css`) e de `../comum/` (os jogos de turma). Se a pasta de Psicologia mudar de sítio, é preciso corrigir esses caminhos no cimo e no fim do `index.html`.
 
-**Como se acrescenta uma cena 3D:** `eu3d.js` é carregado antes de `neuro3d.js` e junta as suas cenas às de Psicologia através de `window.NEURO3D_CENAS` (secção 26b de `neuro3d.js`). Uma cena usa-se com `<div class="palco3d" data-cena="nome">` dentro de um slide com a classe `n3d`.
+**Como se acrescenta uma cena 3D:** `eu3d.js` e `cerebro3d.js` são carregados antes de `neuro3d.js` e juntam as suas cenas às de Psicologia através de `window.NEURO3D_CENAS` (secção 26b de `neuro3d.js`). Uma cena usa-se com `<div class="palco3d" data-cena="nome">` dentro de um slide com a classe `n3d`, ao lado da frase (`<div class="n3-corpo" data-lugar="lado">`) ou por baixo dela (`data-lugar="topo"`).
 
 **O jogo da rede, simplificado** (vale também para Psicologia; código em `../comum/jogos.js`, secção 7, e `../comum/aovivo.js`, secção 3d):
 
@@ -96,7 +96,7 @@ As ilustrações estão em `assets/`.
 | `style.css` | Aspeto (cores e tipos de letra da apresentação original) |
 | `app.js` | Comportamento: navegação, passos, questionários, temporizadores, códigos QR |
 | `notes.js` | Notas do formador, uma por slide |
-| `cerebro3d.js`, `cerebro3d.css` | Os três slides 3D do bloco DR1.3: o trajeto da barra de Gage, o cérebro interativo e a lobotomia transorbital |
+| `cerebro3d.js`, `cerebro3d.css` | As três cenas 3D do bloco DR1.3 (`gage`, `lobos`, `lobotomia`), desenhadas pelo motor de Psicologia (`../psicologia/m4-aprendizagem/neuro3d.js`), e o painel do cérebro interativo |
 | `cerebro3d-dados.js` | A anatomia real usada pelos slides 3D (gerada, não editar à mão): córtex e estruturas profundas do FreeSurfer fsaverage; crânio, mandíbula e olhos do BodyParts3D; feixes de substância branca do atlas HCP1065 |
 | `assets/vendor/three.min.js` | three.js (versão 160, licença MIT), a biblioteca que desenha o 3D. Fica no repositório para funcionar sem internet |
 | `aluno.html` e afins | Página do formando no telemóvel (ver `LEIA-ME-telemovel.md`) |
@@ -206,11 +206,13 @@ Os três slides usam anatomia real, não desenhada à mão:
 
 Por causa das licenças CC BY-SA, o ficheiro `cerebro3d-dados.js` fica também sob CC BY-SA.
 
-`#s-gage-3d` e `#s-lobotomia-3d` são animações por passos: cada clique (→) é um momento, e a legenda em baixo conta-o. Para mudar uma legenda, edita o `<p data-step="n">` dentro de `.legendas` no `index.html`. O que a câmara mostra em cada passo está na tabela `CAMERA` de cada cena, em `cerebro3d.js` (em milímetros).
+`#s-gage-3d` e `#s-lobotomia-3d` são animações por passos: cada clique (→) é um momento, e a frase ao lado conta-o. Para mudar uma frase, edita o `<p data-step="n">` dentro de `.leg3d` no `index.html`. O que a câmara mostra em cada passo está em `shotsMm([...])`, em cada cena de `cerebro3d.js`: para onde olha e onde está, em milímetros.
 
 `#s-cerebro-3d` é interativo: arrasta para rodar, roda do rato para aproximar, clica numa parte. Os textos de cada parte estão em `INFO`, em `cerebro3d.js`.
 
-O ficheiro de anatomia tem cerca de 3,7 MB: a primeira abertura do site demora um pouco mais. Se o navegador não tiver 3D (WebGL), aparece uma mensagem e as legendas continuam a contar a história.
+O ficheiro de anatomia tem cerca de 3,7 MB: a primeira abertura do site demora um pouco mais. Se o navegador não tiver 3D (WebGL), aparece uma mensagem e as frases continuam a contar a história.
+
+**Aspeto claro (22 de dezembro de 2026).** O fundo azul-escuro saiu destes slides e dos do fecho da unidade. A frase está ao lado ou por cima da imagem, nunca por baixo. A primeira imagem de Gage mostra o trabalho dele (a rocha, a pólvora, a barra) e a da lobotomia mostra os eletrochoques; só depois vem a anatomia real. Nas seis cenas em 2D do DR1.5 e do DR2.1 (`s-d1-empatia`, `s-d1-equidade`, `s-d1-diversidade`, `s-d1-muro`, `s-d1-kant`, `s-d1-mill`), as definições passaram para cima do desenho e as etiquetas ficaram em tons pastel. A classe `.palco` é só destas cenas em 2D: uma cena 3D usa sempre `.palco3d`. Versões anteriores: `archive`, sufixo 2026-12-22.
 
 
 ## Avaliação final: um tema, quatro DR (2 de dezembro de 2026)
