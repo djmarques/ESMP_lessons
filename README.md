@@ -22,6 +22,10 @@ ai-3ano/
 
 Cada tema é um site independente na sua pasta (ver o README dentro de `clc6/` para editar slides, questionários e pesquisas).
 
+## Página do aluno e painel
+
+`aluno/` é a página de cada aluno (entra com o código de um cartão) e `painel/` é a do professor (turmas, cartões, presenças, notas). Instalação e uso: `painel/LEIA-ME.md`.
+
 ## Publicar
 
 1. Cria um repositório no GitHub (por exemplo `aulas`) e carrega todo o conteúdo desta pasta para a raiz.

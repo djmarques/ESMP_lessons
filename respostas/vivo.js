@@ -10,7 +10,7 @@
      revelar    a resposta certa, os pontos ganhos e o lugar na turma
      fim        o lugar final
      jogo       um jogo de turma (comum/jogos.js): mariposas, fábrica, neurónio, reflexo, treino,
-                perceptrão, a rede que reconhece algarismos ou a Bolsa
+                perceptrão, a rede que reconhece algarismos, a Bolsa ou a corrida dos cães
    O telemóvel nunca recebe os nomes dos colegas: só o seu lugar e os seus pontos.
    Sons curtos e animações (comum/efeitos.js): tiques nos últimos 5 segundos,
    papelinhos e vibração na resposta certa, série de certas, subida de lugar.
@@ -47,6 +47,11 @@
   let U = ler('esmp-u-' + S);
   if (!U) { U = E.codigo(10); guardar('esmp-u-' + S, U); }
   let nomes = ler('esmp-n-' + S) || '';
+  // aberto pela página do aluno (aluno/): o nome já se sabe e o que ele joga conta para a participação
+  const AL = window.ESMP_AL;
+  if (AL) { nomes = [AL.nome].concat(AL.colegas()).join(' + '); document.addEventListener('pointerdown', () => SOM.acordar(), { once: true }); }
+  const conta = { certas: 0, total: 0, erros: [], vistas: {} };
+  function registar() { if (AL) AL.registar({ certas: conta.certas, total: conta.total, erros: conta.erros }); }
 
   $('mais-nome').addEventListener('click', () => {
     const box = $('colegas');
@@ -79,7 +84,7 @@
     if (!url) return aviso('Sem ligação configurada', 'Falta o endereço em respostas/config.js.');
     try {
       const j = await sala.entrar(S, U, nomes);
-      if (!j || !j.ok) return aviso('Esta sala já fechou', 'Lê outra vez o código QR que está no ecrã.');
+      if (!j || !j.ok) return aviso('Esta sala já fechou', AL ? 'Espera pela próxima atividade.' : 'Lê outra vez o código QR que está no ecrã.');
       guardar('esmp-n-' + S, nomes);
       desenhar(j.e); ciclo();
     } catch (e) { aviso('Sem ligação', 'Verifica os dados móveis ou o Wi-Fi e recarrega a página.'); }
@@ -95,7 +100,7 @@
       try {
         const j = await sala.ver(S);
         if (j && j.ok) { falhas = 0; desenhar(j.e); }
-        else if (j && j.erro === 'sala') { parado = true; aviso('A sala fechou', 'Obrigado por jogares.'); }
+        else if (j && j.erro === 'sala') { parado = true; aviso('A sala fechou', 'Obrigado por jogares.'); if (AL) AL.estado('livre'); }
       } catch (e) { if (++falhas === 4 && !ocupado) aviso('À procura de ligação…', 'O jogo continua assim que a internet voltar.'); }
     }
   }
@@ -114,6 +119,8 @@
   function fEspera(e) {
     aviso(e.titulo || 'Estás dentro!', e.msg || 'Olha para o ecrã da sala. O jogo começa quando o professor carregar.');
     ecra.querySelector('.vv-centro').insertAdjacentHTML('beforeend', '<p class="vv-nome">' + esc(nomes) + '</p>');
+    const l = (e.lugares || {})[U];                      // fim de uma corrida: o lugar deste telemóvel
+    if (l) { ecra.querySelector('h2').textContent = ordinal(l[0]) + ' lugar em ' + l[1]; if (l[0] <= 3) { SOM.fx.podio(); F.vibrar([60, 40, 60, 40, 160]); F.confete({ chuva: true, n: 120 }); } }
   }
 
   /* ---- pergunta: escolher e enviar ---- */
@@ -166,6 +173,10 @@
     const meu = respondi['q' + e.i], pl = (e.placar || {})[U] || [0, 0, 0, 0];
     const certo = meu === e.c;
     let subiu = 0;
+    if (!conta.vistas[e.i]) {                             // as perguntas sem resposta contam como erradas, desde que tenha respondido a alguma
+      conta.vistas[e.i] = 1; conta.total++; if (certo) conta.certas++; else conta.erros.push({ p: e.p, c: e.o[e.c] });
+      if (Object.keys(respondi).some(k => k[0] === 'q')) registar();
+    }
     if (e.i !== ultimaRevelada) {
       ultimaRevelada = e.i; serie = typeof pl[4] === 'number' ? pl[4] : (certo ? serie + 1 : 0);      // a série vem do projetor (que viu todas as perguntas)
       subiu = lugarAntes && pl[1] && e.i > 0 ? lugarAntes - pl[1] : 0; lugarAntes = pl[1] || lugarAntes;
@@ -201,30 +212,32 @@
       const papel = (e.papeis || {})[U];
       if (!papel) return aviso('Entraste a meio de uma ronda', 'Na próxima já és um neurónio. Olha para o ecrã da sala.');
       const rr = 'k' + e.ronda + (e.passo === 1 ? 'a' : 'b');
-      return J.rede.telefone(ecra, { papel: papel, passo: e.passo, s: e.s, feito: e.passo ? respondi[rr] : undefined, aoResponder: v => { respondi[rr] = v; sala.enviar(S, U, rr, { v: v }).catch(() => sala.enviar(S, U, rr, { v: v }).catch(() => {})); } });
+      return J.rede.telefone(ecra, { papel: papel, passo: e.passo, s: e.s, feito: e.passo ? respondi[rr] : undefined, aoResponder: v => { respondi[rr] = v; registar(); sala.enviar(S, U, rr, { v: v }).catch(() => sala.enviar(S, U, rr, { v: v }).catch(() => {})); } });
     }
     if (e.jogo === 'bolsa' && J.bolsa) {                // a Bolsa não prende o telemóvel: seis rondas, e em cada uma ele continua a ler o estado
       const rr = 'b' + e.ronda, chave = 'esmp-b-' + S + '-' + (e.g || '') + '-' + e.ronda;
       let guardada = respondi[rr];
       if (!guardada) { try { guardada = JSON.parse(ler(chave) || 'null'); } catch (err) { guardada = null; } }
-      return J.bolsa.telefone(ecra, { e: e, u: U, agora: sala.agora, guardada: guardada, enviar: async h => { respondi[rr] = h; guardar(chave, JSON.stringify(h)); const x = await sala.enviar(S, U, rr, { h: h }); if (!x || !x.ok) throw new Error('não chegou'); } });
+      return J.bolsa.telefone(ecra, { e: e, u: U, agora: sala.agora, guardada: guardada, enviar: async h => { respondi[rr] = h; guardar(chave, JSON.stringify(h)); const x = await sala.enviar(S, U, rr, { h: h }); if (!x || !x.ok) throw new Error('não chegou'); registar(); } });
     }
-    const LETRA = { mariposas: 'm', fabrica: 'f', neuronio: 'n', reflexo: 'r', treino: 't', perceptrao: 'p', fundo: 'c' };
+    const LETRA = { mariposas: 'm', fabrica: 'f', neuronio: 'n', reflexo: 'r', treino: 't', perceptrao: 'p', fundo: 'c', cao: 'd' };
     if (!LETRA[e.jogo] || !J[e.jogo]) return aviso('Jogo novo', 'Fecha esta página e lê outra vez o código QR, para ires buscar a versão mais recente.');
     const r = LETRA[e.jogo] + e.ronda;
     if (respondi[r]) return aviso('Jogada enviada', 'Olha para o ecrã da sala.');
     const espera = e.inicio - sala.agora();
     if (espera < -2500) return aviso('Esta ronda já começou', 'Entras na próxima. Olha para o ecrã da sala.');
     ocupado = true;
+    let aCaminho = Promise.resolve();                     // o avanço numa corrida: o resultado final só segue depois dele, para não ser apagado por uma mensagem atrasada
     const fimJogo = async res => {
-      respondi[r] = true;
+      respondi[r] = true; registar();
+      await aCaminho;
       try { await sala.enviar(S, U, r, res); } catch (err) { /* o projetor conta sem este telemóvel */ }
       ocupado = false;
     };
     if (e.jogo === 'mariposas') {
       J.mariposas.jogar(ecra, { tronco: e.tronco, dur: e.dur, espera: espera }).then(fimJogo);
     } else if (e.jogo !== 'fabrica') {                 // neurónio, reagir e decidir, treinar ao espelho: todos com a mesma forma
-      J[e.jogo].jogar(ecra, { modo: e.modo, semente: e.semente, dur: e.dur, espera: espera }).then(fimJogo);
+      J[e.jogo].jogar(ecra, { modo: e.modo, semente: e.semente, dur: e.dur, espera: espera, aoProgredir: res => { aCaminho = aCaminho.then(() => sala.enviar(S, U, r, res)).catch(() => {}); } }).then(fimJogo);
     } else {
       const papel = (e.papeis || {})[U];
       if (!papel) { ocupado = false; return aviso('Entraste depois de os postos serem distribuídos', 'Jogas na próxima ronda.'); }

@@ -38,6 +38,10 @@
                           do que aconteceu (a crise de 2008). Tem a sua própria
                           forma: telefone(host, o), grafico(host) e sozinho(host),
                           que é o jogo completo num só aparelho, dentro de um slide.
+   ESMP.jogos.cao         «Treina o teu cão»: uma corrida. Cada telemóvel ensina o seu
+                          cão, com biscoitos («Senta!», condicionamento operante) ou
+                          com a campainha de Pavlov (condicionamento clássico). O
+                          projetor mostra uma pista por aluno e o pódio.
    Os quatro primeiros têm a mesma forma: jogar(host, { modo, semente, dur, espera })
    no telemóvel e painel(host, { modo, semente, memoria }) no projetor.
    Os desenhos são feitos aqui, com as cores escritas no próprio SVG, para
@@ -1487,5 +1491,259 @@
     }
     decidir();
   };
+  /* ================= 10. Treina o teu cão (condicionamento operante e clássico) ================= */
+  /* Uma corrida: cada telemóvel tem um cão, e ganha quem o ensinar primeiro.
+     «Senta!» (operante): o cão faz coisas ao acaso (senta-se, deita-se, ladra,
+       salta, anda à roda). O biscoito torna mais provável o que o cão está a
+       fazer nesse instante, seja o que for. Aprende quando se senta em 90 % das
+       vezes. Quem carrega sem olhar ensina-o a ladrar.
+     «A campainha» (clássico, o cão de Pavlov): tocar quando o cão está atento e dar
+       logo a comida. Cada par fortalece a ligação; a campainha sem comida
+       enfraquece-a. No fim há uma prova: só a campainha, e o cão saliva.
+     As frações foram afinadas com milhares de partidas simuladas: quem olha e
+     acerta aprende em perto de 20 segundos; quem carrega à toa quase nunca ganha.
+     As contas são um modelo simples: cada biscoito (ou cada par) aproxima a
+     probabilidade de 1 numa fração fixa, maior quanto mais depressa se reage.
+     A mesma semente dá a mesma sorte a todos os cães. Os textos, os tempos e as
+     frações estão aqui em cima; o desenho do cão está em `desenhoCao`. */
+  const CAO = J.cao = {
+    DUR: 60000, CORRIDA: true, MODOS: { campainha: 'A campainha', senta: 'Senta!' },
+    META: 0.9,                                             // a partir daqui, o cão aprendeu
+    GANHO: [[550, 0.30], [950, 0.23], [9999, 0.16]],       // [milésimos de segundo até reagir, fração que o cão aprende]
+    FAZ: 1300, PAUSA: 350, COME: 650,                      // «Senta!»: quanto dura cada comportamento, a pausa de pé e o biscoito
+    PERDE: 0.4, DISTRAI: 1300,                             // «Senta!»: um biscoito errado tira esta fração a «sentar-se», e demora isto a passar
+    ABRE: [0, 1, 0, 0, 1, 0, 1, 0],                        // «Senta!»: os primeiros comportamentos são iguais para todos (1 = senta-se, 0 = outro), para ninguém ganhar por sorte
+    ATENTO: 1700, JANELA: 1200                             // «A campainha»: quanto tempo olha para ti, e até quando a comida ainda conta
+  };
+  const FAZERES = { senta: 'sentar-se', deita: 'deitar-se', ladra: 'ladrar', salta: 'saltar', roda: 'andar à roda' };
+  /** Pelo, orelhas e focinho de cada cão. */
+  const PELOS = [['#D9955B', '#A8653A', '#F6DFC4'], ['#8A5F43', '#5C3B28', '#D8B99C'], ['#7C8791', '#4E5962', '#D5DBE0'], ['#EBD5AE', '#C79F63', '#FFF6E3'], ['#FFFFFF', '#6B4A36', '#F7EADB'], ['#4A5058', '#2B3036', '#C9A27E']];
+  const TINTA = '#1E2A33', LARANJA = '#A44A16', PAPEL = '#F6F0E4', CHAO = '#DDE6CF', ALPERCE = '#F0A673', CEU = '#DCE8F2';
+
+  /** Um cão de perfil, virado para a direita, com as patas em (0, 0) e perto de 250 de altura. Devolve SVG. */
+  function desenhoCao(pose, cor, o) {
+    o = o || {};
+    const c = PELOS[cor % PELOS.length], risco = 'stroke="' + TINTA + '" stroke-opacity=".28" stroke-width="2.5"';
+    const pata = (x, y, inclina) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + (inclina || 0) + ')"><rect x="-10" y="0" width="21" height="' + -y + '" rx="10" fill="' + c[0] + '" ' + risco + '/><ellipse cx="4" cy="' + (-y - 5) + '" rx="15" ry="7" fill="' + c[2] + '" ' + risco + '/></g>';
+    const cauda = d => '<g class="cao-cauda"><path d="' + d + '" fill="none" stroke="' + c[1] + '" stroke-width="15" stroke-linecap="round"/></g>';
+    const cabeca = (x, y, roda, espelho) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + (roda || 0) + ')' + (espelho ? ' scale(-1 1)' : '') + '">' +
+      (o.boca ? '<path d="M18 16Q34 48 58 22Z" fill="#8E2F2A"/><path d="M28 24q14 20 24 2Z" fill="#EE9C96"/>' : '') +
+      '<circle r="44" fill="' + c[0] + '" ' + risco + '/><rect x="10" y="-12" width="58" height="' + (o.boca ? 28 : 36) + '" rx="16" fill="' + c[2] + '" ' + risco + '/><ellipse cx="64" cy="-5" rx="10" ry="8" fill="' + TINTA + '"/>' +
+      (o.feliz ? '<path d="M6 -14q8 -11 16 0" fill="none" stroke="' + TINTA + '" stroke-width="5" stroke-linecap="round"/>' : '<circle cx="14" cy="-16" r="6.5" fill="' + TINTA + '"/><circle cx="16" cy="-18" r="2.2" fill="#fff"/>') +
+      (o.orelhas ? '<path d="M-30 -26L-24 -82Q2 -66 4 -40Z" fill="' + c[1] + '" ' + risco + '/>' : '<path d="M-10 -40Q-54 -36 -44 26Q-18 30 -8 -6Z" fill="' + c[1] + '" ' + risco + '/>') +
+      (o.baba ? Array.from({ length: o.baba }, (_, i) => '<path class="cao-gota" style="animation-delay:' + i * 0.18 + 's" d="M' + (28 + i * 14) + ' 28q-8 14 0 19q8 -5 0 -19Z" fill="#5BA4E0"/>').join('') : '') + '</g>';
+    const coleira = (x, y, r) => '<rect x="-34" y="-7" width="68" height="14" rx="7" fill="' + LARANJA + '" transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"/>';
+    const dePe = (roda, abre) => cauda('M-84 -118q-36 -10 -34 -54') + pata(-68, -80, abre) + pata(56, -80, -abre) + '<path d="M44 -132L66 -186L122 -168L92 -96Z" fill="' + c[0] + '"/><rect x="-94" y="-146" width="188" height="84" rx="40" fill="' + c[0] + '" ' + risco + '/><ellipse cx="0" cy="-78" rx="60" ry="14" fill="' + c[2] + '" opacity=".7"/>' + pata(-44, -72, abre) + pata(78, -72, -abre) + coleira(84, -150, 24) + cabeca(104, -190, roda);
+    if (pose === 'senta') return cauda('M-80 -18q-38 6 -52 -20') + '<ellipse cx="6" cy="-94" rx="46" ry="88" transform="rotate(20 6 -94)" fill="' + c[0] + '" ' + risco + '/>' + pata(38, -92) + '<ellipse cx="-34" cy="-44" rx="54" ry="44" fill="' + c[0] + '" ' + risco + '/><ellipse cx="2" cy="-8" rx="28" ry="9" fill="' + c[2] + '" ' + risco + '/>' + pata(58, -88) + coleira(38, -160, 14) + cabeca(50, -200, 0);
+    if (pose === 'deita') return cauda('M-104 -24q-34 6 -46 -10') + '<ellipse cx="-10" cy="-38" rx="104" ry="37" fill="' + c[0] + '" ' + risco + '/><circle cx="-66" cy="-33" r="33" fill="' + c[0] + '" ' + risco + '/><rect x="42" y="-21" width="92" height="21" rx="10" fill="' + c[2] + '" ' + risco + '/>' + coleira(72, -62, 50) + cabeca(98, -84, 0, o.espelho);
+    if (pose === 'come') return cauda('M-84 -118q-36 -10 -34 -54') + pata(-68, -80, 0) + pata(56, -80, 0) + '<path d="M50 -132L118 -110L112 -56L70 -70Z" fill="' + c[0] + '"/><rect x="-94" y="-146" width="188" height="84" rx="40" fill="' + c[0] + '" ' + risco + '/>' + pata(-44, -72, 0) + pata(78, -72, 0) + coleira(100, -98, 108) + cabeca(126, -68, 34);
+    if (pose === 'salta') return '<g transform="translate(0 -48) rotate(-10)">' + dePe(-6, 24) + '</g>';
+    return dePe(pose === 'ladra' ? -16 : 0, 0);
+  }
+  CAO.desenho = desenhoCao;
+  const osso = (x, y, s, cor) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ') rotate(-18)" fill="' + (cor || '#FFF6E3') + '"><rect x="-26" y="-8" width="52" height="16"/><circle cx="-28" cy="-9" r="11"/><circle cx="-28" cy="9" r="11"/><circle cx="28" cy="-9" r="11"/><circle cx="28" cy="9" r="11"/></g>';
+  const sino = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-34 22Q-24 12 -24 -8Q-24 -34 0 -36Q24 -34 24 -8Q24 12 34 22Z" fill="#F3CE6B" stroke="' + LARANJA + '" stroke-width="4" stroke-linejoin="round"/><circle cy="29" r="8" fill="' + LARANJA + '"/></g>';
+  const taca = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-34 -14Q-22 -34 -6 -22Q6 -38 18 -22Q32 -28 36 -14Z" fill="#7A4B32"/><path d="M-46 -14H46L36 22H-36Z" fill="#2F6E9E"/></g>';
+
+  /** Telemóvel. Devolve uma promessa com { fim: 1, p: 0 a 100, ms: tempo até aprender (0 se não aprendeu), c: cor do pelo, b: prémios certos, e: enganos }. */
+  CAO.jogar = function (host, o) {
+    const W = 600, H = 640, senta = o.modo === 'senta', rnd = sorte(o.semente), sortes = Array.from({ length: 300 }, rnd);
+    const outros = baralhar(['deita', 'ladra', 'salta', 'roda'], rnd), abre = CAO.ABRE.map((s, i) => s ? 'senta' : outros[i % 4]);
+    let pelo = 0; try { pelo = o.cartaz ? 0 : +(localStorage.getItem('esmp-cao') || Math.floor(Math.random() * PELOS.length)) % PELOS.length || 0; } catch (e) { /* sem armazenamento */ }
+    host.innerHTML = '<style>.cao-cauda{transform-box:fill-box;transform-origin:100% 100%;animation:caoCauda .5s ease-in-out infinite alternate}.cao-gota{animation:caoGota .8s ease-in infinite}@keyframes caoCauda{to{transform:rotate(-14deg)}}@keyframes caoGota{to{transform:translateY(34px);opacity:0}}@media (prefers-reduced-motion:reduce){.cao-cauda,.cao-gota{animation:none}}</style>' +
+      '<div class="jg-topo"><b class="jg-conta">Prepara-te…</b><div class="jg-tempo"><span></span></div></div><svg class="jg-quadro" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="O teu cão"></svg><p class="jg-msg">' +
+      (senta ? 'Dá o biscoito <b>só quando ele se senta</b>, e depressa. <b>Toca no cão</b> para lhe mudares a cor.' : 'Quando ele <b>olhar para ti</b>, toca a campainha e dá <b>logo</b> a comida. <b>Toca no cão</b> para lhe mudares a cor.') + '</p>';
+    const svg = host.querySelector('svg'), conta = host.querySelector('.jg-conta'), barra = host.querySelector('.jg-tempo span');
+    svg.style.touchAction = 'none';
+    svgEl('rect', { width: W, height: H, rx: 22, fill: PAPEL }, svg);
+    svgEl('path', { d: 'M0 372H600V618a22 22 0 0 1 -22 22H22a22 22 0 0 1 -22 -22Z', fill: CHAO }, svg);
+    // o que o cão já aprendeu: uma barra com a meta
+    const nomeBarra = texto(svg, 28, 40, senta ? 'Senta-se' : 'A campainha quer dizer comida', { 'font-size': 25, 'font-weight': 700, fill: TINTA });
+    const valor = texto(svg, 572, 40, '', { 'font-size': 27, 'font-weight': 700, 'text-anchor': 'end', fill: LARANJA });
+    svgEl('rect', { x: 28, y: 52, width: 544, height: 24, rx: 12, fill: '#fff' }, svg);
+    const cheio = svgEl('rect', { x: 28, y: 52, width: 0, height: 24, rx: 12, fill: ALPERCE }, svg);
+    cheio.style.transition = 'width .35s';
+    svgEl('line', { x1: 28 + 544 * CAO.META, x2: 28 + 544 * CAO.META, y1: 45, y2: 83, stroke: TINTA, 'stroke-width': 4 }, svg);
+    const fala = texto(svg, 300, 122, '', { 'font-size': 27, 'font-weight': 700, 'text-anchor': 'middle', fill: TINTA });
+    const gExtra = svgEl('g', {}, svg), gCao = svgEl('g', { style: 'cursor:pointer' }, svg);
+    let pose = '', vista = {};
+    /** Desenha o cão; `x` são as opções do desenho (boca, orelhas, baba…) e `fora` o que está à volta dele. */
+    function por(p, x, fora) {
+      pose = p; vista = { x: x, fora: fora };
+      gCao.setAttribute('transform', 'translate(' + (senta ? 280 : 210) + ' 436) scale(1.06)' + (x && x.vira ? ' scale(-1 1)' : ''));
+      gCao.innerHTML = desenhoCao(p, pelo, x); gExtra.innerHTML = (senta ? '' : taca(478, 408, 1.1)) + (fora || '');
+    }
+    const rotulo = (x, y, s, t, cor) => '<text x="' + x + '" y="' + y + '" font-family="Carlito, Calibri, sans-serif" font-size="' + t + '" font-weight="700" text-anchor="middle" fill="' + (cor || TINTA) + '">' + s + '</text>';
+    const botoes = {};
+    (senta ? [['premio', 24, 552, 'DAR O BISCOITO', osso(110, 545, 1.15), 345]] : [['sino', 20, 272, 'CAMPAINHA', sino(156, 512, 1), 156], ['premio', 308, 272, 'COMIDA', taca(444, 522, 1), 444]]).forEach(b => {
+      const g = svgEl('g', { 'data-b': b[0], style: 'cursor:pointer' }, svg);
+      g.innerHTML = '<rect x="' + b[1] + '" y="462" width="' + b[2] + '" height="160" rx="28" fill="' + (b[0] === 'sino' ? CEU : ALPERCE) + '" stroke="' + TINTA + '" stroke-width="3"/>' + b[4] + rotulo(b[5], senta ? 556 : 598, b[3], senta ? 42 : 34);
+      botoes[b[0]] = g;
+    });
+    const aprendido = v => { cheio.setAttribute('width', (544 * Math.min(1, v)).toFixed(0)); valor.textContent = Math.round(v * 100) + ' %'; };
+    aprendido(senta ? 0.2 : 0);
+    if (o.cartaz) { por('senta', { orelhas: !senta, feliz: senta }, ''); fala.textContent = senta ? 'Sentou-se: biscoito, já!' : 'Está a olhar para ti!'; host.style.lineHeight = 0; return null; }
+    por('pe');
+    gCao.addEventListener('pointerdown', ev => { ev.preventDefault(); pelo = (pelo + 1) % PELOS.length; try { localStorage.setItem('esmp-cao', pelo); } catch (e) { /* sem armazenamento */ } por(pose, vista.x, vista.fora); });
+    return new Promise(resolve => {
+      const res = { fim: 0, p: 0, ms: 0, c: pelo, b: 0, e: 0 };
+      let vivo = false, t0 = 0, fase = '', desde = 0, ate = 0, k = 0, marco = 0, vira = 0;
+      const agora = () => performance.now(), ganho = ms => CAO.GANHO.find(g => ms <= g[0])[1];
+      const dizer = (s, cor) => { fala.textContent = s; fala.setAttribute('fill', cor || TINTA); };
+      const passar = (f, dur) => { fase = f; desde = agora(); ate = desde + dur; };
+      /** Atualiza a barra e, a cada quarto do caminho, avisa o projetor (poucas mensagens: a sala é partilhada). */
+      function avancar(v, de) {
+        aprendido(v); res.p = Math.round(Math.max(0, Math.min(1, (v - de) / (CAO.META - de))) * 100); res.c = pelo;
+        const q = Math.floor(res.p / 25);
+        if (q > marco && q < 4) { marco = q; if (o.aoProgredir) o.aoProgredir(Object.assign({}, res)); }
+      }
+      function fim(aprendeu) {
+        if (!vivo) return; vivo = false; barra.style.width = '0%';
+        res.fim = 1; res.c = pelo; if (aprendeu) { res.p = 100; res.ms = Math.round(agora() - t0); } else res.p = Math.min(99, res.p);
+        por('senta', { feliz: aprendeu, boca: aprendeu && senta, baba: aprendeu && !senta ? 4 : 0 }, '');
+        dizer(aprendeu ? 'Aprendeu em ' + virg(res.ms / 1000, 1) + ' segundos!' : 'Acabou o tempo', LARANJA); conta.textContent = aprendeu ? 'O teu cão aprendeu!' : 'Quase…';
+        host.querySelector('.jg-msg').textContent = 'Agora olha para o ecrã da sala: a corrida da turma.';
+        Object.keys(botoes).forEach(b => botoes[b].setAttribute('opacity', 0.35));
+        if (aprendeu) { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => som(f, 0.18, 0.09), i * 110)); vibrar([40, 40, 80]); if (E.festa && E.festa.confete) E.festa.confete({ x: 0.5, y: 0.3, n: 70, abertura: 2.4 }); }
+        resolve(res);
+      }
+
+      /* ---- «Senta!» ---- */
+      const prob = { senta: 0.2, deita: 0.2, ladra: 0.2, salta: 0.2, roda: 0.2 }; let faz = '';
+      function comportar() {
+        let u = sortes[k % sortes.length]; faz = 'roda';
+        for (const f in prob) { if (u < prob[f]) { faz = f; break; } u -= prob[f]; }
+        faz = abre[k++] || faz;
+        passar('faz', CAO.FAZ); vira = 0;
+        por(faz, { boca: faz === 'ladra' }, faz === 'ladra' ? rotulo(500, 190, 'AU! AU!', 40, LARANJA) : '');
+        if (faz === 'ladra') { som(210, 0.1, 0.08); setTimeout(() => vivo && som(190, 0.12, 0.08), 190); }
+      }
+      function biscoito() {
+        if (fase === 'come') return;
+        if (fase !== 'faz') { res.e++; som(180, 0.14, 0.08); dizer('Tarde demais: já se levantou', LARANJA); return passar('come', CAO.COME); }
+        const g = ganho(agora() - desde), certo = faz === 'senta';
+        if (certo) { for (const f in prob) prob[f] *= 1 - g; prob.senta += g; }
+        else { const d = prob.senta * CAO.PERDE; prob.senta -= d; prob[faz] += d; }
+        if (prob.senta < 0.1) { const s = (1 - 0.1) / (1 - prob.senta); for (const f in prob) prob[f] *= s; prob.senta = 0.1; }      // nunca deixa de haver uma hipótese
+        if (certo) { res.b++; som(880, 0.1, 0.09); vibrar(20); dizer(g > 0.25 ? 'Boa! Mesmo a tempo' : 'Certo, mas mais depressa!'); por('senta', { boca: true, feliz: true }, osso(425, 215, 0.8, '#E9C08A')); }
+        else { res.e++; som(180, 0.16, 0.08); dizer('Ups! Ensinaste-o a ' + FAZERES[faz], LARANJA); }
+        avancar(prob.senta, 0.2);
+        if (prob.senta >= CAO.META) return fim(true);
+        passar('come', certo ? CAO.COME : CAO.DISTRAI);
+      }
+      function rodaSenta(t) {
+        if (fase === 'faz' && faz === 'roda' && Math.floor((t - desde) / 230) !== vira) { vira = Math.floor((t - desde) / 230); por('pe', { vira: vira % 2 }, ''); }
+        if (t < ate) return;
+        if (fase === 'faz') { if (faz === 'senta') dizer('Sentou-se e não ganhou nada…'); por('pe'); return passar('pausa', CAO.PAUSA); }
+        if (fase === 'come') { por('pe'); return passar('pausa', CAO.PAUSA); }
+        comportar();
+      }
+
+      /* ---- «A campainha» ---- */
+      let liga = 0;                                        // a força da ligação entre a campainha e a comida, de 0 a 1
+      const borboleta = '<g transform="translate(60 236)"><ellipse cx="-11" cy="-7" rx="13" ry="17" fill="#C9A0E8"/><ellipse cx="11" cy="-7" rx="13" ry="17" fill="#C9A0E8"/><rect x="-2" y="-18" width="4" height="30" rx="2" fill="' + TINTA + '"/></g>';
+      const distrair = () => { passar('longe', 600 + sortes[k++ % sortes.length] * 1100); por('deita', { espelho: true }, borboleta); };
+      const olhar = () => { passar('atento', CAO.ATENTO); por('senta', { orelhas: true }, rotulo(345, 215, '!', 64, LARANJA)); };
+      function tocar() {
+        if (fase === 'come' || fase === 'ouviu') return;
+        som(1320, 0.5, 0.1); setTimeout(() => som(1760, 0.4, 0.06), 60);
+        const ondas = '<g fill="none" stroke="' + LARANJA + '" stroke-width="6" stroke-linecap="round"><path d="M452 196q16 24 0 48"/><path d="M474 182q26 38 0 76"/></g>' + sino(410, 220, 1);
+        if (fase === 'prova') { por('senta', { orelhas: true, baba: 4 }, ondas); return fim(true); }
+        if (fase === 'longe') { res.e++; dizer('Estava distraído: não ouviu', LARANJA); return passar('longe', 700); }
+        por('senta', { orelhas: true, baba: Math.floor(liga * 4) }, ondas); dizer(liga > 0.5 ? 'Já saliva só de ouvir!' : 'E agora… a comida!'); passar('ouviu', CAO.JANELA);
+      }
+      function comida() {
+        if (fase === 'come' || fase === 'prova') return;
+        if (fase === 'ouviu') {
+          liga += ganho(agora() - desde) * (1 - liga); res.b++; som(880, 0.1, 0.09); vibrar(20); avancar(liga, 0);
+          dizer('Campainha e comida: ligou as duas!'); por('come', { feliz: true }, ''); return passar('come', 900);
+        }
+        res.e++; som(180, 0.14, 0.08); dizer('Comeu, mas não ouviu a campainha', LARANJA); por('come', {}, ''); passar('come', 1100);
+      }
+      function rodaCampainha(t) {
+        if (fase === 'prova' || t < ate) return;
+        if (fase === 'ouviu') { liga *= 0.88; res.e++; avancar(liga, 0); dizer('Só campainha, sem comida: esquece um pouco', LARANJA); return distrair(); }
+        if (fase === 'come' && liga >= CAO.META) { fase = 'prova'; botoes.premio.setAttribute('opacity', 0.25); dizer('A prova: toca SÓ a campainha!', LARANJA); return por('senta', { orelhas: true }, ''); }
+        if (fase === 'longe') return olhar();
+        distrair();
+      }
+
+      botoes.premio.addEventListener('pointerdown', ev => { ev.preventDefault(); if (vivo) (senta ? biscoito : comida)(); });
+      if (botoes.sino) botoes.sino.addEventListener('pointerdown', ev => { ev.preventDefault(); if (vivo) tocar(); });
+      contagem(conta, o.espera, () => {
+        vivo = true; t0 = agora(); conta.textContent = senta ? 'Ensina-o a sentar-se!' : 'Ensina-lhe a campainha!';
+        if (senta) comportar(); else distrair();
+        (function tic() {
+          if (!vivo) return;
+          const t = agora(), resto = o.dur - (t - t0);
+          barra.style.width = Math.max(0, resto / o.dur * 100) + '%';
+          if (resto <= 0) return fim(false);
+          (senta ? rodaSenta : rodaCampainha)(t);
+          requestAnimationFrame(tic);
+        })();
+      });
+    });
+  };
+  CAO.valido = d => d && typeof d.p === 'number';
+  CAO.COLUNAS = ['Ronda', 'O que se ensina', 'Cães', 'Aprenderam', 'Mais rápido', 'Enganos por cão'];
+  /** Projetor: uma pista por aluno. Durante o jogo os cães avançam a cada quarto do caminho; no fim, a corrida repete-se pelos tempos reais. */
+  CAO.painel = function (host, o) {
+    const W = 1200, H = 600;
+    host.innerHTML = '<svg class="jg-painel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A corrida dos cães da turma"></svg>';
+    const svg = host.querySelector('svg'); let pistas = [];
+    function base(nomes) {
+      svg.replaceChildren(); svgEl('rect', { width: W, height: H, rx: 16, fill: PAPEL }, svg);
+      const cols = nomes.length > 12 ? 2 : 1, linhas = Math.max(1, Math.ceil(nomes.length / cols)), hL = Math.min(92, (H - 24) / linhas), largo = W / cols, y0 = (H - hL * linhas) / 2;
+      const letra = Math.max(15, Math.min(28, hL * 0.5)), esc = Math.min(0.32, hL * 0.86 / 250), nomeL = cols > 1 ? 140 : 210;
+      pistas = nomes.map((nome, i) => {
+        const x = Math.floor(i / linhas) * largo, y = y0 + (i % linhas) * hL, x0 = x + nomeL + 40, x1 = x + largo - (cols > 1 ? 118 : 120), chao = y + hL - 5;
+        svgEl('rect', { x: x + 10, y: y + 2, width: largo - 20, height: hL - 4, rx: 10, fill: i % 2 ? CEU : CHAO, opacity: 0.85 }, svg);
+        texto(svg, x + 22, y + hL / 2 + letra * 0.34, nome.length > 15 ? nome.slice(0, 14) + '…' : nome, { 'font-size': letra, 'font-weight': 700, fill: TINTA });
+        svgEl('line', { x1: x1 + 12, x2: x1 + 12, y1: y + 4, y2: y + hL - 4, stroke: LARANJA, 'stroke-width': 5, 'stroke-dasharray': '7 5' }, svg);
+        const g = svgEl('g', {}, svg), fimT = texto(svg, x + largo - 20, y + hL / 2 + letra * 0.34, '', { 'font-size': letra, 'font-weight': 700, 'text-anchor': 'end', fill: LARANJA });
+        const p = { x0: x0, x1: x1, chao: chao, g: g, fimT: fimT, v: 0, alvo: 0, cor: i, pose: '' };
+        p.por = (pose, v, salto) => { p.v = v; if (pose + p.cor !== p.pose) { p.pose = pose + p.cor; g.innerHTML = desenhoCao(pose, p.cor, { feliz: pose === 'senta' }); } g.setAttribute('transform', 'translate(' + (x0 + (x1 - x0 - 20) * v).toFixed(1) + ' ' + (chao - (salto || 0)).toFixed(1) + ') scale(' + esc.toFixed(3) + ')'); };
+        p.por('pe', 0); return p;
+      });
+    }
+    return {
+      preparar: base,
+      /** `lista`: o que cada aluno já enviou, pela ordem dos nomes de `preparar` (undefined se ainda nada). */
+      aoVivo: function (t, lista) {
+        pistas.forEach((p, i) => {
+          const d = lista && lista[i];
+          if (CAO.valido(d)) { p.alvo = d.p / 100; p.cor = d.c | 0; if (d.ms && !p.fimT.textContent) { p.fimT.textContent = virg(d.ms / 1000, 1) + ' s'; som(880, 0.15, 0.08); } }
+          const falta = p.alvo - p.v, v = p.v + Math.sign(falta) * Math.min(Math.abs(falta), 0.018);
+          p.por(p.alvo >= 1 && v >= 0.999 ? 'senta' : 'pe', v, Math.abs(falta) > 0.002 ? Math.abs(Math.sin(t / 90 + i)) * 7 : 0);
+        });
+      },
+      repetir: function (res, dizer) {
+        const ordem = res.map((r, i) => i).sort((a, b) => (res[a].d.ms || 1e9) - (res[b].d.ms || 1e9) || res[b].d.p - res[a].d.p);
+        const lugares = []; ordem.forEach((i, k) => { const ant = ordem[k - 1], igual = k && res[ant].d.ms === res[i].d.ms && res[ant].d.p === res[i].d.p; lugares[i] = igual ? lugares[ant] : k + 1; });
+        const bons = ordem.filter(i => res[i].d.ms), maxMs = Math.max.apply(null, bons.map(i => res[i].d.ms).concat([1])), enganos = mediana(res.map(r => r.d.e || 0));      // mediana: quem carrega sem parar não estraga a conta dos outros
+        base(ordem.map(i => res[i].nome)); ordem.forEach((i, k) => { pistas[k].cor = res[i].d.c | 0; });
+        if (dizer) dizer('A corrida outra vez, do mais rápido para o mais lento…');
+        return new Promise(resolve => {
+          const DURA = 4200, ini = performance.now();
+          (function tic() {
+            const f = Math.min(1, (performance.now() - ini) / DURA);
+            ordem.forEach((i, k) => {
+              const d = res[i].d, p = pistas[k], v = d.ms ? Math.min(1, f * maxMs / d.ms) : f * d.p / 100, chegou = d.ms && v >= 1;
+              p.por(chegou ? 'senta' : 'pe', v, chegou || f >= 1 ? 0 : Math.abs(Math.sin(performance.now() / 80 + k)) * 7);
+              if ((chegou || f >= 1) && !p.fimT.textContent) { p.fimT.textContent = d.ms ? virg(d.ms / 1000, 1) + ' s' : d.p + ' %'; if (chegou) som(600 + 40 * k, 0.1, 0.05); }
+            });
+            if (f < 1) return requestAnimationFrame(tic);
+            const podio = bons.slice(0, 3).map(i => lugares[i] + '.º <b>' + E.esc(res[i].nome) + '</b> (' + virg(res[i].d.ms / 1000, 1) + ' s)').join(', ');
+            resolve({
+              frase: (bons.length ? podio + '. ' : '') + (bons.length === 1 ? 'Aprendeu <b>1</b> cão' : 'Aprenderam <b>' + bons.length + '</b> cães') + ' em ' + res.length + '. Enganos (mediana): <b>' + virg(enganos, enganos % 1 ? 1 : 0) + '</b> por cão.',
+              linha: [CAO.MODOS[o.modo], res.length, bons.length, bons.length ? E.esc(res[bons[0]].nome) + ' · ' + virg(res[bons[0]].d.ms / 1000, 1) + ' s' : '–', virg(enganos, enganos % 1 ? 1 : 0)],
+              lugares: lugares
+            });
+          })();
+        });
+      }
+    };
+  };
+
   try { document.querySelectorAll('.bolsa-sim').forEach(x => { if (!x.dataset.pronto) { x.dataset.pronto = '1'; B.sozinho(x); } }); } catch (e) { /* página sem slides */ }
 })();

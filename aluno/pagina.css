@@ -1,0 +1,88 @@
+/* pagina.css: a página do aluno (aluno/). Mesmas cores e letras da página inicial. */
+:root { --navy: #1E2A33; --orange: #A44A16; --accent: #F0A673; --cream: #F6F3EC; --fundo: #FAF8F4; --text: #414C56; --muted: #5B6670; --line: #E2DDD2; --green: #556B3C;
+  --head: Caladea, Cambria, Georgia, serif; --body: Carlito, Calibri, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fundo); color: var(--text); font: 18px/1.4 var(--body); }
+h1, h2, p { margin: 0; }
+h1, h2, .tema, .nota { font-family: var(--head); color: var(--navy); }
+h2 { font-size: 26px; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid #2A6390; outline-offset: 3px; }
+#app { max-width: 620px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--fundo); }
+.espera { padding: 60px 24px; text-align: center; font-size: 20px; }
+.escuro { background: var(--navy); color: var(--cream); padding: 24px 20px; }
+.escuro h1 { color: #fff; }
+.miolo { padding: 24px 20px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+.btn { display: block; width: 100%; min-height: 54px; border: 0; border-radius: 10px; padding: 12px 20px; font-weight: 700; font-size: 20px; cursor: pointer; background: var(--orange); color: #fff; text-align: center; text-decoration: none; }
+.btn.claro { background: transparent; border: 2px solid #8C979F; color: #fff; }
+.btn.navy { background: var(--navy); }
+.btn:disabled { opacity: .55; }
+.liga { background: none; border: 0; padding: 8px 0; color: var(--navy); text-decoration: underline; cursor: pointer; text-align: left; }
+.erro { background: #FBE3D2; color: var(--navy); border-radius: 10px; padding: 12px 14px; }
+.sm { font-size: 16px; color: var(--muted); }
+.bola { flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; }
+.bola img { width: 74%; height: 74%; }
+
+/* entrar */
+.capa { padding: 40px 24px 0; }
+.capa h1 { font-size: 40px; line-height: 1.06; margin: 10px 0 24px; }
+.trio { display: flex; justify-content: space-between; align-items: flex-end; height: 92px; overflow: hidden; }
+.trio img { width: 104px; height: 104px; margin-bottom: -18px; }
+.codigo { width: 100%; height: 60px; border: 2px solid var(--navy); border-radius: 10px; background: #fff; color: var(--navy); padding: 0 14px; font-weight: 700; font-size: 23px; text-transform: uppercase; }
+.miolo label { font-weight: 700; font-size: 20px; color: var(--navy); }
+.privado { border-top: 1px solid var(--line); padding-top: 18px; }
+
+/* avatar */
+.grelha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.grelha button { height: 84px; border: 3px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; padding: 0; }
+.grelha button[aria-pressed="true"] { border-color: var(--orange); }
+.grelha img { width: 62px; height: 62px; display: block; margin: auto; }
+.cores { display: flex; justify-content: space-between; }
+.cores button { width: 54px; height: 54px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+.cores button[aria-pressed="true"] { border-color: var(--navy); }
+
+/* a página */
+.quem { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.quem h1 { font-size: 32px; line-height: 1.1; }
+.entrar { width: 100%; border: 0; border-radius: 12px; background: var(--accent); color: var(--navy); padding: 14px 16px; min-height: 76px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; line-height: 1.25; }
+.entrar + .entrar { margin-top: 10px; }
+.entrar b { font-size: 21px; }
+.entrar .ir { flex: none; background: var(--navy); color: #fff; border-radius: 8px; padding: 10px 16px; font-weight: 700; }
+.entrar.calma { background: #2C3A45; color: var(--cream); }
+.entrar.calma .ir { background: var(--accent); color: var(--navy); }
+.disc { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.disc > img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.disc > div { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.tema { font-weight: 700; font-size: 22px; line-height: 1.2; }
+.tira { display: flex; gap: 3px; }
+.tira span { flex: 1; height: 10px; border-radius: 3px; background: #EAE6DD; }
+.tira .dada { background: var(--green); } .tira .falta { background: #C9BFAE; } .tira .hoje { background: var(--orange); }
+.parte { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; color: var(--navy); }
+.nota { font-size: 34px; font-weight: 700; line-height: 1; }
+.ligacoes { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.ligacoes a { color: var(--orange); font-weight: 700; padding: 6px 0; }
+.rever { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.rever summary { padding: 14px 0; cursor: pointer; color: var(--navy); font-weight: 700; font-size: 19px; }
+.rever li { border-top: 1px solid var(--line); padding: 12px 0; list-style: none; }
+.rever ul { margin: 0; padding: 0; }
+.rever li p { color: var(--navy); }
+.rever .resp { margin-top: 6px; color: var(--green); font-weight: 700; }
+.rever a { color: var(--orange); font-weight: 700; }
+
+/* na aula */
+#app.aula { background: var(--navy); color: var(--cream); max-width: none; height: 100vh; height: 100dvh; min-height: 0; }
+.faixa { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #141D25; color: var(--cream); min-height: 56px; }
+.faixa span { flex: 1; }
+.faixa button { border: 1px solid #8C979F; border-radius: 999px; background: none; color: #fff; padding: 8px 16px; cursor: pointer; min-height: 40px; }
+.nova { background: var(--accent); color: var(--navy); padding: 12px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.nova button { flex: none; border: 0; border-radius: 8px; background: var(--navy); color: #fff; font-weight: 700; padding: 10px 16px; min-height: 44px; }
+#app.aula iframe { flex: 1; width: 100%; border: 0; background: #FAF6F0; min-height: 0; }
+.sala { flex: 1; overflow-y: auto; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; max-width: 620px; width: 100%; margin: 0 auto; }
+.sala h1 { font-size: 36px; color: #fff; }
+.sala .grande { font-size: 21px; line-height: 1.35; max-width: 340px; }
+.sala .fundo { margin-top: auto; align-self: stretch; display: flex; flex-direction: column; gap: 12px; padding-top: 24px; }
+.colegas { align-self: stretch; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.colegas button { border: 2px solid #8C979F; border-radius: 999px; background: none; color: #fff; padding: 8px 16px; min-height: 44px; }
+.colegas button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--navy); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .sala .bola { animation: respira 3.2s ease-in-out infinite; } @keyframes respira { 50% { transform: scale(1.035); } } }

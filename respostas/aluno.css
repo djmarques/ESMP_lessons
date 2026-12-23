@@ -117,3 +117,5 @@ input.palavra { margin-top:8px; }
 .tudo-certo { margin:12px 0 0; font-weight:700; color:var(--green); }
 @media (prefers-reduced-motion:reduce) { .hurry .track span, .hurry .gtimer output, .estrelas .on, .opts button.right { animation:none; } }
 .vv-extra { margin:10px 0 0; text-align:center; font-weight:700; color:var(--orange); animation:salta .45s ease-out both; }
+/* aberto dentro da página do aluno (aluno/): o nome já aparece na barra de cima */
+.na-aula #ecra-nome { display:none !important; }

@@ -261,3 +261,17 @@
 @media (prefers-reduced-motion: reduce) { .ev-perg.pressa .ev-tempo span, .ev-perg.pressa .ev-seg { animation: none; } }
 @media (max-width: 900px) { .ev-topo { grid-template-columns: 1fr auto auto; } }
 .ev-qr .ev-pc { font-size: 15px; font-weight: 400; color: #5B6670; } .ev-qr .ev-pc b { font: 700 17px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; color: #A44A16; }
+
+/* ---------- Telemóveis da turma: a linha que diz que a atividade se abriu sozinha (comum/avisar.js) ---------- */
+.esmp-tlm { font: 17px/1.35 Carlito, Calibri, Arial, sans-serif; color: #1E2A33; margin: 0 0 12px; }
+.esmp-tlm p { margin: 0; font-size: 17px; }
+.esmp-tlm b { color: #556B3C; }
+.esmp-tlm select, .esmp-tlm input { font: inherit; color: #1E2A33; background: #fff; border: 2px solid #C9D1D8; border-radius: 8px; padding: 5px 8px; max-width: 100%; }
+.esmp-tlm button { font: 700 17px Carlito, Calibri, Arial, sans-serif; cursor: pointer; border: 0; border-radius: 999px; padding: 9px 18px; background: #A44A16; color: #fff; }
+.esmp-tlm .et-liga { background: none; color: inherit; padding: 4px 0; font-weight: 400; text-decoration: underline; font-size: 15px; }
+.esmp-tlm form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.esmp-tlm form p { flex-basis: 100%; font-size: 15px; }
+.ev-topo .esmp-tlm { color: #F6F3EC; margin: 6px 0 0; }
+.ev-topo .esmp-tlm b { color: #F0A673; }
+.ev-topo .esmp-tlm select, .ev-topo .esmp-tlm input { color: #1E2A33; }
+@media print { .esmp-tlm { display: none !important; } }

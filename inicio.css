@@ -46,6 +46,8 @@ button, input, select { font: inherit; }
 .palco span { white-space: nowrap; }
 .palco b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .palco b:empty { display: none; }
+.palco.minha { color: var(--cream); text-decoration: none; }
+.emoldurado .palco.minha { display: none; }      /* no palco (projetor) não faz falta */
 /* enquanto há aula a decorrer: o botão acende-se e diz que aula é */
 .palco.agora, .palco.agora:hover { background: var(--accent); border-color: var(--accent); color: var(--navy); }
 /* em ecrãs largos, o botão aceso fica na mesma linha, a seguir ao nome do site, e encolhe (com reticências) se a aula tiver um nome comprido */
@@ -175,7 +177,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 20px 0 24
   .sala input { width: 92px; }
   .sala button { padding: 6px 13px; }
   .sala label, .palco:not(.agora) #vivo-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* ficam só para leitores de ecrã */
-  .palco:not(.agora) { width: 40px; padding: 0; justify-content: center; }
+  .palco:not(.agora):not(.minha) { width: 40px; padding: 0; justify-content: center; }
   .palco.agora { order: 3; flex-basis: 100%; }
   .topo { padding: 16px 0 32px; }
   .antes { margin-top: 26px; }

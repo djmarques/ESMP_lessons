@@ -50,6 +50,17 @@
     <div id="resumo" class="resumo"></div>
   </section>
 </main>
+<script>
+/* Aluno com sessão iniciada (pasta aluno/). Dentro da página dele: ligar-se a ela. Se leu um código QR com
+   a câmara: passar para a página dele, que abre esta mesma atividade já com o nome. */
+(function () {
+  var dentro = false;
+  try { dentro = window.parent !== window && !!window.parent.ESMP_ALUNO; } catch (e) { /* moldura de outro site */ }
+  if (dentro) { window.ESMP_AL = window.parent.ESMP_ALUNO; document.documentElement.classList.add('na-aula'); return; }
+  var eu = null; try { eu = localStorage.getItem('esmp-aluno'); } catch (e) { /* sem armazenamento */ }
+  if (eu && window.parent === window && location.search && !/[?&]solto=1/.test(location.search)) location.replace('../aluno/#r=' + encodeURIComponent(location.search));
+})();
+</script>
 <script src="config.js"></script>
 <script src="../comum/partilhado.js"></script>
 <script src="../comum/efeitos.js"></script>   <!-- sons, música de fundo e papelinhos dos jogos -->

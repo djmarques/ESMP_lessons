@@ -47,7 +47,7 @@ Quem tem «reduzir movimento» ligado no sistema vê menos papelinhos e nada aba
 | Ficheiro | O que faz |
 | --- | --- |
 | `vivo.js` | A ligação entre o projetor e os telemóveis («salas»), usada pelos dois lados |
-| `jogos.js` | Os jogos de turma: desenho e regras (mariposas, fábrica de sapatos, neurónio, reagir e decidir, treinar ao espelho, neurónio que faz contas, rede, fundo comum, a Bolsa) |
+| `jogos.js` | Os jogos de turma: desenho e regras (mariposas, fábrica de sapatos, neurónio, reagir e decidir, treinar ao espelho, neurónio que faz contas, rede, fundo comum, a Bolsa, a corrida dos cães) |
 | `aovivo.js` | O lado do professor: questionário ao vivo, classificação, jogos |
 
 O `aula.js` carrega estes três ficheiros sozinho. Precisa do script do Google na versão 4 (ver `respostas/LEIA-ME.md`) e do site publicado.
@@ -68,16 +68,21 @@ O `aula.js` carrega estes três ficheiros sozinho. Precisa do script do Google n
 - **O fundo comum** (`fundo`, dezembro de 2026): cada telemóvel é um país com 10 moedas e decide, em segredo, quantas põe num fundo comum (0, 5 ou 10). O fundo duplica e é dividido por todos, tenham dado ou não. O projetor mostra quantos escolheram cada opção, o fundo e com quanto ficou cada grupo, sem nomes. «Sem regras», quem não dá nada fica a ganhar; «Com tratado» (todos prometem dar as 10 e quem der menos paga uma multa de 12), deixa de compensar ficar de fora. Feito para a Área de Integração do 11.º ano (`ai-2ano/organizacoes-internacionais`, slides «O fundo comum»), mas abre em qualquer aula. Tem a mesma forma dos jogos de dezembro: uma entrada em `TURMA` e a letra `c` em `LETRA`.
 
 - **A Bolsa: de 2006 a 2011** (`bolsa`, 21 de dezembro de 2026): um simulador de bolsa muito simples para as aulas sobre a crise de 2008 (Área de Integração, 11.º e 12.º anos). Cada telemóvel começa com 1000 € e tem seis rondas para os dividir por cinco ativos inventados (banco americano, fábrica chinesa, banco português, ouro, aposta contra as casas) ou deixar em dinheiro livre. Em cada ronda o projetor mostra uma pista, a Bolsa abre 40 segundos (cada toque em «+» ou «−» vale 100 €), e depois aparecem a notícia, o gráfico dos cinco ativos, onde estava o dinheiro da turma e os cinco primeiros. No fim, o pódio, e o valor final de cada aluno fica na folha «Avaliação contínua», no separador «A Bolsa: de 2006 a 2011». Tem a sua própria função em `aovivo.js` (`bolsa`, secção 3e), porque é o projetor que faz as contas e publica a carteira de cada telemóvel no estado da sala; o telemóvel desenha cada passo com `jogos.bolsa.telefone` e continua a ler o estado. As pistas, as notícias e as percentagens estão na tabela `RONDAS` (`jogos.js`, secção 9): são ilustrativas e o slide do jogo di-lo. **O mesmo jogo num só aparelho**, sem sala: `<div class="bolsa-sim"></div>` dentro de um slide (o `jogos.js` preenche-o sozinho).
+- **Treina o teu cão** (`cao`, 23 de dezembro de 2026): uma corrida para o condicionamento (Psicologia, módulo 4). Cada telemóvel tem um cão e ganha quem o ensinar primeiro. «A campainha» é o cão de Pavlov (tocar quando ele olha e dar logo a comida, até salivar só com o som); «Senta!» é o condicionamento operante (biscoito no instante em que ele se senta; um biscoito na altura errada ensina-o a ladrar). O projetor mostra uma pista por aluno, que avança a cada quarto do caminho, e o pódio; cada telemóvel vê o seu lugar. Dura no máximo 60 segundos e acaba antes, se todos chegarem. Um botão pode pedir um dos modos: `data-esmp-jogo="cao" data-esmp-modo="senta"`. Não grava na folha.
 
 Os quatro primeiros têm a mesma forma (`jogar` no telemóvel, `painel` no projetor) e usam uma só função em `aovivo.js` (`jogoDeTurma`). A rede tem a sua própria função (`rede`, secção 3d), porque uma ronda tem dois passos: o projetor publica o passo 0 (cada um encontra o seu lugar), depois o passo 1, recolhe as respostas, e publica o passo 2 com os sinais dos sensores; o telemóvel desenha cada passo com `jogos.rede.telefone` e continua a ler o estado da sala. Foram feitos para Psicologia (pasta `psicologia/m4-aprendizagem`, slides `s-j-…` e `s-ia-…`), mas abrem em qualquer aula.
 
 **Classificação** de uma atividade feita ao ritmo de cada um: janela «Respostas da turma» → «🏆 Classificação». Mostra nomes, por isso pede a tua chave de professor.
 
-**Um botão dentro de um slide:** `<button type="button" data-esmp-jogo="mariposas">Jogar com a turma toda</button>` (ou `"fabrica"`, `"neuronio"`, `"reflexo"`, `"treino"`, `"perceptrao"`, `"rede"`, `"fundo"`, `"bolsa"`). Exemplos: AI 11.º, slides «Jogo: sê o pássaro» e «Adam Smith: a fábrica de alfinetes».
+**Um botão dentro de um slide:** `<button type="button" data-esmp-jogo="mariposas">Jogar com a turma toda</button>` (ou `"fabrica"`, `"neuronio"`, `"reflexo"`, `"treino"`, `"perceptrao"`, `"rede"`, `"fundo"`, `"bolsa"`, `"cao"`). Exemplos: AI 11.º, slides «Jogo: sê o pássaro» e «Adam Smith: a fábrica de alfinetes».
 
 Na sala de espera, clicar num nome tira esse telemóvel do jogo (para nomes que não são nomes).
 
 **Um jogo novo** precisa de três coisas: as regras e o desenho em `jogos.js` (uma função para o telemóvel que devolve o resultado), uma função em `aovivo.js` que abre a sala, publica `{ fase: 'jogo', jogo: '…', ronda, inicio, dur }` e recolhe os resultados, e uma linha em `respostas/vivo.js` (função `fJogo`). O caminho mais curto é copiar um dos três jogos de dezembro: com `MODOS`, `DUR`, `jogar`, `painel`, `valido` e `COLUNAS` em `jogos.js`, basta acrescentar uma entrada a `TURMA` em `aovivo.js` e uma letra a `LETRA` em `respostas/vivo.js`.
+
+## Telemóveis que abrem sozinhos (dezembro de 2026)
+
+Num computador ligado às turmas, abrir uma atividade ou um jogo ao vivo abre-o também nos telemóveis dos alunos que estão «na aula» (página `aluno/`). Trata disso o `avisar.js`. Num computador por ligar nada muda. Como se liga e como se calcula a participação: `painel/LEIA-ME.md`.
 
 ## O que aparece nos slides
 

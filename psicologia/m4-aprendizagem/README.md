@@ -30,8 +30,18 @@ Uma aula de 50 minutos entre os degraus 2 e 3, com poucas palavras e letra grand
 | `s-rev-cl` | O cão de Pavlov na grelha antes, durante, depois |
 | `s-rev-ex2`, `s-rev-ex2-sol` | Exercício 2: o duche da Inês (preencher a mesma grelha; extinção) |
 | `s-rev-resumo` | Uma pergunta que separa as duas: quantos estímulos há? |
+| `s-rev-jogo` | Corrida «A campainha»: cada aluno condiciona o seu cão (ver abaixo) |
 
 **Ficheiros:** `revisao.js` (os desenhos), `revisao.css` e `desenho.js` (as peças: pessoas, setas, caixas). `desenho.js` e `revisao.js` são carregados, por esta ordem, antes de `app.js`. **Para mudar um exercício**, altera as tabelas `HAB` e `CLA` no início de `revisao.js`; as perguntas estão no `index.html`. Os tempos, as ajudas e os erros prováveis estão nas notas do professor (tecla `N`).
+
+### Treina o teu cão: duas corridas
+
+| Slide | Corrida | Ideia |
+| --- | --- | --- |
+| `s-rev-jogo` | A campainha: tocar quando o cão olha e dar logo a comida, até ele salivar só com o som | Condicionamento clássico |
+| `s-op-jogo` (degrau 3) | Senta!: dar o biscoito no instante em que o cão se senta | Condicionamento operante, reforço |
+
+É um só jogo de turma, com dois modos: `cao`, em `../../comum/jogos.js`, secção 10 (o cão, o telemóvel e a corrida), `../../comum/aovivo.js` (`TURMA.cao`) e `../../respostas/vivo.js`. **Para o mudar:** a duração, a meta, o que se ganha por cada prémio e os tempos do cão estão no cimo da secção 10. O botão do slide escolhe o modo com `data-esmp-modo`. Não grava na folha «Avaliação contínua».
 
 ## O aspeto claro (22 de dezembro de 2026)
 

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do professor</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<!--
+  painel/index.html: turmas, cartões, presenças e notas de participação. Só abre com a
+  conta Google do professor (a mesma do palco); quem manda nisso são as regras da base
+  de dados (regras.json), não esta página. Instalação e uso: LEIA-ME.md.
+-->
+<header class="barra"><a href="../index.html"><img src="../favicon.svg" alt="">Aulas</a><span>Painel do professor</span><button id="sair" hidden>Sair</button></header>
+<main id="app"><p class="espera">A abrir o painel…</p></main>
+<section id="cartoes" aria-hidden="true"></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../palco/config.js"></script>
+<script src="../catalogo.js"></script>
+<script src="../comum/partilhado.js"></script>
+<script src="../comum/turma.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

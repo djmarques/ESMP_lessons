@@ -16,7 +16,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  const TITULOS = { neuronio: 'Sê um neurónio', reflexo: 'Reagir e decidir', treino: 'Treinar ao espelho', perceptrao: 'Um neurónio que faz contas' };   // o último é da aula seguinte (neuronio-ia.js)
+  const TITULOS = { neuronio: 'Sê um neurónio', reflexo: 'Reagir e decidir', treino: 'Treinar ao espelho', perceptrao: 'Um neurónio que faz contas', cao: 'Treina o teu cão' };   // os dois últimos são de outras aulas (neuronio-ia.js; condicionamento)
   /** Espera pelos jogos (o comum/aula.js carrega o comum/jogos.js depois da página). */
   const jogos = () => new Promise(pronto => (function tentar() { const J = window.ESMP && window.ESMP.jogos; return J && J.rede ? pronto(J) : setTimeout(tentar, 150); })());
   /** Cliques dentro de `x` não passam para o slide (que avançaria). */
@@ -29,10 +29,10 @@
   });
 
   /* ---------- 2. «Neste ecrã» ---------- */
-  document.querySelectorAll('[data-jc-solo]').forEach(b => { isolar(b); b.addEventListener('click', () => abrir(b.dataset.jcSolo)); });
+  document.querySelectorAll('[data-jc-solo]').forEach(b => { isolar(b); b.addEventListener('click', () => abrir(b.dataset.jcSolo, b.dataset.modo)); });
 
-  async function abrir(id) {
-    const J = await jogos(), G = J[id], modos = Object.keys(G.MODOS);
+  async function abrir(id, modoInicial) {
+    const J = await jogos(), G = J[id], modos = Object.keys(G.MODOS).sort((a, b) => (b === modoInicial) - (a === modoInicial));      // o modo pedido pelo slide fica em primeiro
     const ov = document.createElement('div'); ov.className = 'jc-ov';
     ov.innerHTML = '<header><div><p class="k">Neste ecrã · sem telemóveis · sem registo</p><h3>' + TITULOS[id] + '</h3></div><div class="jc-modos">' + modos.map((m, k) => '<button type="button" data-m="' + m + '"' + (k ? '' : ' class="sel"') + '>' + G.MODOS[m] + '</button>').join('') +
       '</div><button type="button" class="jc-ir">▶ Jogar</button><button type="button" class="jc-x">Fechar ✕</button></header><div class="jc-corpo"><div class="jc-fone"></div><div class="jc-res"><div class="jc-quadro"></div><p class="jc-frase">Escolhe em cima e carrega em «Jogar». Cada jogada junta-se às anteriores no gráfico.</p></div></div>';

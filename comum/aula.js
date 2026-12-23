@@ -83,6 +83,7 @@
   window.ESMP_CTX = { RAIZ: RAIZ, PASTA: PASTA, PUBLICADO: PUBLICADO, el: el, abrir: abrir, fechar: fechar, isolar: isolar, abertas: abertas, config: config, cfg: cfg, disciplina: disciplina };
   const efeitos = carregar(RAIZ + 'comum/efeitos.js').catch(() => {});      // sons, música e papelinhos (ESMP.som, ESMP.festa)
   const vivo = efeitos.then(() => carregar(RAIZ + 'comum/vivo.js')).then(() => carregar(RAIZ + 'comum/jogos.js')).then(() => carregar(RAIZ + 'comum/aovivo.js')).catch(() => {});
+  const telemoveis = carregar(RAIZ + 'comum/avisar.js').catch(() => {});      // abre as atividades nos telemóveis da turma (página aluno/)
   const aoVivo = () => vivo.then(() => window.ESMP_VIVO && window.ESMP_VIVO.menu());
 
   /* =====================================================================
@@ -97,7 +98,7 @@
     const verbo = o.jogo ? 'Jogar' : 'Responder';
     const ov = el('<div class="esmp-ov esmp-sessao"><div class="es-caixa">' +
       '<header><div><p class="es-k">' + (o.jogo ? 'Jogar' : 'Responder no telemóvel') + ' · ' + esc(def.disciplina || '') + '</p><h3>' + esc(def.titulo) + '</h3></div><button type="button" class="es-x">Fechar ✕</button></header>' +
-      '<div class="es-cols"><div class="es-qr"><div class="code"></div><a class="es-end" target="_blank" rel="noopener"></a><p>Lê o código com a câmara · escreve o teu nome · ' + (o.jogo ? 'joga' : 'responde') + '</p>' +
+      '<div class="es-tlm"></div><div class="es-cols"><div class="es-qr"><div class="code"></div><a class="es-end" target="_blank" rel="noopener"></a><p>Lê o código com a câmara · escreve o teu nome · ' + (o.jogo ? 'joga' : 'responde') + '</p>' +
       '<p class="es-ou"><span>ou, no computador ou no tablet</span></p><a class="es-aqui" target="_blank" rel="noopener" title="Abre a atividade num separador novo deste navegador. As respostas ficam registadas na folha, como no telemóvel.">▶ ' + verbo + ' neste dispositivo</a>' +
       '<form class="es-sala" autocomplete="off"><label for="es-sala-cod">Sala ao vivo aberta pelo professor?</label><input id="es-sala-cod" maxlength="8" placeholder="código" autocapitalize="characters" spellcheck="false" aria-label="Código da sala"><button>Entrar</button></form>' +
       '<p class="es-sm">Quem não tem telemóvel nem computador responde com um colega: no primeiro ecrã, «Responder com um colega».</p></div>' +
@@ -142,7 +143,10 @@
     ov.querySelector('.es-rev input').addEventListener('change', e => painel && painel.revelar(e.target.checked));
     ov.querySelector('.es-x').addEventListener('click', () => fechar(ov));
     ov.addEventListener('click', e => { if (e.target === ov) fechar(ov); });
-    abrir(ov, () => painel && painel.parar());
+    let aviso = null;
+    abrir(ov, () => { if (painel) painel.parar(); if (aviso) aviso.parar(); });
+    // com respostas certas, o professor escolhe: cada um ao seu ritmo (o botão) ou «Jogar ao vivo»; sem elas, abre-se logo
+    telemoveis.then(() => { if (window.ESMP_AVISAR && ov.isConnected) aviso = window.ESMP_AVISAR(ov.querySelector('.es-tlm'), { url: url, titulo: def.titulo, auto: !temCertas }); });
   }
 
   // atividades escritas em <pasta>/atividades.js (carregadas uma vez por pasta)
@@ -236,6 +240,23 @@
     });
   });
 
+  // código QR desenhado no próprio slide: num computador ligado às turmas, a atividade abre-se nos telemóveis enquanto o slide está à vista
+  function avisarNoSlide(slide, sitio, f, a, url) {
+    let aviso = null, espera = 0;
+    const visivel = () => slide.classList.contains('current');
+    const ver = () => {
+      clearTimeout(espera);
+      if (!visivel()) { if (aviso) { aviso.parar(); aviso = null; sitio.textContent = ''; } return; }
+      if (aviso) return;
+      espera = setTimeout(() => telemoveis.then(() => {                     // um segundo e meio: quem só passa pelo slide não chama os telemóveis
+        if (!window.ESMP_LIGADO || !window.ESMP_LIGADO()) return;
+        return config.then(() => atividade(f, a)).then(act => { if (act && !aviso && visivel()) { sitio.textContent = ''; aviso = window.ESMP_AVISAR(sitio, { url: url, titulo: act.titulo, auto: true, discreto: true }); } });
+      }).catch(() => {}), 1500);
+    };
+    new MutationObserver(ver).observe(slide, { attributes: true, attributeFilter: ['class'] });
+    ver();
+  }
+
   // (2) «Respostas da turma» ao lado dos botões e códigos QR que já existiam
   document.querySelectorAll('.phone-btn[data-path], .phone-qr[data-path], a.act-btn[href*="respostas/"]').forEach(orig => {
     if (orig.dataset.esmpOculto) return;               // jogo: o botão «Jogar» já abre esta janela
@@ -244,13 +265,17 @@
     if (!f || !a) return;
     const b = el('<button type="button" class="esmp-ver">Respostas da turma</button>');
     orig.classList.contains('phone-qr') ? orig.appendChild(b) : orig.insertAdjacentElement('afterend', b);
-    b.addEventListener('click', e => {
+    const verTurma = e => {
       e.stopPropagation(); e.preventDefault();
       atividade(f, a).then(act => {
         if (!act) return;
         sessao(defDe(act, f), u.href);
       }).catch(() => {});
-    });
+    };
+    b.addEventListener('click', verTurma);
+    if (orig.classList.contains('phone-qr') && orig.closest('.slide')) { const sitio = el('<div class="es-tlm"></div>'); orig.appendChild(sitio); isolar(sitio); avisarNoSlide(orig.closest('.slide'), sitio, f, a, u.href); }
+    // num computador ligado às turmas, o botão do slide abre esta janela, que também avisa os telemóveis
+    if (!orig.classList.contains('phone-qr')) orig.addEventListener('click', e => { if (window.ESMP_LIGADO && window.ESMP_LIGADO()) { e.stopImmediatePropagation(); verTurma(e); } }, true);
   });
 
   // (2b) Respostas da turma DENTRO de um slide (por exemplo uma nuvem de palavras de aquecimento):
@@ -262,11 +287,12 @@
     const f = u.searchParams.get('f'), a = u.searchParams.get('a');
     const slide = box.closest('.slide');
     if (!f || !a || !slide) return;
-    box.innerHTML = '<div class="eav-qr"><div class="code"></div><a target="_blank" rel="noopener"></a><p>Lê o código · escreve o teu nome · responde</p></div><div class="eav-painel"></div>';
+    box.innerHTML = '<div class="eav-qr"><div class="code"></div><a target="_blank" rel="noopener"></a><p>Lê o código · escreve o teu nome · responde</p><div class="es-tlm"></div></div><div class="eav-painel"></div>';
     isolar(box);
     const link = box.querySelector('.eav-qr a'); link.href = u.href;
     if (!PUBLICADO) link.textContent = 'O código QR aparece quando o site estiver publicado (GitHub Pages).';
     else { link.textContent = u.href.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70); E.qr(box.querySelector('.code'), u.href, 360); }
+    avisarNoSlide(slide, box.querySelector('.es-tlm'), f, a, u.href);
     let painel = null, aLigar = false;
     const visivel = () => slide.classList.contains('current');
     function ligar() {

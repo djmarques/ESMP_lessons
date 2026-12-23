@@ -30,6 +30,9 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
+  /* A página do aluno (aluno/) abre esta numa moldura quando o professor lança a atividade: o nome já se sabe
+     e o resultado conta para a participação. AL = { nome, colegas(), registar({certas,total,erros}, nomes), estado() }. */
+  const AL = window.ESMP_AL;
   if (params.get('s')) return;        // jogo ao vivo (sala aberta pelo professor): trata disso o vivo.js
   const pasta = params.get('f') || '';
   const pA = params.get('a') || '', pQ = params.get('q'), pX = params.get('x');
@@ -90,6 +93,11 @@
     $('disciplina').textContent = act.disciplina || '';
     $('passos').innerHTML = passos.map(() => '<span></span>').join('');
     if (!url) $('aviso-config').hidden = false;
+    if (AL) {
+      registo.nomes = [AL.nome].concat(AL.colegas()); registo.nome = registo.nomes.join(' + ');
+      document.addEventListener('pointerdown', () => S.acordar(), { once: true });     // o iPhone só deixa tocar som depois de um toque
+      AL.estado('meio'); return passo(0);
+    }
     try { $('nome').value = localStorage.getItem('esmp-nome') || ''; } catch (e) { /* sem armazenamento */ }
   }
 
@@ -365,8 +373,19 @@
       jogo: registo.jogo, escrita: registo.escrita
     };
     try { localStorage.setItem('esmp-ultimo-' + pasta + '-' + chave, JSON.stringify(payload)); } catch (e) {}
+    if (AL) AL.registar({ certas: registo.certas, total: registo.total, erros: erros() });
     enviar();
     celebrar();
+  }
+  /** As perguntas falhadas com a resposta certa, para «Para rever» na página do aluno. */
+  function erros() {
+    const certa = {};
+    passos.forEach(p => {
+      if (p.tipo === 'jogo') p.perguntas.forEach(q => { certa[q.p] = q.o[q.c]; });
+      else if (p.tipo === 'classificar') p.itens.forEach(it => { certa[(p.titulo ? p.titulo + ': ' : '') + it.t] = p.categorias[it.c]; });
+      else if (p.tipo === 'escala') E.itensEscala(p).forEach(it => { certa[it.p] = it.c; });
+    });
+    return registo.jogo.filter(r => !r.certa && certa[r.pergunta] != null).map(r => ({ p: r.pergunta, c: String(certa[r.pergunta]) }));
   }
 
   /* No fim de um jogo: estrelas, uma frase e a «segunda volta» (as perguntas falhadas, em treino). */
@@ -429,7 +448,7 @@
   }
 
   let aEnviar = false;
-  window.addEventListener('beforeunload', e => { if (aEnviar) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', e => { if (aEnviar && !AL) { e.preventDefault(); e.returnValue = ''; } });
 
   async function enviar() {
     show('ecra-fim');
@@ -443,14 +462,14 @@
       await esperar(esperas[k] + (k ? Math.random() * 2000 : Math.random() * 800));
       try {
         await post(payload);
-        aEnviar = false; tirarPend(payload);
+        aEnviar = false; tirarPend(payload); if (AL) AL.estado('livre');
         const dois = (payload.nomes || []).length > 1;
         estado('ok', 'Respostas recebidas', 'Obrigado, ' + (dois ? payload.nomes.map(n => n.split(' ')[0]).join(' e ') : payload.nome.split(' ')[0]) + '. O professor já tem as ' + (dois ? 'vossas respostas, registadas em nome de cada um.' : 'tuas respostas.'));
         turma();
         return;
       } catch (e) { /* tenta outra vez */ }
     }
-    aEnviar = false;
+    aEnviar = false; if (AL) AL.estado('livre');
     estado('erro', 'Ainda não foi enviado', 'Verifica a ligação à internet (dados móveis ou Wi-Fi) e carrega no botão. As tuas respostas estão guardadas neste telemóvel.');
     $('reenviar').hidden = false;
   }
