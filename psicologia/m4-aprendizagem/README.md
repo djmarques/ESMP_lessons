@@ -18,6 +18,21 @@ Fontes: o manual (páginas no PowerPoint do professor), a sebenta da escola (Mó
 
 É HTML, CSS e JavaScript simples: não precisa de instalação. Funciona aberto no navegador e no GitHub Pages.
 
+## Revisão no quadro: degraus 1 e 2 (23 de dezembro de 2026)
+
+Uma aula de 50 minutos entre os degraus 2 e 3, com poucas palavras e letra grande, para rever a habituação e o condicionamento clássico. Tem dois exercícios que os alunos resolvem no quadro; cada solução está num slide à parte e aparece uma alínea por clique. Não usa telemóveis.
+
+| Slide | O que é |
+| --- | --- |
+| `s-rev-palavras` | Estímulo e resposta, com três exemplos |
+| `s-rev-hab` | O mesmo alarme, um susto cada vez menor |
+| `s-rev-ex1`, `s-rev-ex1-sol` | Exercício 1: o Rui e o comboio (tabela, gráfico de barras, conclusão) |
+| `s-rev-cl` | O cão de Pavlov na grelha antes, durante, depois |
+| `s-rev-ex2`, `s-rev-ex2-sol` | Exercício 2: o duche da Inês (preencher a mesma grelha; extinção) |
+| `s-rev-resumo` | Uma pergunta que separa as duas: quantos estímulos há? |
+
+**Ficheiros:** `revisao.js` (os desenhos), `revisao.css` e `desenho.js` (as peças: pessoas, setas, caixas). `desenho.js` e `revisao.js` são carregados, por esta ordem, antes de `app.js`. **Para mudar um exercício**, altera as tabelas `HAB` e `CLA` no início de `revisao.js`; as perguntas estão no `index.html`. Os tempos, as ajudas e os erros prováveis estão nas notas do professor (tecla `N`).
+
 ## O aspeto claro (22 de dezembro de 2026)
 
 Todas as cenas 3D deixaram o fundo azul-escuro. As regras são as mesmas dos outros sites:
@@ -192,6 +207,7 @@ Cada slide tem, por baixo do título, um parágrafo curto de contexto (a classe 
 | `neuronio-ia.js`, `neuronio-ia.css` | Aula «Do neurónio à inteligência artificial»: o neurónio e a rede com que se mexe nos slides |
 | `neuro3d.js`, `neuro3d.css` | As cenas 3D e o seu aspeto (uma secção por cena) |
 | `neuro-modelos.js` | Os modelos 3D: animais, pessoas e objetos (carregado antes de `neuro3d.js`; também usado por CP 4) |
+| `revisao.js`, `revisao.css`, `desenho.js` | Aula «Revisão no quadro»: os desenhos 2D e os dois exercícios |
 | `neuro-feixes.js` | Feixes de fibras reais usados nas cenas 3D (gerado por `tools/build_feixes.py`) |
 
 ## Atalhos na sala
